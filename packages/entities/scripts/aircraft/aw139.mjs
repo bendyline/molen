@@ -2,7 +2,7 @@
  * Own shell stations, glazing apertures and panel layout; no generic helicopter body.
  */
 
-import { aircraftPanelTools as panelTools } from '../vehicle-interiors.mjs';
+import { avionicsUnit } from './avionics-units.mjs';
 import {
   bar,
   lathe,
@@ -12,7 +12,10 @@ import {
   roundedBox,
   tube,
 } from './cockpit-parts.mjs';
-import { glassDisplay } from './glass-display.mjs';
+import { crewSeat } from './cockpit-seats.mjs';
+import { glassScreen } from './glass-screens.mjs';
+import { breakers, centreConsole, rowSeat, switchPanel } from './heli-cockpit.mjs';
+import { instrumentGeometry } from './instrument-geometry.mjs';
 import {
   beveledBox,
   cleanGeometry,
@@ -475,9 +478,10 @@ export function buildAW139(s) {
       [side, 0, 0],
     );
   }
-  // The tail rotor runs on the port (+X) side of the fin (EBACE/JCG left-side photos).
-  d.rod([0, 3.63, -8.4], [0.35, 3.63, -8.4], 0.075, metal);
-  const tr = group(root, 'tail-rotor', [0.36, 3.63, -8.4]),
+  // The tail rotor runs on the starboard (-X) side of the fin: from the left the fin tip covers
+  // its hub (VH-TJO), from the right the hub stands in front of the fin (PK-TVB, MH-139).
+  d.rod([0, 3.63, -8.4], [-0.35, 3.63, -8.4], 0.075, metal);
+  const tr = group(root, 'tail-rotor', [-0.36, 3.63, -8.4]),
     td = detailKit(tr, 'tail-hub');
   td.add(new T.SphereGeometry(0.12, 12, 8), metal, [0, 0, 0]);
   for (let i = 0; i < 4; i++) {
@@ -580,10 +584,18 @@ export function buildAW139(s) {
     fold(g.name, 'z', (-side * Math.PI) / 2);
   }
   for (const side of [-1, 1]) {
-    // Wiper blade and arm: slim, as on the aircraft (2.4 cm thick they read as a frame bar
-    // across the windscreen from the seats).
-    d.rod(onRoof(3.12, side * 0.42, 0.014), onRoof(2.64, side * 0.78, 0.014), 0.006, trim);
-    d.rod(onRoof(2.64, side * 0.78, 0.014), onRoof(2.55, side * 0.96, 0.014), 0.005, trim);
+    // Wiper parked up its pane's inner edge beside the centre post: an arm from the foot of the
+    // post with the blade alongside, following the glass.
+    const wiper = (x, stations, lift) =>
+      outline(
+        d,
+        stations.map((zz) => onRoof(zz, side * x, lift)),
+        0.005,
+        trim,
+        false,
+      );
+    wiper(0.1, [3.17, 3.0, 2.82], 0.02);
+    wiper(0.125, [3.04, 2.86, 2.68, 2.5], 0.013);
     // Nose lamps sit flush on the radome, facing along its skin normal.
     const lamp = shell.headOn(side * 0.46, 0.71, 0.004),
       facing = new T.Quaternion().setFromUnitVectors(
@@ -638,16 +650,25 @@ function cockpit(root, m, shell, apertures) {
   const cabin = group(root, 'cockpit'),
     d = detailKit(cabin, 'AW139-cockpit'),
     bindings = [],
-    derived = {},
-    face = mat('AW139-panel', '#3b4244'),
-    seat = mat('AW139-seats', '#777d7a'),
-    belt = mat('AW139-harness', '#444b4b'),
+    face = mat('AW139-panel', '#30363a'),
+    body = mat('AW139-console', '#3a4144', { roughness: 0.85 }),
+    // Walls, roof and nose in the flat gray of the panel photograph's surrounds.
+    wall = mat('AW139-lining', '#656c6f', { roughness: 0.93 }),
+    deck = mat('AW139-floor', '#4b5154', { roughness: 0.95 }),
+    seat = mat('AW139-seats', '#363b3e', { roughness: 0.94 }),
+    belt = mat('AW139-harness', '#5a5f5e'),
     z = 2.92,
     k = 0.2032 / 100,
     px = (u) => (674 - u) * k,
     py = (v) => 1.5 - (v - 1370) * k,
-    at = (u, v, dz = 0) => [px(u), py(v), z + dz],
-    pt = panelTools(d);
+    at = (u, v, dz = 0) => [px(u), py(v), z + dz];
+  root.userData.cabinLining = {
+    frame: '#656c6f',
+    ceiling: '#656c6f',
+    wall: '#656c6f',
+    floor: '#555c5f',
+    sill: '#585f62',
+  };
   const contour = [
     [309, 1400],
     [326, 1368],
@@ -679,79 +700,98 @@ function cockpit(root, m, shell, apertures) {
     quad(d, a, b, [b[0], b[1] - 0.14, z + 0.19], [a[0], a[1] - 0.14, z + 0.19], m.trim, [0, 1, 0]);
   }
   outline(d, brow, 0.025, m.trim, false);
-  for (const [u, v, kind] of [
-    [380, 1465, 'attitude'],
-    [484, 1465, 'map'],
-    [857, 1465, 'engine'],
-    [969, 1465, 'attitude'],
-  ]) {
-    const x = px(u),
-      y = py(v),
-      w = 0.164,
-      h = 0.226;
-    if (kind === 'engine') {
-      d.box([0.2032, 0.254, 0.027], [x, y, z - 0.012], m.trim);
-      d.box([w, h, 0.007], [x, y, z - 0.03], d.dark);
-      for (let row = 0; row < 3; row++) {
-        for (let col = 0; col < 4; col++) {
-          const xx = x + (col - 1.5) * 0.031,
-            yy = y + 0.073 - row * 0.067;
-          d.box([0.002, 0.044, 0.003], [xx, yy, z - 0.04], d.ivory);
-          d.box([0.004, 0.027, 0.003], [xx, yy - 0.007, z - 0.044], d.green);
-        }
-        d.text(
-          ['TRQ', 'TGT', 'ENG'][row],
-          [x, y + 0.1 - row * 0.067, z - 0.047],
-          0.008,
-          Math.PI,
-          d.ivory,
-        );
-      }
-    } else
-      glassDisplay(
-        d,
-        x,
-        y,
-        z - 0.023,
-        w,
-        h,
-        kind,
-        kind === 'attitude'
-          ? { parent: cabin, name: `AW139-pfd-${u}`, bindings, derived }
-          : undefined,
-      );
-    for (const side of [-1, 1])
-      for (let i = 0; i < 6; i++)
-        d.box([0.009, 0.014, 0.01], [x + side * 0.092, y + 0.092 - i * 0.037, z - 0.047], face);
-  }
-  glassDisplay(d, px(648), py(1430), z - 0.023, 0.193, 0.137, 'map');
-  glassDisplay(d, px(744), py(1381), z - 0.023, 0.044, 0.049, 'attitude', {
-    parent: cabin,
-    name: 'AW139-standby',
-    bindings,
-    derived,
+  // Four 8 by 10 in displays filling the panel's height in thin bezels: flight pages outboard,
+  // map with engine strip inboard of the pilot's, the engine page before the copilot.
+  for (const [name, u, page, title] of [
+    ['AW139-pilot-mfd', 857, 'mfd'],
+    ['AW139-pilot-pfd', 969, 'pfd'],
+    ['AW139-copilot-engine', 484, 'engine', 'PWR PLANT'],
+    ['AW139-copilot-pfd', 380, 'pfd'],
+  ])
+    glassScreen(cabin, name, {
+      at: at(u, 1465, -0.012),
+      size: [0.178, 0.232],
+      page,
+      title,
+      style: 'epic',
+      engine: 'turboshaft',
+      engines: 2,
+      bezel: {
+        width: [0.0125, 0.0115],
+        depth: 0.016,
+        colour: '#363c40',
+        buttons: [-0.066, -0.022, 0.022, 0.066].map((x) => [x, -0.1218, 0.02, 0.0045]),
+      },
+    });
+  // Between them the chart screen, the standby instrument, clock and radio panels.
+  glassScreen(cabin, 'AW139-chart-screen', {
+    at: at(648, 1424, -0.012),
+    size: [0.19, 0.13],
+    page: 'nd',
+    style: 'epic',
+    bezel: {
+      width: [0.013, 0.011],
+      depth: 0.016,
+      colour: '#22272a',
+      keys: { bottom: 7 },
+      knobs: [[0.0995, -0.066, 0.005]],
+    },
   });
-  for (const [u, v] of [
-    [547, 1503],
-    [746, 1503],
-  ]) {
-    pt.display(px(u), py(v - 20), z - 0.025, 0.068, 0.042, 'radio');
-    for (const dy of [0, 22])
-      for (const dx of [-15, 15]) pt.knob(px(u + dx), py(v + dy), z - 0.04, 0.009);
-  }
-  pt.gauge(px(552), py(1381), z - 0.019, 0.022, undefined, false);
-  for (const u of [372, 483, 855, 967]) {
-    d.box([0.06, 0.012, 0.029], at(u, 1384, -0.014), d.dark);
-    d.text('AW139', at(u, 1384, -0.032), 0.005, Math.PI, d.ivory);
-  }
+  glassScreen(cabin, 'AW139-standby', {
+    at: at(744, 1381, -0.012),
+    size: [0.05, 0.053],
+    page: 'standby',
+    style: 'epic',
+    bezel: { width: 0.009, depth: 0.018, knobs: [[0.027, -0.03, 0.0042]] },
+  });
+  const ins = instrumentGeometry(cabin, 'AW139', { style: 'modern', flange: true });
+  ins.clock('clock', at(566, 1387, -0.004), 0.024, 9.4);
+  for (const [i, u] of [586, 662].entries())
+    avionicsUnit(cabin, `AW139-radio-${i + 1}`, 'tuner', {
+      at: at(u, 1506, -0.004),
+      style: 'epic',
+      lines: [i ? 'NAV 110.50  113.90' : 'COM 126.20  121.50'],
+      colour: '#24292c',
+    });
+  switchPanel(cabin, 'AW139-fire-panel', {
+    at: at(563, 1443, -0.003),
+    size: [0.082, 0.128],
+    title: 'FLOAT / ELT',
+    rows: [
+      ['A FLOAT', 'A !ELT'],
+      ['G ARM', 'T ELT'],
+      ['B TEST', 'k DIM'],
+    ],
+    detail: 0.45,
+  });
+  switchPanel(cabin, 'AW139-caution-panel', {
+    at: at(746, 1506, -0.003),
+    size: [0.152, 0.076],
+    rows: [
+      ['A !ENG 1 OUT', 'A !ENG 2 OUT', 'A !ROTOR LOW'],
+      ['A !MSTR WARN', 'A MSTR CAUT', 'A *AP ON'],
+    ],
+    detail: 0.5,
+  });
+  switchPanel(cabin, 'AW139-steering-panel', {
+    at: at(784, 1430, -0.003),
+    size: [0.052, 0.1],
+    rows: [['A *NOSE LOCK'], ['T STEER'], ['T PARK']],
+    detail: 0.5,
+    screws: false,
+  });
   // Landing-gear panel under the standby instrument, right of the chart display (Ahunt CC0 panel
   // photo): the wheel-knob lever in its slot, three down-and-locked lamps above it.
-  d.box([0.066, 0.1, 0.012], at(747, 1428, -0.006), m.trim);
-  d.box([0.012, 0.055, 0.003], at(747, 1440, -0.0135), d.dark);
-  for (const du of [-12, 0, 12])
-    d.add(new T.CircleGeometry(0.0045, 12).rotateY(Math.PI), d.green, at(747 + du, 1408, -0.0125));
-  d.text('LDG GEAR', at(747, 1417, -0.0125), 0.0055, Math.PI, d.ivory);
-  const { d: gear } = authoredControl(cabin, 'AW139-gear-lever', at(747, 1440, -0.014), [0, 0, 0], {
+  switchPanel(cabin, 'AW139-gear-panel', {
+    at: at(747, 1430, -0.003),
+    size: [0.066, 0.1],
+    rows: [['A *N'], ['A *L', 'A *R'], ['P LDG GEAR'], ['-']],
+    weights: [0.6, 0.6, 0.45, 1.6],
+    detail: 0.5,
+    screws: false,
+  });
+  d.box([0.012, 0.045, 0.002], at(747, 1442, -0.0045), d.dark);
+  const { d: gear } = authoredControl(cabin, 'AW139-gear-lever', at(747, 1441, -0.005), [0, 0, 0], {
     action: 'gear',
     motion: { property: 'rotation', axis: 'x', scale: -0.7, offset: 0.35 },
   });
@@ -770,45 +810,116 @@ function cockpit(root, m, shell, apertures) {
     ],
   ]);
   gear.finish();
-  // Long sloped center console: twin FMS CDUs, engine levers, audio and flight controls.
-  const pg = group(cabin, 'AW139-pedestal', [0, 1.15, 2.9]);
-  pg.rotation.x = 1;
-  const pd = detailKit(pg, 'pedestal'),
-    pp = panelTools(pd);
-  beveledBox(pd, [0.54, 1.0, 0.16], [0, -0.46, 0.035], m.trim, 0.014);
-  for (const x of [-0.16, 0.16]) {
-    pp.display(x, -0.19, -0.055, 0.17, 0.1, 'radio');
-    for (let r = 0; r < 6; r++)
-      for (let c = 0; c < 5; c++) {
-        pd.box([0.02, 0.02, 0.01], [x + (c - 2) * 0.024, -0.275 - r * 0.025, -0.064], face);
-        pd.text(
-          String((r * 5 + c) % 10),
-          [x + (c - 2) * 0.024, -0.275 - r * 0.025, -0.073],
-          0.006,
-          Math.PI,
-          pd.ivory,
-        );
-      }
+  // Center console: the keypad units and the engine control levers between them on the slope
+  // under the panel, radio, autopilot and trim panels on the run between the seats.
+  const [[canted, cantedLong], [console, consoleLong]] = centreConsole(
+      d,
+      cabin,
+      'AW139-pedestal',
+      [
+        [1.165, 2.935],
+        [0.99, 2.68],
+        [0.87, 1.9],
+      ],
+      { half: 0.205, floor: 0.6025, front: [1.06, 3.06], material: body },
+    ),
+    head = consoleLong / 2,
+    cdu = cantedLong / 2 - 0.145;
+  for (const s of [-1, 1]) {
+    avionicsUnit(canted, `AW139-cdu-${s}`, 'cdu', {
+      at: [s * 0.128, cdu, -0.006],
+      style: 'epic',
+      lines: [
+        'ACT FLT PLAN 1/3',
+        'WPT  BRG  DIST',
+        '03  047   8.4',
+        '04  051  12.6',
+        'GS   ETE',
+        '142  05:19',
+      ],
+      colour: '#2c3235',
+      keyColour: '#565e62',
+    });
+    switchPanel(console, `AW139-audio-${s}`, {
+      at: [s * 0.128, head - 0.075, -0.004],
+      size: [0.146, 0.13],
+      title: 'AUDIO',
+      rows: [
+        ['B COM1', 'B COM2', 'B NAV1', 'B NAV2', 'B ADF'],
+        ['K VOL', 'T ICS', 'K VOX'],
+      ],
+      colour: '#4a5256',
+      detail: 0.42,
+    });
+    switchPanel(console, `AW139-display-control-${s}`, {
+      at: [s * 0.128, head - 0.212, -0.004],
+      size: [0.146, 0.13],
+      title: 'DISPLAY CONTROL',
+      rows: [
+        ['B HSI', 'B ET', 'B NAV', 'B PREV'],
+        ['K BRG', 'B GS/TTG', 'K RAD ALT'],
+      ],
+      colour: '#4a5256',
+      detail: 0.42,
+    });
+    switchPanel(console, `AW139-reversion-${s}`, {
+      at: [s * 0.128, head - 0.346, -0.004],
+      size: [0.146, 0.125],
+      title: s > 0 ? 'CPLT REVERSION' : 'PLT REVERSION',
+      rows: [
+        ['K DISPLAY', 'K ADS', 'K AHRS'],
+        ['T EMER LT', 'T PARK LT'],
+      ],
+      colour: '#4a5256',
+      detail: 0.42,
+    });
   }
+  switchPanel(console, 'AW139-autopilot', {
+    at: [0, head - 0.085, -0.004],
+    size: [0.1, 0.15],
+    title: 'AUTOPILOT',
+    rows: [
+      ['A *AP1', 'A *AP2'],
+      ['B SAS', 'B ATT'],
+      ['B TEST', 'B AUTOTRIM'],
+    ],
+    colour: '#4a5256',
+    detail: 0.42,
+  });
+  switchPanel(console, 'AW139-trim-panel', {
+    at: [0, head - 0.285, -0.004],
+    size: [0.1, 0.24],
+    title: 'MISC',
+    rows: [['K TRIM'], ['T FORCE', 'T CLUTCH'], ['T CARGO', 'G FLOAT'], ['H'], ['P PARK BRAKE']],
+    weights: [1, 1, 1, 0.8, 0.35],
+    colour: '#4a5256',
+    detail: 0.42,
+  });
   // The two engine control levers in their gate at the head of the console (OFF / FLIGHT),
   // red-knobbed as in the panel photograph; together they are the engine master.
+  switchPanel(canted, 'AW139-engine-gate', {
+    at: [0, cdu, -0.006],
+    size: [0.1, 0.22],
+    rows: [['P ENG 1', 'P ENG 2'], ['P FLT'], ['-'], ['P OFF']],
+    weights: [0.5, 0.5, 2, 0.5],
+    colour: '#4a5256',
+    detail: 0.42,
+  });
   for (const [n, x] of [
-    [1, 0.055],
-    [2, -0.055],
+    [1, 0.025],
+    [2, -0.025],
   ]) {
-    pd.box([0.036, 0.17, 0.022], [x, -0.135, -0.06], face);
-    pd.box([0.008, 0.13, 0.002], [x, -0.125, -0.0715], pd.dark);
-    pd.text(`ENG ${n}`, [x, -0.215, -0.0715], 0.0065, Math.PI, pd.ivory);
     const { d: lever } = authoredControl(
-      pg,
+      canted,
       `AW139-ecl-${n}`,
-      [x, -0.1, -0.072],
+      [x, cdu - 0.005, -0.008],
       [-Math.PI / 2, 0, 0],
       {
         action: 'engine',
         motion: { property: 'rotation', axis: 'x', scale: 0.6, offset: -0.3 },
       },
     );
+    lever.box([0.007, 0.002, 0.12], [0, 0, 0], lever.dark);
     addParts(lever, [
       [m.metal, place(roundedBox([0.008, 0.06, 0.014], 0.002), [0, 0.03, 0])],
       [
@@ -832,20 +943,6 @@ function cockpit(root, m, shell, apertures) {
     ]);
     lever.finish();
   }
-  for (let r = 0; r < 4; r++)
-    for (const x of [-0.2, -0.1, 0.1, 0.2]) {
-      pp.knob(x, -0.51 - r * 0.09, -0.065, 0.012);
-      pd.text(
-        ['COM', 'AFCS', 'NAV', 'LTS'][r],
-        [x, -0.49 - r * 0.09, -0.075],
-        0.007,
-        Math.PI,
-        pd.ivory,
-      );
-    }
-  pd.add(bar([0.27, -0.17, -0.065], [0.27, -0.1, -0.14], 0.008, 12), m.metal);
-  pd.add(place(roundedBox([0.024, 0.1, 0.024], 0.008), [0.27, -0.1, -0.15]), pd.red);
-  pd.finish();
   // Cabin deck trimmed to the rolled-under belly corners of the shell. It runs on under the
   // pedals to the nose bay: ending at 2.75 it left the nose gear in view from the seats.
   fittedFloor(
@@ -854,23 +951,24 @@ function cockpit(root, m, shell, apertures) {
       z: q,
       points: Array.from({ length: 48 }, (_, j) => shell.at(q, -0.5 + j / 48).slice(0, 2)),
     })),
-    m.trim,
+    deck,
     { y: 0.6025, front: 3.74, back: -2.11, width: 2.02, thickness: 0.045 },
   );
-  // Dark trim 2 cm inside the skin, open at every window, with reveals round each opening: from
-  // the crew seats the windscreen post, roof, door skins and nose read as the dark interior of the
-  // panel photograph instead of the white exterior paint seen from behind.
+  // Gray trim 3.6 cm inside the skin, open at every window, with reveals round each opening: from
+  // the crew seats the windscreen post, roof, door skins and nose read as the gray interior of
+  // the panel photograph instead of the white exterior paint seen from behind.
   shell.build(
     d,
-    face,
+    wall,
     apertures.map((poly) => ({ poly, material: null })),
-    shell.samples(0.4).filter((q) => q > -1.55),
-    22,
-    0.02,
+    // The skin's own steps: on coarser ones its facets stood through the trim beside the eyebrows.
+    shell.samples(0.25).filter((q) => q > -1.55),
+    28,
+    0.036,
   );
-  for (const poly of apertures) shell.reveal(d, poly, 0.021, face);
+  for (const poly of apertures) shell.reveal(d, poly, 0.037, wall);
   // Nose-wheel well housing between the pedal sets: the twin wheels fold forward into it.
-  beveledBox(d, [0.44, 0.22, 0.66], [0, 0.71, 3.42], face, 0.03);
+  beveledBox(d, [0.44, 0.22, 0.66], [0, 0.71, 3.42], wall, 0.03);
   // Bulkhead behind the last seat row: the cabin used to open straight down the tail boom to
   // the fin.
   sheet(
@@ -879,34 +977,21 @@ function cockpit(root, m, shell, apertures) {
       const [x, y] = shell.at(-1.52, -0.5 + j / 40);
       return [x * 0.985, 1.3 + (y - 1.3) * 0.985, -1.52];
     }),
-    face,
+    wall,
     [0, 0, 1],
   );
-  const addSeat = (x, y, z) => {
-    const sd = detailKit(cabin, 'AW139-seat');
-    beveledBox(sd, [0.45, 0.115, 0.46], [x, y, z], seat);
-    beveledBox(sd, [0.45, 0.6, 0.13], [x, y + 0.32, z - 0.21], seat);
-    beveledBox(sd, [0.26, 0.17, 0.14], [x, y + 0.68, z - 0.21], seat);
-    for (const s of [-1, 1]) {
-      sd.rod([x + s * 0.17, 0.6, z - 0.12], [x + s * 0.17, y - 0.05, z - 0.12], 0.018, m.metal);
-      sheet(
-        sd,
-        [
-          [x + s * 0.15, y + 0.55, z - 0.13],
-          [x + s * 0.1, y + 0.55, z - 0.13],
-          [x - s * 0.02, y + 0.075, z + 0.16],
-          [x + s * 0.02, y + 0.075, z + 0.16],
-        ],
-        belt,
-        [0, 0, 1],
-      );
-    }
-    sd.box([0.06, 0.03, 0.02], [x, y + 0.08, z + 0.17], m.metal);
-    sd.finish();
-  };
   for (const side of [-1, 1]) {
     const x = side * 0.48;
-    addSeat(x, 0.95, 2.05);
+    // Crew seats with the eye 0.78 m above their reference points.
+    crewSeat(d, 'airline', {
+      at: [x, 1.01, 2.14],
+      floor: 0.4075,
+      width: 0.44,
+      depth: 0.43,
+      back: 0.6,
+      armrests: 'none',
+      palette: { cushion: seat, trim: seat, shell: body, metal: m.metal, strap: belt },
+    });
     // Cranked cyclic under the AW139 grip: a tall body with the SAS and trim release buttons
     // down its front, a forward-canted head with two beepers and the red guarded release.
     const cg = group(cabin, `AW139-cyclic-${side}`, [x, 0.59, 2.4]),
@@ -951,6 +1036,8 @@ function cockpit(root, m, shell, apertures) {
       { node: cg.name, source: 'pitchInput', property: 'rotation', axis: 'x', scale: -0.15 },
       { node: cg.name, source: 'rollInput', property: 'rotation', axis: 'z', scale: 0.15 },
     );
+    // The lever's pivot housing on the deck beside the seat.
+    d.box([0.07, 0.2, 0.12], [x + 0.26, 0.7025, 1.82], body);
     const lg = group(cabin, `AW139-collective-${side}`, [x + 0.26, 0.8, 1.83]),
       ld = detailKit(lg, 'collective');
     turbineCollective(posedKit(ld, [0, 0, 0], [Math.atan2(0.37, 0.24), 0, 0]), {
@@ -975,21 +1062,77 @@ function cockpit(root, m, shell, apertures) {
       });
     }
   }
-  for (const z of [0.75, -0.17, -1.09])
-    for (const x of [-0.76, -0.25, 0.25, 0.76]) addSeat(x, 0.82, z);
-  // Overhead console tucked under the roof, behind the windscreen header.
-  const og = group(cabin, 'AW139-overhead', [0, 2.1, 1.95]),
+  for (const zz of [0.62, -0.3, -1.22])
+    for (const x of [-0.76, -0.25, 0.25, 0.76])
+      rowSeat(d, {
+        at: [x, 1.0, zz],
+        floor: 0.3975,
+        fabric: seat,
+        metal: m.metal,
+        belt,
+      });
+  // Overhead console tucked under the roof, behind the windscreen header; its pages read with the
+  // head tipped back, their tops aft.
+  const og = group(cabin, 'AW139-overhead', [0, 2.105, 1.85]),
     od = detailKit(og, 'overhead');
-  od.box([0.19, 0.04, 0.6], [0, 0, 0], m.trim);
-  for (let i = 0; i < 5; i++)
-    for (const x of [-0.055, 0.055]) {
-      od.box([0.04, 0.008, 0.08], [x, -0.025, -0.27 + i * 0.13], face);
-      // Behind the crew's heads: plain levers are enough here.
-      od.rod([x, -0.03, -0.27 + i * 0.13], [x, -0.06, -0.25 + i * 0.13], 0.004, m.metal);
-    }
+  od.add(roundedBox([0.42, 0.05, 0.7], 0.016, 1), body);
+  const up = group(og, 'AW139-overhead-panels', [0, -0.0255, 0]);
+  up.rotation.x = -Math.PI / 2;
+  for (const [title, col, row, rows] of [
+    ['CIRCUIT BREAKERS', 1, 0, breakers(['ESS', 'MAIN', 'EMER', 'NON ESS'], 5)],
+    ['CIRCUIT BREAKERS 2', -1, 0, breakers(['ESS', 'MAIN', 'EMER', 'NON ESS'], 5)],
+    [
+      'ELECTRICAL',
+      1,
+      1,
+      [
+        ['T GEN 1', 'T EXT PWR', 'T GEN 2'],
+        ['T BATT MAIN', 'T MASTER', 'T BATT AUX'],
+      ],
+    ],
+    [
+      'FUEL',
+      -1,
+      1,
+      [
+        ['T PUMP 1', 'K XFEED', 'T PUMP 2'],
+        ['T SOV 1', 'T HYD', 'T SOV 2'],
+      ],
+    ],
+    [
+      'LIGHTS',
+      1,
+      2,
+      [
+        ['K INSTR', 'K CONSOLE', 'k STORM'],
+        ['T POSN', 'T ANTI COLL', 'T LDG'],
+      ],
+    ],
+    [
+      'ICE / WIPERS',
+      -1,
+      2,
+      [
+        ['T PITOT 1', 'T PITOT 2', 'K WIPER'],
+        ['T W/S HTR', 'K VENT', 'K HEATER'],
+      ],
+    ],
+  ])
+    switchPanel(up, `AW139-overhead-${title.toLowerCase().replaceAll(/[ /]+/g, '-')}`, {
+      at: [col * 0.1, 0.225 - row * 0.225, 0],
+      size: [0.19, 0.215],
+      title: title.replace(' 2', ''),
+      rows,
+      colour: '#30363a',
+      detail: 0.38,
+    });
   od.finish();
   d.finish();
-  return { nodes: ['cockpit'], bindings, derived };
+  return {
+    nodes: ['cockpit'],
+    bindings: [...bindings, ...ins.bindings],
+    derived: ins.derived,
+  };
 }
 
 /** The AW139 cyclic grip from its base (+Y up, trigger forward +Z, the pilot at -Z). */

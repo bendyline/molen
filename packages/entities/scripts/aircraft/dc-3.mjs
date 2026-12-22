@@ -431,18 +431,6 @@ export function buildDC3(s) {
       m.metal,
       false,
     );
-  // Flight-deck roof lining: bare aluminium reads as a black mass from the seat. It spans the
-  // windscreen's crown band (the 38-degree points either side) of the 22-point rings.
-  const lining = mat('DC3-deck-lining', '#667a6e', { side: T.DoubleSide }),
-    inside = (i, j) => {
-      const [x, y, z] = p(i, j);
-      return [x * 0.985, y - 0.018, z];
-    };
-  for (const i of [4, 5])
-    for (const j of screen) {
-      const k = (j + 1) % N;
-      quad(d, inside(i, j), inside(i + 1, j), inside(i + 1, k), inside(i, k), lining, [0, -1, 0]);
-    }
   const sample = (z, k) => {
     for (let i = 0; i < stations.length - 1; i++)
       if (z <= stations[i][0] && z >= stations[i + 1][0]) {
@@ -490,16 +478,20 @@ export function buildDC3(s) {
   // Side band around convex (z, v) window apertures, by vertical decomposition: between
   // consecutive breakpoints every column leaves quads bounded by column lines or window edges,
   // so the skin keeps the section's facets right up to each window frame.
-  const band = (side, windows) => {
+  // `lining` draws the same surface as trim inside the skin: { kit, material, at, front, back }.
+  const band = (side, windows, lining) => {
+    const { kit = d, material = m.metal, at = onBand, front = 99, back = -99 } = lining ?? {},
+      facing = lining ? -side : side;
     // Collected and smoothed together like the loft, so the band does not shade in stripes.
     const parts = [],
       skin = { add: (geometry) => parts.push(geometry) };
     const edges = windows.flatMap((w) => w.map((a, n) => [a, w[(n + 1) % w.length]]));
     for (let i = 3; i <= 10; i++)
       for (let k = 3; k <= 7; k++) {
-        const z0 = rings[i + 1].z,
-          z1 = rings[i].z,
+        const z0 = Math.max(back, rings[i + 1].z),
+          z1 = Math.min(front, rings[i].z),
           cuts = [z0, z1];
+        if (z1 - z0 < 1e-6) continue;
         for (const [[sa, va], [sb, vb]] of edges) {
           if (sa > z0 && sa < z1) cuts.push(sa);
           for (const level of [k, k + 1])
@@ -537,12 +529,12 @@ export function buildDC3(s) {
                 hi = clamp(f);
               quad(
                 skin,
-                onBand(side, sa, lo(sa)),
-                onBand(side, sb, lo(sb)),
-                onBand(side, sb, hi(sb)),
-                onBand(side, sa, hi(sa)),
-                m.metal,
-                [side, 0, 0],
+                at(side, sa, lo(sa)),
+                at(side, sb, lo(sb)),
+                at(side, sb, hi(sb)),
+                at(side, sa, hi(sa)),
+                material,
+                [facing, 0, 0],
               );
             }
             if (g(sm) > low(sm)) low = g;
@@ -550,7 +542,7 @@ export function buildDC3(s) {
         }
       }
     const merged = mergeGeometries(parts);
-    d.add(smoothSurface(merged), m.metal);
+    kit.add(smoothSurface(merged), material);
     merged.dispose();
     for (const geometry of parts) geometry.dispose();
   };
@@ -918,14 +910,39 @@ export function buildDC3(s) {
   }
   d.finish();
   // The cockpit group is shifted 0.25 m aft below; the cabin reads the skin in its own frame.
-  const {
-    stations: cabinStations,
-    fit,
-    ...interior
-  } = dc3Cockpit(body, { ...m, lining, skin: (z, y) => halfWidth(z - 0.25, y) });
+  const AFT = 0.25,
+    shifted = ([x, y, z]) => [x, y, z + AFT],
+    // A point of the skin moved `by` towards the middle of its section.
+    inside = ([x, y, z], by) => {
+      const reach = Math.hypot(x, y - 3.3);
+      return [x - (x / reach) * by, y - ((y - 3.3) / reach) * by, z];
+    };
+  const { stations: cabinStations, ...interior } = dc3Cockpit(body, {
+    ...m,
+    skin: (z, y) => halfWidth(z - AFT, y),
+    // The skin at station z, `v` profile points down from the crown, `by` inside it.
+    trim: (side, z, v, by) => shifted(inside(onBand(side, z - AFT, v), by)),
+    rowAt: (z, y) => toV(z - AFT, y),
+    // Windscreen base and header, crown to the corner post, and the two cockpit panes.
+    screen: [3, 4].map((i) => [0, 1, 2, 3].map((j) => shifted(p(i, j)))),
+    panes: (side) => apertures.slice(0, 2).map((w) => aperture(side, w).map(shifted)),
+    sideLining: (kit, side, material, by, back) =>
+      band(side, apertures, {
+        kit,
+        material,
+        back: back - AFT,
+        at: (...point) => shifted(inside(onBand(...point), by)),
+      }),
+  });
   const cabin = body.getObjectByName('cockpit');
-  cabin.position.z = -0.25;
-  fit(body);
+  cabin.position.z = -AFT;
+  // What the shell pass lines beyond the cockpit's own walls takes the same trim.
+  root.userData.cabinLining = {
+    frame: '#55604d',
+    ceiling: '#85856f',
+    wall: '#55604d',
+    floor: '#30383b',
+  };
   const controlStations = dc3FrameStations(root, cabin, cabinStations);
   cleanGeometry(root);
   return {

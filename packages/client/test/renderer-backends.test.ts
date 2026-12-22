@@ -3,6 +3,7 @@ import * as THREE from 'three';
 import type { WebGPURenderer } from 'three/webgpu';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { applyEnvironment } from '../src/three/environment';
+import { BLOOM_DEFAULTS } from '../src/three/frame-effects';
 import { ReflectionProbe } from '../src/three/reflection-probe';
 import { Renderer, type RendererOptions } from '../src/three/renderer';
 
@@ -88,6 +89,7 @@ function fakeDriver() {
     shadowMap: { enabled: false, type: 0 },
     onDeviceLost: undefined as ((info: { message: string }) => void) | undefined,
     capabilities: { reversedDepthBuffer: true },
+    extensions: { has: () => false },
   };
 }
 
@@ -1257,6 +1259,13 @@ describe('renderer backend selection', () => {
       renderer.setShadowFocus({
         center: [0, 0, 0],
         radius: 300,
+        near: { center: [0, 0, 0], radius: -1 },
+      }),
+    ).toThrow(RangeError);
+    expect(() =>
+      renderer.setShadowFocus({
+        center: [0, 0, 0],
+        radius: 300,
         far: { center: [0, 0, 0], radius: Number.NaN },
       }),
     ).toThrow(RangeError);
@@ -1459,12 +1468,19 @@ describe('renderer backend selection', () => {
     renderer.dispose();
   });
 
-  it('keeps ambient occlusion to the WebGPU backend and draws WebGL frames directly', () => {
+  it('draws WebGL frames directly where it cannot draw effects', () => {
+    // This context has no float textures to draw into.
     const renderer = new Renderer();
     expect(renderer.backend).toBe('webgl');
+    expect(renderer.frameEffectsAvailable).toBe(false);
     renderer.setAmbientOcclusion(true, { radius: 2 });
+    renderer.setBloom({ strength: 0.3 });
+    expect(renderer.bloom).toEqual({ ...BLOOM_DEFAULTS, strength: 0.3 });
+    expect(() => renderer.setBloom({ strength: 2 })).toThrow(RangeError);
     expect(() => renderer.render()).not.toThrow();
     renderer.setAmbientOcclusion(false);
+    renderer.setBloom(undefined);
+    expect(renderer.bloom).toBeUndefined();
     renderer.dispose();
     expect(() => renderer.setAmbientOcclusion(true)).toThrow(/disposed/);
   });
@@ -1778,7 +1794,10 @@ describe('renderer backend selection', () => {
       transparent: [],
       push: vi.fn(),
     };
-    Object.assign(webgl, { renderLists: { get: () => list } });
+    Object.assign(webgl, {
+      renderLists: { get: () => list },
+      getDrawingBufferSize: (size: THREE.Vector2) => size.set(800, 600),
+    });
     const build = (options: RendererOptions = {}) => {
       const renderer = new Renderer(options);
       renderer.camera.position.set(0, 10, 0);

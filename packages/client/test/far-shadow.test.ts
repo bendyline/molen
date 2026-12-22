@@ -1,14 +1,6 @@
 import * as THREE from 'three';
 import { describe, expect, it, vi } from 'vitest';
-import { FarShadow, type FarShadowView, injectFarShadow } from '../src/three/far-shadow';
-import { createCloudShadowUniforms, injectCloudShadows } from '../src/weather/cloud-shadows';
-
-const litShader = (): THREE.WebGLProgramParametersWithUniforms =>
-  ({
-    vertexShader: THREE.ShaderLib.standard.vertexShader,
-    fragmentShader: THREE.ShaderLib.standard.fragmentShader,
-    uniforms: {},
-  }) as unknown as THREE.WebGLProgramParametersWithUniforms;
+import { FarShadow, type FarShadowView } from '../src/three/far-shadow';
 
 /** three's shadow pass, as far as the far map uses it: a map for each light it is given. */
 function fakeRenderer(): {
@@ -47,45 +39,6 @@ const view = (overrides: Partial<FarShadowView> = {}): FarShadowView => ({
 });
 
 describe('the far shadow map', () => {
-  it('adds itself to lit shaders only, with or without the cloud shadow before it', () => {
-    const far = new FarShadow(fakeRenderer().renderer);
-    const lit = litShader();
-    // Guards three upgrades: the chunks and the shadow lookup it wraps must still exist.
-    expect(injectFarShadow(lit, far.uniforms)).toBe(true);
-    expect(lit.vertexShader).toContain('vMolenFarShadowCoord = molenFarShadowMatrix');
-    expect(lit.fragmentShader).toContain(
-      'molenSunShadow( UNROLLED_LOOP_INDEX, getShadow( directionalShadowMap[ i ]',
-    );
-    expect(lit.uniforms.molenFarShadowMap).toBe(far.uniforms.molenFarShadowMap);
-
-    const clouded = litShader();
-    injectCloudShadows(clouded, createCloudShadowUniforms(new THREE.Texture()));
-    expect(injectFarShadow(clouded, far.uniforms)).toBe(true);
-    expect(clouded.fragmentShader).toContain('molenCloudShadowAt( geometryPosition');
-    expect(clouded.fragmentShader).toContain('molenSunShadow( UNROLLED_LOOP_INDEX');
-
-    const unlit = {
-      vertexShader: THREE.ShaderLib.basic.vertexShader,
-      fragmentShader: THREE.ShaderLib.basic.fragmentShader,
-      uniforms: {},
-    } as unknown as THREE.WebGLProgramParametersWithUniforms;
-    expect(injectFarShadow(unlit, far.uniforms)).toBe(false);
-    expect(unlit.fragmentShader).toBe(THREE.ShaderLib.basic.fragmentShader);
-    expect(unlit.uniforms).toEqual({});
-    far.dispose();
-  });
-
-  it('always gives its sampler a depth texture with a comparison', () => {
-    const far = new FarShadow(fakeRenderer().renderer);
-    // Without one every lit draw is rejected: a shadow sampler cannot read a color texture.
-    const none = far.uniforms.molenFarShadowMap.value as THREE.DepthTexture;
-    expect(none.isDepthTexture).toBe(true);
-    expect(none.compareFunction).toBe(THREE.LessEqualCompare);
-    expect(none.version).toBeGreaterThan(0);
-    expect(far.uniforms.molenFarShadow.value.x).toBe(0);
-    far.dispose();
-  });
-
   it('draws from the static root alone, and again only when it has to', () => {
     const { renderer, render, frame } = fakeRenderer();
     const far = new FarShadow(renderer);

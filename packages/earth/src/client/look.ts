@@ -187,6 +187,11 @@ export function earthHazeColor(
   return acesToneMap(out, exposure);
 }
 
+/** Half-width of the focused shadow map around a walker: 8 cm texels on a 4096 map. */
+const WALK_SHADOW_RADIUS = 160;
+/** Widest near map: a free camera's from 30 m up. Past it the focused map is as fine by itself. */
+const NEAR_SHADOW_REACH = WALK_SHADOW_RADIUS / 3;
+
 /**
  * The square the sun's shadow map covers for a free camera: a little ahead of the walker, car or
  * aircraft, where most of the frame is, and wider the higher a flying camera is. Cast shadows are
@@ -195,6 +200,10 @@ export function earthHazeColor(
  * (`Renderer.setFarShadowCasters`): around the camera itself, so turning does not move it, and at
  * least 2 km out. Low over a town the focused map is 60 to 400 m across, and without the far
  * one buildings gained their shadows in a ring around the aircraft.
+ *
+ * `nested` (a WebGL renderer, which can draw one) adds `near`, the finer map in front of a camera
+ * close to the ground. The focused map then keeps a street's width down to eye level, where a
+ * free camera's used to shrink to 60 m and left everything past that to the far map's 2 m texels.
  */
 export function earthShadowFocus(
   mode: 'walk' | 'drive' | 'fly',
@@ -203,30 +212,43 @@ export function earthShadowFocus(
   ground: number,
   /** Distance to the followed aircraft; zero for a free camera. */
   subjectDistance = 0,
+  nested = false,
 ): {
   center: [number, number, number];
   radius: number;
+  near?: { center: [number, number, number]; radius: number };
   far: { center: [number, number, number]; radius: number };
 } {
   const [x, y, z] = position;
   const height = Math.max(0, y - ground);
-  // Keep runway and close aircraft views sharp: about 1.3 cm texels at eye level on a 4096 map.
-  // A chase camera 10 m up covers an 80 m square (2 cm texels), enough for the aircraft and its
-  // surroundings without spreading the map over the previous 136 m square. Above
-  // rooftop height cover four times the altitude: the previous 2x footprint ended in the
+  // What a camera close to the ground looks at: 24 m around it at eye level, more with height or
+  // to take in the aircraft it follows.
+  const close = Math.max(24 + height, subjectDistance);
+  // Above rooftop height cover four times the altitude: the previous 2x footprint ended in the
   // middle of an aircraft's view, leaving a conspicuous boundary across sunlit neighborhoods.
   // Keep the same map resolution; the broader aerial coverage trades texel detail for range.
   const radius =
     mode === 'walk'
-      ? 160
+      ? WALK_SHADOW_RADIUS
       : mode === 'drive'
         ? 280
-        : Math.min(5_000, Math.max(height * 4, 24 + height, subjectDistance));
+        : nested && close <= NEAR_SHADOW_REACH
+          ? WALK_SHADOW_RADIUS
+          : Math.min(5_000, Math.max(height * 4, close));
+  // Texels of 1 to 3 cm on its 3072 map: the shadow of a railing, a ledge, a branch. From higher
+  // up the focused map alone is as fine as the screen can show.
+  const nearRadius = mode === 'walk' ? 20 : mode === 'drive' ? 32 : close;
+  const near = nested && nearRadius <= NEAR_SHADOW_REACH ? nearRadius : undefined;
   const forward = Math.hypot(direction[0], direction[2]) || 1;
-  const reach = radius * 0.5;
+  const ahead = (reach: number): [number, number, number] => [
+    x + (direction[0] / forward) * reach,
+    ground,
+    z + (direction[2] / forward) * reach,
+  ];
   return {
-    center: [x + (direction[0] / forward) * reach, ground, z + (direction[2] / forward) * reach],
+    center: ahead(radius * 0.5),
     radius,
+    ...(near !== undefined ? { near: { center: ahead(near * 0.6), radius: near } } : {}),
     // Texels of 2 to 6 m on its 2048 map: a house's shadow, not a chimney's.
     far: { center: [x, ground, z], radius: Math.min(6_000, Math.max(2_000, radius * 4)) },
   };

@@ -208,7 +208,7 @@
                     "source": "rollInput",
                     "property": "rotation",
                     "axis": "x",
-                    "scale": 0.28
+                    "scale": -0.28
                   },
                   {
                     "node": "MiG29-stabilator-right",
@@ -243,7 +243,7 @@
                     "source": "rollInput",
                     "property": "rotation",
                     "axis": "x",
-                    "scale": 0.28
+                    "scale": -0.28
                   },
                   {
                     "node": "MiG29-stabilator-left",
@@ -490,10 +490,22 @@
                       "yaw"
                     ]
                   },
+                  "yawRate": {
+                    "component": "aircraftState",
+                    "path": [
+                      "yawRate"
+                    ]
+                  },
                   "verticalSpeed": {
                     "component": "aircraftState",
                     "path": [
                       "verticalSpeed"
+                    ]
+                  },
+                  "altitudeAGL": {
+                    "component": "aircraftState",
+                    "path": [
+                      "altitudeAGL"
                     ]
                   },
                   "gear": {
@@ -525,6 +537,22 @@
                     "path": [
                       "pos",
                       1
+                    ]
+                  },
+                  "engine1": {
+                    "component": "aircraftState",
+                    "path": [
+                      "engines",
+                      "engine-1",
+                      "rpm"
+                    ]
+                  },
+                  "engine2": {
+                    "component": "aircraftState",
+                    "path": [
+                      "engines",
+                      "engine-2",
+                      "rpm"
                     ]
                   },
                   "pitchInput": {
@@ -574,11 +602,46 @@
                       1000
                     ]
                   },
+                  "soundLoss": {
+                    "op": "multiply",
+                    "args": [
+                      "altitude",
+                      0.0041
+                    ]
+                  },
+                  "soundFalling": {
+                    "op": "subtract",
+                    "args": [
+                      340.3,
+                      "soundLoss"
+                    ]
+                  },
+                  "soundSpeed": {
+                    "op": "max",
+                    "args": [
+                      "soundFalling",
+                      295.1
+                    ]
+                  },
+                  "mach": {
+                    "op": "divide",
+                    "args": [
+                      "trueAirspeed",
+                      "soundSpeed"
+                    ]
+                  },
                   "aoaDegrees": {
                     "op": "multiply",
                     "args": [
                       "angleOfAttack",
                       57.29577951308232
+                    ]
+                  },
+                  "rightYawRate": {
+                    "op": "multiply",
+                    "args": [
+                      "yawRate",
+                      -1
                     ]
                   },
                   "headingRaw": {
@@ -637,6 +700,20 @@
                       -100000000000000000000
                     ]
                   },
+                  "MiG29.heading.availableValue": {
+                    "op": "coalesce",
+                    "args": [
+                      "trueHeading",
+                      -100000000000000000000
+                    ]
+                  },
+                  "MiG29.heading.available": {
+                    "op": "greater",
+                    "args": [
+                      "MiG29.heading.availableValue",
+                      -100000000000000000000
+                    ]
+                  },
                   "MiG29.airspeed.availableValue": {
                     "op": "coalesce",
                     "args": [
@@ -665,191 +742,18 @@
                       -100000000000000000000
                     ]
                   },
-                  "MiG29.altitude-number.magnitude": {
-                    "op": "abs",
+                  "MiG29.altitude-km.availableValue": {
+                    "op": "coalesce",
                     "args": [
-                      "altitude"
+                      "altitudeKm",
+                      -100000000000000000000
                     ]
                   },
-                  "MiG29.altitude-number.negative": {
-                    "op": "less",
-                    "args": [
-                      "altitude",
-                      0
-                    ]
-                  },
-                  "MiG29.altitude-number.rounded": {
-                    "op": "add",
-                    "args": [
-                      "MiG29.altitude-number.magnitude",
-                      0.5
-                    ]
-                  },
-                  "MiG29.altitude-number.whole": {
-                    "op": "floor",
-                    "args": [
-                      "MiG29.altitude-number.rounded"
-                    ]
-                  },
-                  "MiG29.altitude-number.positive": {
+                  "MiG29.altitude-km.available": {
                     "op": "greater",
                     "args": [
-                      "MiG29.altitude-number.whole",
-                      -1
-                    ]
-                  },
-                  "MiG29.altitude-number.inRange": {
-                    "op": "less",
-                    "args": [
-                      "MiG29.altitude-number.whole",
-                      100000
-                    ]
-                  },
-                  "MiG29.altitude-number.valid": {
-                    "op": "and",
-                    "args": [
-                      "MiG29.altitude-number.positive",
-                      "MiG29.altitude-number.inRange"
-                    ]
-                  },
-                  "MiG29.altitude-number.0.quotient": {
-                    "op": "divide",
-                    "args": [
-                      "MiG29.altitude-number.whole",
-                      10000
-                    ]
-                  },
-                  "MiG29.altitude-number.0.integer": {
-                    "op": "floor",
-                    "args": [
-                      "MiG29.altitude-number.0.quotient"
-                    ]
-                  },
-                  "MiG29.altitude-number.0.digit": {
-                    "op": "modulo",
-                    "args": [
-                      "MiG29.altitude-number.0.integer",
-                      10
-                    ]
-                  },
-                  "MiG29.altitude-number.0.display": {
-                    "op": "if",
-                    "args": [
-                      "MiG29.altitude-number.valid",
-                      "MiG29.altitude-number.0.digit",
-                      -1
-                    ]
-                  },
-                  "MiG29.altitude-number.1.quotient": {
-                    "op": "divide",
-                    "args": [
-                      "MiG29.altitude-number.whole",
-                      1000
-                    ]
-                  },
-                  "MiG29.altitude-number.1.integer": {
-                    "op": "floor",
-                    "args": [
-                      "MiG29.altitude-number.1.quotient"
-                    ]
-                  },
-                  "MiG29.altitude-number.1.digit": {
-                    "op": "modulo",
-                    "args": [
-                      "MiG29.altitude-number.1.integer",
-                      10
-                    ]
-                  },
-                  "MiG29.altitude-number.1.display": {
-                    "op": "if",
-                    "args": [
-                      "MiG29.altitude-number.valid",
-                      "MiG29.altitude-number.1.digit",
-                      -1
-                    ]
-                  },
-                  "MiG29.altitude-number.2.quotient": {
-                    "op": "divide",
-                    "args": [
-                      "MiG29.altitude-number.whole",
-                      100
-                    ]
-                  },
-                  "MiG29.altitude-number.2.integer": {
-                    "op": "floor",
-                    "args": [
-                      "MiG29.altitude-number.2.quotient"
-                    ]
-                  },
-                  "MiG29.altitude-number.2.digit": {
-                    "op": "modulo",
-                    "args": [
-                      "MiG29.altitude-number.2.integer",
-                      10
-                    ]
-                  },
-                  "MiG29.altitude-number.2.display": {
-                    "op": "if",
-                    "args": [
-                      "MiG29.altitude-number.valid",
-                      "MiG29.altitude-number.2.digit",
-                      -1
-                    ]
-                  },
-                  "MiG29.altitude-number.3.quotient": {
-                    "op": "divide",
-                    "args": [
-                      "MiG29.altitude-number.whole",
-                      10
-                    ]
-                  },
-                  "MiG29.altitude-number.3.integer": {
-                    "op": "floor",
-                    "args": [
-                      "MiG29.altitude-number.3.quotient"
-                    ]
-                  },
-                  "MiG29.altitude-number.3.digit": {
-                    "op": "modulo",
-                    "args": [
-                      "MiG29.altitude-number.3.integer",
-                      10
-                    ]
-                  },
-                  "MiG29.altitude-number.3.display": {
-                    "op": "if",
-                    "args": [
-                      "MiG29.altitude-number.valid",
-                      "MiG29.altitude-number.3.digit",
-                      -1
-                    ]
-                  },
-                  "MiG29.altitude-number.4.quotient": {
-                    "op": "divide",
-                    "args": [
-                      "MiG29.altitude-number.whole",
-                      1
-                    ]
-                  },
-                  "MiG29.altitude-number.4.integer": {
-                    "op": "floor",
-                    "args": [
-                      "MiG29.altitude-number.4.quotient"
-                    ]
-                  },
-                  "MiG29.altitude-number.4.digit": {
-                    "op": "modulo",
-                    "args": [
-                      "MiG29.altitude-number.4.integer",
-                      10
-                    ]
-                  },
-                  "MiG29.altitude-number.4.display": {
-                    "op": "if",
-                    "args": [
-                      "MiG29.altitude-number.valid",
-                      "MiG29.altitude-number.4.digit",
-                      -1
+                      "MiG29.altitude-km.availableValue",
+                      -100000000000000000000
                     ]
                   },
                   "MiG29.vertical-speed.availableValue": {
@@ -866,31 +770,129 @@
                       -100000000000000000000
                     ]
                   },
-                  "MiG29.heading.availableValue": {
+                  "MiG29.turn.availableValue": {
                     "op": "coalesce",
                     "args": [
-                      "trueHeading",
+                      "rightYawRate",
                       -100000000000000000000
                     ]
                   },
-                  "MiG29.heading.available": {
+                  "MiG29.turn.available": {
                     "op": "greater",
                     "args": [
-                      "MiG29.heading.availableValue",
+                      "MiG29.turn.availableValue",
                       -100000000000000000000
                     ]
                   },
-                  "MiG29.G.availableValue": {
+                  "MiG29.mach.availableValue": {
+                    "op": "coalesce",
+                    "args": [
+                      "mach",
+                      -100000000000000000000
+                    ]
+                  },
+                  "MiG29.mach.available": {
+                    "op": "greater",
+                    "args": [
+                      "MiG29.mach.availableValue",
+                      -100000000000000000000
+                    ]
+                  },
+                  "MiG29.load-G.availableValue": {
                     "op": "coalesce",
                     "args": [
                       "loadFactor",
                       -100000000000000000000
                     ]
                   },
-                  "MiG29.G.available": {
+                  "MiG29.load-G.available": {
                     "op": "greater",
                     "args": [
-                      "MiG29.G.availableValue",
+                      "MiG29.load-G.availableValue",
+                      -100000000000000000000
+                    ]
+                  },
+                  "MiG29.load-alpha.availableValue": {
+                    "op": "coalesce",
+                    "args": [
+                      "aoaDegrees",
+                      -100000000000000000000
+                    ]
+                  },
+                  "MiG29.load-alpha.available": {
+                    "op": "greater",
+                    "args": [
+                      "MiG29.load-alpha.availableValue",
+                      -100000000000000000000
+                    ]
+                  },
+                  "MiG29.RPM-left.availableValue": {
+                    "op": "coalesce",
+                    "args": [
+                      "engine1",
+                      -100000000000000000000
+                    ]
+                  },
+                  "MiG29.RPM-left.available": {
+                    "op": "greater",
+                    "args": [
+                      "MiG29.RPM-left.availableValue",
+                      -100000000000000000000
+                    ]
+                  },
+                  "MiG29.RPM-right.availableValue": {
+                    "op": "coalesce",
+                    "args": [
+                      "engine2",
+                      -100000000000000000000
+                    ]
+                  },
+                  "MiG29.RPM-right.available": {
+                    "op": "greater",
+                    "args": [
+                      "MiG29.RPM-right.availableValue",
+                      -100000000000000000000
+                    ]
+                  },
+                  "MiG29.radio-height.availableValue": {
+                    "op": "coalesce",
+                    "args": [
+                      "altitudeAGL",
+                      -100000000000000000000
+                    ]
+                  },
+                  "MiG29.radio-height.available": {
+                    "op": "greater",
+                    "args": [
+                      "MiG29.radio-height.availableValue",
+                      -100000000000000000000
+                    ]
+                  },
+                  "MiG29.EGT-1.availableValue": {
+                    "op": "coalesce",
+                    "args": [
+                      "engine1",
+                      -100000000000000000000
+                    ]
+                  },
+                  "MiG29.EGT-1.available": {
+                    "op": "greater",
+                    "args": [
+                      "MiG29.EGT-1.availableValue",
+                      -100000000000000000000
+                    ]
+                  },
+                  "MiG29.EGT-2.availableValue": {
+                    "op": "coalesce",
+                    "args": [
+                      "engine2",
+                      -100000000000000000000
+                    ]
+                  },
+                  "MiG29.EGT-2.available": {
+                    "op": "greater",
+                    "args": [
+                      "MiG29.EGT-2.availableValue",
                       -100000000000000000000
                     ]
                   },
@@ -936,11 +938,10 @@
                   {
                     "node": "MiG29-ADI-pitch",
                     "source": "pitch",
-                    "property": "position",
-                    "axis": "y",
-                    "scale": -0.13125,
-                    "min": -0.0375,
-                    "max": 0.0375,
+                    "property": "rotation",
+                    "axis": "x",
+                    "scale": -1,
+                    "period": 6.283185307179586,
                     "responseSeconds": 0.08
                   },
                   {
@@ -958,6 +959,22 @@
                     "missing": "hide"
                   },
                   {
+                    "node": "MiG29-heading-card",
+                    "source": "trueHeading",
+                    "property": "rotation",
+                    "axis": "z",
+                    "scale": -1,
+                    "period": 6.283185307179586,
+                    "responseSeconds": 0.15
+                  },
+                  {
+                    "node": "MiG29-heading-card",
+                    "source": "MiG29.heading.available",
+                    "property": "visible",
+                    "scale": 1,
+                    "missing": "hide"
+                  },
+                  {
                     "node": "MiG29-airspeed",
                     "source": "kph",
                     "property": "rotation",
@@ -965,31 +982,31 @@
                     "keys": [
                       [
                         0,
-                        -0.35
+                        0
                       ],
                       [
                         200,
-                        0.55
+                        0.7
                       ],
                       [
                         400,
-                        1.5
+                        1.75
                       ],
                       [
                         600,
-                        2.45
+                        2.8
                       ],
                       [
                         800,
-                        3.45
-                      ],
-                      [
-                        1000,
-                        4.45
+                        3.7
                       ],
                       [
                         1200,
-                        5.4
+                        4.7
+                      ],
+                      [
+                        1600,
+                        5.7
                       ]
                     ],
                     "responseSeconds": 0,
@@ -1029,1831 +1046,29 @@
                     "missing": "hide"
                   },
                   {
-                    "node": "MiG29-altitude-number-minus",
-                    "source": "MiG29.altitude-number.negative",
+                    "node": "MiG29-altitude-km",
+                    "source": "altitudeKm",
+                    "property": "rotation",
+                    "axis": "z",
+                    "keys": [
+                      [
+                        -1,
+                        -0.6283185307179586
+                      ],
+                      [
+                        30,
+                        18.84955592153876
+                      ]
+                    ],
+                    "responseSeconds": 0,
+                    "missing": "hold"
+                  },
+                  {
+                    "node": "MiG29-altitude-km",
+                    "source": "MiG29.altitude-km.available",
                     "property": "visible",
                     "scale": 1,
                     "missing": "hide"
-                  },
-                  {
-                    "node": "MiG29-altitude-number-0-0",
-                    "source": "MiG29.altitude-number.0.display",
-                    "property": "visible",
-                    "missing": "hide",
-                    "keys": [
-                      [
-                        -1,
-                        0
-                      ],
-                      [
-                        0,
-                        1
-                      ],
-                      [
-                        1,
-                        0
-                      ],
-                      [
-                        2,
-                        1
-                      ],
-                      [
-                        3,
-                        1
-                      ],
-                      [
-                        4,
-                        0
-                      ],
-                      [
-                        5,
-                        1
-                      ],
-                      [
-                        6,
-                        1
-                      ],
-                      [
-                        7,
-                        1
-                      ],
-                      [
-                        8,
-                        1
-                      ],
-                      [
-                        9,
-                        1
-                      ]
-                    ]
-                  },
-                  {
-                    "node": "MiG29-altitude-number-0-1",
-                    "source": "MiG29.altitude-number.0.display",
-                    "property": "visible",
-                    "missing": "hide",
-                    "keys": [
-                      [
-                        -1,
-                        0
-                      ],
-                      [
-                        0,
-                        1
-                      ],
-                      [
-                        1,
-                        1
-                      ],
-                      [
-                        2,
-                        1
-                      ],
-                      [
-                        3,
-                        1
-                      ],
-                      [
-                        4,
-                        1
-                      ],
-                      [
-                        5,
-                        0
-                      ],
-                      [
-                        6,
-                        0
-                      ],
-                      [
-                        7,
-                        1
-                      ],
-                      [
-                        8,
-                        1
-                      ],
-                      [
-                        9,
-                        1
-                      ]
-                    ]
-                  },
-                  {
-                    "node": "MiG29-altitude-number-0-2",
-                    "source": "MiG29.altitude-number.0.display",
-                    "property": "visible",
-                    "missing": "hide",
-                    "keys": [
-                      [
-                        -1,
-                        0
-                      ],
-                      [
-                        0,
-                        1
-                      ],
-                      [
-                        1,
-                        1
-                      ],
-                      [
-                        2,
-                        0
-                      ],
-                      [
-                        3,
-                        1
-                      ],
-                      [
-                        4,
-                        1
-                      ],
-                      [
-                        5,
-                        1
-                      ],
-                      [
-                        6,
-                        1
-                      ],
-                      [
-                        7,
-                        1
-                      ],
-                      [
-                        8,
-                        1
-                      ],
-                      [
-                        9,
-                        1
-                      ]
-                    ]
-                  },
-                  {
-                    "node": "MiG29-altitude-number-0-3",
-                    "source": "MiG29.altitude-number.0.display",
-                    "property": "visible",
-                    "missing": "hide",
-                    "keys": [
-                      [
-                        -1,
-                        0
-                      ],
-                      [
-                        0,
-                        1
-                      ],
-                      [
-                        1,
-                        0
-                      ],
-                      [
-                        2,
-                        1
-                      ],
-                      [
-                        3,
-                        1
-                      ],
-                      [
-                        4,
-                        0
-                      ],
-                      [
-                        5,
-                        1
-                      ],
-                      [
-                        6,
-                        1
-                      ],
-                      [
-                        7,
-                        0
-                      ],
-                      [
-                        8,
-                        1
-                      ],
-                      [
-                        9,
-                        1
-                      ]
-                    ]
-                  },
-                  {
-                    "node": "MiG29-altitude-number-0-4",
-                    "source": "MiG29.altitude-number.0.display",
-                    "property": "visible",
-                    "missing": "hide",
-                    "keys": [
-                      [
-                        -1,
-                        0
-                      ],
-                      [
-                        0,
-                        1
-                      ],
-                      [
-                        1,
-                        0
-                      ],
-                      [
-                        2,
-                        1
-                      ],
-                      [
-                        3,
-                        0
-                      ],
-                      [
-                        4,
-                        0
-                      ],
-                      [
-                        5,
-                        0
-                      ],
-                      [
-                        6,
-                        1
-                      ],
-                      [
-                        7,
-                        0
-                      ],
-                      [
-                        8,
-                        1
-                      ],
-                      [
-                        9,
-                        0
-                      ]
-                    ]
-                  },
-                  {
-                    "node": "MiG29-altitude-number-0-5",
-                    "source": "MiG29.altitude-number.0.display",
-                    "property": "visible",
-                    "missing": "hide",
-                    "keys": [
-                      [
-                        -1,
-                        0
-                      ],
-                      [
-                        0,
-                        1
-                      ],
-                      [
-                        1,
-                        0
-                      ],
-                      [
-                        2,
-                        0
-                      ],
-                      [
-                        3,
-                        0
-                      ],
-                      [
-                        4,
-                        1
-                      ],
-                      [
-                        5,
-                        1
-                      ],
-                      [
-                        6,
-                        1
-                      ],
-                      [
-                        7,
-                        0
-                      ],
-                      [
-                        8,
-                        1
-                      ],
-                      [
-                        9,
-                        1
-                      ]
-                    ]
-                  },
-                  {
-                    "node": "MiG29-altitude-number-0-6",
-                    "source": "MiG29.altitude-number.0.display",
-                    "property": "visible",
-                    "missing": "hide",
-                    "keys": [
-                      [
-                        -1,
-                        0
-                      ],
-                      [
-                        0,
-                        0
-                      ],
-                      [
-                        1,
-                        0
-                      ],
-                      [
-                        2,
-                        1
-                      ],
-                      [
-                        3,
-                        1
-                      ],
-                      [
-                        4,
-                        1
-                      ],
-                      [
-                        5,
-                        1
-                      ],
-                      [
-                        6,
-                        1
-                      ],
-                      [
-                        7,
-                        0
-                      ],
-                      [
-                        8,
-                        1
-                      ],
-                      [
-                        9,
-                        1
-                      ]
-                    ]
-                  },
-                  {
-                    "node": "MiG29-altitude-number-1-0",
-                    "source": "MiG29.altitude-number.1.display",
-                    "property": "visible",
-                    "missing": "hide",
-                    "keys": [
-                      [
-                        -1,
-                        0
-                      ],
-                      [
-                        0,
-                        1
-                      ],
-                      [
-                        1,
-                        0
-                      ],
-                      [
-                        2,
-                        1
-                      ],
-                      [
-                        3,
-                        1
-                      ],
-                      [
-                        4,
-                        0
-                      ],
-                      [
-                        5,
-                        1
-                      ],
-                      [
-                        6,
-                        1
-                      ],
-                      [
-                        7,
-                        1
-                      ],
-                      [
-                        8,
-                        1
-                      ],
-                      [
-                        9,
-                        1
-                      ]
-                    ]
-                  },
-                  {
-                    "node": "MiG29-altitude-number-1-1",
-                    "source": "MiG29.altitude-number.1.display",
-                    "property": "visible",
-                    "missing": "hide",
-                    "keys": [
-                      [
-                        -1,
-                        0
-                      ],
-                      [
-                        0,
-                        1
-                      ],
-                      [
-                        1,
-                        1
-                      ],
-                      [
-                        2,
-                        1
-                      ],
-                      [
-                        3,
-                        1
-                      ],
-                      [
-                        4,
-                        1
-                      ],
-                      [
-                        5,
-                        0
-                      ],
-                      [
-                        6,
-                        0
-                      ],
-                      [
-                        7,
-                        1
-                      ],
-                      [
-                        8,
-                        1
-                      ],
-                      [
-                        9,
-                        1
-                      ]
-                    ]
-                  },
-                  {
-                    "node": "MiG29-altitude-number-1-2",
-                    "source": "MiG29.altitude-number.1.display",
-                    "property": "visible",
-                    "missing": "hide",
-                    "keys": [
-                      [
-                        -1,
-                        0
-                      ],
-                      [
-                        0,
-                        1
-                      ],
-                      [
-                        1,
-                        1
-                      ],
-                      [
-                        2,
-                        0
-                      ],
-                      [
-                        3,
-                        1
-                      ],
-                      [
-                        4,
-                        1
-                      ],
-                      [
-                        5,
-                        1
-                      ],
-                      [
-                        6,
-                        1
-                      ],
-                      [
-                        7,
-                        1
-                      ],
-                      [
-                        8,
-                        1
-                      ],
-                      [
-                        9,
-                        1
-                      ]
-                    ]
-                  },
-                  {
-                    "node": "MiG29-altitude-number-1-3",
-                    "source": "MiG29.altitude-number.1.display",
-                    "property": "visible",
-                    "missing": "hide",
-                    "keys": [
-                      [
-                        -1,
-                        0
-                      ],
-                      [
-                        0,
-                        1
-                      ],
-                      [
-                        1,
-                        0
-                      ],
-                      [
-                        2,
-                        1
-                      ],
-                      [
-                        3,
-                        1
-                      ],
-                      [
-                        4,
-                        0
-                      ],
-                      [
-                        5,
-                        1
-                      ],
-                      [
-                        6,
-                        1
-                      ],
-                      [
-                        7,
-                        0
-                      ],
-                      [
-                        8,
-                        1
-                      ],
-                      [
-                        9,
-                        1
-                      ]
-                    ]
-                  },
-                  {
-                    "node": "MiG29-altitude-number-1-4",
-                    "source": "MiG29.altitude-number.1.display",
-                    "property": "visible",
-                    "missing": "hide",
-                    "keys": [
-                      [
-                        -1,
-                        0
-                      ],
-                      [
-                        0,
-                        1
-                      ],
-                      [
-                        1,
-                        0
-                      ],
-                      [
-                        2,
-                        1
-                      ],
-                      [
-                        3,
-                        0
-                      ],
-                      [
-                        4,
-                        0
-                      ],
-                      [
-                        5,
-                        0
-                      ],
-                      [
-                        6,
-                        1
-                      ],
-                      [
-                        7,
-                        0
-                      ],
-                      [
-                        8,
-                        1
-                      ],
-                      [
-                        9,
-                        0
-                      ]
-                    ]
-                  },
-                  {
-                    "node": "MiG29-altitude-number-1-5",
-                    "source": "MiG29.altitude-number.1.display",
-                    "property": "visible",
-                    "missing": "hide",
-                    "keys": [
-                      [
-                        -1,
-                        0
-                      ],
-                      [
-                        0,
-                        1
-                      ],
-                      [
-                        1,
-                        0
-                      ],
-                      [
-                        2,
-                        0
-                      ],
-                      [
-                        3,
-                        0
-                      ],
-                      [
-                        4,
-                        1
-                      ],
-                      [
-                        5,
-                        1
-                      ],
-                      [
-                        6,
-                        1
-                      ],
-                      [
-                        7,
-                        0
-                      ],
-                      [
-                        8,
-                        1
-                      ],
-                      [
-                        9,
-                        1
-                      ]
-                    ]
-                  },
-                  {
-                    "node": "MiG29-altitude-number-1-6",
-                    "source": "MiG29.altitude-number.1.display",
-                    "property": "visible",
-                    "missing": "hide",
-                    "keys": [
-                      [
-                        -1,
-                        0
-                      ],
-                      [
-                        0,
-                        0
-                      ],
-                      [
-                        1,
-                        0
-                      ],
-                      [
-                        2,
-                        1
-                      ],
-                      [
-                        3,
-                        1
-                      ],
-                      [
-                        4,
-                        1
-                      ],
-                      [
-                        5,
-                        1
-                      ],
-                      [
-                        6,
-                        1
-                      ],
-                      [
-                        7,
-                        0
-                      ],
-                      [
-                        8,
-                        1
-                      ],
-                      [
-                        9,
-                        1
-                      ]
-                    ]
-                  },
-                  {
-                    "node": "MiG29-altitude-number-2-0",
-                    "source": "MiG29.altitude-number.2.display",
-                    "property": "visible",
-                    "missing": "hide",
-                    "keys": [
-                      [
-                        -1,
-                        0
-                      ],
-                      [
-                        0,
-                        1
-                      ],
-                      [
-                        1,
-                        0
-                      ],
-                      [
-                        2,
-                        1
-                      ],
-                      [
-                        3,
-                        1
-                      ],
-                      [
-                        4,
-                        0
-                      ],
-                      [
-                        5,
-                        1
-                      ],
-                      [
-                        6,
-                        1
-                      ],
-                      [
-                        7,
-                        1
-                      ],
-                      [
-                        8,
-                        1
-                      ],
-                      [
-                        9,
-                        1
-                      ]
-                    ]
-                  },
-                  {
-                    "node": "MiG29-altitude-number-2-1",
-                    "source": "MiG29.altitude-number.2.display",
-                    "property": "visible",
-                    "missing": "hide",
-                    "keys": [
-                      [
-                        -1,
-                        0
-                      ],
-                      [
-                        0,
-                        1
-                      ],
-                      [
-                        1,
-                        1
-                      ],
-                      [
-                        2,
-                        1
-                      ],
-                      [
-                        3,
-                        1
-                      ],
-                      [
-                        4,
-                        1
-                      ],
-                      [
-                        5,
-                        0
-                      ],
-                      [
-                        6,
-                        0
-                      ],
-                      [
-                        7,
-                        1
-                      ],
-                      [
-                        8,
-                        1
-                      ],
-                      [
-                        9,
-                        1
-                      ]
-                    ]
-                  },
-                  {
-                    "node": "MiG29-altitude-number-2-2",
-                    "source": "MiG29.altitude-number.2.display",
-                    "property": "visible",
-                    "missing": "hide",
-                    "keys": [
-                      [
-                        -1,
-                        0
-                      ],
-                      [
-                        0,
-                        1
-                      ],
-                      [
-                        1,
-                        1
-                      ],
-                      [
-                        2,
-                        0
-                      ],
-                      [
-                        3,
-                        1
-                      ],
-                      [
-                        4,
-                        1
-                      ],
-                      [
-                        5,
-                        1
-                      ],
-                      [
-                        6,
-                        1
-                      ],
-                      [
-                        7,
-                        1
-                      ],
-                      [
-                        8,
-                        1
-                      ],
-                      [
-                        9,
-                        1
-                      ]
-                    ]
-                  },
-                  {
-                    "node": "MiG29-altitude-number-2-3",
-                    "source": "MiG29.altitude-number.2.display",
-                    "property": "visible",
-                    "missing": "hide",
-                    "keys": [
-                      [
-                        -1,
-                        0
-                      ],
-                      [
-                        0,
-                        1
-                      ],
-                      [
-                        1,
-                        0
-                      ],
-                      [
-                        2,
-                        1
-                      ],
-                      [
-                        3,
-                        1
-                      ],
-                      [
-                        4,
-                        0
-                      ],
-                      [
-                        5,
-                        1
-                      ],
-                      [
-                        6,
-                        1
-                      ],
-                      [
-                        7,
-                        0
-                      ],
-                      [
-                        8,
-                        1
-                      ],
-                      [
-                        9,
-                        1
-                      ]
-                    ]
-                  },
-                  {
-                    "node": "MiG29-altitude-number-2-4",
-                    "source": "MiG29.altitude-number.2.display",
-                    "property": "visible",
-                    "missing": "hide",
-                    "keys": [
-                      [
-                        -1,
-                        0
-                      ],
-                      [
-                        0,
-                        1
-                      ],
-                      [
-                        1,
-                        0
-                      ],
-                      [
-                        2,
-                        1
-                      ],
-                      [
-                        3,
-                        0
-                      ],
-                      [
-                        4,
-                        0
-                      ],
-                      [
-                        5,
-                        0
-                      ],
-                      [
-                        6,
-                        1
-                      ],
-                      [
-                        7,
-                        0
-                      ],
-                      [
-                        8,
-                        1
-                      ],
-                      [
-                        9,
-                        0
-                      ]
-                    ]
-                  },
-                  {
-                    "node": "MiG29-altitude-number-2-5",
-                    "source": "MiG29.altitude-number.2.display",
-                    "property": "visible",
-                    "missing": "hide",
-                    "keys": [
-                      [
-                        -1,
-                        0
-                      ],
-                      [
-                        0,
-                        1
-                      ],
-                      [
-                        1,
-                        0
-                      ],
-                      [
-                        2,
-                        0
-                      ],
-                      [
-                        3,
-                        0
-                      ],
-                      [
-                        4,
-                        1
-                      ],
-                      [
-                        5,
-                        1
-                      ],
-                      [
-                        6,
-                        1
-                      ],
-                      [
-                        7,
-                        0
-                      ],
-                      [
-                        8,
-                        1
-                      ],
-                      [
-                        9,
-                        1
-                      ]
-                    ]
-                  },
-                  {
-                    "node": "MiG29-altitude-number-2-6",
-                    "source": "MiG29.altitude-number.2.display",
-                    "property": "visible",
-                    "missing": "hide",
-                    "keys": [
-                      [
-                        -1,
-                        0
-                      ],
-                      [
-                        0,
-                        0
-                      ],
-                      [
-                        1,
-                        0
-                      ],
-                      [
-                        2,
-                        1
-                      ],
-                      [
-                        3,
-                        1
-                      ],
-                      [
-                        4,
-                        1
-                      ],
-                      [
-                        5,
-                        1
-                      ],
-                      [
-                        6,
-                        1
-                      ],
-                      [
-                        7,
-                        0
-                      ],
-                      [
-                        8,
-                        1
-                      ],
-                      [
-                        9,
-                        1
-                      ]
-                    ]
-                  },
-                  {
-                    "node": "MiG29-altitude-number-3-0",
-                    "source": "MiG29.altitude-number.3.display",
-                    "property": "visible",
-                    "missing": "hide",
-                    "keys": [
-                      [
-                        -1,
-                        0
-                      ],
-                      [
-                        0,
-                        1
-                      ],
-                      [
-                        1,
-                        0
-                      ],
-                      [
-                        2,
-                        1
-                      ],
-                      [
-                        3,
-                        1
-                      ],
-                      [
-                        4,
-                        0
-                      ],
-                      [
-                        5,
-                        1
-                      ],
-                      [
-                        6,
-                        1
-                      ],
-                      [
-                        7,
-                        1
-                      ],
-                      [
-                        8,
-                        1
-                      ],
-                      [
-                        9,
-                        1
-                      ]
-                    ]
-                  },
-                  {
-                    "node": "MiG29-altitude-number-3-1",
-                    "source": "MiG29.altitude-number.3.display",
-                    "property": "visible",
-                    "missing": "hide",
-                    "keys": [
-                      [
-                        -1,
-                        0
-                      ],
-                      [
-                        0,
-                        1
-                      ],
-                      [
-                        1,
-                        1
-                      ],
-                      [
-                        2,
-                        1
-                      ],
-                      [
-                        3,
-                        1
-                      ],
-                      [
-                        4,
-                        1
-                      ],
-                      [
-                        5,
-                        0
-                      ],
-                      [
-                        6,
-                        0
-                      ],
-                      [
-                        7,
-                        1
-                      ],
-                      [
-                        8,
-                        1
-                      ],
-                      [
-                        9,
-                        1
-                      ]
-                    ]
-                  },
-                  {
-                    "node": "MiG29-altitude-number-3-2",
-                    "source": "MiG29.altitude-number.3.display",
-                    "property": "visible",
-                    "missing": "hide",
-                    "keys": [
-                      [
-                        -1,
-                        0
-                      ],
-                      [
-                        0,
-                        1
-                      ],
-                      [
-                        1,
-                        1
-                      ],
-                      [
-                        2,
-                        0
-                      ],
-                      [
-                        3,
-                        1
-                      ],
-                      [
-                        4,
-                        1
-                      ],
-                      [
-                        5,
-                        1
-                      ],
-                      [
-                        6,
-                        1
-                      ],
-                      [
-                        7,
-                        1
-                      ],
-                      [
-                        8,
-                        1
-                      ],
-                      [
-                        9,
-                        1
-                      ]
-                    ]
-                  },
-                  {
-                    "node": "MiG29-altitude-number-3-3",
-                    "source": "MiG29.altitude-number.3.display",
-                    "property": "visible",
-                    "missing": "hide",
-                    "keys": [
-                      [
-                        -1,
-                        0
-                      ],
-                      [
-                        0,
-                        1
-                      ],
-                      [
-                        1,
-                        0
-                      ],
-                      [
-                        2,
-                        1
-                      ],
-                      [
-                        3,
-                        1
-                      ],
-                      [
-                        4,
-                        0
-                      ],
-                      [
-                        5,
-                        1
-                      ],
-                      [
-                        6,
-                        1
-                      ],
-                      [
-                        7,
-                        0
-                      ],
-                      [
-                        8,
-                        1
-                      ],
-                      [
-                        9,
-                        1
-                      ]
-                    ]
-                  },
-                  {
-                    "node": "MiG29-altitude-number-3-4",
-                    "source": "MiG29.altitude-number.3.display",
-                    "property": "visible",
-                    "missing": "hide",
-                    "keys": [
-                      [
-                        -1,
-                        0
-                      ],
-                      [
-                        0,
-                        1
-                      ],
-                      [
-                        1,
-                        0
-                      ],
-                      [
-                        2,
-                        1
-                      ],
-                      [
-                        3,
-                        0
-                      ],
-                      [
-                        4,
-                        0
-                      ],
-                      [
-                        5,
-                        0
-                      ],
-                      [
-                        6,
-                        1
-                      ],
-                      [
-                        7,
-                        0
-                      ],
-                      [
-                        8,
-                        1
-                      ],
-                      [
-                        9,
-                        0
-                      ]
-                    ]
-                  },
-                  {
-                    "node": "MiG29-altitude-number-3-5",
-                    "source": "MiG29.altitude-number.3.display",
-                    "property": "visible",
-                    "missing": "hide",
-                    "keys": [
-                      [
-                        -1,
-                        0
-                      ],
-                      [
-                        0,
-                        1
-                      ],
-                      [
-                        1,
-                        0
-                      ],
-                      [
-                        2,
-                        0
-                      ],
-                      [
-                        3,
-                        0
-                      ],
-                      [
-                        4,
-                        1
-                      ],
-                      [
-                        5,
-                        1
-                      ],
-                      [
-                        6,
-                        1
-                      ],
-                      [
-                        7,
-                        0
-                      ],
-                      [
-                        8,
-                        1
-                      ],
-                      [
-                        9,
-                        1
-                      ]
-                    ]
-                  },
-                  {
-                    "node": "MiG29-altitude-number-3-6",
-                    "source": "MiG29.altitude-number.3.display",
-                    "property": "visible",
-                    "missing": "hide",
-                    "keys": [
-                      [
-                        -1,
-                        0
-                      ],
-                      [
-                        0,
-                        0
-                      ],
-                      [
-                        1,
-                        0
-                      ],
-                      [
-                        2,
-                        1
-                      ],
-                      [
-                        3,
-                        1
-                      ],
-                      [
-                        4,
-                        1
-                      ],
-                      [
-                        5,
-                        1
-                      ],
-                      [
-                        6,
-                        1
-                      ],
-                      [
-                        7,
-                        0
-                      ],
-                      [
-                        8,
-                        1
-                      ],
-                      [
-                        9,
-                        1
-                      ]
-                    ]
-                  },
-                  {
-                    "node": "MiG29-altitude-number-4-0",
-                    "source": "MiG29.altitude-number.4.display",
-                    "property": "visible",
-                    "missing": "hide",
-                    "keys": [
-                      [
-                        -1,
-                        0
-                      ],
-                      [
-                        0,
-                        1
-                      ],
-                      [
-                        1,
-                        0
-                      ],
-                      [
-                        2,
-                        1
-                      ],
-                      [
-                        3,
-                        1
-                      ],
-                      [
-                        4,
-                        0
-                      ],
-                      [
-                        5,
-                        1
-                      ],
-                      [
-                        6,
-                        1
-                      ],
-                      [
-                        7,
-                        1
-                      ],
-                      [
-                        8,
-                        1
-                      ],
-                      [
-                        9,
-                        1
-                      ]
-                    ]
-                  },
-                  {
-                    "node": "MiG29-altitude-number-4-1",
-                    "source": "MiG29.altitude-number.4.display",
-                    "property": "visible",
-                    "missing": "hide",
-                    "keys": [
-                      [
-                        -1,
-                        0
-                      ],
-                      [
-                        0,
-                        1
-                      ],
-                      [
-                        1,
-                        1
-                      ],
-                      [
-                        2,
-                        1
-                      ],
-                      [
-                        3,
-                        1
-                      ],
-                      [
-                        4,
-                        1
-                      ],
-                      [
-                        5,
-                        0
-                      ],
-                      [
-                        6,
-                        0
-                      ],
-                      [
-                        7,
-                        1
-                      ],
-                      [
-                        8,
-                        1
-                      ],
-                      [
-                        9,
-                        1
-                      ]
-                    ]
-                  },
-                  {
-                    "node": "MiG29-altitude-number-4-2",
-                    "source": "MiG29.altitude-number.4.display",
-                    "property": "visible",
-                    "missing": "hide",
-                    "keys": [
-                      [
-                        -1,
-                        0
-                      ],
-                      [
-                        0,
-                        1
-                      ],
-                      [
-                        1,
-                        1
-                      ],
-                      [
-                        2,
-                        0
-                      ],
-                      [
-                        3,
-                        1
-                      ],
-                      [
-                        4,
-                        1
-                      ],
-                      [
-                        5,
-                        1
-                      ],
-                      [
-                        6,
-                        1
-                      ],
-                      [
-                        7,
-                        1
-                      ],
-                      [
-                        8,
-                        1
-                      ],
-                      [
-                        9,
-                        1
-                      ]
-                    ]
-                  },
-                  {
-                    "node": "MiG29-altitude-number-4-3",
-                    "source": "MiG29.altitude-number.4.display",
-                    "property": "visible",
-                    "missing": "hide",
-                    "keys": [
-                      [
-                        -1,
-                        0
-                      ],
-                      [
-                        0,
-                        1
-                      ],
-                      [
-                        1,
-                        0
-                      ],
-                      [
-                        2,
-                        1
-                      ],
-                      [
-                        3,
-                        1
-                      ],
-                      [
-                        4,
-                        0
-                      ],
-                      [
-                        5,
-                        1
-                      ],
-                      [
-                        6,
-                        1
-                      ],
-                      [
-                        7,
-                        0
-                      ],
-                      [
-                        8,
-                        1
-                      ],
-                      [
-                        9,
-                        1
-                      ]
-                    ]
-                  },
-                  {
-                    "node": "MiG29-altitude-number-4-4",
-                    "source": "MiG29.altitude-number.4.display",
-                    "property": "visible",
-                    "missing": "hide",
-                    "keys": [
-                      [
-                        -1,
-                        0
-                      ],
-                      [
-                        0,
-                        1
-                      ],
-                      [
-                        1,
-                        0
-                      ],
-                      [
-                        2,
-                        1
-                      ],
-                      [
-                        3,
-                        0
-                      ],
-                      [
-                        4,
-                        0
-                      ],
-                      [
-                        5,
-                        0
-                      ],
-                      [
-                        6,
-                        1
-                      ],
-                      [
-                        7,
-                        0
-                      ],
-                      [
-                        8,
-                        1
-                      ],
-                      [
-                        9,
-                        0
-                      ]
-                    ]
-                  },
-                  {
-                    "node": "MiG29-altitude-number-4-5",
-                    "source": "MiG29.altitude-number.4.display",
-                    "property": "visible",
-                    "missing": "hide",
-                    "keys": [
-                      [
-                        -1,
-                        0
-                      ],
-                      [
-                        0,
-                        1
-                      ],
-                      [
-                        1,
-                        0
-                      ],
-                      [
-                        2,
-                        0
-                      ],
-                      [
-                        3,
-                        0
-                      ],
-                      [
-                        4,
-                        1
-                      ],
-                      [
-                        5,
-                        1
-                      ],
-                      [
-                        6,
-                        1
-                      ],
-                      [
-                        7,
-                        0
-                      ],
-                      [
-                        8,
-                        1
-                      ],
-                      [
-                        9,
-                        1
-                      ]
-                    ]
-                  },
-                  {
-                    "node": "MiG29-altitude-number-4-6",
-                    "source": "MiG29.altitude-number.4.display",
-                    "property": "visible",
-                    "missing": "hide",
-                    "keys": [
-                      [
-                        -1,
-                        0
-                      ],
-                      [
-                        0,
-                        0
-                      ],
-                      [
-                        1,
-                        0
-                      ],
-                      [
-                        2,
-                        1
-                      ],
-                      [
-                        3,
-                        1
-                      ],
-                      [
-                        4,
-                        1
-                      ],
-                      [
-                        5,
-                        1
-                      ],
-                      [
-                        6,
-                        1
-                      ],
-                      [
-                        7,
-                        0
-                      ],
-                      [
-                        8,
-                        1
-                      ],
-                      [
-                        9,
-                        1
-                      ]
-                    ]
                   },
                   {
                     "node": "MiG29-vertical-speed",
@@ -2862,24 +1077,40 @@
                     "axis": "z",
                     "keys": [
                       [
+                        -200,
+                        -4.36238898038469
+                      ],
+                      [
                         -100,
-                        -1.5707963267948966
+                        -2.5625
                       ],
                       [
                         -50,
-                        0
+                        -2.13
+                      ],
+                      [
+                        -20,
+                        -1.8744
                       ],
                       [
                         0,
-                        1.5707963267948966
+                        -1.5707963267948966
+                      ],
+                      [
+                        20,
+                        -1.27
                       ],
                       [
                         50,
-                        3.141592653589793
+                        -1.01
                       ],
                       [
                         100,
-                        4.71238898038469
+                        -0.58
+                      ],
+                      [
+                        200,
+                        1.2207963267948965
                       ]
                     ],
                     "responseSeconds": 0,
@@ -2893,53 +1124,282 @@
                     "missing": "hide"
                   },
                   {
-                    "node": "MiG29-heading",
-                    "source": "trueHeading",
-                    "property": "rotation",
-                    "axis": "z",
-                    "scale": -1,
-                    "period": 6.283185307179586
-                  },
-                  {
-                    "node": "MiG29-heading",
-                    "source": "MiG29.heading.available",
-                    "property": "visible",
-                    "scale": 1,
-                    "missing": "hide"
-                  },
-                  {
-                    "node": "MiG29-G",
-                    "source": "loadFactor",
+                    "node": "MiG29-turn",
+                    "source": "rightYawRate",
                     "property": "rotation",
                     "axis": "z",
                     "keys": [
                       [
-                        -3,
-                        -1.6
+                        -0.1,
+                        -0.62
                       ],
                       [
-                        0,
-                        -0.5
-                      ],
-                      [
-                        3,
-                        0.6
-                      ],
-                      [
-                        6,
-                        1.7
-                      ],
-                      [
-                        9,
-                        2.8
+                        0.1,
+                        0.62
                       ]
                     ],
                     "responseSeconds": 0,
                     "missing": "hold"
                   },
                   {
-                    "node": "MiG29-G",
-                    "source": "MiG29.G.available",
+                    "node": "MiG29-turn",
+                    "source": "MiG29.turn.available",
+                    "property": "visible",
+                    "scale": 1,
+                    "missing": "hide"
+                  },
+                  {
+                    "node": "MiG29-mach",
+                    "source": "mach",
+                    "property": "rotation",
+                    "axis": "z",
+                    "keys": [
+                      [
+                        0,
+                        -2.5
+                      ],
+                      [
+                        0.4,
+                        -1.75
+                      ],
+                      [
+                        1,
+                        0
+                      ],
+                      [
+                        2,
+                        1.6
+                      ],
+                      [
+                        2.5,
+                        2.4
+                      ]
+                    ],
+                    "responseSeconds": 0,
+                    "missing": "hold"
+                  },
+                  {
+                    "node": "MiG29-mach",
+                    "source": "MiG29.mach.available",
+                    "property": "visible",
+                    "scale": 1,
+                    "missing": "hide"
+                  },
+                  {
+                    "node": "MiG29-load-G",
+                    "source": "loadFactor",
+                    "property": "rotation",
+                    "axis": "z",
+                    "keys": [
+                      [
+                        -3,
+                        -1.9
+                      ],
+                      [
+                        0,
+                        -0.9
+                      ],
+                      [
+                        9,
+                        2.3
+                      ]
+                    ],
+                    "responseSeconds": 0,
+                    "missing": "hold"
+                  },
+                  {
+                    "node": "MiG29-load-G",
+                    "source": "MiG29.load-G.available",
+                    "property": "visible",
+                    "scale": 1,
+                    "missing": "hide"
+                  },
+                  {
+                    "node": "MiG29-load-alpha",
+                    "source": "aoaDegrees",
+                    "property": "rotation",
+                    "axis": "z",
+                    "keys": [
+                      [
+                        -10,
+                        -1.9
+                      ],
+                      [
+                        0,
+                        -0.9
+                      ],
+                      [
+                        30,
+                        2.3
+                      ]
+                    ],
+                    "responseSeconds": 0,
+                    "missing": "hold"
+                  },
+                  {
+                    "node": "MiG29-load-alpha",
+                    "source": "MiG29.load-alpha.available",
+                    "property": "visible",
+                    "scale": 1,
+                    "missing": "hide"
+                  },
+                  {
+                    "node": "MiG29-RPM-left",
+                    "source": "engine1",
+                    "property": "rotation",
+                    "axis": "z",
+                    "keys": [
+                      [
+                        0,
+                        -2.5
+                      ],
+                      [
+                        0.65,
+                        -0.05999999999999983
+                      ],
+                      [
+                        1.1,
+                        2.1160000000000005
+                      ]
+                    ],
+                    "responseSeconds": 0,
+                    "missing": "hold"
+                  },
+                  {
+                    "node": "MiG29-RPM-left",
+                    "source": "MiG29.RPM-left.available",
+                    "property": "visible",
+                    "scale": 1,
+                    "missing": "hide"
+                  },
+                  {
+                    "node": "MiG29-RPM-right",
+                    "source": "engine2",
+                    "property": "rotation",
+                    "axis": "z",
+                    "keys": [
+                      [
+                        0,
+                        -2.5
+                      ],
+                      [
+                        0.65,
+                        -0.05999999999999983
+                      ],
+                      [
+                        1.1,
+                        2.1160000000000005
+                      ]
+                    ],
+                    "responseSeconds": 0,
+                    "missing": "hold"
+                  },
+                  {
+                    "node": "MiG29-RPM-right",
+                    "source": "MiG29.RPM-right.available",
+                    "property": "visible",
+                    "scale": 1,
+                    "missing": "hide"
+                  },
+                  {
+                    "node": "MiG29-radio-height",
+                    "source": "altitudeAGL",
+                    "property": "rotation",
+                    "axis": "z",
+                    "keys": [
+                      [
+                        0,
+                        -2.5
+                      ],
+                      [
+                        100,
+                        -1
+                      ],
+                      [
+                        300,
+                        0.5
+                      ],
+                      [
+                        1000,
+                        2.3
+                      ],
+                      [
+                        1100,
+                        2.75
+                      ]
+                    ],
+                    "responseSeconds": 0,
+                    "missing": "hold"
+                  },
+                  {
+                    "node": "MiG29-radio-height",
+                    "source": "MiG29.radio-height.available",
+                    "property": "visible",
+                    "scale": 1,
+                    "missing": "hide"
+                  },
+                  {
+                    "node": "MiG29-EGT-1",
+                    "source": "engine1",
+                    "property": "rotation",
+                    "axis": "z",
+                    "keys": [
+                      [
+                        0,
+                        -1.95
+                      ],
+                      [
+                        0.3,
+                        -0.3999999999999999
+                      ],
+                      [
+                        0.65,
+                        -0.6000000000000001
+                      ],
+                      [
+                        1,
+                        0.7999999999999998
+                      ]
+                    ],
+                    "responseSeconds": 0,
+                    "missing": "hold"
+                  },
+                  {
+                    "node": "MiG29-EGT-1",
+                    "source": "MiG29.EGT-1.available",
+                    "property": "visible",
+                    "scale": 1,
+                    "missing": "hide"
+                  },
+                  {
+                    "node": "MiG29-EGT-2",
+                    "source": "engine2",
+                    "property": "rotation",
+                    "axis": "z",
+                    "keys": [
+                      [
+                        0,
+                        -1.95
+                      ],
+                      [
+                        0.3,
+                        -0.3999999999999999
+                      ],
+                      [
+                        0.65,
+                        -0.6000000000000001
+                      ],
+                      [
+                        1,
+                        0.7999999999999998
+                      ]
+                    ],
+                    "responseSeconds": 0,
+                    "missing": "hold"
+                  },
+                  {
+                    "node": "MiG29-EGT-2",
+                    "source": "MiG29.EGT-2.available",
                     "property": "visible",
                     "scale": 1,
                     "missing": "hide"
@@ -3065,6 +1525,31 @@
                     -6.69
                   ],
                   "radius": 0.44
+                }
+              ],
+              "displays": [
+                {
+                  "page": "radar",
+                  "style": "mono",
+                  "size": [
+                    0.128,
+                    0.122
+                  ],
+                  "center": [
+                    -0.244,
+                    2.662,
+                    4.166
+                  ],
+                  "normal": [
+                    0,
+                    0,
+                    -1
+                  ],
+                  "up": [
+                    0,
+                    1,
+                    0
+                  ]
                 }
               ]
             },
@@ -3426,10 +1911,22 @@
                 "yaw"
               ]
             },
+            "yawRate": {
+              "component": "aircraftState",
+              "path": [
+                "yawRate"
+              ]
+            },
             "verticalSpeed": {
               "component": "aircraftState",
               "path": [
                 "verticalSpeed"
+              ]
+            },
+            "altitudeAGL": {
+              "component": "aircraftState",
+              "path": [
+                "altitudeAGL"
               ]
             },
             "gear": {
@@ -3461,6 +1958,22 @@
               "path": [
                 "pos",
                 1
+              ]
+            },
+            "engine1": {
+              "component": "aircraftState",
+              "path": [
+                "engines",
+                "engine-1",
+                "rpm"
+              ]
+            },
+            "engine2": {
+              "component": "aircraftState",
+              "path": [
+                "engines",
+                "engine-2",
+                "rpm"
               ]
             },
             "pitchInput": {
@@ -3531,11 +2044,46 @@
                 1000
               ]
             },
+            "soundLoss": {
+              "op": "multiply",
+              "args": [
+                "altitude",
+                0.0041
+              ]
+            },
+            "soundFalling": {
+              "op": "subtract",
+              "args": [
+                340.3,
+                "soundLoss"
+              ]
+            },
+            "soundSpeed": {
+              "op": "max",
+              "args": [
+                "soundFalling",
+                295.1
+              ]
+            },
+            "mach": {
+              "op": "divide",
+              "args": [
+                "trueAirspeed",
+                "soundSpeed"
+              ]
+            },
             "aoaDegrees": {
               "op": "multiply",
               "args": [
                 "angleOfAttack",
                 57.29577951308232
+              ]
+            },
+            "rightYawRate": {
+              "op": "multiply",
+              "args": [
+                "yawRate",
+                -1
               ]
             },
             "headingRaw": {
@@ -3594,6 +2142,20 @@
                 -100000000000000000000
               ]
             },
+            "MiG29.heading.availableValue": {
+              "op": "coalesce",
+              "args": [
+                "trueHeading",
+                -100000000000000000000
+              ]
+            },
+            "MiG29.heading.available": {
+              "op": "greater",
+              "args": [
+                "MiG29.heading.availableValue",
+                -100000000000000000000
+              ]
+            },
             "MiG29.airspeed.availableValue": {
               "op": "coalesce",
               "args": [
@@ -3622,191 +2184,18 @@
                 -100000000000000000000
               ]
             },
-            "MiG29.altitude-number.magnitude": {
-              "op": "abs",
+            "MiG29.altitude-km.availableValue": {
+              "op": "coalesce",
               "args": [
-                "altitude"
+                "altitudeKm",
+                -100000000000000000000
               ]
             },
-            "MiG29.altitude-number.negative": {
-              "op": "less",
-              "args": [
-                "altitude",
-                0
-              ]
-            },
-            "MiG29.altitude-number.rounded": {
-              "op": "add",
-              "args": [
-                "MiG29.altitude-number.magnitude",
-                0.5
-              ]
-            },
-            "MiG29.altitude-number.whole": {
-              "op": "floor",
-              "args": [
-                "MiG29.altitude-number.rounded"
-              ]
-            },
-            "MiG29.altitude-number.positive": {
+            "MiG29.altitude-km.available": {
               "op": "greater",
               "args": [
-                "MiG29.altitude-number.whole",
-                -1
-              ]
-            },
-            "MiG29.altitude-number.inRange": {
-              "op": "less",
-              "args": [
-                "MiG29.altitude-number.whole",
-                100000
-              ]
-            },
-            "MiG29.altitude-number.valid": {
-              "op": "and",
-              "args": [
-                "MiG29.altitude-number.positive",
-                "MiG29.altitude-number.inRange"
-              ]
-            },
-            "MiG29.altitude-number.0.quotient": {
-              "op": "divide",
-              "args": [
-                "MiG29.altitude-number.whole",
-                10000
-              ]
-            },
-            "MiG29.altitude-number.0.integer": {
-              "op": "floor",
-              "args": [
-                "MiG29.altitude-number.0.quotient"
-              ]
-            },
-            "MiG29.altitude-number.0.digit": {
-              "op": "modulo",
-              "args": [
-                "MiG29.altitude-number.0.integer",
-                10
-              ]
-            },
-            "MiG29.altitude-number.0.display": {
-              "op": "if",
-              "args": [
-                "MiG29.altitude-number.valid",
-                "MiG29.altitude-number.0.digit",
-                -1
-              ]
-            },
-            "MiG29.altitude-number.1.quotient": {
-              "op": "divide",
-              "args": [
-                "MiG29.altitude-number.whole",
-                1000
-              ]
-            },
-            "MiG29.altitude-number.1.integer": {
-              "op": "floor",
-              "args": [
-                "MiG29.altitude-number.1.quotient"
-              ]
-            },
-            "MiG29.altitude-number.1.digit": {
-              "op": "modulo",
-              "args": [
-                "MiG29.altitude-number.1.integer",
-                10
-              ]
-            },
-            "MiG29.altitude-number.1.display": {
-              "op": "if",
-              "args": [
-                "MiG29.altitude-number.valid",
-                "MiG29.altitude-number.1.digit",
-                -1
-              ]
-            },
-            "MiG29.altitude-number.2.quotient": {
-              "op": "divide",
-              "args": [
-                "MiG29.altitude-number.whole",
-                100
-              ]
-            },
-            "MiG29.altitude-number.2.integer": {
-              "op": "floor",
-              "args": [
-                "MiG29.altitude-number.2.quotient"
-              ]
-            },
-            "MiG29.altitude-number.2.digit": {
-              "op": "modulo",
-              "args": [
-                "MiG29.altitude-number.2.integer",
-                10
-              ]
-            },
-            "MiG29.altitude-number.2.display": {
-              "op": "if",
-              "args": [
-                "MiG29.altitude-number.valid",
-                "MiG29.altitude-number.2.digit",
-                -1
-              ]
-            },
-            "MiG29.altitude-number.3.quotient": {
-              "op": "divide",
-              "args": [
-                "MiG29.altitude-number.whole",
-                10
-              ]
-            },
-            "MiG29.altitude-number.3.integer": {
-              "op": "floor",
-              "args": [
-                "MiG29.altitude-number.3.quotient"
-              ]
-            },
-            "MiG29.altitude-number.3.digit": {
-              "op": "modulo",
-              "args": [
-                "MiG29.altitude-number.3.integer",
-                10
-              ]
-            },
-            "MiG29.altitude-number.3.display": {
-              "op": "if",
-              "args": [
-                "MiG29.altitude-number.valid",
-                "MiG29.altitude-number.3.digit",
-                -1
-              ]
-            },
-            "MiG29.altitude-number.4.quotient": {
-              "op": "divide",
-              "args": [
-                "MiG29.altitude-number.whole",
-                1
-              ]
-            },
-            "MiG29.altitude-number.4.integer": {
-              "op": "floor",
-              "args": [
-                "MiG29.altitude-number.4.quotient"
-              ]
-            },
-            "MiG29.altitude-number.4.digit": {
-              "op": "modulo",
-              "args": [
-                "MiG29.altitude-number.4.integer",
-                10
-              ]
-            },
-            "MiG29.altitude-number.4.display": {
-              "op": "if",
-              "args": [
-                "MiG29.altitude-number.valid",
-                "MiG29.altitude-number.4.digit",
-                -1
+                "MiG29.altitude-km.availableValue",
+                -100000000000000000000
               ]
             },
             "MiG29.vertical-speed.availableValue": {
@@ -3823,31 +2212,129 @@
                 -100000000000000000000
               ]
             },
-            "MiG29.heading.availableValue": {
+            "MiG29.turn.availableValue": {
               "op": "coalesce",
               "args": [
-                "trueHeading",
+                "rightYawRate",
                 -100000000000000000000
               ]
             },
-            "MiG29.heading.available": {
+            "MiG29.turn.available": {
               "op": "greater",
               "args": [
-                "MiG29.heading.availableValue",
+                "MiG29.turn.availableValue",
                 -100000000000000000000
               ]
             },
-            "MiG29.G.availableValue": {
+            "MiG29.mach.availableValue": {
+              "op": "coalesce",
+              "args": [
+                "mach",
+                -100000000000000000000
+              ]
+            },
+            "MiG29.mach.available": {
+              "op": "greater",
+              "args": [
+                "MiG29.mach.availableValue",
+                -100000000000000000000
+              ]
+            },
+            "MiG29.load-G.availableValue": {
               "op": "coalesce",
               "args": [
                 "loadFactor",
                 -100000000000000000000
               ]
             },
-            "MiG29.G.available": {
+            "MiG29.load-G.available": {
               "op": "greater",
               "args": [
-                "MiG29.G.availableValue",
+                "MiG29.load-G.availableValue",
+                -100000000000000000000
+              ]
+            },
+            "MiG29.load-alpha.availableValue": {
+              "op": "coalesce",
+              "args": [
+                "aoaDegrees",
+                -100000000000000000000
+              ]
+            },
+            "MiG29.load-alpha.available": {
+              "op": "greater",
+              "args": [
+                "MiG29.load-alpha.availableValue",
+                -100000000000000000000
+              ]
+            },
+            "MiG29.RPM-left.availableValue": {
+              "op": "coalesce",
+              "args": [
+                "engine1",
+                -100000000000000000000
+              ]
+            },
+            "MiG29.RPM-left.available": {
+              "op": "greater",
+              "args": [
+                "MiG29.RPM-left.availableValue",
+                -100000000000000000000
+              ]
+            },
+            "MiG29.RPM-right.availableValue": {
+              "op": "coalesce",
+              "args": [
+                "engine2",
+                -100000000000000000000
+              ]
+            },
+            "MiG29.RPM-right.available": {
+              "op": "greater",
+              "args": [
+                "MiG29.RPM-right.availableValue",
+                -100000000000000000000
+              ]
+            },
+            "MiG29.radio-height.availableValue": {
+              "op": "coalesce",
+              "args": [
+                "altitudeAGL",
+                -100000000000000000000
+              ]
+            },
+            "MiG29.radio-height.available": {
+              "op": "greater",
+              "args": [
+                "MiG29.radio-height.availableValue",
+                -100000000000000000000
+              ]
+            },
+            "MiG29.EGT-1.availableValue": {
+              "op": "coalesce",
+              "args": [
+                "engine1",
+                -100000000000000000000
+              ]
+            },
+            "MiG29.EGT-1.available": {
+              "op": "greater",
+              "args": [
+                "MiG29.EGT-1.availableValue",
+                -100000000000000000000
+              ]
+            },
+            "MiG29.EGT-2.availableValue": {
+              "op": "coalesce",
+              "args": [
+                "engine2",
+                -100000000000000000000
+              ]
+            },
+            "MiG29.EGT-2.available": {
+              "op": "greater",
+              "args": [
+                "MiG29.EGT-2.availableValue",
                 -100000000000000000000
               ]
             },
@@ -3893,11 +2380,10 @@
             {
               "node": "MiG29-ADI-pitch",
               "source": "pitch",
-              "property": "position",
-              "axis": "y",
-              "scale": -0.13125,
-              "min": -0.0375,
-              "max": 0.0375,
+              "property": "rotation",
+              "axis": "x",
+              "scale": -1,
+              "period": 6.283185307179586,
               "responseSeconds": 0.08
             },
             {
@@ -3915,6 +2401,22 @@
               "missing": "hide"
             },
             {
+              "node": "MiG29-heading-card",
+              "source": "trueHeading",
+              "property": "rotation",
+              "axis": "z",
+              "scale": -1,
+              "period": 6.283185307179586,
+              "responseSeconds": 0.15
+            },
+            {
+              "node": "MiG29-heading-card",
+              "source": "MiG29.heading.available",
+              "property": "visible",
+              "scale": 1,
+              "missing": "hide"
+            },
+            {
               "node": "MiG29-airspeed",
               "source": "kph",
               "property": "rotation",
@@ -3922,31 +2424,31 @@
               "keys": [
                 [
                   0,
-                  -0.35
+                  0
                 ],
                 [
                   200,
-                  0.55
+                  0.7
                 ],
                 [
                   400,
-                  1.5
+                  1.75
                 ],
                 [
                   600,
-                  2.45
+                  2.8
                 ],
                 [
                   800,
-                  3.45
-                ],
-                [
-                  1000,
-                  4.45
+                  3.7
                 ],
                 [
                   1200,
-                  5.4
+                  4.7
+                ],
+                [
+                  1600,
+                  5.7
                 ]
               ],
               "responseSeconds": 0,
@@ -3986,1831 +2488,29 @@
               "missing": "hide"
             },
             {
-              "node": "MiG29-altitude-number-minus",
-              "source": "MiG29.altitude-number.negative",
+              "node": "MiG29-altitude-km",
+              "source": "altitudeKm",
+              "property": "rotation",
+              "axis": "z",
+              "keys": [
+                [
+                  -1,
+                  -0.6283185307179586
+                ],
+                [
+                  30,
+                  18.84955592153876
+                ]
+              ],
+              "responseSeconds": 0,
+              "missing": "hold"
+            },
+            {
+              "node": "MiG29-altitude-km",
+              "source": "MiG29.altitude-km.available",
               "property": "visible",
               "scale": 1,
               "missing": "hide"
-            },
-            {
-              "node": "MiG29-altitude-number-0-0",
-              "source": "MiG29.altitude-number.0.display",
-              "property": "visible",
-              "missing": "hide",
-              "keys": [
-                [
-                  -1,
-                  0
-                ],
-                [
-                  0,
-                  1
-                ],
-                [
-                  1,
-                  0
-                ],
-                [
-                  2,
-                  1
-                ],
-                [
-                  3,
-                  1
-                ],
-                [
-                  4,
-                  0
-                ],
-                [
-                  5,
-                  1
-                ],
-                [
-                  6,
-                  1
-                ],
-                [
-                  7,
-                  1
-                ],
-                [
-                  8,
-                  1
-                ],
-                [
-                  9,
-                  1
-                ]
-              ]
-            },
-            {
-              "node": "MiG29-altitude-number-0-1",
-              "source": "MiG29.altitude-number.0.display",
-              "property": "visible",
-              "missing": "hide",
-              "keys": [
-                [
-                  -1,
-                  0
-                ],
-                [
-                  0,
-                  1
-                ],
-                [
-                  1,
-                  1
-                ],
-                [
-                  2,
-                  1
-                ],
-                [
-                  3,
-                  1
-                ],
-                [
-                  4,
-                  1
-                ],
-                [
-                  5,
-                  0
-                ],
-                [
-                  6,
-                  0
-                ],
-                [
-                  7,
-                  1
-                ],
-                [
-                  8,
-                  1
-                ],
-                [
-                  9,
-                  1
-                ]
-              ]
-            },
-            {
-              "node": "MiG29-altitude-number-0-2",
-              "source": "MiG29.altitude-number.0.display",
-              "property": "visible",
-              "missing": "hide",
-              "keys": [
-                [
-                  -1,
-                  0
-                ],
-                [
-                  0,
-                  1
-                ],
-                [
-                  1,
-                  1
-                ],
-                [
-                  2,
-                  0
-                ],
-                [
-                  3,
-                  1
-                ],
-                [
-                  4,
-                  1
-                ],
-                [
-                  5,
-                  1
-                ],
-                [
-                  6,
-                  1
-                ],
-                [
-                  7,
-                  1
-                ],
-                [
-                  8,
-                  1
-                ],
-                [
-                  9,
-                  1
-                ]
-              ]
-            },
-            {
-              "node": "MiG29-altitude-number-0-3",
-              "source": "MiG29.altitude-number.0.display",
-              "property": "visible",
-              "missing": "hide",
-              "keys": [
-                [
-                  -1,
-                  0
-                ],
-                [
-                  0,
-                  1
-                ],
-                [
-                  1,
-                  0
-                ],
-                [
-                  2,
-                  1
-                ],
-                [
-                  3,
-                  1
-                ],
-                [
-                  4,
-                  0
-                ],
-                [
-                  5,
-                  1
-                ],
-                [
-                  6,
-                  1
-                ],
-                [
-                  7,
-                  0
-                ],
-                [
-                  8,
-                  1
-                ],
-                [
-                  9,
-                  1
-                ]
-              ]
-            },
-            {
-              "node": "MiG29-altitude-number-0-4",
-              "source": "MiG29.altitude-number.0.display",
-              "property": "visible",
-              "missing": "hide",
-              "keys": [
-                [
-                  -1,
-                  0
-                ],
-                [
-                  0,
-                  1
-                ],
-                [
-                  1,
-                  0
-                ],
-                [
-                  2,
-                  1
-                ],
-                [
-                  3,
-                  0
-                ],
-                [
-                  4,
-                  0
-                ],
-                [
-                  5,
-                  0
-                ],
-                [
-                  6,
-                  1
-                ],
-                [
-                  7,
-                  0
-                ],
-                [
-                  8,
-                  1
-                ],
-                [
-                  9,
-                  0
-                ]
-              ]
-            },
-            {
-              "node": "MiG29-altitude-number-0-5",
-              "source": "MiG29.altitude-number.0.display",
-              "property": "visible",
-              "missing": "hide",
-              "keys": [
-                [
-                  -1,
-                  0
-                ],
-                [
-                  0,
-                  1
-                ],
-                [
-                  1,
-                  0
-                ],
-                [
-                  2,
-                  0
-                ],
-                [
-                  3,
-                  0
-                ],
-                [
-                  4,
-                  1
-                ],
-                [
-                  5,
-                  1
-                ],
-                [
-                  6,
-                  1
-                ],
-                [
-                  7,
-                  0
-                ],
-                [
-                  8,
-                  1
-                ],
-                [
-                  9,
-                  1
-                ]
-              ]
-            },
-            {
-              "node": "MiG29-altitude-number-0-6",
-              "source": "MiG29.altitude-number.0.display",
-              "property": "visible",
-              "missing": "hide",
-              "keys": [
-                [
-                  -1,
-                  0
-                ],
-                [
-                  0,
-                  0
-                ],
-                [
-                  1,
-                  0
-                ],
-                [
-                  2,
-                  1
-                ],
-                [
-                  3,
-                  1
-                ],
-                [
-                  4,
-                  1
-                ],
-                [
-                  5,
-                  1
-                ],
-                [
-                  6,
-                  1
-                ],
-                [
-                  7,
-                  0
-                ],
-                [
-                  8,
-                  1
-                ],
-                [
-                  9,
-                  1
-                ]
-              ]
-            },
-            {
-              "node": "MiG29-altitude-number-1-0",
-              "source": "MiG29.altitude-number.1.display",
-              "property": "visible",
-              "missing": "hide",
-              "keys": [
-                [
-                  -1,
-                  0
-                ],
-                [
-                  0,
-                  1
-                ],
-                [
-                  1,
-                  0
-                ],
-                [
-                  2,
-                  1
-                ],
-                [
-                  3,
-                  1
-                ],
-                [
-                  4,
-                  0
-                ],
-                [
-                  5,
-                  1
-                ],
-                [
-                  6,
-                  1
-                ],
-                [
-                  7,
-                  1
-                ],
-                [
-                  8,
-                  1
-                ],
-                [
-                  9,
-                  1
-                ]
-              ]
-            },
-            {
-              "node": "MiG29-altitude-number-1-1",
-              "source": "MiG29.altitude-number.1.display",
-              "property": "visible",
-              "missing": "hide",
-              "keys": [
-                [
-                  -1,
-                  0
-                ],
-                [
-                  0,
-                  1
-                ],
-                [
-                  1,
-                  1
-                ],
-                [
-                  2,
-                  1
-                ],
-                [
-                  3,
-                  1
-                ],
-                [
-                  4,
-                  1
-                ],
-                [
-                  5,
-                  0
-                ],
-                [
-                  6,
-                  0
-                ],
-                [
-                  7,
-                  1
-                ],
-                [
-                  8,
-                  1
-                ],
-                [
-                  9,
-                  1
-                ]
-              ]
-            },
-            {
-              "node": "MiG29-altitude-number-1-2",
-              "source": "MiG29.altitude-number.1.display",
-              "property": "visible",
-              "missing": "hide",
-              "keys": [
-                [
-                  -1,
-                  0
-                ],
-                [
-                  0,
-                  1
-                ],
-                [
-                  1,
-                  1
-                ],
-                [
-                  2,
-                  0
-                ],
-                [
-                  3,
-                  1
-                ],
-                [
-                  4,
-                  1
-                ],
-                [
-                  5,
-                  1
-                ],
-                [
-                  6,
-                  1
-                ],
-                [
-                  7,
-                  1
-                ],
-                [
-                  8,
-                  1
-                ],
-                [
-                  9,
-                  1
-                ]
-              ]
-            },
-            {
-              "node": "MiG29-altitude-number-1-3",
-              "source": "MiG29.altitude-number.1.display",
-              "property": "visible",
-              "missing": "hide",
-              "keys": [
-                [
-                  -1,
-                  0
-                ],
-                [
-                  0,
-                  1
-                ],
-                [
-                  1,
-                  0
-                ],
-                [
-                  2,
-                  1
-                ],
-                [
-                  3,
-                  1
-                ],
-                [
-                  4,
-                  0
-                ],
-                [
-                  5,
-                  1
-                ],
-                [
-                  6,
-                  1
-                ],
-                [
-                  7,
-                  0
-                ],
-                [
-                  8,
-                  1
-                ],
-                [
-                  9,
-                  1
-                ]
-              ]
-            },
-            {
-              "node": "MiG29-altitude-number-1-4",
-              "source": "MiG29.altitude-number.1.display",
-              "property": "visible",
-              "missing": "hide",
-              "keys": [
-                [
-                  -1,
-                  0
-                ],
-                [
-                  0,
-                  1
-                ],
-                [
-                  1,
-                  0
-                ],
-                [
-                  2,
-                  1
-                ],
-                [
-                  3,
-                  0
-                ],
-                [
-                  4,
-                  0
-                ],
-                [
-                  5,
-                  0
-                ],
-                [
-                  6,
-                  1
-                ],
-                [
-                  7,
-                  0
-                ],
-                [
-                  8,
-                  1
-                ],
-                [
-                  9,
-                  0
-                ]
-              ]
-            },
-            {
-              "node": "MiG29-altitude-number-1-5",
-              "source": "MiG29.altitude-number.1.display",
-              "property": "visible",
-              "missing": "hide",
-              "keys": [
-                [
-                  -1,
-                  0
-                ],
-                [
-                  0,
-                  1
-                ],
-                [
-                  1,
-                  0
-                ],
-                [
-                  2,
-                  0
-                ],
-                [
-                  3,
-                  0
-                ],
-                [
-                  4,
-                  1
-                ],
-                [
-                  5,
-                  1
-                ],
-                [
-                  6,
-                  1
-                ],
-                [
-                  7,
-                  0
-                ],
-                [
-                  8,
-                  1
-                ],
-                [
-                  9,
-                  1
-                ]
-              ]
-            },
-            {
-              "node": "MiG29-altitude-number-1-6",
-              "source": "MiG29.altitude-number.1.display",
-              "property": "visible",
-              "missing": "hide",
-              "keys": [
-                [
-                  -1,
-                  0
-                ],
-                [
-                  0,
-                  0
-                ],
-                [
-                  1,
-                  0
-                ],
-                [
-                  2,
-                  1
-                ],
-                [
-                  3,
-                  1
-                ],
-                [
-                  4,
-                  1
-                ],
-                [
-                  5,
-                  1
-                ],
-                [
-                  6,
-                  1
-                ],
-                [
-                  7,
-                  0
-                ],
-                [
-                  8,
-                  1
-                ],
-                [
-                  9,
-                  1
-                ]
-              ]
-            },
-            {
-              "node": "MiG29-altitude-number-2-0",
-              "source": "MiG29.altitude-number.2.display",
-              "property": "visible",
-              "missing": "hide",
-              "keys": [
-                [
-                  -1,
-                  0
-                ],
-                [
-                  0,
-                  1
-                ],
-                [
-                  1,
-                  0
-                ],
-                [
-                  2,
-                  1
-                ],
-                [
-                  3,
-                  1
-                ],
-                [
-                  4,
-                  0
-                ],
-                [
-                  5,
-                  1
-                ],
-                [
-                  6,
-                  1
-                ],
-                [
-                  7,
-                  1
-                ],
-                [
-                  8,
-                  1
-                ],
-                [
-                  9,
-                  1
-                ]
-              ]
-            },
-            {
-              "node": "MiG29-altitude-number-2-1",
-              "source": "MiG29.altitude-number.2.display",
-              "property": "visible",
-              "missing": "hide",
-              "keys": [
-                [
-                  -1,
-                  0
-                ],
-                [
-                  0,
-                  1
-                ],
-                [
-                  1,
-                  1
-                ],
-                [
-                  2,
-                  1
-                ],
-                [
-                  3,
-                  1
-                ],
-                [
-                  4,
-                  1
-                ],
-                [
-                  5,
-                  0
-                ],
-                [
-                  6,
-                  0
-                ],
-                [
-                  7,
-                  1
-                ],
-                [
-                  8,
-                  1
-                ],
-                [
-                  9,
-                  1
-                ]
-              ]
-            },
-            {
-              "node": "MiG29-altitude-number-2-2",
-              "source": "MiG29.altitude-number.2.display",
-              "property": "visible",
-              "missing": "hide",
-              "keys": [
-                [
-                  -1,
-                  0
-                ],
-                [
-                  0,
-                  1
-                ],
-                [
-                  1,
-                  1
-                ],
-                [
-                  2,
-                  0
-                ],
-                [
-                  3,
-                  1
-                ],
-                [
-                  4,
-                  1
-                ],
-                [
-                  5,
-                  1
-                ],
-                [
-                  6,
-                  1
-                ],
-                [
-                  7,
-                  1
-                ],
-                [
-                  8,
-                  1
-                ],
-                [
-                  9,
-                  1
-                ]
-              ]
-            },
-            {
-              "node": "MiG29-altitude-number-2-3",
-              "source": "MiG29.altitude-number.2.display",
-              "property": "visible",
-              "missing": "hide",
-              "keys": [
-                [
-                  -1,
-                  0
-                ],
-                [
-                  0,
-                  1
-                ],
-                [
-                  1,
-                  0
-                ],
-                [
-                  2,
-                  1
-                ],
-                [
-                  3,
-                  1
-                ],
-                [
-                  4,
-                  0
-                ],
-                [
-                  5,
-                  1
-                ],
-                [
-                  6,
-                  1
-                ],
-                [
-                  7,
-                  0
-                ],
-                [
-                  8,
-                  1
-                ],
-                [
-                  9,
-                  1
-                ]
-              ]
-            },
-            {
-              "node": "MiG29-altitude-number-2-4",
-              "source": "MiG29.altitude-number.2.display",
-              "property": "visible",
-              "missing": "hide",
-              "keys": [
-                [
-                  -1,
-                  0
-                ],
-                [
-                  0,
-                  1
-                ],
-                [
-                  1,
-                  0
-                ],
-                [
-                  2,
-                  1
-                ],
-                [
-                  3,
-                  0
-                ],
-                [
-                  4,
-                  0
-                ],
-                [
-                  5,
-                  0
-                ],
-                [
-                  6,
-                  1
-                ],
-                [
-                  7,
-                  0
-                ],
-                [
-                  8,
-                  1
-                ],
-                [
-                  9,
-                  0
-                ]
-              ]
-            },
-            {
-              "node": "MiG29-altitude-number-2-5",
-              "source": "MiG29.altitude-number.2.display",
-              "property": "visible",
-              "missing": "hide",
-              "keys": [
-                [
-                  -1,
-                  0
-                ],
-                [
-                  0,
-                  1
-                ],
-                [
-                  1,
-                  0
-                ],
-                [
-                  2,
-                  0
-                ],
-                [
-                  3,
-                  0
-                ],
-                [
-                  4,
-                  1
-                ],
-                [
-                  5,
-                  1
-                ],
-                [
-                  6,
-                  1
-                ],
-                [
-                  7,
-                  0
-                ],
-                [
-                  8,
-                  1
-                ],
-                [
-                  9,
-                  1
-                ]
-              ]
-            },
-            {
-              "node": "MiG29-altitude-number-2-6",
-              "source": "MiG29.altitude-number.2.display",
-              "property": "visible",
-              "missing": "hide",
-              "keys": [
-                [
-                  -1,
-                  0
-                ],
-                [
-                  0,
-                  0
-                ],
-                [
-                  1,
-                  0
-                ],
-                [
-                  2,
-                  1
-                ],
-                [
-                  3,
-                  1
-                ],
-                [
-                  4,
-                  1
-                ],
-                [
-                  5,
-                  1
-                ],
-                [
-                  6,
-                  1
-                ],
-                [
-                  7,
-                  0
-                ],
-                [
-                  8,
-                  1
-                ],
-                [
-                  9,
-                  1
-                ]
-              ]
-            },
-            {
-              "node": "MiG29-altitude-number-3-0",
-              "source": "MiG29.altitude-number.3.display",
-              "property": "visible",
-              "missing": "hide",
-              "keys": [
-                [
-                  -1,
-                  0
-                ],
-                [
-                  0,
-                  1
-                ],
-                [
-                  1,
-                  0
-                ],
-                [
-                  2,
-                  1
-                ],
-                [
-                  3,
-                  1
-                ],
-                [
-                  4,
-                  0
-                ],
-                [
-                  5,
-                  1
-                ],
-                [
-                  6,
-                  1
-                ],
-                [
-                  7,
-                  1
-                ],
-                [
-                  8,
-                  1
-                ],
-                [
-                  9,
-                  1
-                ]
-              ]
-            },
-            {
-              "node": "MiG29-altitude-number-3-1",
-              "source": "MiG29.altitude-number.3.display",
-              "property": "visible",
-              "missing": "hide",
-              "keys": [
-                [
-                  -1,
-                  0
-                ],
-                [
-                  0,
-                  1
-                ],
-                [
-                  1,
-                  1
-                ],
-                [
-                  2,
-                  1
-                ],
-                [
-                  3,
-                  1
-                ],
-                [
-                  4,
-                  1
-                ],
-                [
-                  5,
-                  0
-                ],
-                [
-                  6,
-                  0
-                ],
-                [
-                  7,
-                  1
-                ],
-                [
-                  8,
-                  1
-                ],
-                [
-                  9,
-                  1
-                ]
-              ]
-            },
-            {
-              "node": "MiG29-altitude-number-3-2",
-              "source": "MiG29.altitude-number.3.display",
-              "property": "visible",
-              "missing": "hide",
-              "keys": [
-                [
-                  -1,
-                  0
-                ],
-                [
-                  0,
-                  1
-                ],
-                [
-                  1,
-                  1
-                ],
-                [
-                  2,
-                  0
-                ],
-                [
-                  3,
-                  1
-                ],
-                [
-                  4,
-                  1
-                ],
-                [
-                  5,
-                  1
-                ],
-                [
-                  6,
-                  1
-                ],
-                [
-                  7,
-                  1
-                ],
-                [
-                  8,
-                  1
-                ],
-                [
-                  9,
-                  1
-                ]
-              ]
-            },
-            {
-              "node": "MiG29-altitude-number-3-3",
-              "source": "MiG29.altitude-number.3.display",
-              "property": "visible",
-              "missing": "hide",
-              "keys": [
-                [
-                  -1,
-                  0
-                ],
-                [
-                  0,
-                  1
-                ],
-                [
-                  1,
-                  0
-                ],
-                [
-                  2,
-                  1
-                ],
-                [
-                  3,
-                  1
-                ],
-                [
-                  4,
-                  0
-                ],
-                [
-                  5,
-                  1
-                ],
-                [
-                  6,
-                  1
-                ],
-                [
-                  7,
-                  0
-                ],
-                [
-                  8,
-                  1
-                ],
-                [
-                  9,
-                  1
-                ]
-              ]
-            },
-            {
-              "node": "MiG29-altitude-number-3-4",
-              "source": "MiG29.altitude-number.3.display",
-              "property": "visible",
-              "missing": "hide",
-              "keys": [
-                [
-                  -1,
-                  0
-                ],
-                [
-                  0,
-                  1
-                ],
-                [
-                  1,
-                  0
-                ],
-                [
-                  2,
-                  1
-                ],
-                [
-                  3,
-                  0
-                ],
-                [
-                  4,
-                  0
-                ],
-                [
-                  5,
-                  0
-                ],
-                [
-                  6,
-                  1
-                ],
-                [
-                  7,
-                  0
-                ],
-                [
-                  8,
-                  1
-                ],
-                [
-                  9,
-                  0
-                ]
-              ]
-            },
-            {
-              "node": "MiG29-altitude-number-3-5",
-              "source": "MiG29.altitude-number.3.display",
-              "property": "visible",
-              "missing": "hide",
-              "keys": [
-                [
-                  -1,
-                  0
-                ],
-                [
-                  0,
-                  1
-                ],
-                [
-                  1,
-                  0
-                ],
-                [
-                  2,
-                  0
-                ],
-                [
-                  3,
-                  0
-                ],
-                [
-                  4,
-                  1
-                ],
-                [
-                  5,
-                  1
-                ],
-                [
-                  6,
-                  1
-                ],
-                [
-                  7,
-                  0
-                ],
-                [
-                  8,
-                  1
-                ],
-                [
-                  9,
-                  1
-                ]
-              ]
-            },
-            {
-              "node": "MiG29-altitude-number-3-6",
-              "source": "MiG29.altitude-number.3.display",
-              "property": "visible",
-              "missing": "hide",
-              "keys": [
-                [
-                  -1,
-                  0
-                ],
-                [
-                  0,
-                  0
-                ],
-                [
-                  1,
-                  0
-                ],
-                [
-                  2,
-                  1
-                ],
-                [
-                  3,
-                  1
-                ],
-                [
-                  4,
-                  1
-                ],
-                [
-                  5,
-                  1
-                ],
-                [
-                  6,
-                  1
-                ],
-                [
-                  7,
-                  0
-                ],
-                [
-                  8,
-                  1
-                ],
-                [
-                  9,
-                  1
-                ]
-              ]
-            },
-            {
-              "node": "MiG29-altitude-number-4-0",
-              "source": "MiG29.altitude-number.4.display",
-              "property": "visible",
-              "missing": "hide",
-              "keys": [
-                [
-                  -1,
-                  0
-                ],
-                [
-                  0,
-                  1
-                ],
-                [
-                  1,
-                  0
-                ],
-                [
-                  2,
-                  1
-                ],
-                [
-                  3,
-                  1
-                ],
-                [
-                  4,
-                  0
-                ],
-                [
-                  5,
-                  1
-                ],
-                [
-                  6,
-                  1
-                ],
-                [
-                  7,
-                  1
-                ],
-                [
-                  8,
-                  1
-                ],
-                [
-                  9,
-                  1
-                ]
-              ]
-            },
-            {
-              "node": "MiG29-altitude-number-4-1",
-              "source": "MiG29.altitude-number.4.display",
-              "property": "visible",
-              "missing": "hide",
-              "keys": [
-                [
-                  -1,
-                  0
-                ],
-                [
-                  0,
-                  1
-                ],
-                [
-                  1,
-                  1
-                ],
-                [
-                  2,
-                  1
-                ],
-                [
-                  3,
-                  1
-                ],
-                [
-                  4,
-                  1
-                ],
-                [
-                  5,
-                  0
-                ],
-                [
-                  6,
-                  0
-                ],
-                [
-                  7,
-                  1
-                ],
-                [
-                  8,
-                  1
-                ],
-                [
-                  9,
-                  1
-                ]
-              ]
-            },
-            {
-              "node": "MiG29-altitude-number-4-2",
-              "source": "MiG29.altitude-number.4.display",
-              "property": "visible",
-              "missing": "hide",
-              "keys": [
-                [
-                  -1,
-                  0
-                ],
-                [
-                  0,
-                  1
-                ],
-                [
-                  1,
-                  1
-                ],
-                [
-                  2,
-                  0
-                ],
-                [
-                  3,
-                  1
-                ],
-                [
-                  4,
-                  1
-                ],
-                [
-                  5,
-                  1
-                ],
-                [
-                  6,
-                  1
-                ],
-                [
-                  7,
-                  1
-                ],
-                [
-                  8,
-                  1
-                ],
-                [
-                  9,
-                  1
-                ]
-              ]
-            },
-            {
-              "node": "MiG29-altitude-number-4-3",
-              "source": "MiG29.altitude-number.4.display",
-              "property": "visible",
-              "missing": "hide",
-              "keys": [
-                [
-                  -1,
-                  0
-                ],
-                [
-                  0,
-                  1
-                ],
-                [
-                  1,
-                  0
-                ],
-                [
-                  2,
-                  1
-                ],
-                [
-                  3,
-                  1
-                ],
-                [
-                  4,
-                  0
-                ],
-                [
-                  5,
-                  1
-                ],
-                [
-                  6,
-                  1
-                ],
-                [
-                  7,
-                  0
-                ],
-                [
-                  8,
-                  1
-                ],
-                [
-                  9,
-                  1
-                ]
-              ]
-            },
-            {
-              "node": "MiG29-altitude-number-4-4",
-              "source": "MiG29.altitude-number.4.display",
-              "property": "visible",
-              "missing": "hide",
-              "keys": [
-                [
-                  -1,
-                  0
-                ],
-                [
-                  0,
-                  1
-                ],
-                [
-                  1,
-                  0
-                ],
-                [
-                  2,
-                  1
-                ],
-                [
-                  3,
-                  0
-                ],
-                [
-                  4,
-                  0
-                ],
-                [
-                  5,
-                  0
-                ],
-                [
-                  6,
-                  1
-                ],
-                [
-                  7,
-                  0
-                ],
-                [
-                  8,
-                  1
-                ],
-                [
-                  9,
-                  0
-                ]
-              ]
-            },
-            {
-              "node": "MiG29-altitude-number-4-5",
-              "source": "MiG29.altitude-number.4.display",
-              "property": "visible",
-              "missing": "hide",
-              "keys": [
-                [
-                  -1,
-                  0
-                ],
-                [
-                  0,
-                  1
-                ],
-                [
-                  1,
-                  0
-                ],
-                [
-                  2,
-                  0
-                ],
-                [
-                  3,
-                  0
-                ],
-                [
-                  4,
-                  1
-                ],
-                [
-                  5,
-                  1
-                ],
-                [
-                  6,
-                  1
-                ],
-                [
-                  7,
-                  0
-                ],
-                [
-                  8,
-                  1
-                ],
-                [
-                  9,
-                  1
-                ]
-              ]
-            },
-            {
-              "node": "MiG29-altitude-number-4-6",
-              "source": "MiG29.altitude-number.4.display",
-              "property": "visible",
-              "missing": "hide",
-              "keys": [
-                [
-                  -1,
-                  0
-                ],
-                [
-                  0,
-                  0
-                ],
-                [
-                  1,
-                  0
-                ],
-                [
-                  2,
-                  1
-                ],
-                [
-                  3,
-                  1
-                ],
-                [
-                  4,
-                  1
-                ],
-                [
-                  5,
-                  1
-                ],
-                [
-                  6,
-                  1
-                ],
-                [
-                  7,
-                  0
-                ],
-                [
-                  8,
-                  1
-                ],
-                [
-                  9,
-                  1
-                ]
-              ]
             },
             {
               "node": "MiG29-vertical-speed",
@@ -5819,24 +2519,40 @@
               "axis": "z",
               "keys": [
                 [
+                  -200,
+                  -4.36238898038469
+                ],
+                [
                   -100,
-                  -1.5707963267948966
+                  -2.5625
                 ],
                 [
                   -50,
-                  0
+                  -2.13
+                ],
+                [
+                  -20,
+                  -1.8744
                 ],
                 [
                   0,
-                  1.5707963267948966
+                  -1.5707963267948966
+                ],
+                [
+                  20,
+                  -1.27
                 ],
                 [
                   50,
-                  3.141592653589793
+                  -1.01
                 ],
                 [
                   100,
-                  4.71238898038469
+                  -0.58
+                ],
+                [
+                  200,
+                  1.2207963267948965
                 ]
               ],
               "responseSeconds": 0,
@@ -5850,53 +2566,282 @@
               "missing": "hide"
             },
             {
-              "node": "MiG29-heading",
-              "source": "trueHeading",
-              "property": "rotation",
-              "axis": "z",
-              "scale": -1,
-              "period": 6.283185307179586
-            },
-            {
-              "node": "MiG29-heading",
-              "source": "MiG29.heading.available",
-              "property": "visible",
-              "scale": 1,
-              "missing": "hide"
-            },
-            {
-              "node": "MiG29-G",
-              "source": "loadFactor",
+              "node": "MiG29-turn",
+              "source": "rightYawRate",
               "property": "rotation",
               "axis": "z",
               "keys": [
                 [
-                  -3,
-                  -1.6
+                  -0.1,
+                  -0.62
                 ],
                 [
-                  0,
-                  -0.5
-                ],
-                [
-                  3,
-                  0.6
-                ],
-                [
-                  6,
-                  1.7
-                ],
-                [
-                  9,
-                  2.8
+                  0.1,
+                  0.62
                 ]
               ],
               "responseSeconds": 0,
               "missing": "hold"
             },
             {
-              "node": "MiG29-G",
-              "source": "MiG29.G.available",
+              "node": "MiG29-turn",
+              "source": "MiG29.turn.available",
+              "property": "visible",
+              "scale": 1,
+              "missing": "hide"
+            },
+            {
+              "node": "MiG29-mach",
+              "source": "mach",
+              "property": "rotation",
+              "axis": "z",
+              "keys": [
+                [
+                  0,
+                  -2.5
+                ],
+                [
+                  0.4,
+                  -1.75
+                ],
+                [
+                  1,
+                  0
+                ],
+                [
+                  2,
+                  1.6
+                ],
+                [
+                  2.5,
+                  2.4
+                ]
+              ],
+              "responseSeconds": 0,
+              "missing": "hold"
+            },
+            {
+              "node": "MiG29-mach",
+              "source": "MiG29.mach.available",
+              "property": "visible",
+              "scale": 1,
+              "missing": "hide"
+            },
+            {
+              "node": "MiG29-load-G",
+              "source": "loadFactor",
+              "property": "rotation",
+              "axis": "z",
+              "keys": [
+                [
+                  -3,
+                  -1.9
+                ],
+                [
+                  0,
+                  -0.9
+                ],
+                [
+                  9,
+                  2.3
+                ]
+              ],
+              "responseSeconds": 0,
+              "missing": "hold"
+            },
+            {
+              "node": "MiG29-load-G",
+              "source": "MiG29.load-G.available",
+              "property": "visible",
+              "scale": 1,
+              "missing": "hide"
+            },
+            {
+              "node": "MiG29-load-alpha",
+              "source": "aoaDegrees",
+              "property": "rotation",
+              "axis": "z",
+              "keys": [
+                [
+                  -10,
+                  -1.9
+                ],
+                [
+                  0,
+                  -0.9
+                ],
+                [
+                  30,
+                  2.3
+                ]
+              ],
+              "responseSeconds": 0,
+              "missing": "hold"
+            },
+            {
+              "node": "MiG29-load-alpha",
+              "source": "MiG29.load-alpha.available",
+              "property": "visible",
+              "scale": 1,
+              "missing": "hide"
+            },
+            {
+              "node": "MiG29-RPM-left",
+              "source": "engine1",
+              "property": "rotation",
+              "axis": "z",
+              "keys": [
+                [
+                  0,
+                  -2.5
+                ],
+                [
+                  0.65,
+                  -0.05999999999999983
+                ],
+                [
+                  1.1,
+                  2.1160000000000005
+                ]
+              ],
+              "responseSeconds": 0,
+              "missing": "hold"
+            },
+            {
+              "node": "MiG29-RPM-left",
+              "source": "MiG29.RPM-left.available",
+              "property": "visible",
+              "scale": 1,
+              "missing": "hide"
+            },
+            {
+              "node": "MiG29-RPM-right",
+              "source": "engine2",
+              "property": "rotation",
+              "axis": "z",
+              "keys": [
+                [
+                  0,
+                  -2.5
+                ],
+                [
+                  0.65,
+                  -0.05999999999999983
+                ],
+                [
+                  1.1,
+                  2.1160000000000005
+                ]
+              ],
+              "responseSeconds": 0,
+              "missing": "hold"
+            },
+            {
+              "node": "MiG29-RPM-right",
+              "source": "MiG29.RPM-right.available",
+              "property": "visible",
+              "scale": 1,
+              "missing": "hide"
+            },
+            {
+              "node": "MiG29-radio-height",
+              "source": "altitudeAGL",
+              "property": "rotation",
+              "axis": "z",
+              "keys": [
+                [
+                  0,
+                  -2.5
+                ],
+                [
+                  100,
+                  -1
+                ],
+                [
+                  300,
+                  0.5
+                ],
+                [
+                  1000,
+                  2.3
+                ],
+                [
+                  1100,
+                  2.75
+                ]
+              ],
+              "responseSeconds": 0,
+              "missing": "hold"
+            },
+            {
+              "node": "MiG29-radio-height",
+              "source": "MiG29.radio-height.available",
+              "property": "visible",
+              "scale": 1,
+              "missing": "hide"
+            },
+            {
+              "node": "MiG29-EGT-1",
+              "source": "engine1",
+              "property": "rotation",
+              "axis": "z",
+              "keys": [
+                [
+                  0,
+                  -1.95
+                ],
+                [
+                  0.3,
+                  -0.3999999999999999
+                ],
+                [
+                  0.65,
+                  -0.6000000000000001
+                ],
+                [
+                  1,
+                  0.7999999999999998
+                ]
+              ],
+              "responseSeconds": 0,
+              "missing": "hold"
+            },
+            {
+              "node": "MiG29-EGT-1",
+              "source": "MiG29.EGT-1.available",
+              "property": "visible",
+              "scale": 1,
+              "missing": "hide"
+            },
+            {
+              "node": "MiG29-EGT-2",
+              "source": "engine2",
+              "property": "rotation",
+              "axis": "z",
+              "keys": [
+                [
+                  0,
+                  -1.95
+                ],
+                [
+                  0.3,
+                  -0.3999999999999999
+                ],
+                [
+                  0.65,
+                  -0.6000000000000001
+                ],
+                [
+                  1,
+                  0.7999999999999998
+                ]
+              ],
+              "responseSeconds": 0,
+              "missing": "hold"
+            },
+            {
+              "node": "MiG29-EGT-2",
+              "source": "MiG29.EGT-2.available",
               "property": "visible",
               "scale": 1,
               "missing": "hide"
@@ -6067,7 +3012,7 @@
               "source": "rollInput",
               "property": "rotation",
               "axis": "x",
-              "scale": 0.28
+              "scale": -0.28
             },
             {
               "node": "MiG29-stabilator-right",
@@ -6102,7 +3047,7 @@
               "source": "rollInput",
               "property": "rotation",
               "axis": "x",
-              "scale": 0.28
+              "scale": -0.28
             },
             {
               "node": "MiG29-stabilator-left",

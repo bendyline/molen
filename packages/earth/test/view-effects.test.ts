@@ -1,13 +1,22 @@
+import type { BloomSettings } from '@bendyline/molen-client';
 import { WaterWakeField } from '@bendyline/molen-terrain/client';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { earthPerformanceTier } from '../src/client/performance';
-import { EarthViewEffects } from '../src/client/view-effects';
+import { EarthViewEffects, earthBloom, earthDrawsOffscreen } from '../src/client/view-effects';
 
-const rendererWithLamps = () => {
+const rendererWithLamps = (backend: 'webgl' | 'webgpu' = 'webgl') => {
   const limits: number[] = [];
+  const night = { molenNight: { value: { x: 0 } } };
   return {
     limits,
-    renderer: { lampField: { setHighlights: (limit: number) => limits.push(limit) } },
+    night,
+    renderer: {
+      backend,
+      lampField: { setHighlights: (limit: number) => limits.push(limit) },
+      night,
+      setAmbientOcclusion: vi.fn<(enabled: boolean) => void>(),
+      setBloom: vi.fn<(settings: BloomSettings | undefined) => void>(),
+    },
   };
 };
 
@@ -41,6 +50,67 @@ describe('EarthViewEffects', () => {
     lean.setLevel(0);
     expect(earthPerformanceTier(5).lampHighlights).toBeGreaterThan(1);
     expect(low.limits).toEqual([1, Math.min(1, earthPerformanceTier(0).lampHighlights)]);
+  });
+
+  it('draws screen effects at High and Ultra, never on low memory or WebGPU', () => {
+    for (const [backend, lowMemory, level, wanted] of [
+      ['webgl', false, 5, true],
+      ['webgl', false, 4, true],
+      ['webgl', false, 3, false],
+      ['webgl', true, 5, false],
+    ] as const) {
+      const { renderer } = rendererWithLamps(backend);
+      new EarthViewEffects({ renderer, lowMemory, level });
+      expect(renderer.setAmbientOcclusion).toHaveBeenLastCalledWith(wanted);
+      expect(renderer.setBloom).toHaveBeenLastCalledWith(wanted ? earthBloom(0) : undefined);
+      expect(earthDrawsOffscreen(level, lowMemory)).toBe(wanted);
+    }
+    // There a host turns occlusion on itself.
+    const { renderer } = rendererWithLamps('webgpu');
+    new EarthViewEffects({ renderer, lowMemory: false, level: 5 });
+    expect(renderer.setAmbientOcclusion).not.toHaveBeenCalled();
+    expect(renderer.setBloom).not.toHaveBeenCalled();
+  });
+
+  it('leaves out the effects a host does not want', () => {
+    const one = rendererWithLamps().renderer;
+    const occlusionOnly = { bloom: false };
+    new EarthViewEffects({
+      renderer: one,
+      lowMemory: false,
+      level: 5,
+      screenEffects: occlusionOnly,
+    });
+    expect(one.setAmbientOcclusion).toHaveBeenLastCalledWith(true);
+    expect(one.setBloom).toHaveBeenLastCalledWith(undefined);
+    expect(earthDrawsOffscreen(5, false, occlusionOnly)).toBe(true);
+
+    const none = rendererWithLamps().renderer;
+    new EarthViewEffects({ renderer: none, lowMemory: false, level: 5, screenEffects: false });
+    expect(none.setAmbientOcclusion).toHaveBeenLastCalledWith(false);
+    expect(none.setBloom).toHaveBeenLastCalledWith(undefined);
+    expect(earthDrawsOffscreen(5, false, false)).toBe(false);
+    expect(earthDrawsOffscreen(5, false, { occlusion: false, bloom: false })).toBe(false);
+  });
+
+  it('lets the bloom follow the night, and only while there is any', () => {
+    const { renderer, night } = rendererWithLamps();
+    const effects = new EarthViewEffects({ renderer, lowMemory: false, level: 4 });
+    renderer.setBloom.mockClear();
+    effects.updateScreen();
+    expect(renderer.setBloom).not.toHaveBeenCalled();
+    night.molenNight.value.x = 1;
+    effects.updateScreen();
+    effects.updateScreen();
+    expect(renderer.setBloom.mock.calls).toEqual([[earthBloom(1)]]);
+    // Lit windows glow at night, and more than anything does by day.
+    expect(earthBloom(1).threshold).toBeLessThan(earthBloom(0).threshold as number);
+    expect(earthBloom(1).strength).toBeGreaterThan(earthBloom(0).strength as number);
+    effects.setLevel(2);
+    renderer.setBloom.mockClear();
+    night.molenNight.value.x = 0;
+    effects.updateScreen();
+    expect(renderer.setBloom).not.toHaveBeenCalled();
   });
 
   it('defers tunnel fittings on low memory unless the host says otherwise', () => {

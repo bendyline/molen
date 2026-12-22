@@ -27,6 +27,7 @@
  */
 import type { AircraftSpec, ModelSignalSpec } from '@bendyline/molen-schema';
 import * as THREE from 'three';
+import type { AircraftDisplays } from './aircraft-displays';
 import { installRendererListenerRelease } from './three/renderer-listeners';
 import { compileWebGlAsync } from './three/webgl-compile';
 
@@ -34,6 +35,11 @@ import { compileWebGlAsync } from './three/webgl-compile';
 export interface AircraftInstrumentSource {
   model: THREE.Object3D;
   spec: AircraftSpec;
+  /**
+   * The aircraft's live screens (`AircraftVisual.displays`). A glass cockpit has no dial to crop,
+   * so its primary display's speed and altitude scales are shown instead.
+   */
+  displays?: AircraftDisplays;
 }
 
 /** One instrument cropped out of the cockpit, to draw with `camera` (see `sync`). */
@@ -151,6 +157,7 @@ function boundsIn(node: THREE.Object3D, inverse: THREE.Matrix4): THREE.Box3 {
 export function createAircraftInstrumentViews({
   model,
   spec,
+  displays,
 }: AircraftInstrumentSource): AircraftInstrumentView[] {
   const interior = spec.visual.interior;
   if (!interior) return [];
@@ -163,6 +170,18 @@ export function createAircraftInstrumentViews({
   for (const cabin of cabins) cabin.traverse((node) => nodes.set(node.name, node));
   const result: AircraftInstrumentView[] = [];
   for (const kind of ['speed', 'altitude'] as const) {
+    if (spec.visual.displays?.some((display) => display.page === 'pfd')) {
+      const tape = displays?.tapeView(kind);
+      if (tape !== undefined) {
+        result.push({
+          kind,
+          node: 'aircraft-displays',
+          unit: kind === 'speed' ? 'kt' : 'ft',
+          ...tape,
+        });
+        continue;
+      }
+    }
     const matches = (source: string): boolean => {
       const roots = measurement(source, interior);
       const allowed =

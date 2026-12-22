@@ -258,6 +258,7 @@ export { buildBoardMesh } from './kernel/boards';
 export { DEFAULT_WORLDGEN_BUDGETS, normalizeBudgets } from './kernel/budgets';
 export type { BoxPlacement, BuildingGenerateInput, BuildingResult } from './kernel/building';
 export { GABLE_BOX_EAVE, generateBuilding } from './kernel/building';
+export type { BuildingSolid, BuildingSolids } from './kernel/building-solids';
 export type { WorldgenBuildingData } from './kernel/components';
 export {
   registerWorldgenComponents,

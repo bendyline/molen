@@ -29,8 +29,9 @@
 // (`getTargetPixelRatio`), so on a platform that draws wide lines at all, a line is one device
 // pixel wide here.
 //
-// The camera lens (lens.ts) runs inside the target between the world and `present`, which is why
-// a canvas that has float depth of its own still draws through one while a lens is on.
+// Screen effects (frame-effects.ts) and the camera lens (lens.ts) run inside the target between the
+// world and `present`, which is why a canvas that has float depth of its own still draws through
+// one while either is on. Effects with nothing drawn after them write the canvas themselves.
 //
 // A lost context takes every object of the target with it, the copy's program and vertex array
 // too: a restored context has none of them, and one from before is refused (INVALID_OPERATION).
@@ -40,18 +41,12 @@
 // the last sprite drawn, showing the frame in miniature (an iPad's World, December 2026).
 //
 // Related: renderer.ts (`createWebGlRenderer` decides, `Renderer.render` begins and presents),
-// canvas-depth.ts (which canvases need this), lens.ts, docs-src/guide/terrain.md.
+// canvas-depth.ts (which canvases need this), frame-effects.ts, lens.ts, docs-src/guide/terrain.md.
 
 import * as THREE from 'three';
+import type { FrameEffectSettings, FrameEffects } from './frame-effects';
+import { screenProgram, screenTexture } from './gl-pass';
 import type { LensFrame, LensPass, LensSettings } from './lens';
-
-const COPY_VERTEX = `#version 300 es
-void main() {
-  // One triangle over the whole canvas, from the vertex index alone. Depth 0.5 is inside the clip
-  // volume whichever depth range clip control has set.
-  vec2 corner = vec2(float((gl_VertexID << 1) & 2), float(gl_VertexID & 2));
-  gl_Position = vec4(corner * 2.0 - 1.0, 0.5, 1.0);
-}`;
 
 // Texel for texel: the frame is already tone-mapped and encoded. Alpha is written as 1: materials
 // that write coverage as alpha (alpha to coverage) would otherwise leave the canvas translucent.
@@ -115,7 +110,7 @@ export class FloatDepthTarget {
     const gl = renderer.getContext() as WebGL2RenderingContext;
     if (typeof gl.renderbufferStorageMultisample !== 'function') return undefined;
     try {
-      const program = copyProgram(gl);
+      const program = screenProgram(gl, COPY_FRAGMENT);
       const vertexArray = gl.createVertexArray();
       if (program === undefined || vertexArray === null) return undefined;
       const most = Number(gl.getParameter(gl.MAX_SAMPLES)) || 0;
@@ -183,15 +178,16 @@ export class FloatDepthTarget {
    * False when no frame was begun, and nothing was drawn.
    */
   present(): boolean {
-    const colorTexture = this.colorTexture;
     const program = this.program;
     const vertexArray = this.vertexArray;
-    if (!this.drawing || colorTexture === null || program === null || vertexArray === null)
-      return false;
+    if (!this.drawing || program === null || vertexArray === null) return false;
     this.drawing = false;
     const renderer = this.renderer;
     const gl = renderer.getContext() as WebGL2RenderingContext;
     const state = renderer.state;
+    if (this.colorTexture === null) this.buildResolve(gl);
+    const colorTexture = this.colorTexture;
+    if (colorTexture === null) return false;
     // A blit is cut by the scissor box like any draw.
     state.setScissorTest(false);
     if (this.resolveFramebuffer !== null) {
@@ -231,6 +227,28 @@ export class FloatDepthTarget {
     gl.drawArrays(gl.TRIANGLES, 0, 3);
     // Three keeps the default vertex array bound between its renders.
     gl.bindVertexArray(null);
+    return true;
+  }
+
+  /**
+   * Run screen effects over the frame drawn so far (frame-effects.ts). With `toCanvas` they write
+   * the finished frame to the canvas, and there is nothing left to present; otherwise back into the
+   * target, for what is drawn after. False when no frame is being drawn or they cannot run; the
+   * frame is then as it was.
+   */
+  applyEffects(
+    effects: FrameEffects,
+    settings: FrameEffectSettings,
+    camera: THREE.Camera,
+    toCanvas: boolean,
+  ): boolean {
+    if (!this.drawing || this.framebuffer === null) return false;
+    const source = { framebuffer: this.framebuffer, width: this.width, height: this.height };
+    if (!effects.run(source, settings, camera, toCanvas)) return false;
+    if (toCanvas) {
+      this.drawing = false;
+      this.releaseResolve(this.renderer.getContext() as WebGL2RenderingContext);
+    }
     return true;
   }
 
@@ -281,7 +299,7 @@ export class FloatDepthTarget {
    */
   private buildCopy(gl: WebGL2RenderingContext): boolean {
     if (this.program !== null && this.vertexArray !== null) return true;
-    const program = copyProgram(gl);
+    const program = screenProgram(gl, COPY_FRAGMENT);
     const vertexArray = program === undefined ? null : gl.createVertexArray();
     if (program === undefined || vertexArray === null) {
       if (program !== undefined) gl.deleteProgram(program);
@@ -300,11 +318,9 @@ export class FloatDepthTarget {
     const state = renderer.state;
     const framebuffer = gl.createFramebuffer();
     const depthBuffer = gl.createRenderbuffer();
-    const colorTexture = gl.createTexture();
     this.framebuffer = framebuffer;
     this.depthBuffer = depthBuffer;
-    this.colorTexture = colorTexture;
-    if (framebuffer === null || depthBuffer === null || colorTexture === null) {
+    if (framebuffer === null || depthBuffer === null) {
       this.release();
       return false;
     }
@@ -316,32 +332,16 @@ export class FloatDepthTarget {
       else gl.renderbufferStorage(gl.RENDERBUFFER, format, width, height);
     };
     storage(depthBuffer, gl.DEPTH_COMPONENT32F);
-    state.bindTexture(gl.TEXTURE_2D, colorTexture);
-    gl.texStorage2D(gl.TEXTURE_2D, 1, gl.RGBA8, width, height);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-    state.unbindTexture();
-    let complete = true;
-    const attachTexture = (target: WebGLFramebuffer): void => {
-      state.bindFramebuffer(gl.FRAMEBUFFER, target);
-      gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, colorTexture, 0);
-      complete &&= gl.checkFramebufferStatus(gl.FRAMEBUFFER) === gl.FRAMEBUFFER_COMPLETE;
-    };
     if (samples > 0) {
       const colorBuffer = gl.createRenderbuffer();
-      const resolveFramebuffer = gl.createFramebuffer();
       this.colorBuffer = colorBuffer;
-      this.resolveFramebuffer = resolveFramebuffer;
-      if (colorBuffer === null || resolveFramebuffer === null) {
+      if (colorBuffer === null) {
         gl.bindRenderbuffer(gl.RENDERBUFFER, null);
         this.release();
         return false;
       }
-      // The texture's format: a resolve cannot convert between formats.
+      // The format of what it resolves into: a resolve cannot convert between formats.
       storage(colorBuffer, gl.RGBA8);
-      attachTexture(resolveFramebuffer);
       state.bindFramebuffer(gl.FRAMEBUFFER, framebuffer);
       gl.framebufferRenderbuffer(
         gl.FRAMEBUFFER,
@@ -349,11 +349,13 @@ export class FloatDepthTarget {
         gl.RENDERBUFFER,
         colorBuffer,
       );
-    } else {
-      attachTexture(framebuffer);
+    } else if (!this.buildColor(gl, framebuffer, width, height)) {
+      gl.bindRenderbuffer(gl.RENDERBUFFER, null);
+      this.release();
+      return false;
     }
     gl.framebufferRenderbuffer(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.RENDERBUFFER, depthBuffer);
-    complete &&= gl.checkFramebufferStatus(gl.FRAMEBUFFER) === gl.FRAMEBUFFER_COMPLETE;
+    const complete = gl.checkFramebufferStatus(gl.FRAMEBUFFER) === gl.FRAMEBUFFER_COMPLETE;
     gl.bindRenderbuffer(gl.RENDERBUFFER, null);
     // Back to whatever three is drawing into, as three has it.
     const current = renderer.getRenderTarget();
@@ -367,6 +369,46 @@ export class FloatDepthTarget {
     this.target.setSize(width, height);
     (renderer as ExternalFramebuffers).setRenderTargetFramebuffer(this.target, framebuffer);
     return true;
+  }
+
+  /** A texture of the frame's color, attached to `framebuffer`, which stays bound. */
+  private buildColor(
+    gl: WebGL2RenderingContext,
+    framebuffer: WebGLFramebuffer,
+    width: number,
+    height: number,
+  ): boolean {
+    const texture = gl.createTexture();
+    if (texture === null) return false;
+    this.colorTexture = texture;
+    screenTexture(this.renderer, texture, gl.RGBA8, width, height, gl.NEAREST);
+    this.renderer.state.unbindTexture();
+    this.renderer.state.bindFramebuffer(gl.FRAMEBUFFER, framebuffer);
+    gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, texture, 0);
+    return true;
+  }
+
+  /**
+   * What multisampled frames are resolved into to be copied. Built by the first frame presented
+   * from here: effects that write the canvas themselves resolve into a texture of their own.
+   */
+  private buildResolve(gl: WebGL2RenderingContext): void {
+    this.resolveFramebuffer = gl.createFramebuffer();
+    if (
+      this.resolveFramebuffer === null ||
+      !this.buildColor(gl, this.resolveFramebuffer, this.width, this.height) ||
+      gl.checkFramebufferStatus(gl.FRAMEBUFFER) !== gl.FRAMEBUFFER_COMPLETE
+    )
+      this.releaseResolve(gl);
+  }
+
+  /** Give back what only `present` needs; without samples the frame is drawn into that itself. */
+  private releaseResolve(gl: WebGL2RenderingContext): void {
+    if (this.sampleCount === 0) return;
+    if (this.resolveFramebuffer !== null) gl.deleteFramebuffer(this.resolveFramebuffer);
+    if (this.colorTexture !== null) gl.deleteTexture(this.colorTexture);
+    this.resolveFramebuffer = null;
+    this.colorTexture = null;
   }
 
   private release(): void {
@@ -387,34 +429,5 @@ export class FloatDepthTarget {
     this.colorTexture = null;
     this.width = 0;
     this.height = 0;
-  }
-}
-
-/** The program that copies the frame to the canvas, or `undefined` where it does not build. */
-function copyProgram(gl: WebGL2RenderingContext): WebGLProgram | undefined {
-  const program = gl.createProgram();
-  if (program === null) return undefined;
-  const shaders: WebGLShader[] = [];
-  try {
-    for (const [type, source] of [
-      [gl.VERTEX_SHADER, COPY_VERTEX],
-      [gl.FRAGMENT_SHADER, COPY_FRAGMENT],
-    ] as const) {
-      const shader = gl.createShader(type);
-      if (shader === null) throw new Error('no shader');
-      shaders.push(shader);
-      gl.shaderSource(shader, source);
-      gl.compileShader(shader);
-      gl.attachShader(program, shader);
-    }
-    gl.linkProgram(program);
-    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) throw new Error('no program');
-    // The sampler reads unit 0, a program's default: nothing to set, so nothing to bind here.
-    return program;
-  } catch {
-    gl.deleteProgram(program);
-    return undefined;
-  } finally {
-    for (const shader of shaders) gl.deleteShader(shader);
   }
 }

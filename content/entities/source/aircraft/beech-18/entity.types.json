@@ -225,12 +225,12 @@
                   "rightUp": {
                     "op": "multiply",
                     "args": [
-                      "rollDown",
-                      -0.6544984694978736
+                      "rollRight",
+                      0.6544984694978736
                     ]
                   },
-                  "rollDown": {
-                    "op": "min",
+                  "rollRight": {
+                    "op": "max",
                     "args": [
                       "rollInput",
                       0
@@ -239,12 +239,12 @@
                   "rightDown": {
                     "op": "multiply",
                     "args": [
-                      "rollUp",
-                      -0.3490658503988659
+                      "rollLeft",
+                      0.3490658503988659
                     ]
                   },
-                  "rollUp": {
-                    "op": "max",
+                  "rollLeft": {
+                    "op": "min",
                     "args": [
                       "rollInput",
                       0
@@ -295,15 +295,15 @@
                   "leftUp": {
                     "op": "multiply",
                     "args": [
-                      "rollUp",
-                      0.6544984694978736
+                      "rollLeft",
+                      -0.6544984694978736
                     ]
                   },
                   "leftDown": {
                     "op": "multiply",
                     "args": [
-                      "rollDown",
-                      0.3490658503988659
+                      "rollRight",
+                      -0.3490658503988659
                     ]
                   }
                 },
@@ -386,6 +386,12 @@
                     "component": "aircraftState",
                     "path": [
                       "yawRate"
+                    ]
+                  },
+                  "sideslip": {
+                    "component": "aircraftState",
+                    "path": [
+                      "sideslip"
                     ]
                   },
                   "flapPosition": {
@@ -491,21 +497,21 @@
                       2300
                     ]
                   },
-                  "turnDegrees": {
+                  "rightYawRate": {
                     "op": "multiply",
                     "args": [
                       "yawRate",
-                      -57.29577951308232
+                      -1
                     ]
                   },
-                  "rollUp": {
+                  "rollRight": {
                     "op": "max",
                     "args": [
                       "rollInput",
                       0
                     ]
                   },
-                  "rollDown": {
+                  "rollLeft": {
                     "op": "min",
                     "args": [
                       "rollInput",
@@ -515,29 +521,29 @@
                   "leftUp": {
                     "op": "multiply",
                     "args": [
-                      "rollUp",
-                      0.6544984694978736
+                      "rollLeft",
+                      -0.6544984694978736
                     ]
                   },
                   "leftDown": {
                     "op": "multiply",
                     "args": [
-                      "rollDown",
-                      0.3490658503988659
+                      "rollRight",
+                      -0.3490658503988659
                     ]
                   },
                   "rightUp": {
                     "op": "multiply",
                     "args": [
-                      "rollDown",
-                      -0.6544984694978736
+                      "rollRight",
+                      0.6544984694978736
                     ]
                   },
                   "rightDown": {
                     "op": "multiply",
                     "args": [
-                      "rollUp",
-                      -0.3490658503988659
+                      "rollLeft",
+                      0.3490658503988659
                     ]
                   },
                   "aileronL": {
@@ -603,34 +609,6 @@
                       -100000000000000000000
                     ]
                   },
-                  "Beech18.speed-right.availableValue": {
-                    "op": "coalesce",
-                    "args": [
-                      "mph",
-                      -100000000000000000000
-                    ]
-                  },
-                  "Beech18.speed-right.available": {
-                    "op": "greater",
-                    "args": [
-                      "Beech18.speed-right.availableValue",
-                      -100000000000000000000
-                    ]
-                  },
-                  "Beech18.heading.availableValue": {
-                    "op": "coalesce",
-                    "args": [
-                      "trueHeading",
-                      -100000000000000000000
-                    ]
-                  },
-                  "Beech18.heading.available": {
-                    "op": "greater",
-                    "args": [
-                      "Beech18.heading.availableValue",
-                      -100000000000000000000
-                    ]
-                  },
                   "Beech18.attitude-bank.availableValue": {
                     "op": "coalesce",
                     "args": [
@@ -656,6 +634,118 @@
                     "op": "greater",
                     "args": [
                       "Beech18.attitude-pitch.availableValue",
+                      -100000000000000000000
+                    ]
+                  },
+                  "Beech18.altimeter-2.availableValue": {
+                    "op": "coalesce",
+                    "args": [
+                      "feet",
+                      -100000000000000000000
+                    ]
+                  },
+                  "Beech18.altimeter-2.available": {
+                    "op": "greater",
+                    "args": [
+                      "Beech18.altimeter-2.availableValue",
+                      -100000000000000000000
+                    ]
+                  },
+                  "Beech18.altimeter-1.availableValue": {
+                    "op": "coalesce",
+                    "args": [
+                      "feet",
+                      -100000000000000000000
+                    ]
+                  },
+                  "Beech18.altimeter-1.available": {
+                    "op": "greater",
+                    "args": [
+                      "Beech18.altimeter-1.availableValue",
+                      -100000000000000000000
+                    ]
+                  },
+                  "Beech18.altimeter-0.availableValue": {
+                    "op": "coalesce",
+                    "args": [
+                      "feet",
+                      -100000000000000000000
+                    ]
+                  },
+                  "Beech18.altimeter-0.available": {
+                    "op": "greater",
+                    "args": [
+                      "Beech18.altimeter-0.availableValue",
+                      -100000000000000000000
+                    ]
+                  },
+                  "Beech18.turn-turn.availableValue": {
+                    "op": "coalesce",
+                    "args": [
+                      "rightYawRate",
+                      -100000000000000000000
+                    ]
+                  },
+                  "Beech18.turn-turn.available": {
+                    "op": "greater",
+                    "args": [
+                      "Beech18.turn-turn.availableValue",
+                      -100000000000000000000
+                    ]
+                  },
+                  "Beech18.vsi.availableValue": {
+                    "op": "coalesce",
+                    "args": [
+                      "verticalFpm",
+                      -100000000000000000000
+                    ]
+                  },
+                  "Beech18.vsi.available": {
+                    "op": "greater",
+                    "args": [
+                      "Beech18.vsi.availableValue",
+                      -100000000000000000000
+                    ]
+                  },
+                  "Beech18.carburetor-air-left.availableValue": {
+                    "op": "coalesce",
+                    "args": [
+                      "engine1",
+                      -100000000000000000000
+                    ]
+                  },
+                  "Beech18.carburetor-air-left.available": {
+                    "op": "greater",
+                    "args": [
+                      "Beech18.carburetor-air-left.availableValue",
+                      -100000000000000000000
+                    ]
+                  },
+                  "Beech18.carburetor-air-right.availableValue": {
+                    "op": "coalesce",
+                    "args": [
+                      "engine2",
+                      -100000000000000000000
+                    ]
+                  },
+                  "Beech18.carburetor-air-right.available": {
+                    "op": "greater",
+                    "args": [
+                      "Beech18.carburetor-air-right.availableValue",
+                      -100000000000000000000
+                    ]
+                  },
+                  "Beech18.speed-right.availableValue": {
+                    "op": "coalesce",
+                    "args": [
+                      "mph",
+                      -100000000000000000000
+                    ]
+                  },
+                  "Beech18.speed-right.available": {
+                    "op": "greater",
+                    "args": [
+                      "Beech18.speed-right.availableValue",
                       -100000000000000000000
                     ]
                   },
@@ -687,146 +777,6 @@
                       -100000000000000000000
                     ]
                   },
-                  "Beech18.altimeter-0.availableValue": {
-                    "op": "coalesce",
-                    "args": [
-                      "feet",
-                      -100000000000000000000
-                    ]
-                  },
-                  "Beech18.altimeter-0.available": {
-                    "op": "greater",
-                    "args": [
-                      "Beech18.altimeter-0.availableValue",
-                      -100000000000000000000
-                    ]
-                  },
-                  "Beech18.altimeter-1.availableValue": {
-                    "op": "coalesce",
-                    "args": [
-                      "feet",
-                      -100000000000000000000
-                    ]
-                  },
-                  "Beech18.altimeter-1.available": {
-                    "op": "greater",
-                    "args": [
-                      "Beech18.altimeter-1.availableValue",
-                      -100000000000000000000
-                    ]
-                  },
-                  "Beech18.altimeter-2.availableValue": {
-                    "op": "coalesce",
-                    "args": [
-                      "feet",
-                      -100000000000000000000
-                    ]
-                  },
-                  "Beech18.altimeter-2.available": {
-                    "op": "greater",
-                    "args": [
-                      "Beech18.altimeter-2.availableValue",
-                      -100000000000000000000
-                    ]
-                  },
-                  "Beech18.altimeter-right-0.availableValue": {
-                    "op": "coalesce",
-                    "args": [
-                      "feet",
-                      -100000000000000000000
-                    ]
-                  },
-                  "Beech18.altimeter-right-0.available": {
-                    "op": "greater",
-                    "args": [
-                      "Beech18.altimeter-right-0.availableValue",
-                      -100000000000000000000
-                    ]
-                  },
-                  "Beech18.altimeter-right-1.availableValue": {
-                    "op": "coalesce",
-                    "args": [
-                      "feet",
-                      -100000000000000000000
-                    ]
-                  },
-                  "Beech18.altimeter-right-1.available": {
-                    "op": "greater",
-                    "args": [
-                      "Beech18.altimeter-right-1.availableValue",
-                      -100000000000000000000
-                    ]
-                  },
-                  "Beech18.altimeter-right-2.availableValue": {
-                    "op": "coalesce",
-                    "args": [
-                      "feet",
-                      -100000000000000000000
-                    ]
-                  },
-                  "Beech18.altimeter-right-2.available": {
-                    "op": "greater",
-                    "args": [
-                      "Beech18.altimeter-right-2.availableValue",
-                      -100000000000000000000
-                    ]
-                  },
-                  "Beech18.turn.availableValue": {
-                    "op": "coalesce",
-                    "args": [
-                      "turnDegrees",
-                      -100000000000000000000
-                    ]
-                  },
-                  "Beech18.turn.available": {
-                    "op": "greater",
-                    "args": [
-                      "Beech18.turn.availableValue",
-                      -100000000000000000000
-                    ]
-                  },
-                  "Beech18.turn-right.availableValue": {
-                    "op": "coalesce",
-                    "args": [
-                      "turnDegrees",
-                      -100000000000000000000
-                    ]
-                  },
-                  "Beech18.turn-right.available": {
-                    "op": "greater",
-                    "args": [
-                      "Beech18.turn-right.availableValue",
-                      -100000000000000000000
-                    ]
-                  },
-                  "Beech18.vsi.availableValue": {
-                    "op": "coalesce",
-                    "args": [
-                      "verticalFpm",
-                      -100000000000000000000
-                    ]
-                  },
-                  "Beech18.vsi.available": {
-                    "op": "greater",
-                    "args": [
-                      "Beech18.vsi.availableValue",
-                      -100000000000000000000
-                    ]
-                  },
-                  "Beech18.vsi-right.availableValue": {
-                    "op": "coalesce",
-                    "args": [
-                      "verticalFpm",
-                      -100000000000000000000
-                    ]
-                  },
-                  "Beech18.vsi-right.available": {
-                    "op": "greater",
-                    "args": [
-                      "Beech18.vsi-right.availableValue",
-                      -100000000000000000000
-                    ]
-                  },
                   "Beech18.rpm-left.availableValue": {
                     "op": "coalesce",
                     "args": [
@@ -855,6 +805,160 @@
                       -100000000000000000000
                     ]
                   },
+                  "Beech18.manifold-left.availableValue": {
+                    "op": "coalesce",
+                    "args": [
+                      "engine1",
+                      -100000000000000000000
+                    ]
+                  },
+                  "Beech18.manifold-left.available": {
+                    "op": "greater",
+                    "args": [
+                      "Beech18.manifold-left.availableValue",
+                      -100000000000000000000
+                    ]
+                  },
+                  "Beech18.manifold-right.availableValue": {
+                    "op": "coalesce",
+                    "args": [
+                      "engine2",
+                      -100000000000000000000
+                    ]
+                  },
+                  "Beech18.manifold-right.available": {
+                    "op": "greater",
+                    "args": [
+                      "Beech18.manifold-right.availableValue",
+                      -100000000000000000000
+                    ]
+                  },
+                  "Beech18.cylinder-temperature-left.availableValue": {
+                    "op": "coalesce",
+                    "args": [
+                      "engine1",
+                      -100000000000000000000
+                    ]
+                  },
+                  "Beech18.cylinder-temperature-left.available": {
+                    "op": "greater",
+                    "args": [
+                      "Beech18.cylinder-temperature-left.availableValue",
+                      -100000000000000000000
+                    ]
+                  },
+                  "Beech18.cylinder-temperature-right.availableValue": {
+                    "op": "coalesce",
+                    "args": [
+                      "engine2",
+                      -100000000000000000000
+                    ]
+                  },
+                  "Beech18.cylinder-temperature-right.available": {
+                    "op": "greater",
+                    "args": [
+                      "Beech18.cylinder-temperature-right.availableValue",
+                      -100000000000000000000
+                    ]
+                  },
+                  "Beech18.altimeter-right-2.availableValue": {
+                    "op": "coalesce",
+                    "args": [
+                      "feet",
+                      -100000000000000000000
+                    ]
+                  },
+                  "Beech18.altimeter-right-2.available": {
+                    "op": "greater",
+                    "args": [
+                      "Beech18.altimeter-right-2.availableValue",
+                      -100000000000000000000
+                    ]
+                  },
+                  "Beech18.altimeter-right-1.availableValue": {
+                    "op": "coalesce",
+                    "args": [
+                      "feet",
+                      -100000000000000000000
+                    ]
+                  },
+                  "Beech18.altimeter-right-1.available": {
+                    "op": "greater",
+                    "args": [
+                      "Beech18.altimeter-right-1.availableValue",
+                      -100000000000000000000
+                    ]
+                  },
+                  "Beech18.altimeter-right-0.availableValue": {
+                    "op": "coalesce",
+                    "args": [
+                      "feet",
+                      -100000000000000000000
+                    ]
+                  },
+                  "Beech18.altimeter-right-0.available": {
+                    "op": "greater",
+                    "args": [
+                      "Beech18.altimeter-right-0.availableValue",
+                      -100000000000000000000
+                    ]
+                  },
+                  "Beech18.fuel-pressure-left.availableValue": {
+                    "op": "coalesce",
+                    "args": [
+                      "engine1",
+                      -100000000000000000000
+                    ]
+                  },
+                  "Beech18.fuel-pressure-left.available": {
+                    "op": "greater",
+                    "args": [
+                      "Beech18.fuel-pressure-left.availableValue",
+                      -100000000000000000000
+                    ]
+                  },
+                  "Beech18.fuel-pressure-right.availableValue": {
+                    "op": "coalesce",
+                    "args": [
+                      "engine2",
+                      -100000000000000000000
+                    ]
+                  },
+                  "Beech18.fuel-pressure-right.available": {
+                    "op": "greater",
+                    "args": [
+                      "Beech18.fuel-pressure-right.availableValue",
+                      -100000000000000000000
+                    ]
+                  },
+                  "Beech18.turn-right-turn.availableValue": {
+                    "op": "coalesce",
+                    "args": [
+                      "rightYawRate",
+                      -100000000000000000000
+                    ]
+                  },
+                  "Beech18.turn-right-turn.available": {
+                    "op": "greater",
+                    "args": [
+                      "Beech18.turn-right-turn.availableValue",
+                      -100000000000000000000
+                    ]
+                  },
+                  "Beech18.vsi-right.availableValue": {
+                    "op": "coalesce",
+                    "args": [
+                      "verticalFpm",
+                      -100000000000000000000
+                    ]
+                  },
+                  "Beech18.vsi-right.available": {
+                    "op": "greater",
+                    "args": [
+                      "Beech18.vsi-right.availableValue",
+                      -100000000000000000000
+                    ]
+                  },
                   "Beech18.flaps.availableValue": {
                     "op": "coalesce",
                     "args": [
@@ -869,17 +973,59 @@
                       -100000000000000000000
                     ]
                   },
-                  "Beech18.compass.availableValue": {
+                  "Beech18.oil-pressure-left.availableValue": {
                     "op": "coalesce",
                     "args": [
-                      "trueHeading",
+                      "engine1",
                       -100000000000000000000
                     ]
                   },
-                  "Beech18.compass.available": {
+                  "Beech18.oil-pressure-left.available": {
                     "op": "greater",
                     "args": [
-                      "Beech18.compass.availableValue",
+                      "Beech18.oil-pressure-left.availableValue",
+                      -100000000000000000000
+                    ]
+                  },
+                  "Beech18.oil-pressure-right.availableValue": {
+                    "op": "coalesce",
+                    "args": [
+                      "engine2",
+                      -100000000000000000000
+                    ]
+                  },
+                  "Beech18.oil-pressure-right.available": {
+                    "op": "greater",
+                    "args": [
+                      "Beech18.oil-pressure-right.availableValue",
+                      -100000000000000000000
+                    ]
+                  },
+                  "Beech18.oil-temperature-left.availableValue": {
+                    "op": "coalesce",
+                    "args": [
+                      "engine1",
+                      -100000000000000000000
+                    ]
+                  },
+                  "Beech18.oil-temperature-left.available": {
+                    "op": "greater",
+                    "args": [
+                      "Beech18.oil-temperature-left.availableValue",
+                      -100000000000000000000
+                    ]
+                  },
+                  "Beech18.oil-temperature-right.availableValue": {
+                    "op": "coalesce",
+                    "args": [
+                      "engine2",
+                      -100000000000000000000
+                    ]
+                  },
+                  "Beech18.oil-temperature-right.available": {
+                    "op": "greater",
+                    "args": [
+                      "Beech18.oil-temperature-right.availableValue",
                       -100000000000000000000
                     ]
                   }
@@ -931,6 +1077,217 @@
                     "missing": "hide"
                   },
                   {
+                    "node": "Beech18-heading-drum",
+                    "source": "trueHeading",
+                    "property": "rotation",
+                    "axis": "y",
+                    "scale": -1,
+                    "period": 6.283185307179586,
+                    "responseSeconds": 0.15
+                  },
+                  {
+                    "node": "Beech18-attitude-bank",
+                    "source": "roll",
+                    "property": "rotation",
+                    "axis": "z",
+                    "scale": -1,
+                    "period": 6.283185307179586,
+                    "responseSeconds": 0.08
+                  },
+                  {
+                    "node": "Beech18-attitude-pitch",
+                    "source": "pitch",
+                    "property": "rotation",
+                    "axis": "x",
+                    "scale": -1,
+                    "period": 6.283185307179586,
+                    "responseSeconds": 0.08
+                  },
+                  {
+                    "node": "Beech18-attitude-bank",
+                    "source": "Beech18.attitude-bank.available",
+                    "property": "visible",
+                    "scale": 1,
+                    "missing": "hide"
+                  },
+                  {
+                    "node": "Beech18-attitude-pitch",
+                    "source": "Beech18.attitude-pitch.available",
+                    "property": "visible",
+                    "scale": 1,
+                    "missing": "hide"
+                  },
+                  {
+                    "node": "Beech18-altimeter-2",
+                    "source": "Beech18.altimeter-2.available",
+                    "property": "visible",
+                    "scale": 1,
+                    "missing": "hide"
+                  },
+                  {
+                    "node": "Beech18-altimeter-1",
+                    "source": "Beech18.altimeter-1.available",
+                    "property": "visible",
+                    "scale": 1,
+                    "missing": "hide"
+                  },
+                  {
+                    "node": "Beech18-altimeter-0",
+                    "source": "Beech18.altimeter-0.available",
+                    "property": "visible",
+                    "scale": 1,
+                    "missing": "hide"
+                  },
+                  {
+                    "node": "Beech18-altimeter-0",
+                    "source": "feet",
+                    "property": "rotation",
+                    "axis": "z",
+                    "scale": 0.006283185307179587,
+                    "period": 6.283185307179586,
+                    "responseSeconds": 0.15
+                  },
+                  {
+                    "node": "Beech18-altimeter-1",
+                    "source": "feet",
+                    "property": "rotation",
+                    "axis": "z",
+                    "scale": 0.0006283185307179586,
+                    "period": 6.283185307179586,
+                    "responseSeconds": 0.15
+                  },
+                  {
+                    "node": "Beech18-altimeter-2",
+                    "source": "feet",
+                    "property": "rotation",
+                    "axis": "z",
+                    "scale": 0.00006283185307179586,
+                    "period": 6.283185307179586,
+                    "responseSeconds": 0.15
+                  },
+                  {
+                    "node": "Beech18-turn-turn",
+                    "source": "rightYawRate",
+                    "property": "rotation",
+                    "axis": "z",
+                    "scale": 6.875493541569879,
+                    "min": -0.9,
+                    "max": 0.9,
+                    "responseSeconds": 0.25
+                  },
+                  {
+                    "node": "Beech18-turn-turn",
+                    "source": "Beech18.turn-turn.available",
+                    "property": "visible",
+                    "scale": 1,
+                    "missing": "hide"
+                  },
+                  {
+                    "node": "Beech18-turn-ball",
+                    "source": "sideslip",
+                    "property": "position",
+                    "axis": "x",
+                    "scale": 0.072,
+                    "min": -0.0135,
+                    "max": 0.0135,
+                    "responseSeconds": 0.3
+                  },
+                  {
+                    "node": "Beech18-vsi",
+                    "source": "verticalFpm",
+                    "property": "rotation",
+                    "axis": "z",
+                    "keys": [
+                      [
+                        -2000,
+                        -4.2
+                      ],
+                      [
+                        0,
+                        -1.5707963267948966
+                      ],
+                      [
+                        2000,
+                        1.06
+                      ]
+                    ],
+                    "responseSeconds": 0.5,
+                    "missing": "hold"
+                  },
+                  {
+                    "node": "Beech18-vsi",
+                    "source": "Beech18.vsi.available",
+                    "property": "visible",
+                    "scale": 1,
+                    "missing": "hide"
+                  },
+                  {
+                    "node": "Beech18-carburetor-air-left",
+                    "source": "engine1",
+                    "property": "rotation",
+                    "axis": "z",
+                    "keys": [
+                      [
+                        0,
+                        -0.19166666666666687
+                      ],
+                      [
+                        0.25,
+                        -0.07666666666666666
+                      ],
+                      [
+                        0.85,
+                        0.15333333333333332
+                      ],
+                      [
+                        1,
+                        0.30666666666666664
+                      ]
+                    ],
+                    "responseSeconds": 0.4,
+                    "missing": "hold"
+                  },
+                  {
+                    "node": "Beech18-carburetor-air-left",
+                    "source": "Beech18.carburetor-air-left.available",
+                    "property": "visible",
+                    "scale": 1,
+                    "missing": "hide"
+                  },
+                  {
+                    "node": "Beech18-carburetor-air-right",
+                    "source": "engine2",
+                    "property": "rotation",
+                    "axis": "z",
+                    "keys": [
+                      [
+                        0,
+                        -0.19166666666666687
+                      ],
+                      [
+                        0.25,
+                        -0.07666666666666666
+                      ],
+                      [
+                        0.85,
+                        0.15333333333333332
+                      ],
+                      [
+                        1,
+                        0.30666666666666664
+                      ]
+                    ],
+                    "responseSeconds": 0,
+                    "missing": "hold"
+                  },
+                  {
+                    "node": "Beech18-carburetor-air-right",
+                    "source": "Beech18.carburetor-air-right.available",
+                    "property": "visible",
+                    "scale": 1,
+                    "missing": "hide"
+                  },
+                  {
                     "node": "Beech18-speed-right",
                     "source": "mph",
                     "property": "rotation",
@@ -976,55 +1333,6 @@
                     "missing": "hide"
                   },
                   {
-                    "node": "Beech18-heading-drum",
-                    "source": "trueHeading",
-                    "property": "rotation",
-                    "axis": "y",
-                    "scale": -1,
-                    "period": 6.283185307179586,
-                    "responseSeconds": 0.15
-                  },
-                  {
-                    "node": "Beech18-heading-drum",
-                    "source": "Beech18.heading.available",
-                    "property": "visible",
-                    "scale": 1,
-                    "missing": "hide"
-                  },
-                  {
-                    "node": "Beech18-attitude-bank",
-                    "source": "roll",
-                    "property": "rotation",
-                    "axis": "z",
-                    "scale": -1,
-                    "period": 6.283185307179586,
-                    "responseSeconds": 0.08
-                  },
-                  {
-                    "node": "Beech18-attitude-pitch",
-                    "source": "pitch",
-                    "property": "position",
-                    "axis": "y",
-                    "scale": -0.1071,
-                    "min": -0.030599999999999995,
-                    "max": 0.030599999999999995,
-                    "responseSeconds": 0.08
-                  },
-                  {
-                    "node": "Beech18-attitude-bank",
-                    "source": "Beech18.attitude-bank.available",
-                    "property": "visible",
-                    "scale": 1,
-                    "missing": "hide"
-                  },
-                  {
-                    "node": "Beech18-attitude-pitch",
-                    "source": "Beech18.attitude-pitch.available",
-                    "property": "visible",
-                    "scale": 1,
-                    "missing": "hide"
-                  },
-                  {
                     "node": "Beech18-attitude-right-bank",
                     "source": "roll",
                     "property": "rotation",
@@ -1036,11 +1344,10 @@
                   {
                     "node": "Beech18-attitude-right-pitch",
                     "source": "pitch",
-                    "property": "position",
-                    "axis": "y",
-                    "scale": -0.0924,
-                    "min": -0.026399999999999996,
-                    "max": 0.026399999999999996,
+                    "property": "rotation",
+                    "axis": "x",
+                    "scale": -1,
+                    "period": 6.283185307179586,
                     "responseSeconds": 0.08
                   },
                   {
@@ -1058,218 +1365,6 @@
                     "missing": "hide"
                   },
                   {
-                    "node": "Beech18-altimeter-0",
-                    "source": "Beech18.altimeter-0.available",
-                    "property": "visible",
-                    "scale": 1,
-                    "missing": "hide"
-                  },
-                  {
-                    "node": "Beech18-altimeter-1",
-                    "source": "Beech18.altimeter-1.available",
-                    "property": "visible",
-                    "scale": 1,
-                    "missing": "hide"
-                  },
-                  {
-                    "node": "Beech18-altimeter-2",
-                    "source": "Beech18.altimeter-2.available",
-                    "property": "visible",
-                    "scale": 1,
-                    "missing": "hide"
-                  },
-                  {
-                    "node": "Beech18-altimeter-0",
-                    "source": "feet",
-                    "property": "rotation",
-                    "axis": "z",
-                    "scale": 0.006283185307179587,
-                    "period": 6.283185307179586,
-                    "responseSeconds": 0.15
-                  },
-                  {
-                    "node": "Beech18-altimeter-1",
-                    "source": "feet",
-                    "property": "rotation",
-                    "axis": "z",
-                    "scale": 0.0006283185307179586,
-                    "period": 6.283185307179586,
-                    "responseSeconds": 0.15
-                  },
-                  {
-                    "node": "Beech18-altimeter-2",
-                    "source": "feet",
-                    "property": "rotation",
-                    "axis": "z",
-                    "scale": 0.00006283185307179586,
-                    "period": 6.283185307179586,
-                    "responseSeconds": 0.15
-                  },
-                  {
-                    "node": "Beech18-altimeter-right-0",
-                    "source": "Beech18.altimeter-right-0.available",
-                    "property": "visible",
-                    "scale": 1,
-                    "missing": "hide"
-                  },
-                  {
-                    "node": "Beech18-altimeter-right-1",
-                    "source": "Beech18.altimeter-right-1.available",
-                    "property": "visible",
-                    "scale": 1,
-                    "missing": "hide"
-                  },
-                  {
-                    "node": "Beech18-altimeter-right-2",
-                    "source": "Beech18.altimeter-right-2.available",
-                    "property": "visible",
-                    "scale": 1,
-                    "missing": "hide"
-                  },
-                  {
-                    "node": "Beech18-altimeter-right-0",
-                    "source": "feet",
-                    "property": "rotation",
-                    "axis": "z",
-                    "scale": 0.006283185307179587,
-                    "period": 6.283185307179586,
-                    "responseSeconds": 0.15
-                  },
-                  {
-                    "node": "Beech18-altimeter-right-1",
-                    "source": "feet",
-                    "property": "rotation",
-                    "axis": "z",
-                    "scale": 0.0006283185307179586,
-                    "period": 6.283185307179586,
-                    "responseSeconds": 0.15
-                  },
-                  {
-                    "node": "Beech18-altimeter-right-2",
-                    "source": "feet",
-                    "property": "rotation",
-                    "axis": "z",
-                    "scale": 0.00006283185307179586,
-                    "period": 6.283185307179586,
-                    "responseSeconds": 0.15
-                  },
-                  {
-                    "node": "Beech18-turn",
-                    "source": "turnDegrees",
-                    "property": "rotation",
-                    "axis": "z",
-                    "keys": [
-                      [
-                        -6,
-                        -0.6
-                      ],
-                      [
-                        0,
-                        0
-                      ],
-                      [
-                        6,
-                        0.6
-                      ]
-                    ],
-                    "responseSeconds": 0,
-                    "missing": "hold"
-                  },
-                  {
-                    "node": "Beech18-turn",
-                    "source": "Beech18.turn.available",
-                    "property": "visible",
-                    "scale": 1,
-                    "missing": "hide"
-                  },
-                  {
-                    "node": "Beech18-turn-right",
-                    "source": "turnDegrees",
-                    "property": "rotation",
-                    "axis": "z",
-                    "keys": [
-                      [
-                        -6,
-                        -0.6
-                      ],
-                      [
-                        0,
-                        0
-                      ],
-                      [
-                        6,
-                        0.6
-                      ]
-                    ],
-                    "responseSeconds": 0,
-                    "missing": "hold"
-                  },
-                  {
-                    "node": "Beech18-turn-right",
-                    "source": "Beech18.turn-right.available",
-                    "property": "visible",
-                    "scale": 1,
-                    "missing": "hide"
-                  },
-                  {
-                    "node": "Beech18-vsi",
-                    "source": "verticalFpm",
-                    "property": "rotation",
-                    "axis": "z",
-                    "keys": [
-                      [
-                        -2000,
-                        -2.5
-                      ],
-                      [
-                        0,
-                        0
-                      ],
-                      [
-                        2000,
-                        2.5
-                      ]
-                    ],
-                    "responseSeconds": 0.5,
-                    "missing": "hold"
-                  },
-                  {
-                    "node": "Beech18-vsi",
-                    "source": "Beech18.vsi.available",
-                    "property": "visible",
-                    "scale": 1,
-                    "missing": "hide"
-                  },
-                  {
-                    "node": "Beech18-vsi-right",
-                    "source": "verticalFpm",
-                    "property": "rotation",
-                    "axis": "z",
-                    "keys": [
-                      [
-                        -2000,
-                        -2.5
-                      ],
-                      [
-                        0,
-                        0
-                      ],
-                      [
-                        2000,
-                        2.5
-                      ]
-                    ],
-                    "responseSeconds": 0.5,
-                    "missing": "hold"
-                  },
-                  {
-                    "node": "Beech18-vsi-right",
-                    "source": "Beech18.vsi-right.available",
-                    "property": "visible",
-                    "scale": 1,
-                    "missing": "hide"
-                  },
-                  {
                     "node": "Beech18-rpm-left",
                     "source": "rpm1",
                     "property": "rotation",
@@ -1277,19 +1372,11 @@
                     "keys": [
                       [
                         0,
-                        0
-                      ],
-                      [
-                        1000,
-                        1.6
-                      ],
-                      [
-                        2000,
-                        3.3
+                        -2.3
                       ],
                       [
                         3000,
-                        5.2
+                        2.3
                       ]
                     ],
                     "responseSeconds": 0.25,
@@ -1310,19 +1397,11 @@
                     "keys": [
                       [
                         0,
-                        0
-                      ],
-                      [
-                        1000,
-                        1.6
-                      ],
-                      [
-                        2000,
-                        3.3
+                        -2.3
                       ],
                       [
                         3000,
-                        5.2
+                        2.3
                       ]
                     ],
                     "responseSeconds": 0,
@@ -1336,6 +1415,317 @@
                     "missing": "hide"
                   },
                   {
+                    "node": "Beech18-manifold-left",
+                    "source": "engine1",
+                    "property": "rotation",
+                    "axis": "z",
+                    "keys": [
+                      [
+                        0,
+                        -0.011500000000000288
+                      ],
+                      [
+                        0.25,
+                        -1.7249999999999999
+                      ],
+                      [
+                        0.85,
+                        -0.11500000000000021
+                      ],
+                      [
+                        1,
+                        0.9199999999999999
+                      ]
+                    ],
+                    "responseSeconds": 0.4,
+                    "missing": "hold"
+                  },
+                  {
+                    "node": "Beech18-manifold-left",
+                    "source": "Beech18.manifold-left.available",
+                    "property": "visible",
+                    "scale": 1,
+                    "missing": "hide"
+                  },
+                  {
+                    "node": "Beech18-manifold-right",
+                    "source": "engine2",
+                    "property": "rotation",
+                    "axis": "z",
+                    "keys": [
+                      [
+                        0,
+                        -0.011500000000000288
+                      ],
+                      [
+                        0.25,
+                        -1.7249999999999999
+                      ],
+                      [
+                        0.85,
+                        -0.11500000000000021
+                      ],
+                      [
+                        1,
+                        0.9199999999999999
+                      ]
+                    ],
+                    "responseSeconds": 0,
+                    "missing": "hold"
+                  },
+                  {
+                    "node": "Beech18-manifold-right",
+                    "source": "Beech18.manifold-right.available",
+                    "property": "visible",
+                    "scale": 1,
+                    "missing": "hide"
+                  },
+                  {
+                    "node": "Beech18-cylinder-temperature-left",
+                    "source": "engine1",
+                    "property": "rotation",
+                    "axis": "z",
+                    "keys": [
+                      [
+                        0,
+                        -2.1028571428571428
+                      ],
+                      [
+                        0.25,
+                        -0.5914285714285714
+                      ],
+                      [
+                        0.85,
+                        0.2628571428571429
+                      ],
+                      [
+                        1,
+                        0.5257142857142858
+                      ]
+                    ],
+                    "responseSeconds": 0.4,
+                    "missing": "hold"
+                  },
+                  {
+                    "node": "Beech18-cylinder-temperature-left",
+                    "source": "Beech18.cylinder-temperature-left.available",
+                    "property": "visible",
+                    "scale": 1,
+                    "missing": "hide"
+                  },
+                  {
+                    "node": "Beech18-cylinder-temperature-right",
+                    "source": "engine2",
+                    "property": "rotation",
+                    "axis": "z",
+                    "keys": [
+                      [
+                        0,
+                        -2.1028571428571428
+                      ],
+                      [
+                        0.25,
+                        -0.5914285714285714
+                      ],
+                      [
+                        0.85,
+                        0.2628571428571429
+                      ],
+                      [
+                        1,
+                        0.5257142857142858
+                      ]
+                    ],
+                    "responseSeconds": 0,
+                    "missing": "hold"
+                  },
+                  {
+                    "node": "Beech18-cylinder-temperature-right",
+                    "source": "Beech18.cylinder-temperature-right.available",
+                    "property": "visible",
+                    "scale": 1,
+                    "missing": "hide"
+                  },
+                  {
+                    "node": "Beech18-heading-right-drum",
+                    "source": "trueHeading",
+                    "property": "rotation",
+                    "axis": "y",
+                    "scale": -1,
+                    "period": 6.283185307179586,
+                    "responseSeconds": 0.15
+                  },
+                  {
+                    "node": "Beech18-altimeter-right-2",
+                    "source": "Beech18.altimeter-right-2.available",
+                    "property": "visible",
+                    "scale": 1,
+                    "missing": "hide"
+                  },
+                  {
+                    "node": "Beech18-altimeter-right-1",
+                    "source": "Beech18.altimeter-right-1.available",
+                    "property": "visible",
+                    "scale": 1,
+                    "missing": "hide"
+                  },
+                  {
+                    "node": "Beech18-altimeter-right-0",
+                    "source": "Beech18.altimeter-right-0.available",
+                    "property": "visible",
+                    "scale": 1,
+                    "missing": "hide"
+                  },
+                  {
+                    "node": "Beech18-altimeter-right-0",
+                    "source": "feet",
+                    "property": "rotation",
+                    "axis": "z",
+                    "scale": 0.006283185307179587,
+                    "period": 6.283185307179586,
+                    "responseSeconds": 0.15
+                  },
+                  {
+                    "node": "Beech18-altimeter-right-1",
+                    "source": "feet",
+                    "property": "rotation",
+                    "axis": "z",
+                    "scale": 0.0006283185307179586,
+                    "period": 6.283185307179586,
+                    "responseSeconds": 0.15
+                  },
+                  {
+                    "node": "Beech18-altimeter-right-2",
+                    "source": "feet",
+                    "property": "rotation",
+                    "axis": "z",
+                    "scale": 0.00006283185307179586,
+                    "period": 6.283185307179586,
+                    "responseSeconds": 0.15
+                  },
+                  {
+                    "node": "Beech18-fuel-pressure-left",
+                    "source": "engine1",
+                    "property": "rotation",
+                    "axis": "z",
+                    "keys": [
+                      [
+                        0,
+                        -2.3
+                      ],
+                      [
+                        0.25,
+                        -0.09200000000000008
+                      ],
+                      [
+                        0.85,
+                        0.45999999999999996
+                      ],
+                      [
+                        1,
+                        0.6440000000000001
+                      ]
+                    ],
+                    "responseSeconds": 0.4,
+                    "missing": "hold"
+                  },
+                  {
+                    "node": "Beech18-fuel-pressure-left",
+                    "source": "Beech18.fuel-pressure-left.available",
+                    "property": "visible",
+                    "scale": 1,
+                    "missing": "hide"
+                  },
+                  {
+                    "node": "Beech18-fuel-pressure-right",
+                    "source": "engine2",
+                    "property": "rotation",
+                    "axis": "z",
+                    "keys": [
+                      [
+                        0,
+                        -2.3
+                      ],
+                      [
+                        0.25,
+                        -0.09200000000000008
+                      ],
+                      [
+                        0.85,
+                        0.45999999999999996
+                      ],
+                      [
+                        1,
+                        0.6440000000000001
+                      ]
+                    ],
+                    "responseSeconds": 0,
+                    "missing": "hold"
+                  },
+                  {
+                    "node": "Beech18-fuel-pressure-right",
+                    "source": "Beech18.fuel-pressure-right.available",
+                    "property": "visible",
+                    "scale": 1,
+                    "missing": "hide"
+                  },
+                  {
+                    "node": "Beech18-turn-right-turn",
+                    "source": "rightYawRate",
+                    "property": "rotation",
+                    "axis": "z",
+                    "scale": 6.875493541569879,
+                    "min": -0.9,
+                    "max": 0.9,
+                    "responseSeconds": 0.25
+                  },
+                  {
+                    "node": "Beech18-turn-right-turn",
+                    "source": "Beech18.turn-right-turn.available",
+                    "property": "visible",
+                    "scale": 1,
+                    "missing": "hide"
+                  },
+                  {
+                    "node": "Beech18-turn-right-ball",
+                    "source": "sideslip",
+                    "property": "position",
+                    "axis": "x",
+                    "scale": 0.072,
+                    "min": -0.0135,
+                    "max": 0.0135,
+                    "responseSeconds": 0.3
+                  },
+                  {
+                    "node": "Beech18-vsi-right",
+                    "source": "verticalFpm",
+                    "property": "rotation",
+                    "axis": "z",
+                    "keys": [
+                      [
+                        -2000,
+                        -4.2
+                      ],
+                      [
+                        0,
+                        -1.5707963267948966
+                      ],
+                      [
+                        2000,
+                        1.06
+                      ]
+                    ],
+                    "responseSeconds": 0.5,
+                    "missing": "hold"
+                  },
+                  {
+                    "node": "Beech18-vsi-right",
+                    "source": "Beech18.vsi-right.available",
+                    "property": "visible",
+                    "scale": 1,
+                    "missing": "hide"
+                  },
+                  {
                     "node": "Beech18-flaps",
                     "source": "flapPosition",
                     "property": "rotation",
@@ -1343,11 +1733,11 @@
                     "keys": [
                       [
                         0,
-                        -1
+                        -1.2
                       ],
                       [
                         1,
-                        1
+                        1.2
                       ]
                     ],
                     "responseSeconds": 0,
@@ -1356,6 +1746,138 @@
                   {
                     "node": "Beech18-flaps",
                     "source": "Beech18.flaps.available",
+                    "property": "visible",
+                    "scale": 1,
+                    "missing": "hide"
+                  },
+                  {
+                    "node": "Beech18-oil-pressure-left",
+                    "source": "engine1",
+                    "property": "rotation",
+                    "axis": "z",
+                    "keys": [
+                      [
+                        0,
+                        -2.3
+                      ],
+                      [
+                        0.25,
+                        -1.035
+                      ],
+                      [
+                        0.85,
+                        -0.41400000000000015
+                      ],
+                      [
+                        1,
+                        -0.2759999999999998
+                      ]
+                    ],
+                    "responseSeconds": 0.4,
+                    "missing": "hold"
+                  },
+                  {
+                    "node": "Beech18-oil-pressure-left",
+                    "source": "Beech18.oil-pressure-left.available",
+                    "property": "visible",
+                    "scale": 1,
+                    "missing": "hide"
+                  },
+                  {
+                    "node": "Beech18-oil-pressure-right",
+                    "source": "engine2",
+                    "property": "rotation",
+                    "axis": "z",
+                    "keys": [
+                      [
+                        0,
+                        -2.3
+                      ],
+                      [
+                        0.25,
+                        -1.035
+                      ],
+                      [
+                        0.85,
+                        -0.41400000000000015
+                      ],
+                      [
+                        1,
+                        -0.2759999999999998
+                      ]
+                    ],
+                    "responseSeconds": 0,
+                    "missing": "hold"
+                  },
+                  {
+                    "node": "Beech18-oil-pressure-right",
+                    "source": "Beech18.oil-pressure-right.available",
+                    "property": "visible",
+                    "scale": 1,
+                    "missing": "hide"
+                  },
+                  {
+                    "node": "Beech18-oil-temperature-left",
+                    "source": "engine1",
+                    "property": "rotation",
+                    "axis": "z",
+                    "keys": [
+                      [
+                        0,
+                        -1.7249999999999999
+                      ],
+                      [
+                        0.25,
+                        -0.575
+                      ],
+                      [
+                        0.85,
+                        0.22999999999999998
+                      ],
+                      [
+                        1,
+                        0.5366666666666666
+                      ]
+                    ],
+                    "responseSeconds": 0.4,
+                    "missing": "hold"
+                  },
+                  {
+                    "node": "Beech18-oil-temperature-left",
+                    "source": "Beech18.oil-temperature-left.available",
+                    "property": "visible",
+                    "scale": 1,
+                    "missing": "hide"
+                  },
+                  {
+                    "node": "Beech18-oil-temperature-right",
+                    "source": "engine2",
+                    "property": "rotation",
+                    "axis": "z",
+                    "keys": [
+                      [
+                        0,
+                        -1.7249999999999999
+                      ],
+                      [
+                        0.25,
+                        -0.575
+                      ],
+                      [
+                        0.85,
+                        0.22999999999999998
+                      ],
+                      [
+                        1,
+                        0.5366666666666666
+                      ]
+                    ],
+                    "responseSeconds": 0,
+                    "missing": "hold"
+                  },
+                  {
+                    "node": "Beech18-oil-temperature-right",
+                    "source": "Beech18.oil-temperature-right.available",
                     "property": "visible",
                     "scale": 1,
                     "missing": "hide"
@@ -1438,13 +1960,6 @@
                     "scale": -1,
                     "period": 6.283185307179586,
                     "responseSeconds": 0.15
-                  },
-                  {
-                    "node": "Beech18-compass-drum",
-                    "source": "Beech18.compass.available",
-                    "property": "visible",
-                    "scale": 1,
-                    "missing": "hide"
                   }
                 ]
               }
@@ -1833,6 +2348,12 @@
                 "yawRate"
               ]
             },
+            "sideslip": {
+              "component": "aircraftState",
+              "path": [
+                "sideslip"
+              ]
+            },
             "flapPosition": {
               "component": "aircraftState",
               "path": [
@@ -1936,21 +2457,21 @@
                 2300
               ]
             },
-            "turnDegrees": {
+            "rightYawRate": {
               "op": "multiply",
               "args": [
                 "yawRate",
-                -57.29577951308232
+                -1
               ]
             },
-            "rollUp": {
+            "rollRight": {
               "op": "max",
               "args": [
                 "rollInput",
                 0
               ]
             },
-            "rollDown": {
+            "rollLeft": {
               "op": "min",
               "args": [
                 "rollInput",
@@ -1960,29 +2481,29 @@
             "leftUp": {
               "op": "multiply",
               "args": [
-                "rollUp",
-                0.6544984694978736
+                "rollLeft",
+                -0.6544984694978736
               ]
             },
             "leftDown": {
               "op": "multiply",
               "args": [
-                "rollDown",
-                0.3490658503988659
+                "rollRight",
+                -0.3490658503988659
               ]
             },
             "rightUp": {
               "op": "multiply",
               "args": [
-                "rollDown",
-                -0.6544984694978736
+                "rollRight",
+                0.6544984694978736
               ]
             },
             "rightDown": {
               "op": "multiply",
               "args": [
-                "rollUp",
-                -0.3490658503988659
+                "rollLeft",
+                0.3490658503988659
               ]
             },
             "aileronL": {
@@ -2048,34 +2569,6 @@
                 -100000000000000000000
               ]
             },
-            "Beech18.speed-right.availableValue": {
-              "op": "coalesce",
-              "args": [
-                "mph",
-                -100000000000000000000
-              ]
-            },
-            "Beech18.speed-right.available": {
-              "op": "greater",
-              "args": [
-                "Beech18.speed-right.availableValue",
-                -100000000000000000000
-              ]
-            },
-            "Beech18.heading.availableValue": {
-              "op": "coalesce",
-              "args": [
-                "trueHeading",
-                -100000000000000000000
-              ]
-            },
-            "Beech18.heading.available": {
-              "op": "greater",
-              "args": [
-                "Beech18.heading.availableValue",
-                -100000000000000000000
-              ]
-            },
             "Beech18.attitude-bank.availableValue": {
               "op": "coalesce",
               "args": [
@@ -2101,6 +2594,118 @@
               "op": "greater",
               "args": [
                 "Beech18.attitude-pitch.availableValue",
+                -100000000000000000000
+              ]
+            },
+            "Beech18.altimeter-2.availableValue": {
+              "op": "coalesce",
+              "args": [
+                "feet",
+                -100000000000000000000
+              ]
+            },
+            "Beech18.altimeter-2.available": {
+              "op": "greater",
+              "args": [
+                "Beech18.altimeter-2.availableValue",
+                -100000000000000000000
+              ]
+            },
+            "Beech18.altimeter-1.availableValue": {
+              "op": "coalesce",
+              "args": [
+                "feet",
+                -100000000000000000000
+              ]
+            },
+            "Beech18.altimeter-1.available": {
+              "op": "greater",
+              "args": [
+                "Beech18.altimeter-1.availableValue",
+                -100000000000000000000
+              ]
+            },
+            "Beech18.altimeter-0.availableValue": {
+              "op": "coalesce",
+              "args": [
+                "feet",
+                -100000000000000000000
+              ]
+            },
+            "Beech18.altimeter-0.available": {
+              "op": "greater",
+              "args": [
+                "Beech18.altimeter-0.availableValue",
+                -100000000000000000000
+              ]
+            },
+            "Beech18.turn-turn.availableValue": {
+              "op": "coalesce",
+              "args": [
+                "rightYawRate",
+                -100000000000000000000
+              ]
+            },
+            "Beech18.turn-turn.available": {
+              "op": "greater",
+              "args": [
+                "Beech18.turn-turn.availableValue",
+                -100000000000000000000
+              ]
+            },
+            "Beech18.vsi.availableValue": {
+              "op": "coalesce",
+              "args": [
+                "verticalFpm",
+                -100000000000000000000
+              ]
+            },
+            "Beech18.vsi.available": {
+              "op": "greater",
+              "args": [
+                "Beech18.vsi.availableValue",
+                -100000000000000000000
+              ]
+            },
+            "Beech18.carburetor-air-left.availableValue": {
+              "op": "coalesce",
+              "args": [
+                "engine1",
+                -100000000000000000000
+              ]
+            },
+            "Beech18.carburetor-air-left.available": {
+              "op": "greater",
+              "args": [
+                "Beech18.carburetor-air-left.availableValue",
+                -100000000000000000000
+              ]
+            },
+            "Beech18.carburetor-air-right.availableValue": {
+              "op": "coalesce",
+              "args": [
+                "engine2",
+                -100000000000000000000
+              ]
+            },
+            "Beech18.carburetor-air-right.available": {
+              "op": "greater",
+              "args": [
+                "Beech18.carburetor-air-right.availableValue",
+                -100000000000000000000
+              ]
+            },
+            "Beech18.speed-right.availableValue": {
+              "op": "coalesce",
+              "args": [
+                "mph",
+                -100000000000000000000
+              ]
+            },
+            "Beech18.speed-right.available": {
+              "op": "greater",
+              "args": [
+                "Beech18.speed-right.availableValue",
                 -100000000000000000000
               ]
             },
@@ -2132,146 +2737,6 @@
                 -100000000000000000000
               ]
             },
-            "Beech18.altimeter-0.availableValue": {
-              "op": "coalesce",
-              "args": [
-                "feet",
-                -100000000000000000000
-              ]
-            },
-            "Beech18.altimeter-0.available": {
-              "op": "greater",
-              "args": [
-                "Beech18.altimeter-0.availableValue",
-                -100000000000000000000
-              ]
-            },
-            "Beech18.altimeter-1.availableValue": {
-              "op": "coalesce",
-              "args": [
-                "feet",
-                -100000000000000000000
-              ]
-            },
-            "Beech18.altimeter-1.available": {
-              "op": "greater",
-              "args": [
-                "Beech18.altimeter-1.availableValue",
-                -100000000000000000000
-              ]
-            },
-            "Beech18.altimeter-2.availableValue": {
-              "op": "coalesce",
-              "args": [
-                "feet",
-                -100000000000000000000
-              ]
-            },
-            "Beech18.altimeter-2.available": {
-              "op": "greater",
-              "args": [
-                "Beech18.altimeter-2.availableValue",
-                -100000000000000000000
-              ]
-            },
-            "Beech18.altimeter-right-0.availableValue": {
-              "op": "coalesce",
-              "args": [
-                "feet",
-                -100000000000000000000
-              ]
-            },
-            "Beech18.altimeter-right-0.available": {
-              "op": "greater",
-              "args": [
-                "Beech18.altimeter-right-0.availableValue",
-                -100000000000000000000
-              ]
-            },
-            "Beech18.altimeter-right-1.availableValue": {
-              "op": "coalesce",
-              "args": [
-                "feet",
-                -100000000000000000000
-              ]
-            },
-            "Beech18.altimeter-right-1.available": {
-              "op": "greater",
-              "args": [
-                "Beech18.altimeter-right-1.availableValue",
-                -100000000000000000000
-              ]
-            },
-            "Beech18.altimeter-right-2.availableValue": {
-              "op": "coalesce",
-              "args": [
-                "feet",
-                -100000000000000000000
-              ]
-            },
-            "Beech18.altimeter-right-2.available": {
-              "op": "greater",
-              "args": [
-                "Beech18.altimeter-right-2.availableValue",
-                -100000000000000000000
-              ]
-            },
-            "Beech18.turn.availableValue": {
-              "op": "coalesce",
-              "args": [
-                "turnDegrees",
-                -100000000000000000000
-              ]
-            },
-            "Beech18.turn.available": {
-              "op": "greater",
-              "args": [
-                "Beech18.turn.availableValue",
-                -100000000000000000000
-              ]
-            },
-            "Beech18.turn-right.availableValue": {
-              "op": "coalesce",
-              "args": [
-                "turnDegrees",
-                -100000000000000000000
-              ]
-            },
-            "Beech18.turn-right.available": {
-              "op": "greater",
-              "args": [
-                "Beech18.turn-right.availableValue",
-                -100000000000000000000
-              ]
-            },
-            "Beech18.vsi.availableValue": {
-              "op": "coalesce",
-              "args": [
-                "verticalFpm",
-                -100000000000000000000
-              ]
-            },
-            "Beech18.vsi.available": {
-              "op": "greater",
-              "args": [
-                "Beech18.vsi.availableValue",
-                -100000000000000000000
-              ]
-            },
-            "Beech18.vsi-right.availableValue": {
-              "op": "coalesce",
-              "args": [
-                "verticalFpm",
-                -100000000000000000000
-              ]
-            },
-            "Beech18.vsi-right.available": {
-              "op": "greater",
-              "args": [
-                "Beech18.vsi-right.availableValue",
-                -100000000000000000000
-              ]
-            },
             "Beech18.rpm-left.availableValue": {
               "op": "coalesce",
               "args": [
@@ -2300,6 +2765,160 @@
                 -100000000000000000000
               ]
             },
+            "Beech18.manifold-left.availableValue": {
+              "op": "coalesce",
+              "args": [
+                "engine1",
+                -100000000000000000000
+              ]
+            },
+            "Beech18.manifold-left.available": {
+              "op": "greater",
+              "args": [
+                "Beech18.manifold-left.availableValue",
+                -100000000000000000000
+              ]
+            },
+            "Beech18.manifold-right.availableValue": {
+              "op": "coalesce",
+              "args": [
+                "engine2",
+                -100000000000000000000
+              ]
+            },
+            "Beech18.manifold-right.available": {
+              "op": "greater",
+              "args": [
+                "Beech18.manifold-right.availableValue",
+                -100000000000000000000
+              ]
+            },
+            "Beech18.cylinder-temperature-left.availableValue": {
+              "op": "coalesce",
+              "args": [
+                "engine1",
+                -100000000000000000000
+              ]
+            },
+            "Beech18.cylinder-temperature-left.available": {
+              "op": "greater",
+              "args": [
+                "Beech18.cylinder-temperature-left.availableValue",
+                -100000000000000000000
+              ]
+            },
+            "Beech18.cylinder-temperature-right.availableValue": {
+              "op": "coalesce",
+              "args": [
+                "engine2",
+                -100000000000000000000
+              ]
+            },
+            "Beech18.cylinder-temperature-right.available": {
+              "op": "greater",
+              "args": [
+                "Beech18.cylinder-temperature-right.availableValue",
+                -100000000000000000000
+              ]
+            },
+            "Beech18.altimeter-right-2.availableValue": {
+              "op": "coalesce",
+              "args": [
+                "feet",
+                -100000000000000000000
+              ]
+            },
+            "Beech18.altimeter-right-2.available": {
+              "op": "greater",
+              "args": [
+                "Beech18.altimeter-right-2.availableValue",
+                -100000000000000000000
+              ]
+            },
+            "Beech18.altimeter-right-1.availableValue": {
+              "op": "coalesce",
+              "args": [
+                "feet",
+                -100000000000000000000
+              ]
+            },
+            "Beech18.altimeter-right-1.available": {
+              "op": "greater",
+              "args": [
+                "Beech18.altimeter-right-1.availableValue",
+                -100000000000000000000
+              ]
+            },
+            "Beech18.altimeter-right-0.availableValue": {
+              "op": "coalesce",
+              "args": [
+                "feet",
+                -100000000000000000000
+              ]
+            },
+            "Beech18.altimeter-right-0.available": {
+              "op": "greater",
+              "args": [
+                "Beech18.altimeter-right-0.availableValue",
+                -100000000000000000000
+              ]
+            },
+            "Beech18.fuel-pressure-left.availableValue": {
+              "op": "coalesce",
+              "args": [
+                "engine1",
+                -100000000000000000000
+              ]
+            },
+            "Beech18.fuel-pressure-left.available": {
+              "op": "greater",
+              "args": [
+                "Beech18.fuel-pressure-left.availableValue",
+                -100000000000000000000
+              ]
+            },
+            "Beech18.fuel-pressure-right.availableValue": {
+              "op": "coalesce",
+              "args": [
+                "engine2",
+                -100000000000000000000
+              ]
+            },
+            "Beech18.fuel-pressure-right.available": {
+              "op": "greater",
+              "args": [
+                "Beech18.fuel-pressure-right.availableValue",
+                -100000000000000000000
+              ]
+            },
+            "Beech18.turn-right-turn.availableValue": {
+              "op": "coalesce",
+              "args": [
+                "rightYawRate",
+                -100000000000000000000
+              ]
+            },
+            "Beech18.turn-right-turn.available": {
+              "op": "greater",
+              "args": [
+                "Beech18.turn-right-turn.availableValue",
+                -100000000000000000000
+              ]
+            },
+            "Beech18.vsi-right.availableValue": {
+              "op": "coalesce",
+              "args": [
+                "verticalFpm",
+                -100000000000000000000
+              ]
+            },
+            "Beech18.vsi-right.available": {
+              "op": "greater",
+              "args": [
+                "Beech18.vsi-right.availableValue",
+                -100000000000000000000
+              ]
+            },
             "Beech18.flaps.availableValue": {
               "op": "coalesce",
               "args": [
@@ -2314,17 +2933,59 @@
                 -100000000000000000000
               ]
             },
-            "Beech18.compass.availableValue": {
+            "Beech18.oil-pressure-left.availableValue": {
               "op": "coalesce",
               "args": [
-                "trueHeading",
+                "engine1",
                 -100000000000000000000
               ]
             },
-            "Beech18.compass.available": {
+            "Beech18.oil-pressure-left.available": {
               "op": "greater",
               "args": [
-                "Beech18.compass.availableValue",
+                "Beech18.oil-pressure-left.availableValue",
+                -100000000000000000000
+              ]
+            },
+            "Beech18.oil-pressure-right.availableValue": {
+              "op": "coalesce",
+              "args": [
+                "engine2",
+                -100000000000000000000
+              ]
+            },
+            "Beech18.oil-pressure-right.available": {
+              "op": "greater",
+              "args": [
+                "Beech18.oil-pressure-right.availableValue",
+                -100000000000000000000
+              ]
+            },
+            "Beech18.oil-temperature-left.availableValue": {
+              "op": "coalesce",
+              "args": [
+                "engine1",
+                -100000000000000000000
+              ]
+            },
+            "Beech18.oil-temperature-left.available": {
+              "op": "greater",
+              "args": [
+                "Beech18.oil-temperature-left.availableValue",
+                -100000000000000000000
+              ]
+            },
+            "Beech18.oil-temperature-right.availableValue": {
+              "op": "coalesce",
+              "args": [
+                "engine2",
+                -100000000000000000000
+              ]
+            },
+            "Beech18.oil-temperature-right.available": {
+              "op": "greater",
+              "args": [
+                "Beech18.oil-temperature-right.availableValue",
                 -100000000000000000000
               ]
             }
@@ -2376,6 +3037,217 @@
               "missing": "hide"
             },
             {
+              "node": "Beech18-heading-drum",
+              "source": "trueHeading",
+              "property": "rotation",
+              "axis": "y",
+              "scale": -1,
+              "period": 6.283185307179586,
+              "responseSeconds": 0.15
+            },
+            {
+              "node": "Beech18-attitude-bank",
+              "source": "roll",
+              "property": "rotation",
+              "axis": "z",
+              "scale": -1,
+              "period": 6.283185307179586,
+              "responseSeconds": 0.08
+            },
+            {
+              "node": "Beech18-attitude-pitch",
+              "source": "pitch",
+              "property": "rotation",
+              "axis": "x",
+              "scale": -1,
+              "period": 6.283185307179586,
+              "responseSeconds": 0.08
+            },
+            {
+              "node": "Beech18-attitude-bank",
+              "source": "Beech18.attitude-bank.available",
+              "property": "visible",
+              "scale": 1,
+              "missing": "hide"
+            },
+            {
+              "node": "Beech18-attitude-pitch",
+              "source": "Beech18.attitude-pitch.available",
+              "property": "visible",
+              "scale": 1,
+              "missing": "hide"
+            },
+            {
+              "node": "Beech18-altimeter-2",
+              "source": "Beech18.altimeter-2.available",
+              "property": "visible",
+              "scale": 1,
+              "missing": "hide"
+            },
+            {
+              "node": "Beech18-altimeter-1",
+              "source": "Beech18.altimeter-1.available",
+              "property": "visible",
+              "scale": 1,
+              "missing": "hide"
+            },
+            {
+              "node": "Beech18-altimeter-0",
+              "source": "Beech18.altimeter-0.available",
+              "property": "visible",
+              "scale": 1,
+              "missing": "hide"
+            },
+            {
+              "node": "Beech18-altimeter-0",
+              "source": "feet",
+              "property": "rotation",
+              "axis": "z",
+              "scale": 0.006283185307179587,
+              "period": 6.283185307179586,
+              "responseSeconds": 0.15
+            },
+            {
+              "node": "Beech18-altimeter-1",
+              "source": "feet",
+              "property": "rotation",
+              "axis": "z",
+              "scale": 0.0006283185307179586,
+              "period": 6.283185307179586,
+              "responseSeconds": 0.15
+            },
+            {
+              "node": "Beech18-altimeter-2",
+              "source": "feet",
+              "property": "rotation",
+              "axis": "z",
+              "scale": 0.00006283185307179586,
+              "period": 6.283185307179586,
+              "responseSeconds": 0.15
+            },
+            {
+              "node": "Beech18-turn-turn",
+              "source": "rightYawRate",
+              "property": "rotation",
+              "axis": "z",
+              "scale": 6.875493541569879,
+              "min": -0.9,
+              "max": 0.9,
+              "responseSeconds": 0.25
+            },
+            {
+              "node": "Beech18-turn-turn",
+              "source": "Beech18.turn-turn.available",
+              "property": "visible",
+              "scale": 1,
+              "missing": "hide"
+            },
+            {
+              "node": "Beech18-turn-ball",
+              "source": "sideslip",
+              "property": "position",
+              "axis": "x",
+              "scale": 0.072,
+              "min": -0.0135,
+              "max": 0.0135,
+              "responseSeconds": 0.3
+            },
+            {
+              "node": "Beech18-vsi",
+              "source": "verticalFpm",
+              "property": "rotation",
+              "axis": "z",
+              "keys": [
+                [
+                  -2000,
+                  -4.2
+                ],
+                [
+                  0,
+                  -1.5707963267948966
+                ],
+                [
+                  2000,
+                  1.06
+                ]
+              ],
+              "responseSeconds": 0.5,
+              "missing": "hold"
+            },
+            {
+              "node": "Beech18-vsi",
+              "source": "Beech18.vsi.available",
+              "property": "visible",
+              "scale": 1,
+              "missing": "hide"
+            },
+            {
+              "node": "Beech18-carburetor-air-left",
+              "source": "engine1",
+              "property": "rotation",
+              "axis": "z",
+              "keys": [
+                [
+                  0,
+                  -0.19166666666666687
+                ],
+                [
+                  0.25,
+                  -0.07666666666666666
+                ],
+                [
+                  0.85,
+                  0.15333333333333332
+                ],
+                [
+                  1,
+                  0.30666666666666664
+                ]
+              ],
+              "responseSeconds": 0.4,
+              "missing": "hold"
+            },
+            {
+              "node": "Beech18-carburetor-air-left",
+              "source": "Beech18.carburetor-air-left.available",
+              "property": "visible",
+              "scale": 1,
+              "missing": "hide"
+            },
+            {
+              "node": "Beech18-carburetor-air-right",
+              "source": "engine2",
+              "property": "rotation",
+              "axis": "z",
+              "keys": [
+                [
+                  0,
+                  -0.19166666666666687
+                ],
+                [
+                  0.25,
+                  -0.07666666666666666
+                ],
+                [
+                  0.85,
+                  0.15333333333333332
+                ],
+                [
+                  1,
+                  0.30666666666666664
+                ]
+              ],
+              "responseSeconds": 0,
+              "missing": "hold"
+            },
+            {
+              "node": "Beech18-carburetor-air-right",
+              "source": "Beech18.carburetor-air-right.available",
+              "property": "visible",
+              "scale": 1,
+              "missing": "hide"
+            },
+            {
               "node": "Beech18-speed-right",
               "source": "mph",
               "property": "rotation",
@@ -2421,55 +3293,6 @@
               "missing": "hide"
             },
             {
-              "node": "Beech18-heading-drum",
-              "source": "trueHeading",
-              "property": "rotation",
-              "axis": "y",
-              "scale": -1,
-              "period": 6.283185307179586,
-              "responseSeconds": 0.15
-            },
-            {
-              "node": "Beech18-heading-drum",
-              "source": "Beech18.heading.available",
-              "property": "visible",
-              "scale": 1,
-              "missing": "hide"
-            },
-            {
-              "node": "Beech18-attitude-bank",
-              "source": "roll",
-              "property": "rotation",
-              "axis": "z",
-              "scale": -1,
-              "period": 6.283185307179586,
-              "responseSeconds": 0.08
-            },
-            {
-              "node": "Beech18-attitude-pitch",
-              "source": "pitch",
-              "property": "position",
-              "axis": "y",
-              "scale": -0.1071,
-              "min": -0.030599999999999995,
-              "max": 0.030599999999999995,
-              "responseSeconds": 0.08
-            },
-            {
-              "node": "Beech18-attitude-bank",
-              "source": "Beech18.attitude-bank.available",
-              "property": "visible",
-              "scale": 1,
-              "missing": "hide"
-            },
-            {
-              "node": "Beech18-attitude-pitch",
-              "source": "Beech18.attitude-pitch.available",
-              "property": "visible",
-              "scale": 1,
-              "missing": "hide"
-            },
-            {
               "node": "Beech18-attitude-right-bank",
               "source": "roll",
               "property": "rotation",
@@ -2481,11 +3304,10 @@
             {
               "node": "Beech18-attitude-right-pitch",
               "source": "pitch",
-              "property": "position",
-              "axis": "y",
-              "scale": -0.0924,
-              "min": -0.026399999999999996,
-              "max": 0.026399999999999996,
+              "property": "rotation",
+              "axis": "x",
+              "scale": -1,
+              "period": 6.283185307179586,
               "responseSeconds": 0.08
             },
             {
@@ -2503,218 +3325,6 @@
               "missing": "hide"
             },
             {
-              "node": "Beech18-altimeter-0",
-              "source": "Beech18.altimeter-0.available",
-              "property": "visible",
-              "scale": 1,
-              "missing": "hide"
-            },
-            {
-              "node": "Beech18-altimeter-1",
-              "source": "Beech18.altimeter-1.available",
-              "property": "visible",
-              "scale": 1,
-              "missing": "hide"
-            },
-            {
-              "node": "Beech18-altimeter-2",
-              "source": "Beech18.altimeter-2.available",
-              "property": "visible",
-              "scale": 1,
-              "missing": "hide"
-            },
-            {
-              "node": "Beech18-altimeter-0",
-              "source": "feet",
-              "property": "rotation",
-              "axis": "z",
-              "scale": 0.006283185307179587,
-              "period": 6.283185307179586,
-              "responseSeconds": 0.15
-            },
-            {
-              "node": "Beech18-altimeter-1",
-              "source": "feet",
-              "property": "rotation",
-              "axis": "z",
-              "scale": 0.0006283185307179586,
-              "period": 6.283185307179586,
-              "responseSeconds": 0.15
-            },
-            {
-              "node": "Beech18-altimeter-2",
-              "source": "feet",
-              "property": "rotation",
-              "axis": "z",
-              "scale": 0.00006283185307179586,
-              "period": 6.283185307179586,
-              "responseSeconds": 0.15
-            },
-            {
-              "node": "Beech18-altimeter-right-0",
-              "source": "Beech18.altimeter-right-0.available",
-              "property": "visible",
-              "scale": 1,
-              "missing": "hide"
-            },
-            {
-              "node": "Beech18-altimeter-right-1",
-              "source": "Beech18.altimeter-right-1.available",
-              "property": "visible",
-              "scale": 1,
-              "missing": "hide"
-            },
-            {
-              "node": "Beech18-altimeter-right-2",
-              "source": "Beech18.altimeter-right-2.available",
-              "property": "visible",
-              "scale": 1,
-              "missing": "hide"
-            },
-            {
-              "node": "Beech18-altimeter-right-0",
-              "source": "feet",
-              "property": "rotation",
-              "axis": "z",
-              "scale": 0.006283185307179587,
-              "period": 6.283185307179586,
-              "responseSeconds": 0.15
-            },
-            {
-              "node": "Beech18-altimeter-right-1",
-              "source": "feet",
-              "property": "rotation",
-              "axis": "z",
-              "scale": 0.0006283185307179586,
-              "period": 6.283185307179586,
-              "responseSeconds": 0.15
-            },
-            {
-              "node": "Beech18-altimeter-right-2",
-              "source": "feet",
-              "property": "rotation",
-              "axis": "z",
-              "scale": 0.00006283185307179586,
-              "period": 6.283185307179586,
-              "responseSeconds": 0.15
-            },
-            {
-              "node": "Beech18-turn",
-              "source": "turnDegrees",
-              "property": "rotation",
-              "axis": "z",
-              "keys": [
-                [
-                  -6,
-                  -0.6
-                ],
-                [
-                  0,
-                  0
-                ],
-                [
-                  6,
-                  0.6
-                ]
-              ],
-              "responseSeconds": 0,
-              "missing": "hold"
-            },
-            {
-              "node": "Beech18-turn",
-              "source": "Beech18.turn.available",
-              "property": "visible",
-              "scale": 1,
-              "missing": "hide"
-            },
-            {
-              "node": "Beech18-turn-right",
-              "source": "turnDegrees",
-              "property": "rotation",
-              "axis": "z",
-              "keys": [
-                [
-                  -6,
-                  -0.6
-                ],
-                [
-                  0,
-                  0
-                ],
-                [
-                  6,
-                  0.6
-                ]
-              ],
-              "responseSeconds": 0,
-              "missing": "hold"
-            },
-            {
-              "node": "Beech18-turn-right",
-              "source": "Beech18.turn-right.available",
-              "property": "visible",
-              "scale": 1,
-              "missing": "hide"
-            },
-            {
-              "node": "Beech18-vsi",
-              "source": "verticalFpm",
-              "property": "rotation",
-              "axis": "z",
-              "keys": [
-                [
-                  -2000,
-                  -2.5
-                ],
-                [
-                  0,
-                  0
-                ],
-                [
-                  2000,
-                  2.5
-                ]
-              ],
-              "responseSeconds": 0.5,
-              "missing": "hold"
-            },
-            {
-              "node": "Beech18-vsi",
-              "source": "Beech18.vsi.available",
-              "property": "visible",
-              "scale": 1,
-              "missing": "hide"
-            },
-            {
-              "node": "Beech18-vsi-right",
-              "source": "verticalFpm",
-              "property": "rotation",
-              "axis": "z",
-              "keys": [
-                [
-                  -2000,
-                  -2.5
-                ],
-                [
-                  0,
-                  0
-                ],
-                [
-                  2000,
-                  2.5
-                ]
-              ],
-              "responseSeconds": 0.5,
-              "missing": "hold"
-            },
-            {
-              "node": "Beech18-vsi-right",
-              "source": "Beech18.vsi-right.available",
-              "property": "visible",
-              "scale": 1,
-              "missing": "hide"
-            },
-            {
               "node": "Beech18-rpm-left",
               "source": "rpm1",
               "property": "rotation",
@@ -2722,19 +3332,11 @@
               "keys": [
                 [
                   0,
-                  0
-                ],
-                [
-                  1000,
-                  1.6
-                ],
-                [
-                  2000,
-                  3.3
+                  -2.3
                 ],
                 [
                   3000,
-                  5.2
+                  2.3
                 ]
               ],
               "responseSeconds": 0.25,
@@ -2755,19 +3357,11 @@
               "keys": [
                 [
                   0,
-                  0
-                ],
-                [
-                  1000,
-                  1.6
-                ],
-                [
-                  2000,
-                  3.3
+                  -2.3
                 ],
                 [
                   3000,
-                  5.2
+                  2.3
                 ]
               ],
               "responseSeconds": 0,
@@ -2781,6 +3375,317 @@
               "missing": "hide"
             },
             {
+              "node": "Beech18-manifold-left",
+              "source": "engine1",
+              "property": "rotation",
+              "axis": "z",
+              "keys": [
+                [
+                  0,
+                  -0.011500000000000288
+                ],
+                [
+                  0.25,
+                  -1.7249999999999999
+                ],
+                [
+                  0.85,
+                  -0.11500000000000021
+                ],
+                [
+                  1,
+                  0.9199999999999999
+                ]
+              ],
+              "responseSeconds": 0.4,
+              "missing": "hold"
+            },
+            {
+              "node": "Beech18-manifold-left",
+              "source": "Beech18.manifold-left.available",
+              "property": "visible",
+              "scale": 1,
+              "missing": "hide"
+            },
+            {
+              "node": "Beech18-manifold-right",
+              "source": "engine2",
+              "property": "rotation",
+              "axis": "z",
+              "keys": [
+                [
+                  0,
+                  -0.011500000000000288
+                ],
+                [
+                  0.25,
+                  -1.7249999999999999
+                ],
+                [
+                  0.85,
+                  -0.11500000000000021
+                ],
+                [
+                  1,
+                  0.9199999999999999
+                ]
+              ],
+              "responseSeconds": 0,
+              "missing": "hold"
+            },
+            {
+              "node": "Beech18-manifold-right",
+              "source": "Beech18.manifold-right.available",
+              "property": "visible",
+              "scale": 1,
+              "missing": "hide"
+            },
+            {
+              "node": "Beech18-cylinder-temperature-left",
+              "source": "engine1",
+              "property": "rotation",
+              "axis": "z",
+              "keys": [
+                [
+                  0,
+                  -2.1028571428571428
+                ],
+                [
+                  0.25,
+                  -0.5914285714285714
+                ],
+                [
+                  0.85,
+                  0.2628571428571429
+                ],
+                [
+                  1,
+                  0.5257142857142858
+                ]
+              ],
+              "responseSeconds": 0.4,
+              "missing": "hold"
+            },
+            {
+              "node": "Beech18-cylinder-temperature-left",
+              "source": "Beech18.cylinder-temperature-left.available",
+              "property": "visible",
+              "scale": 1,
+              "missing": "hide"
+            },
+            {
+              "node": "Beech18-cylinder-temperature-right",
+              "source": "engine2",
+              "property": "rotation",
+              "axis": "z",
+              "keys": [
+                [
+                  0,
+                  -2.1028571428571428
+                ],
+                [
+                  0.25,
+                  -0.5914285714285714
+                ],
+                [
+                  0.85,
+                  0.2628571428571429
+                ],
+                [
+                  1,
+                  0.5257142857142858
+                ]
+              ],
+              "responseSeconds": 0,
+              "missing": "hold"
+            },
+            {
+              "node": "Beech18-cylinder-temperature-right",
+              "source": "Beech18.cylinder-temperature-right.available",
+              "property": "visible",
+              "scale": 1,
+              "missing": "hide"
+            },
+            {
+              "node": "Beech18-heading-right-drum",
+              "source": "trueHeading",
+              "property": "rotation",
+              "axis": "y",
+              "scale": -1,
+              "period": 6.283185307179586,
+              "responseSeconds": 0.15
+            },
+            {
+              "node": "Beech18-altimeter-right-2",
+              "source": "Beech18.altimeter-right-2.available",
+              "property": "visible",
+              "scale": 1,
+              "missing": "hide"
+            },
+            {
+              "node": "Beech18-altimeter-right-1",
+              "source": "Beech18.altimeter-right-1.available",
+              "property": "visible",
+              "scale": 1,
+              "missing": "hide"
+            },
+            {
+              "node": "Beech18-altimeter-right-0",
+              "source": "Beech18.altimeter-right-0.available",
+              "property": "visible",
+              "scale": 1,
+              "missing": "hide"
+            },
+            {
+              "node": "Beech18-altimeter-right-0",
+              "source": "feet",
+              "property": "rotation",
+              "axis": "z",
+              "scale": 0.006283185307179587,
+              "period": 6.283185307179586,
+              "responseSeconds": 0.15
+            },
+            {
+              "node": "Beech18-altimeter-right-1",
+              "source": "feet",
+              "property": "rotation",
+              "axis": "z",
+              "scale": 0.0006283185307179586,
+              "period": 6.283185307179586,
+              "responseSeconds": 0.15
+            },
+            {
+              "node": "Beech18-altimeter-right-2",
+              "source": "feet",
+              "property": "rotation",
+              "axis": "z",
+              "scale": 0.00006283185307179586,
+              "period": 6.283185307179586,
+              "responseSeconds": 0.15
+            },
+            {
+              "node": "Beech18-fuel-pressure-left",
+              "source": "engine1",
+              "property": "rotation",
+              "axis": "z",
+              "keys": [
+                [
+                  0,
+                  -2.3
+                ],
+                [
+                  0.25,
+                  -0.09200000000000008
+                ],
+                [
+                  0.85,
+                  0.45999999999999996
+                ],
+                [
+                  1,
+                  0.6440000000000001
+                ]
+              ],
+              "responseSeconds": 0.4,
+              "missing": "hold"
+            },
+            {
+              "node": "Beech18-fuel-pressure-left",
+              "source": "Beech18.fuel-pressure-left.available",
+              "property": "visible",
+              "scale": 1,
+              "missing": "hide"
+            },
+            {
+              "node": "Beech18-fuel-pressure-right",
+              "source": "engine2",
+              "property": "rotation",
+              "axis": "z",
+              "keys": [
+                [
+                  0,
+                  -2.3
+                ],
+                [
+                  0.25,
+                  -0.09200000000000008
+                ],
+                [
+                  0.85,
+                  0.45999999999999996
+                ],
+                [
+                  1,
+                  0.6440000000000001
+                ]
+              ],
+              "responseSeconds": 0,
+              "missing": "hold"
+            },
+            {
+              "node": "Beech18-fuel-pressure-right",
+              "source": "Beech18.fuel-pressure-right.available",
+              "property": "visible",
+              "scale": 1,
+              "missing": "hide"
+            },
+            {
+              "node": "Beech18-turn-right-turn",
+              "source": "rightYawRate",
+              "property": "rotation",
+              "axis": "z",
+              "scale": 6.875493541569879,
+              "min": -0.9,
+              "max": 0.9,
+              "responseSeconds": 0.25
+            },
+            {
+              "node": "Beech18-turn-right-turn",
+              "source": "Beech18.turn-right-turn.available",
+              "property": "visible",
+              "scale": 1,
+              "missing": "hide"
+            },
+            {
+              "node": "Beech18-turn-right-ball",
+              "source": "sideslip",
+              "property": "position",
+              "axis": "x",
+              "scale": 0.072,
+              "min": -0.0135,
+              "max": 0.0135,
+              "responseSeconds": 0.3
+            },
+            {
+              "node": "Beech18-vsi-right",
+              "source": "verticalFpm",
+              "property": "rotation",
+              "axis": "z",
+              "keys": [
+                [
+                  -2000,
+                  -4.2
+                ],
+                [
+                  0,
+                  -1.5707963267948966
+                ],
+                [
+                  2000,
+                  1.06
+                ]
+              ],
+              "responseSeconds": 0.5,
+              "missing": "hold"
+            },
+            {
+              "node": "Beech18-vsi-right",
+              "source": "Beech18.vsi-right.available",
+              "property": "visible",
+              "scale": 1,
+              "missing": "hide"
+            },
+            {
               "node": "Beech18-flaps",
               "source": "flapPosition",
               "property": "rotation",
@@ -2788,11 +3693,11 @@
               "keys": [
                 [
                   0,
-                  -1
+                  -1.2
                 ],
                 [
                   1,
-                  1
+                  1.2
                 ]
               ],
               "responseSeconds": 0,
@@ -2801,6 +3706,138 @@
             {
               "node": "Beech18-flaps",
               "source": "Beech18.flaps.available",
+              "property": "visible",
+              "scale": 1,
+              "missing": "hide"
+            },
+            {
+              "node": "Beech18-oil-pressure-left",
+              "source": "engine1",
+              "property": "rotation",
+              "axis": "z",
+              "keys": [
+                [
+                  0,
+                  -2.3
+                ],
+                [
+                  0.25,
+                  -1.035
+                ],
+                [
+                  0.85,
+                  -0.41400000000000015
+                ],
+                [
+                  1,
+                  -0.2759999999999998
+                ]
+              ],
+              "responseSeconds": 0.4,
+              "missing": "hold"
+            },
+            {
+              "node": "Beech18-oil-pressure-left",
+              "source": "Beech18.oil-pressure-left.available",
+              "property": "visible",
+              "scale": 1,
+              "missing": "hide"
+            },
+            {
+              "node": "Beech18-oil-pressure-right",
+              "source": "engine2",
+              "property": "rotation",
+              "axis": "z",
+              "keys": [
+                [
+                  0,
+                  -2.3
+                ],
+                [
+                  0.25,
+                  -1.035
+                ],
+                [
+                  0.85,
+                  -0.41400000000000015
+                ],
+                [
+                  1,
+                  -0.2759999999999998
+                ]
+              ],
+              "responseSeconds": 0,
+              "missing": "hold"
+            },
+            {
+              "node": "Beech18-oil-pressure-right",
+              "source": "Beech18.oil-pressure-right.available",
+              "property": "visible",
+              "scale": 1,
+              "missing": "hide"
+            },
+            {
+              "node": "Beech18-oil-temperature-left",
+              "source": "engine1",
+              "property": "rotation",
+              "axis": "z",
+              "keys": [
+                [
+                  0,
+                  -1.7249999999999999
+                ],
+                [
+                  0.25,
+                  -0.575
+                ],
+                [
+                  0.85,
+                  0.22999999999999998
+                ],
+                [
+                  1,
+                  0.5366666666666666
+                ]
+              ],
+              "responseSeconds": 0.4,
+              "missing": "hold"
+            },
+            {
+              "node": "Beech18-oil-temperature-left",
+              "source": "Beech18.oil-temperature-left.available",
+              "property": "visible",
+              "scale": 1,
+              "missing": "hide"
+            },
+            {
+              "node": "Beech18-oil-temperature-right",
+              "source": "engine2",
+              "property": "rotation",
+              "axis": "z",
+              "keys": [
+                [
+                  0,
+                  -1.7249999999999999
+                ],
+                [
+                  0.25,
+                  -0.575
+                ],
+                [
+                  0.85,
+                  0.22999999999999998
+                ],
+                [
+                  1,
+                  0.5366666666666666
+                ]
+              ],
+              "responseSeconds": 0,
+              "missing": "hold"
+            },
+            {
+              "node": "Beech18-oil-temperature-right",
+              "source": "Beech18.oil-temperature-right.available",
               "property": "visible",
               "scale": 1,
               "missing": "hide"
@@ -2883,13 +3920,6 @@
               "scale": -1,
               "period": 6.283185307179586,
               "responseSeconds": 0.15
-            },
-            {
-              "node": "Beech18-compass-drum",
-              "source": "Beech18.compass.available",
-              "property": "visible",
-              "scale": 1,
-              "missing": "hide"
             },
             {
               "node": "Beech18-flap--1",

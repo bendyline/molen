@@ -145,12 +145,13 @@ describe('FloatDepthTarget', () => {
     const fake = fakeRenderer();
     const target = FloatDepthTarget.create(fake.renderer, true);
     expect(target?.samples).toBe(4);
-    // Depth first, then color in the format of the texture it resolves into.
+    // Depth first, then color in the format of the texture it resolves into, which is not there yet:
+    // only frames copied from here need it.
     expect(fake.named('renderbufferStorageMultisample').map((call) => call.slice(2))).toEqual([
       [4, GL.DEPTH_COMPONENT32F, 1440, 900],
       [4, GL.RGBA8, 1440, 900],
     ]);
-    expect(fake.named('texStorage2D')[0]?.slice(2)).toEqual([1, GL.RGBA8, 1440, 900]);
+    expect(fake.named('texStorage2D')).toHaveLength(0);
     // Three is handed the framebuffer the frame is drawn into, and treats the target as output:
     // materials tone-map and encode into it as they do into the canvas.
     const [, handed, framebuffer] = fake.named('setRenderTargetFramebuffer')[0] as Call;
@@ -185,7 +186,8 @@ describe('FloatDepthTarget', () => {
     const target = FloatDepthTarget.create(fake.renderer, true);
     expect(target?.samples).toBe(0);
     // What the failed attempt made is released.
-    expect(fake.named('deleteFramebuffer').length).toBeGreaterThanOrEqual(2);
+    expect(fake.named('deleteFramebuffer')).toHaveLength(1);
+    expect(fake.named('deleteRenderbuffer')).toHaveLength(2);
   });
 
   it('answers undefined, leaving nothing behind, where no float depth target can be built', () => {
@@ -213,6 +215,12 @@ describe('FloatDepthTarget', () => {
     expect(fake.current()).toBe(handed);
     // Same size: the buffers stand.
     expect(fake.named('renderbufferStorageMultisample')).toHaveLength(0);
+    // The first frame presented builds the texture it resolves into; the rest find it there.
+    expect(target.present()).toBe(true);
+    expect(fake.named('texStorage2D').map((call) => call.slice(2))).toEqual([
+      [1, GL.RGBA8, 1440, 900],
+    ]);
+    expect(target.begin()).toBe(true);
     fake.calls.length = 0;
 
     expect(target.present()).toBe(true);
@@ -271,6 +279,8 @@ describe('FloatDepthTarget', () => {
   it('follows the canvas when its drawing size changes', () => {
     const fake = fakeRenderer();
     const target = FloatDepthTarget.create(fake.renderer, true) as FloatDepthTarget;
+    target.begin();
+    target.present();
     fake.size[0] = 2880;
     fake.size[1] = 1800;
     fake.calls.length = 0;
@@ -323,7 +333,7 @@ describe('FloatDepthTarget', () => {
     fake.restore();
     expect(target.begin()).toBe(true);
     // Everything of the lost context went with it: built again, nothing deleted.
-    expect(fake.named('createFramebuffer')).toHaveLength(2);
+    expect(fake.named('createFramebuffer')).toHaveLength(1);
     expect(fake.named('deleteFramebuffer')).toHaveLength(0);
     expect(fake.named('deleteProgram')).toHaveLength(0);
   });
@@ -377,6 +387,8 @@ describe('FloatDepthTarget', () => {
       'dispose',
       dispose,
     );
+    target.begin();
+    target.present();
     target.begin();
     fake.calls.length = 0;
     target.dispose();

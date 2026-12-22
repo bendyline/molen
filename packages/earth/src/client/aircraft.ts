@@ -856,7 +856,11 @@ export class EarthAircraft {
     if (visual === undefined || spec === undefined) return undefined;
     let views = this.instrumentViews.get(visual);
     if (views === undefined) {
-      views = createAircraftInstrumentViews({ model: visual.object, spec });
+      views = createAircraftInstrumentViews({
+        model: visual.object,
+        spec,
+        ...(visual.displays ? { displays: visual.displays } : {}),
+      });
       this.instrumentViews.set(visual, views);
     }
     return views;
@@ -1797,10 +1801,13 @@ export class EarthAircraft {
       (model) =>
         spec === undefined
           ? undefined
-          : findCockpitMapDisplay(model, {
-              eye: spec.pilotEye,
-              bindings: spec.visual.interior?.bindings ?? [],
-            }),
+          : // A glass cockpit's own live page carries the map under its symbols.
+            visual?.displays !== undefined
+            ? visual.displays.mapScreen()
+            : findCockpitMapDisplay(model, {
+                eye: spec.pilotEye,
+                bindings: spec.visual.interior?.bindings ?? [],
+              }),
       t !== undefined && state !== undefined
         ? {
             x: t.pos[0],

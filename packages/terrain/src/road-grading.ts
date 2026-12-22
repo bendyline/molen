@@ -74,6 +74,7 @@ import { PATH_SURFACE_LIFT, ROAD_SURFACE_LIFT, transportKind } from './transport
 import {
   findTerrainTunnelPortals,
   isInferredTerrainTunnel,
+  linkTerrainTunnelCuttings,
   TERRAIN_TUNNEL_CUTTING_REACH,
   TERRAIN_TUNNEL_INWARD_REACH,
   TERRAIN_TUNNEL_TROUGH_MAX,
@@ -653,8 +654,11 @@ export function createTerrainRoadGrading(options: TerrainRoadGradingOptions): Te
         }
       }
       const profiles = roadProfiles(ground, lines, Float64Array.from(open));
-      return seeds.map((seed) =>
-        terrainTunnelCutting(seed, ground, approachProfile(profiles, seed.approach)),
+      return linkTerrainTunnelCuttings(
+        seeds,
+        seeds.map((seed) =>
+          terrainTunnelCutting(seed, ground, approachProfile(profiles, seed.approach)),
+        ),
       );
     })().catch(() => undefined);
     void work.then((value) => {

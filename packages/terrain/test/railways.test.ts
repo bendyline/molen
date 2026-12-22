@@ -37,6 +37,7 @@ import {
   installTerrainSurfaceWorker,
   type TerrainSurfaceWorker,
 } from '../src/surface-worker';
+import { expectSameAttribute } from './helpers/attributes';
 
 const SIZE = 400;
 
@@ -550,8 +551,10 @@ describe('railway surfaces', () => {
     expect(rails?.geometry.getAttribute('position').array).toEqual(
       mesh(direct, TERRAIN_RAIL_MESHES.rails)?.geometry.getAttribute('position').array,
     );
-    expect(rails?.geometry.getAttribute('surfaceDetail').array).toEqual(
-      mesh(direct, TERRAIN_RAIL_MESHES.rails)?.geometry.getAttribute('surfaceDetail').array,
+    expectSameAttribute(
+      rails?.geometry.getAttribute('surfaceDetail'),
+      mesh(direct, TERRAIN_RAIL_MESHES.rails)?.geometry.getAttribute('surfaceDetail'),
+      'surfaceDetail',
     );
     expect((mesh(actual, TERRAIN_RAIL_MESHES.wires) as THREE.InstancedMesh).count).toBe(
       (mesh(direct, TERRAIN_RAIL_MESHES.wires) as THREE.InstancedMesh).count,

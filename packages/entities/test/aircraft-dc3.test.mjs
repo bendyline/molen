@@ -57,8 +57,9 @@ it('DC3 live instruments and independently hinged controls follow simulation', a
   expect(v.trueHeading).toBeCloseTo(Math.PI / 2, 8);
   expect(v.verticalFpm).toBeCloseTo(1000, 8);
   // A 3°/s left turn (yawRate is positive left) leans the needle left of centre.
-  expect(v.turnDegrees).toBeCloseTo(-3, 8);
+  expect(v.rightYawRate).toBeCloseTo(-Math.PI / 60, 8);
   visual.update(sample, 0);
+  expect(node('turn-turn').rotation.z).toBeCloseTo(-0.36, 6);
   root.updateMatrixWorld(true);
   for (const [name, source, sign] of [
     ['flap-1', 'flapPosition', -1],
@@ -80,8 +81,9 @@ it('DC3 live instruments and independently hinged controls follow simulation', a
   expect(node('rpm-right').visible).toBe(true);
   expect(v.rpm1).toBeCloseTo(raw.engine1 * 2350, 7);
   visual.update({ ...sample, rollInput: 1 }, 40);
-  expect(node('aileron-1').rotation.x).toBeCloseTo((27 * Math.PI) / 180, 7);
-  expect(node('aileron--1').rotation.x).toBeCloseTo((-18 * Math.PI) / 180, 7);
+  // Bank right: left trailing edge down, right trailing edge up (a positive angle lifts it).
+  expect(node('aileron-1').rotation.x).toBeCloseTo((-18 * Math.PI) / 180, 7);
+  expect(node('aileron--1').rotation.x).toBeCloseTo((27 * Math.PI) / 180, 7);
   visual.update({ ...sample, gearPosition: 0 }, 50);
   expect(node('main-gear-1').rotation.x).toBeCloseTo(-1.3, 7);
   const earth = await load(),

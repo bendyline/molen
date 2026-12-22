@@ -5,6 +5,7 @@
  * optionally fronted by a tile cache).
  */
 
+import { RENDER_SOLIDS, type RenderSolids } from '@bendyline/molen-client/instancing';
 import { hashJson } from '@bendyline/molen-kernel/determinism';
 import type { JsonValue } from '@bendyline/molen-schema';
 import {
@@ -74,6 +75,7 @@ import {
   InteriorStreamer,
   type InteriorStreamingOptions,
   type InteriorStreamingStats,
+  interiorPublished,
   type ModelLibrary,
   type NearPlacementModel,
   type NearPlacementOptions,
@@ -91,6 +93,7 @@ import {
 } from '@bendyline/molen-worldgen/client';
 import {
   type DistantLook,
+  type InteriorSite,
   type NearPlacements,
   NIGHT_ROWS,
   type PlacementSet,
@@ -740,6 +743,32 @@ export interface WorldgenSemanticRenderers {
    */
   setDoor(id: string, open: boolean, from?: readonly [number, number, number]): boolean;
   dispose(): void;
+}
+
+/**
+ * A tile's buildings as solids for the renderer to leave out what they hide (molen-client's
+ * hidden-culling.ts). One with rooms can be seen through low down while they are shown.
+ */
+function renderSolids(output: WorldgenTileOutput): RenderSolids | undefined {
+  const { solids, records } = output;
+  if (solids === undefined) return undefined;
+  const { data, starts } = solids;
+  const open = new Map<number, InteriorSite>();
+  for (let index = 0; index < solids.records.length; index++) {
+    const at = starts[index] as number;
+    const site = records[solids.records[index] as number]?.interior;
+    if (site !== undefined && (data[at + 2] as number) > (data[at] as number))
+      open.set(index, site);
+  }
+  if (open.size === 0) return { data, starts };
+  return {
+    data,
+    starts,
+    seeThrough: (index) => {
+      const site = open.get(index);
+      return site !== undefined && interiorPublished(site);
+    },
+  };
 }
 
 function now(): number {
@@ -1540,6 +1569,8 @@ export function createWorldgenSemanticRenderers(
       boxes.userData.shadowCaster = true;
       group.add(boxes);
     }
+    const solids = renderSolids(output);
+    if (solids !== undefined) group.userData[RENDER_SOLIDS] = solids;
     // Named storefront signs: one mesh for the tile, letters near and plates farther out.
     if (output.signs !== undefined && options.signMaterial !== undefined)
       group.add(

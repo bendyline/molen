@@ -3,6 +3,7 @@
  * Construction landmarks are meters; window apertures and panels are individually authored.
  */
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { dashboardCover, skinSection } from './cockpit-fit.mjs';
 import {
   bar,
   contour,
@@ -14,6 +15,11 @@ import {
   roundedBox,
   tube,
 } from './cockpit-parts.mjs';
+import { crewSeat } from './cockpit-seats.mjs';
+import { whiskyCompass } from './ga-interior.mjs';
+import { breakers, cabinFrames, centreConsole, slingSeat, switchPanel } from './heli-cockpit.mjs';
+import { fuelSignals, instrumentGeometry, POUNDS } from './instrument-geometry.mjs';
+import { evenly, heliDials, heliSignals, placard } from './light-heli-cabin.mjs';
 import {
   cleanGeometry,
   detailKit,
@@ -662,7 +668,7 @@ export function buildHuey(s) {
     );
   }
   d.finish();
-  const { stations: controlStations, ...interior } = addHueyCockpit(root, paint);
+  const { stations: controlStations, ...interior } = addHueyCockpit(root);
   cleanGeometry(root);
   return {
     root,
@@ -682,57 +688,46 @@ export function buildHuey(s) {
   };
 }
 
-function addHueyCockpit(root, paint) {
+function addHueyCockpit(root) {
   const cabin = group(root, 'cockpit', [0, -0.29, 0]),
     d = detailKit(cabin, 'huey-cockpit'),
     parts = partPalette();
-  // Line the olive-drab skin inside the cockpit (doors, posts below the roof, the roof between the
-  // eyebrow windows) in lusterless interior black-green, as Army cockpits are finished; the nose
-  // footwell already has its own lining. Model-frame coordinates (the cabin group sits 0.29 m low).
-  {
-    const lining = mat('huey-cockpit-lining', '#30362e', { roughness: 0.95 }),
-      ld = detailKit(cabin, 'huey-lining');
-    skinBacking(ld, root, {
-      materials: [paint],
-      // The forward limit takes whole faces (every corner aft of it), so the slender side-skin
-      // faces there leave no sawtooth edge.
-      inside: ([x, y, z], corners) =>
-        z > 0.95 &&
-        Math.max(...corners.map((p) => p[2])) < 2.86 &&
-        y > 0.5 &&
-        y < 2.62 &&
-        Math.abs(x) < 1.2,
-      lining: () => lining,
-      toward: ([, , z]) => [0, 1.55, Math.min(z, 2.6)],
-    });
-    ld.finish();
-  }
-  const panel = mat('huey-panel', '#343a36'),
+  const panel = mat('huey-panel', '#31373a'),
     coaming = mat('huey-coaming', '#202622', { roughness: 0.95, side: T.DoubleSide }),
-    floor = mat('huey-floor', '#495044'),
-    seat = mat('huey-seat-webbing', '#7c8061', { roughness: 0.95 }),
-    face = mat('huey-gauge-face', '#101a17'),
-    ink = mat('huey-gauge-ink', '#bec8a7'),
-    sky = mat('huey-attitude-sky', '#7896a1'),
-    earth = mat('huey-attitude-earth', '#69573f');
+    shell = mat('huey-console', '#383e3d', { roughness: 0.85 }),
+    floor = mat('huey-floor', '#525850', { roughness: 0.94 }),
+    armour = mat('huey-seat-armour', '#4a5047', { roughness: 0.8 }),
+    cushions = mat('huey-seat-cushion', '#363b37', { roughness: 0.95 }),
+    seat = mat('huey-seat-webbing', '#5d614c', { roughness: 0.95 }),
+    belt = mat('huey-harness', '#504f41', { roughness: 0.95 });
+  // Lusterless gray-green on the doors, posts and roof, as Army cockpits are finished; one shade
+  // for all of them, so the lining does not show the skin's triangles.
+  root.userData.cabinLining = {
+    frame: '#5d645e',
+    ceiling: '#5f665f',
+    wall: '#5e655f',
+    floor: '#535a53',
+    sill: '#50574f',
+  };
   const bindings = [];
   // The cargo floor ends at the aft cabin wall (z -0.9); behind it lies the closed aft fuselage.
   d.box([1.7, 0.055, 3.28], [0, 0.83, 0.735], floor);
-  // Side benches, the canvas troop seat across the aft wall and internal door panels, visible
-  // through the side windows.
-  for (const side of [-1, 1]) {
-    d.box([0.42, 0.1, 0.865], [side * 0.73, 1.03, -0.0075], seat);
-    d.box([0.09, 0.45, 0.865], [side * 0.91, 1.3, -0.0075], seat);
-    for (const z of [0.25, -0.3])
-      d.rod([side * 0.73, 0.81, z], [side * 0.73, 0.98, z], 0.023, d.metal);
-  }
-  d.box([1.9, 0.1, 0.42], [0, 1.03, -0.65], seat);
-  d.box([1.9, 0.5, 0.06], [0, 1.33, -0.86], seat);
-  for (const x of [-0.7, 0, 0.7]) d.rod([x, 0.81, -0.62], [x, 0.98, -0.62], 0.023, d.metal);
+  // The canvas troop seats on their tube frames: a row across the aft wall and a pair facing out
+  // of each side of the cargo compartment.
+  const sling = { canvas: seat, tube: d.metal, belt, floor: 0.36 };
+  for (const x of [-0.72, -0.24, 0.24, 0.72]) slingSeat(d, { at: [x, 1.21, -0.76], ...sling });
+  for (const side of [-1, 1])
+    for (const z of [0.28, -0.2])
+      slingSeat(d, {
+        at: [side * 0.52, 1.21, z],
+        rotation: [0, (side * Math.PI) / 2, 0],
+        ...sling,
+      });
   // Figure 2-4, PDF page 77 rasterized to 1700 px high. The figure carries no dimensions, so its
   // scale comes from the instruments it shows: the 53 px flight dials are 3.125 in (79.4 mm), which
   // also makes the 34 px engine dials 2 in and the face 1.05 m wide. The 1.76 m width used before
-  // was a cabin-fit guess that drew every dial 1.7 times too large.
+  // was a cabin-fit guess that drew every dial 1.7 times too large. The face stands 0.82 m ahead
+  // of the eye, an arm's length; at 1.03 m the true-size dials were too small to read.
   // Keeping source image coordinates makes the relative outline/instrument layout auditable.
   const drawingScale = 0.0794 / 53;
   // The hood top sits 1.60 m above ground, 0.3 m below the eye, as a matched front photograph puts it.
@@ -754,7 +749,9 @@ function addHueyCockpit(root, paint) {
     [345, 694],
     [338, 675],
   ].map(([x, y]) => panelDrawing(x, y));
-  const panelPoint = (x, y, z = 2.68) => [x, y, z + (1.62 - y) * 0.12];
+  const panelZ = 2.47,
+    hoodZ = 2.435;
+  const panelPoint = (x, y, z = panelZ) => [x, y, z];
   sheet(
     d,
     panelOutline.map(([x, y]) => panelPoint(x, y)),
@@ -763,7 +760,7 @@ function addHueyCockpit(root, paint) {
   );
   sheet(
     d,
-    panelOutline.map(([x, y]) => panelPoint(x, y, 2.86)),
+    panelOutline.map(([x, y]) => panelPoint(x, y, 2.74)),
     coaming,
     [0, 0, 1],
   );
@@ -774,8 +771,8 @@ function addHueyCockpit(root, paint) {
       d,
       panelPoint(...a),
       panelPoint(...b),
-      panelPoint(...b, 2.86),
-      panelPoint(...a, 2.86),
+      panelPoint(...b, 2.74),
+      panelPoint(...a, 2.74),
       panel,
       [a[0], a[1] - 1.6, 0],
     );
@@ -804,15 +801,30 @@ function addHueyCockpit(root, paint) {
     return [Math.sign(x) * width, y];
   });
   for (let i = 0; i < hood.length - 1; i++) {
-    const a = panelPoint(...hood[i], 2.59),
-      b = panelPoint(...hood[i + 1], 2.59),
+    const a = panelPoint(...hood[i], hoodZ),
+      b = panelPoint(...hood[i + 1], hoodZ),
       c = panelPoint(...hood[i + 1], 2.84),
       e = panelPoint(...hood[i], 2.84);
     quad(d, a, b, c, e, coaming, [0, 1, 0]);
   }
   d.path(
-    hood.map((p) => panelPoint(...p, 2.59)),
+    hood.map((p) => panelPoint(...p, hoodZ)),
     0.016,
+    coaming,
+  );
+  // The deck between the hood's forward edge and the foot of the windscreen, which lay open down
+  // to the nose lining. The sill is the nose skin's top row, widened as the cabin is, 3 cm inside.
+  dashboardCover(
+    d,
+    hood.slice(2, -2).map((p) => panelPoint(...p, 2.84)),
+    Array.from({ length: 13 }, (_, i) => {
+      const a = ((i - 6) * Math.PI) / 18;
+      return [
+        0.88 * HUEY_CABIN_WIDEN * Math.sin(a),
+        1.885 - 0.459 * Math.sin(a) * Math.sin(a),
+        2.88 + 0.21 * Math.cos(a),
+      ];
+    }),
     coaming,
   );
   const hoodInner = [
@@ -828,7 +840,7 @@ function addHueyCockpit(root, paint) {
   ].map(([x, y]) => panelDrawing(x, y));
   sheet(
     d,
-    [...hood, ...hoodInner.toReversed()].map(([x, y]) => panelPoint(x, y, 2.59)),
+    [...hood, ...hoodInner.toReversed()].map(([x, y]) => panelPoint(x, y, hoodZ)),
     coaming,
     [0, 0, -1],
   );
@@ -839,244 +851,298 @@ function addHueyCockpit(root, paint) {
     coaming,
     [0, 0, 1],
   );
-  const instrument = (x, y, r, name, source = 'rpm', style = 'dial') => {
-    const z = panelPoint(x, y)[2] - 0.015;
-    d.box([r * 2.16, r * 2.16, 0.018], [x, y, z], coaming);
-    d.ring(r, 0.008, [x, y, z - 0.014], d.dark);
-    d.add(new T.CircleGeometry(r * 0.91, 28).rotateY(Math.PI), face, [x, y, z - 0.017]);
-    if (style === 'attitude') {
-      d.add(new T.CircleGeometry(r * 0.86, 24, 0, Math.PI).rotateY(Math.PI), sky, [x, y, z - 0.02]);
-      d.add(new T.CircleGeometry(r * 0.86, 24, Math.PI, Math.PI).rotateY(Math.PI), earth, [
-        x,
-        y,
-        z - 0.02,
-      ]);
-      for (const q of [-2, -1, 1, 2])
-        d.box([r * 0.55, 0.002, 0.001], [x, y + q * r * 0.19, z - 0.023], ink);
-    }
-    for (let i = 0; i < 24; i++) {
-      const angle = Math.PI * (-0.25 + (i * 1.5) / 23),
-        outer = r * 0.84,
-        inner = r * (i % 4 === 0 ? 0.68 : 0.77);
-      d.rod(
-        [x + Math.cos(angle) * inner, y + Math.sin(angle) * inner, z - 0.023],
-        [x + Math.cos(angle) * outer, y + Math.sin(angle) * outer, z - 0.023],
-        0.0016,
-        ink,
-      );
-    }
-    if (style !== 'attitude')
-      for (let i = 0; i < 5; i++) {
-        const angle = Math.PI * (-0.25 + (i * 1.5) / 4);
-        d.text(
-          source === 'heading' ? ['E', 'S', 'W', 'N', 'E'][i] : String(i * 2),
-          [x + Math.cos(angle) * r * 0.58, y + Math.sin(angle) * r * 0.58, z - 0.025],
-          r * 0.19,
-          Math.PI,
-          ink,
-        );
-      }
-    const label = name.includes('altimeter')
-      ? 'ALT'
-      : name.includes('speed')
-        ? 'KNOTS'
-        : name.includes('torque')
-          ? 'TORQUE'
-          : name.includes('hsi')
-            ? 'HDG'
-            : name.includes('vsi')
-              ? 'CLIMB'
-              : name.includes('tachometer')
-                ? 'RPM'
-                : name.includes('oil')
-                  ? 'OIL'
-                  : name.includes('fuel')
-                    ? 'FUEL'
-                    : '';
-    if (label) d.text(label, [x, y - r * 0.35, z - 0.026], r * 0.12, Math.PI, ink);
-    const pointer = group(cabin, `huey-${name}-pointer`, [x, y, z - 0.026]),
-      pd = detailKit(pointer, `huey-${name}-needle`);
-    if (style === 'attitude') {
-      pd.box([r * 1.15, 0.004, 0.003], [0, 0, 0], pd.amber);
-      pd.box([0.006, r * 0.22, 0.003], [0, -r * 0.1, 0], pd.amber);
-    } else {
-      pd.rod([0, -r * 0.15, 0], [0, r * 0.69, 0], 0.0022, ink);
-      if (name === 'dual-tachometer') pd.rod([0, 0, 0], [r * 0.58, r * 0.1, 0], 0.002, pd.amber);
-      pd.add(new T.CircleGeometry(r * 0.09, 12).rotateY(Math.PI), ink, [0, 0, -0.002]);
-    }
-    pd.finish();
-    bindings.push({
-      node: pointer.name,
-      source,
-      property: 'rotation',
-      axis: 'z',
-      // +Z rotation is clockwise on these -Z faces: the horizon bar turns against the bank.
-      scale:
-        style === 'attitude'
-          ? -1
-          : source === 'airspeed'
-            ? 0.043
-            : source === 'altitude'
-              ? 0.0206
-              : source === 'heading'
-                ? -1
-                : 3.7,
-      offset: style === 'attitude' ? 0 : -1.8,
-    });
-    for (const sx of [-1, 1])
-      for (const sy of [-1, 1])
-        d.add(new T.CircleGeometry(0.0028, 6).rotateY(Math.PI), d.metal, [
-          x + sx * r * 0.96,
-          y + sy * r * 0.96,
-          z - 0.011,
-        ]);
-  };
-  // Manual instrument centers/radii in pixels. Pilot is right (-X); left panel differs.
-  for (const [px, py, pr, name, source, style] of [
-    [384, 532, 26, 'copilot-speed', 'airspeed'],
-    [450, 531, 29, 'copilot-attitude', 'roll', 'attitude'],
-    [520, 533, 27, 'copilot-altimeter', 'altitude'],
-    [449, 600, 27, 'copilot-heading', 'heading'],
-    [519, 601, 27, 'copilot-vsi', 'verticalSpeed'],
-    [844, 533, 27, 'pilot-speed', 'airspeed'],
-    [922, 533, 35, 'pilot-attitude', 'roll', 'attitude'],
-    [999, 533, 26, 'pilot-altimeter', 'altitude'],
-    [999, 600, 26, 'pilot-vsi', 'verticalSpeed'],
-    [920, 622, 29, 'pilot-hsi', 'heading'],
-    [832, 605, 24, 'pilot-rpm', 'rpm'],
-    [832, 672, 24, 'pilot-turn', 'yaw'],
-    [1002, 657, 19, 'clock', 'rpm'],
-    [624, 514, 17, 'fuel-pressure', 'power'],
-    [665, 513, 17, 'fuel-quantity', 'power'],
-    [624, 552, 17, 'oil-pressure', 'rpm'],
-    [665, 553, 17, 'oil-temperature', 'rpm'],
-    [624, 595, 17, 'transmission-pressure', 'rpm'],
-    [666, 594, 17, 'transmission-temperature', 'rpm'],
-    [771, 529, 25, 'dual-tachometer', 'rpm'],
-    [771, 588, 17, 'gas-producer', 'rpm'],
-    [771, 632, 17, 'torque', 'power'],
-    [771, 677, 17, 'exhaust-temperature', 'power'],
-    [669, 642, 18, 'dc-voltage', 'rpm'],
-    [670, 686, 18, 'ac-voltage', 'rpm'],
-  ]) {
-    const [x, y] = panelDrawing(px, py);
-    instrument(x, y, pr * drawingScale, name, source, style);
-  }
-  for (const [px, py] of [
-    [421, 441],
-    [678, 417],
-    [833, 424],
-    [967, 449],
-  ]) {
-    const [x, y] = panelDrawing(px, py);
-    d.box([0.05, 0.021, 0.012], panelPoint(x, y, 2.58), d.dark);
-    d.box([0.033, 0.008, 0.003], panelPoint(x, y, 2.572), d.amber);
-  }
-  // Distinct blanking, warning and HSI control panels occupy the remaining reference areas.
-  for (const [px, py, pw, ph] of [
-    [579, 528, 37, 50],
-    [548, 661, 99, 50],
-    [563, 705, 65, 16],
-    [622, 640, 28, 27],
-    [622, 680, 28, 27],
-    [716, 548, 51, 23],
-    [724, 657, 60, 13],
-    [919, 688, 79, 22],
-  ]) {
-    const [x, y] = panelDrawing(px, py);
-    d.box([pw * drawingScale, ph * drawingScale, 0.012], panelPoint(x, y, 2.655), coaming);
-  }
-  // Radio/control pedestal slopes down toward the seats; it is separate from the flight panel.
-  const pedestal = group(cabin, 'huey-center-pedestal', [0, 1.3, 1.93]);
-  pedestal.rotation.x = Math.PI / 2 - 0.1;
-  const cd = detailKit(pedestal, 'huey-pedestal');
-  cd.box([0.41, 1.47, 0.46], [0, 0, 0.21], panel);
-  // Radio knobs: a skirted base under a fluted cap with its index line (MS knob shapes).
-  const knob = (x, y, r = 0.017) => {
-    cd.add(
-      lathe(
-        [
+  // Instrument centers and radii in the figure's pixels. The pilot sits on the right (-X); the
+  // copilot's five dials differ from the pilot's.
+  const ins = instrumentGeometry(cabin, 'huey', { style: 'military', flange: true }),
+    signals = heliSignals('huey', ins.derived),
+    // Two-inch engine dials take rims of 16 facets, the flight dials 24: at this size and distance
+    // the kit's 36 only add to the file.
+    dial = (...given) =>
+      ins.dial(...given.slice(0, 7), {
+        ...given[7],
+        bezel: { segments: given[2] < 0.03 ? 16 : 24 },
+      }),
+    dials = heliDials({ ...ins, dial }, signals),
+    GREEN = '#3d9552',
+    RED = '#d74437';
+  const on = (px, py, dz = -0.004) => [...panelDrawing(px, py), panelZ + dz],
+    r = (pixels) => pixels * drawingScale;
+  for (const [who, x, y, size] of [
+    ['copilot', 384, 532, 26],
+    ['pilot', 844, 533, 27],
+  ])
+    dials.airspeed(`${who}-speed`, on(x, y), r(size), { max: 150, vne: 124 });
+  ins.attitude('copilot-attitude', on(450, 531), r(29));
+  ins.attitude('pilot-attitude', on(922, 533), r(35));
+  ins.altimeter('copilot-altimeter', on(520, 533), r(27), signals.feet);
+  ins.altimeter('pilot-altimeter', on(999, 533), r(26), signals.feet);
+  ins.directional('copilot-heading', on(449, 600), r(27), signals.trueHeading);
+  ins.directional('pilot-radio-compass', on(832, 605), r(24), signals.trueHeading);
+  ins.directional('pilot-hsi', on(920, 622), r(29), signals.trueHeading, { cdi: true });
+  dials.climb('copilot-vsi', on(519, 601), r(27));
+  dials.climb('pilot-vsi', on(999, 600), r(26));
+  ins.turnAndSlip('pilot-turn', on(832, 672), r(24), {
+    turn: signals.rightYawRate,
+    slip: 'sideslip',
+    coordinator: false,
+  });
+  ins.clock('clock', on(1002, 657), r(19), 9.4);
+  // Engine and rotor needles married on the dual tachometer in powered flight, the engine green
+  // from 6400 to 6600 rpm (TM 55-1520-210-10, chapter 5).
+  ins.twin(
+    'dual-tachometer',
+    on(771, 529),
+    r(25),
+    [
+      {
+        label: 'engine',
+        source: 'rpm',
+        reads: [
           [0, 0],
-          [r, 0],
-          [r, 0.004],
-          [r * 0.7, 0.008],
-          [r * 0.62, 0.021],
-          [0, 0.021],
+          [0.25, 28],
+          [1, 65.5],
         ],
-        10,
-      ).rotateX(-Math.PI / 2),
-      cd.dark,
-      [x, y, -0.03],
-    );
-    cd.box([0.002, r * 0.5, 0.002], [x, y + r * 0.3, -0.0515], ink);
+        kind: 'lance',
+      },
+      {
+        label: 'rotor',
+        source: 'rpm',
+        reads: [
+          [0, 0],
+          [1, 64.5],
+        ],
+        kind: 'broad',
+      },
+    ],
+    evenly(0, 80, -2.5, 2.5),
+    [0, 10, 20, 30, 40, 50, 60, 70, 80],
+    'RPM X100',
+    { minorStep: 5, bands: [[64, 66, GREEN]], marks: [[66, RED]] },
+  );
+  dials.gasProducer('gas-producer', on(771, 588), r(17));
+  dial(
+    'torque',
+    on(771, 632),
+    r(17),
+    'power',
+    evenly(0, 100),
+    [0, 20, 40, 60, 80, 100],
+    'TORQUE PSI',
+    {
+      minorStep: 5,
+      bands: [[0, 50, GREEN]],
+      marks: [[50, RED]],
+      reads: [
+        [0, 0],
+        [0.08, 8],
+        [1, 47],
+      ],
+      responseSeconds: 0.4,
+    },
+  );
+  dials.temperature('exhaust-temperature', on(771, 677), r(17), {
+    caption: 'EGT °C X100',
+    limit: 6.25,
+  });
+  // The rest of the engine columns, resting at zero with the engine off.
+  for (const [name, x, y, caption, max, step, reading, green, limit, off] of [
+    ['fuel-pressure', 624, 514, 'FUEL PSI', 50, 10, 16, [5, 35], 35],
+    ['oil-pressure', 624, 552, 'OIL PSI', 100, 20, 88, [80, 100], 100],
+    ['oil-temperature', 665, 553, 'OIL °C', 150, 50, 74, [30, 93], 93, 15],
+    ['transmission-pressure', 624, 595, 'XMSN PSI', 100, 20, 50, [40, 60], 70],
+    ['transmission-temperature', 666, 594, 'XMSN °C', 150, 50, 82, [15, 110], 110, 15],
+    ['main-loadmeter', 624, 640, 'MAIN GEN', 1.2, 0.4, 0.4, undefined, 1],
+    ['standby-loadmeter', 624, 682, 'STBY GEN', 1.2, 0.4, 0, undefined, 1],
+    ['dc-voltage', 669, 642, 'VOLTS DC', 30, 10, 27.5, [27, 28.5]],
+    ['ac-voltage', 670, 684, 'VOLTS AC', 150, 50, 115, [112, 118]],
+  ])
+    dials.steady(name, on(x, y), r(name.endsWith('meter') ? 15 : 17), {
+      caption,
+      max,
+      step,
+      reading,
+      off,
+      green,
+      limit,
+    });
+  const sources = fuelSignals('huey', ins.derived, { fuelHundreds: POUNDS / 100 });
+  dials.quantity('fuel-quantity', on(665, 513), r(17), 'huey.fuelHundreds', {
+    caption: 'FUEL LB X100',
+    max: 16,
+    step: 4,
+  });
+  // Warning lights across the top of the face, dark with nothing wrong, and the small panels
+  // between the instruments.
+  for (const [name, x, y, w, h, rows, options] of [
+    ['copilot-caution', 421, 485, 0.05, 0.018, [['A MSTR CAUTION']]],
+    ['fire-warning', 690, 463, 0.056, 0.02, [['A !FIRE', 'B TEST']]],
+    ['pilot-caution', 833, 470, 0.05, 0.018, [['A MSTR CAUTION']]],
+    ['rpm-warning', 940, 484, 0.056, 0.02, [['A !RPM', 'A !ENG OUT']]],
+    ['cargo-release', 718, 657, 0.066, 0.02, [['A CARGO REL ARMED']]],
+    ['compass-set', 548, 664, 0.145, 0.075, [['K SYNC', 'T SLAVE', 'T ADF/VOR', 'k DIM']]],
+    ['marker-beacon', 918, 690, 0.125, 0.03, [['A MKR', 'k VOL', 'T SENS', 'k BRT']]],
+    ['fuel-test', 716, 580, 0.05, 0.05, [['B FUEL TEST'], ['T VM SEL']]],
+  ])
+    switchPanel(cabin, `huey-${name}`, {
+      at: on(x, y, -0.004),
+      size: [w, h],
+      rows,
+      depth: 0.006,
+      detail: 0.5,
+      screws: h > 0.06,
+      colour: '#262c2e',
+      ...options,
+    });
+  placard(cabin, 'huey-limits', on(582, 545, -0.0015), 0.05, 0.075, {
+    face: '#262c2e',
+    ink: '#d3d5ca',
+    detail: 0.55,
+    lines: [
+      ['ROTOR RPM', 4, -29],
+      ['294-324', 5, -21],
+      ['ENG RPM', 4, -11],
+      ['6400-6600', 5, -3],
+      ['AIRSPEED', 4, 8],
+      ['124 KN MAX', 5, 16],
+    ],
+  });
+  whiskyCompass(cabin, 'huey', ins, {
+    at: [-0.02, 1.945, 2.42],
+    size: 0.03,
+    mount: [0, 1.88, 2.5],
+    source: signals.trueHeading,
+  });
+
+  // The pedestal between the seats: engine, fuel and hydraulic switches at its head, then the
+  // radio control heads in two columns, a map case at its aft end. Exact radio fits vary; these
+  // groupings follow the cited Greek Army cockpit.
+  const [[pedestal, long]] = centreConsole(
+      d,
+      cabin,
+      'huey-center-pedestal',
+      [
+        [1.36, 2.505],
+        [1.235, 1.24],
+      ],
+      { half: 0.186, floor: 0.8575, front: [1.3, 2.66], material: shell },
+    ),
+    head = long / 2,
+    column = 0.0755;
+  let along = head - 0.012;
+  const pair = (height, left, right) => {
+    for (const [s, [name, title, rows, weights]] of [
+      [1, left],
+      [-1, right],
+    ])
+      switchPanel(pedestal, `huey-${name}`, {
+        at: [s * column, along - height / 2, -0.004],
+        size: [0.146, height - 0.006],
+        title,
+        rows,
+        weights,
+        colour: '#2c3234',
+        detail: 0.45,
+      });
+    along -= height;
   };
-  const switches = partBatch(),
-    toggle = (x, y) => batToggle(switches, parts, [x, y, -0.03]);
-  // Fuel/system switches, paired communications controllers, navigation receiver and audio.
-  // Exact radio installations vary; these groupings follow the cited Greek Army cockpit.
-  cd.box([0.37, 0.21, 0.008], [0, 0.57, -0.026], coaming);
-  for (const x of [-0.13, -0.07, 0, 0.07, 0.13]) toggle(x, 0.55);
-  // The MAIN FUEL switch at [0.07, 0.62] is a control station (end of this function).
-  cd.text('MAIN FUEL', [0.07, 0.655, -0.0305], 0.009, Math.PI, ink);
-  knob(-0.12, 0.64, 0.025);
-  for (const y of [0.31, 0.12]) {
-    cd.box([0.37, 0.17, 0.008], [0, y, -0.026], coaming);
-    cd.box([0.16, 0.04, 0.008], [0.015, y + 0.033, -0.035], face);
-    for (const x of [-0.14, -0.055, 0.065, 0.14]) knob(x, y - 0.035, x === -0.14 ? 0.025 : 0.015);
-    cd.text(y > 0.2 ? 'VHF' : 'UHF', [0, y + 0.057, -0.041], 0.014, Math.PI, ink);
-  }
-  cd.box([0.37, 0.21, 0.008], [0, -0.1, -0.026], coaming);
-  cd.add(new T.CircleGeometry(0.038, 16).rotateY(Math.PI), face, [-0.09, -0.09, -0.036]);
-  knob(-0.15, -0.16);
-  knob(0.13, -0.14, 0.022);
-  cd.box([0.14, 0.035, 0.006], [0.06, -0.055, -0.038], ink);
-  for (const x of [-0.025, 0.025, 0.075, 0.125]) toggle(x, -0.14);
-  cd.box([0.37, 0.18, 0.008], [0, -0.31, -0.026], coaming);
-  for (let i = 0; i < 7; i++) toggle((i - 3) * 0.043, -0.3);
-  knob(-0.13, -0.36, 0.013);
-  knob(0.13, -0.36, 0.013);
-  // Map-case lid and latch occupy the aft end instead of another cloned radio.
-  cd.box([0.37, 0.29, 0.025], [0, -0.56, -0.033], panel);
-  cd.rod([-0.07, -0.56, -0.055], [0.07, -0.56, -0.055], 0.009, cd.metal);
-  switches.emit(cd);
+  const radio = (title, digits) => [
+    `radio-${title.toLowerCase().replaceAll(' ', '-')}`,
+    title,
+    [
+      ['K', `N ${digits}`, 'K'],
+      ['k VOL', 'K MODE', 'k SQL'],
+    ],
+  ];
+  // The guarded MAIN FUEL switch itself is a control station (end of this function).
+  const engineAt = along - 0.07;
+  pair(
+    0.14,
+    [
+      'engine-panel',
+      'ENGINE',
+      [
+        ['P MAIN FUEL', 'T START FUEL', 'T GOV'],
+        ['-', 'T OIL COOL', 'T LOW RPM'],
+      ],
+      [1, 1],
+    ],
+    [
+      'hydraulic-panel',
+      'HYD CONTROL',
+      [
+        ['T HYD', 'T FORCE TRIM', 'T CHIP DET'],
+        ['T DE-ICE', 'K FUEL', 'B RESET'],
+      ],
+    ],
+  );
+  pair(
+    0.16,
+    [
+      'caution-panel',
+      undefined,
+      [
+        ['A ENG OIL PRESS', 'A XMSN OIL HOT'],
+        ['A ENG CHIP DET', 'A HYD PRESS'],
+        ['A LEFT BOOST', 'A ENG INLET AIR'],
+        ['A 20 MIN FUEL', 'A DC GEN'],
+        ['A ENG ICING', 'A EXT POWER'],
+        ['B TEST', 'k BRT'],
+      ],
+    ],
+    [
+      'transponder',
+      'TRANSPONDER',
+      [
+        ['N 1200', 'K MASTER'],
+        ['T M1', 'T M2', 'T M3', 'B IDENT'],
+      ],
+    ],
+  );
+  pair(0.115, radio('UHF COMM', '251.0'), radio('VHF COMM', '126.20'));
+  pair(0.115, radio('FM COMM', '38.90'), radio('VHF NAV', '110.50'));
+  const interphone = [
+    ['T 1', 'T 2', 'T 3', 'T 4', 'T INT'],
+    ['K VOL', 'K TX', 'D HOT MIC'],
+  ];
+  pair(
+    0.115,
+    ['copilot-interphone', 'SIGNAL', interphone],
+    ['pilot-interphone', 'SIGNAL ', interphone],
+  );
+  pair(
+    0.115,
+    [
+      'adf-control',
+      'ADF CONTROL',
+      [
+        ['N 0362', 'K BAND'],
+        ['k GAIN', 'K TUNE', 'T BFO'],
+      ],
+    ],
+    [
+      'cargo-panel',
+      'CARGO RELEASE',
+      [
+        ['T ARM', 'G RELEASE'],
+        ['T HEAT', 'T DOME', 'k LTS'],
+      ],
+    ],
+  );
+  // Map-case lid and latch at the aft end.
+  const cd = detailKit(pedestal, 'huey-pedestal'),
+    lid = along + head - 0.02;
+  cd.add(roundedBox([0.3, lid, 0.02], 0.006, 1, 1), shell, [0, along - lid / 2 - 0.006, -0.006]);
+  cd.rod([-0.05, along - 0.05, -0.022], [0.05, along - 0.05, -0.022], 0.006, shell);
   cd.finish();
-  // Seat frames, fabric pads, armor sides, four-point harness and floor-mounted curved cyclics.
-  // The eye is fixed by the side view; the cushion sits 0.8 m under it on raised seat legs.
-  const seatLift = 0.2,
-    seatAft = 0.16;
+  // Armoured crew seats, their reference points 0.78 m under the eye.
   for (const side of [-1, 1]) {
     const x = side * 0.47;
-    d.box([0.43, 0.11, 0.49], [x, 1.14 + seatLift, 1.78 - seatAft], seat);
-    const back = d.box([0.44, 0.62, 0.095], [x, 1.48 + seatLift, 1.53 - seatAft], seat);
-    back.rotation.x = -0.08;
-    for (const edge of [-1, 1]) {
-      d.rod(
-        [x + edge * 0.22, 0.79, 1.57 - seatAft],
-        [x + edge * 0.22, 1.17 + seatLift, 1.57 - seatAft],
-        0.024,
-        d.metal,
-      );
-      d.rod(
-        [x + edge * 0.17, 0.79, 1.95 - seatAft],
-        [x + edge * 0.17, 1.1 + seatLift, 1.95 - seatAft],
-        0.024,
-        d.metal,
-      );
-      d.box([0.025, 0.62, 0.32], [x + edge * 0.25, 1.48 + seatLift, 1.55 - seatAft], floor);
-      d.rod(
-        [x + edge * 0.12, 1.77 + seatLift, 1.47 - seatAft],
-        [x + edge * 0.035, 1.19 + seatLift, 1.91 - seatAft],
-        0.018,
-        coaming,
-      );
-      d.rod(
-        [x + edge * 0.22, 1.18 + seatLift, 1.7 - seatAft],
-        [x + edge * 0.035, 1.19 + seatLift, 1.91 - seatAft],
-        0.022,
-        coaming,
-      );
-    }
-    d.box([0.065, 0.042, 0.025], [x, 1.2 + seatLift, 1.92 - seatAft], d.metal);
+    crewSeat(d, 'armoured', {
+      at: [x, 1.41, 1.57],
+      floor: 0.5525,
+      width: 0.44,
+      palette: { cushion: cushions, trim: cushions, shell: armour, strap: belt },
+    });
     // The long bent cyclic out of its floor gaiter, the UH-1 grip on top (TM 55-1520-210-10).
     const stick = group(cabin, `huey-cyclic-${side}`, [x, 0.8, 2.16]),
       sd = detailKit(stick, 'cyclic');
@@ -1097,7 +1163,7 @@ function addHueyCockpit(root, paint) {
       { node: stick.name, source: 'pitchInput', property: 'rotation', axis: 'x', scale: -0.13 },
       { node: stick.name, source: 'rollInput', property: 'rotation', axis: 'z', scale: 0.12 },
     );
-    const collective = group(cabin, `huey-collective-${side}`, [x + 0.26, 0.95, 1.57]),
+    const collective = group(cabin, `huey-collective-${side}`, [x + 0.262, 0.95, 1.57]),
       ld = detailKit(collective, 'collective');
     // Twist-grip throttle and the pilot's switch box, cocked up like a pistol, on the tip.
     hueyCollective(ld, { end: [0, 0.31, 0.48], tubeMaterial: ld.dark, palette: parts });
@@ -1134,33 +1200,92 @@ function addHueyCockpit(root, paint) {
       });
     }
   }
-  // Overhead: separate breaker banks and paired lighting/engine control columns.
-  d.box([0.53, 0.05, 0.66], [0, 2.58, 1.97], panel);
-  for (let r = 0; r < 3; r++)
-    for (let c = 0; c < 8; c++)
-      d.add(new T.CylinderGeometry(0.0065, 0.0065, 0.012, 8), d.dark, [
-        (c - 3.5) * 0.055,
-        2.549,
-        1.71 + r * 0.042,
-      ]);
-  for (const x of [-0.14, 0.14])
-    for (let r = 0; r < 3; r++) d.box([0.23, 0.008, 0.115], [x, 2.549, 1.94 + r * 0.12], coaming);
-  for (const x of [0.08, 0.2])
-    for (const z of [1.92, 2.04, 2.16]) {
-      d.add(new T.CylinderGeometry(0.022, 0.022, 0.019, 8), d.dark, [x, 2.535, z]);
-      d.box([0.005, 0.006, 0.025], [x, 2.522, z], ink);
-    }
-  // Overhead toggles hang down, tipped forward.
-  for (const z of [1.92, 2.04, 2.16])
-    for (const x of [-0.2, -0.08]) {
-      d.add(new T.CylinderGeometry(0.0042, 0.0042, 0.006, 12), d.metal, [x, 2.548, z]);
-      const bat = d.add(new T.CylinderGeometry(0.0025, 0.0015, 0.018, 10), d.metal, [
-        x,
-        2.537,
-        z + 0.003,
-      ]);
-      bat.rotation.x = -0.35;
-    }
+  // Overhead console between the green roof windows: breakers aft, then the electrical, lighting
+  // and heating panels, reading with the head tipped back.
+  const over = group(cabin, 'huey-overhead', [0, 2.6, 1.83]),
+    od = detailKit(over, 'overhead');
+  od.add(roundedBox([0.42, 0.08, 0.96], 0.018, 1), shell);
+  od.finish();
+  const up = group(over, 'huey-overhead-panels', [0, -0.041, 0]);
+  up.rotation.x = -Math.PI / 2;
+  const circuits = ['ENG', 'FUEL', 'HYD', 'LTS', 'ICS', 'UHF', 'VHF', 'FM', 'NAV', 'IFF', 'HTR'];
+  for (const [title, col, row, rows] of [
+    ['DC CIRCUITS', 1, 0, breakers(['BUS', 'BUS', 'BUS', 'BUS'], 5, circuits)],
+    ['DC CIRCUITS ', -1, 0, breakers(['BUS', 'BUS', 'BUS', 'BUS'], 5, circuits)],
+    [
+      'AC POWER',
+      1,
+      1,
+      [
+        ['K PHASE', 'T INVTR'],
+        ['T MAIN', 'T SPARE'],
+      ],
+    ],
+    [
+      'DC POWER',
+      -1,
+      1,
+      [
+        ['T MAIN GEN', 'T BATT'],
+        ['K VM', 'T STRT-GEN'],
+      ],
+    ],
+    [
+      'EXTERIOR LTS',
+      1,
+      2,
+      [
+        ['T ANTI COLL', 'T POSN'],
+        ['K NAV', 'T LDG'],
+      ],
+    ],
+    [
+      'INSTRUMENT LTS',
+      -1,
+      2,
+      [
+        ['K PILOT', 'K ENGINE'],
+        ['K CPLT', 'K CONSOLE'],
+      ],
+    ],
+    [
+      'CABIN HEATING',
+      1,
+      3,
+      [
+        ['T BLEED AIR', 'K AFT OUTLET'],
+        ['T DEFROST', 'T HTR'],
+      ],
+    ],
+    [
+      'MISC',
+      -1,
+      3,
+      [
+        ['K WIPER', 'T PITOT HTR'],
+        ['T DOME LT', 'K SELECT'],
+      ],
+    ],
+  ])
+    switchPanel(up, `huey-overhead-${title.trim().toLowerCase().replaceAll(' ', '-')}-${col}`, {
+      at: [col * 0.1, 0.348 - row * 0.232, 0],
+      size: [0.19, 0.222],
+      title,
+      rows,
+      colour: '#2c3234',
+      detail: 0.36,
+    });
+  // Padded frames behind the crew doors and at the cargo compartment's front.
+  const hoops = group(cabin, 'huey-frames', [0, 0.29, 0]),
+    hd = detailKit(hoops, 'frames');
+  cabinFrames(hd, (z) => skinSection(root, z), shell, {
+    at: [1.36],
+    centre: [0, 1.4],
+    width: 0.075,
+    deep: 0.034,
+    down: 2.1,
+  });
+  hd.finish();
   d.finish();
   // MAIN FUEL switch on the pedestal's engine panel, guarded (TM 55-1520-210-10, fig 2-5).
   root.updateMatrixWorld(true);
@@ -1168,12 +1293,18 @@ function addHueyCockpit(root, paint) {
     {
       action: 'engine',
       style: 'guarded',
-      at: pedestal.localToWorld(new T.Vector3(0.07, 0.62, -0.03)).toArray(),
+      at: pedestal.localToWorld(new T.Vector3(column + 0.044, engineAt - 0.04, -0.006)).toArray(),
       rotation: [pedestal.rotation.x, 0, 0],
       scale: 1.15,
     },
   ];
-  return { nodes: ['cockpit'], bindings, stations };
+  return {
+    nodes: ['cockpit'],
+    bindings: [...bindings, ...ins.bindings],
+    derived: ins.derived,
+    sources,
+    stations,
+  };
 }
 
 /** Monotone cubic through samples at row index 0..n-1: smooth between rows, no overshoot. */

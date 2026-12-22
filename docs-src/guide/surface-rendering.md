@@ -61,7 +61,8 @@ render objects and uploads them to the GPU. The geometry and style match synchro
 ```ts
 // surface-worker.ts
 import { installTerrainSurfaceWorker } from '@bendyline/molen-terrain/client';
-installTerrainSurfaceWorker(self);
+import { MeshoptSimplifier } from 'meshoptimizer/simplifier';
+installTerrainSurfaceWorker(self, undefined, MeshoptSimplifier);
 
 // viewer.ts
 import {
@@ -73,6 +74,15 @@ const generator = createTerrainSurfaceWorkerBridge(
 );
 const surfaces = createTerrainSurfaceRenderer({ style: 'modern' }, generator);
 ```
+
+The third argument is optional: [meshoptimizer](https://github.com/zeux/meshoptimizer)'s
+simplifier, or anything with its `simplifyWithAttributes` (`TerrainMeshSimplifier`). With it the
+worker puts each large road, sidewalk, marking and bridge mesh in parts and gives every part two
+coarser versions, within 10 and 40 cm of the first across the ground and 1.2 and 3 cm in height, so
+a road never sinks into the land under it. The WebGL renderer then draws only the parts in sight,
+the far ones coarser (see [graphics performance](graphics-performance.md)). It adds about 0.1 s of
+worker time to a tile of central Osaka. Without it each mesh is one piece, as built. The Earth
+view's workers pass it.
 
 The default semantic renderer awaits `surfaces.createTileAsync(tile, context)` before publishing
 a tile, so pending-layer counts and `whenIdle()` include surface work. Custom streamed renderers
@@ -108,6 +118,8 @@ setTerrainGroundOrigin(pavement, [worldOrigin[0], worldOrigin[2]]);
 The material reads a `surfaceDetail` attribute the surface builder writes on every road, sidewalk,
 curb, marking and lot: meters along the band, meters across it from its edge, the surface kind
 and band width, and a road's lane width and wear grade or the surface a marking is painted on.
+The worker packs it into 16-bit numbers where they hold it (3 cm along, 2 mm across), marked by a
+negative kind, and the material reads either.
 Roads and lots get asphalt aggregate
 (within a few meters, crisp pale chips and dark pits a few centimeters across), blotchy wear,
 polished wheel tracks and an oil line in each lane, grit in the gutters, storm-drain grates,

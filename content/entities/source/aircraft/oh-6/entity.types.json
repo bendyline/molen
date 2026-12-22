@@ -178,118 +178,806 @@
               "ailerons": [],
               "interior": {
                 "nodes": [
-                  "cockpit",
-                  "collective"
+                  "cockpit"
                 ],
                 "bindings": [
                   {
-                    "node": "needle-airspeed",
-                    "source": "airspeed",
-                    "property": "rotation",
-                    "axis": "z",
-                    "scale": 0.05411764705882353,
-                    "offset": -2.3,
-                    "min": -2.3,
-                    "max": 2.3
+                    "node": "OH6-altimeter-2",
+                    "source": "OH6.altimeter-2.available",
+                    "property": "visible",
+                    "scale": 1,
+                    "missing": "hide"
                   },
                   {
-                    "node": "needle-altimeter",
-                    "source": "altitude",
-                    "property": "rotation",
-                    "axis": "z",
-                    "scale": 0.020614125683207075
+                    "node": "OH6-altimeter-1",
+                    "source": "OH6.altimeter-1.available",
+                    "property": "visible",
+                    "scale": 1,
+                    "missing": "hide"
                   },
                   {
-                    "node": "needle-altimeter-thousands",
-                    "source": "altitude",
-                    "property": "rotation",
-                    "axis": "z",
-                    "scale": 0.0020614125683207076
+                    "node": "OH6-altimeter-0",
+                    "source": "OH6.altimeter-0.available",
+                    "property": "visible",
+                    "scale": 1,
+                    "missing": "hide"
                   },
                   {
-                    "node": "needle-altimeter-ten-thousands",
-                    "source": "altitude",
+                    "node": "OH6-altimeter-0",
+                    "source": "OH6.feet",
                     "property": "rotation",
                     "axis": "z",
-                    "scale": 0.00020614125683207074
+                    "scale": 0.006283185307179587,
+                    "period": 6.283185307179586,
+                    "responseSeconds": 0.15
                   },
                   {
-                    "node": "needle-heading",
-                    "source": "heading",
+                    "node": "OH6-altimeter-1",
+                    "source": "OH6.feet",
                     "property": "rotation",
                     "axis": "z",
-                    "scale": -1,
-                    "offset": 3.141592653589793
+                    "scale": 0.0006283185307179586,
+                    "period": 6.283185307179586,
+                    "responseSeconds": 0.15
                   },
                   {
-                    "node": "needle-vsi",
-                    "source": "verticalSpeed",
+                    "node": "OH6-altimeter-2",
+                    "source": "OH6.feet",
                     "property": "rotation",
                     "axis": "z",
-                    "scale": 0.18333333333333335,
-                    "min": -2.2,
-                    "max": 2.2
+                    "scale": 0.00006283185307179586,
+                    "period": 6.283185307179586,
+                    "responseSeconds": 0.15
                   },
                   {
-                    "node": "needle-rpm",
-                    "source": "rpm",
-                    "property": "rotation",
-                    "axis": "z",
-                    "scale": 4.6,
-                    "offset": -2.3,
-                    "min": -2.3,
-                    "max": 2.3
-                  },
-                  {
-                    "node": "attitude-ball",
+                    "node": "OH6-attitude-bank",
                     "source": "roll",
                     "property": "rotation",
                     "axis": "z",
-                    "scale": -1
+                    "scale": -1,
+                    "period": 6.283185307179586,
+                    "responseSeconds": 0.08
                   },
                   {
-                    "node": "attitude-ball",
+                    "node": "OH6-attitude-pitch",
                     "source": "pitch",
+                    "property": "rotation",
+                    "axis": "x",
+                    "scale": -1,
+                    "period": 6.283185307179586,
+                    "responseSeconds": 0.08
+                  },
+                  {
+                    "node": "OH6-attitude-bank",
+                    "source": "OH6.attitude-bank.available",
+                    "property": "visible",
+                    "scale": 1,
+                    "missing": "hide"
+                  },
+                  {
+                    "node": "OH6-attitude-pitch",
+                    "source": "OH6.attitude-pitch.available",
+                    "property": "visible",
+                    "scale": 1,
+                    "missing": "hide"
+                  },
+                  {
+                    "node": "OH6-airspeed",
+                    "source": "OH6.knots",
+                    "property": "rotation",
+                    "axis": "z",
+                    "keys": [
+                      [
+                        0,
+                        0
+                      ],
+                      [
+                        20,
+                        0.42
+                      ],
+                      [
+                        150,
+                        5.7
+                      ]
+                    ],
+                    "responseSeconds": 0.25,
+                    "missing": "hold"
+                  },
+                  {
+                    "node": "OH6-airspeed",
+                    "source": "OH6.airspeed.available",
+                    "property": "visible",
+                    "scale": 1,
+                    "missing": "hide"
+                  },
+                  {
+                    "node": "OH6-torque",
+                    "source": "power",
+                    "property": "rotation",
+                    "axis": "z",
+                    "keys": [
+                      [
+                        0,
+                        -2.36
+                      ],
+                      [
+                        0.08,
+                        -1.8407999999999998
+                      ],
+                      [
+                        1,
+                        1.1328
+                      ]
+                    ],
+                    "responseSeconds": 0.4,
+                    "missing": "hold"
+                  },
+                  {
+                    "node": "OH6-torque",
+                    "source": "OH6.torque.available",
+                    "property": "visible",
+                    "scale": 1,
+                    "missing": "hide"
+                  },
+                  {
+                    "node": "OH6-climb",
+                    "source": "OH6.climb",
+                    "property": "rotation",
+                    "axis": "z",
+                    "keys": [
+                      [
+                        -3,
+                        -4.370796326794896
+                      ],
+                      [
+                        0,
+                        -1.5707963267948966
+                      ],
+                      [
+                        3,
+                        1.2292036732051033
+                      ]
+                    ],
+                    "responseSeconds": 0.6,
+                    "missing": "hold"
+                  },
+                  {
+                    "node": "OH6-climb",
+                    "source": "OH6.climb.available",
+                    "property": "visible",
+                    "scale": 1,
+                    "missing": "hide"
+                  },
+                  {
+                    "node": "OH6-heading-card",
+                    "source": "OH6.trueHeading",
+                    "property": "rotation",
+                    "axis": "z",
+                    "scale": -1,
+                    "period": 6.283185307179586,
+                    "responseSeconds": 0.15
+                  },
+                  {
+                    "node": "OH6-heading-card",
+                    "source": "OH6.heading.available",
+                    "property": "visible",
+                    "scale": 1,
+                    "missing": "hide"
+                  },
+                  {
+                    "node": "OH6-tachometer-rotor",
+                    "source": "rpm",
+                    "property": "rotation",
+                    "axis": "z",
+                    "keys": [
+                      [
+                        0,
+                        -2.5
+                      ],
+                      [
+                        1,
+                        1.666666666666667
+                      ]
+                    ],
+                    "responseSeconds": 0,
+                    "missing": "hold"
+                  },
+                  {
+                    "node": "OH6-tachometer-rotor",
+                    "source": "OH6.tachometer-rotor.available",
+                    "property": "visible",
+                    "scale": 1,
+                    "missing": "hide"
+                  },
+                  {
+                    "node": "OH6-tachometer-turbine",
+                    "source": "rpm",
+                    "property": "rotation",
+                    "axis": "z",
+                    "keys": [
+                      [
+                        0,
+                        -2.5
+                      ],
+                      [
+                        0.2,
+                        0
+                      ],
+                      [
+                        1,
+                        1.666666666666667
+                      ]
+                    ],
+                    "responseSeconds": 0,
+                    "missing": "hold"
+                  },
+                  {
+                    "node": "OH6-tachometer-turbine",
+                    "source": "OH6.tachometer-turbine.available",
+                    "property": "visible",
+                    "scale": 1,
+                    "missing": "hide"
+                  },
+                  {
+                    "node": "OH6-turbine-temperature",
+                    "source": "rpm",
+                    "property": "rotation",
+                    "axis": "z",
+                    "keys": [
+                      [
+                        0,
+                        -2.2656
+                      ],
+                      [
+                        0.12,
+                        0.8968000000000003
+                      ],
+                      [
+                        0.5,
+                        0.09440000000000026
+                      ],
+                      [
+                        1,
+                        0.6135999999999999
+                      ]
+                    ],
+                    "responseSeconds": 1,
+                    "missing": "hold"
+                  },
+                  {
+                    "node": "OH6-turbine-temperature",
+                    "source": "OH6.turbine-temperature.available",
+                    "property": "visible",
+                    "scale": 1,
+                    "missing": "hide"
+                  },
+                  {
+                    "node": "OH6-turn-turn",
+                    "source": "OH6.rightYawRate",
+                    "property": "rotation",
+                    "axis": "z",
+                    "scale": 6.875493541569879,
+                    "min": -0.9,
+                    "max": 0.9,
+                    "responseSeconds": 0.25
+                  },
+                  {
+                    "node": "OH6-turn-turn",
+                    "source": "OH6.turn-turn.available",
+                    "property": "visible",
+                    "scale": 1,
+                    "missing": "hide"
+                  },
+                  {
+                    "node": "OH6-turn-ball",
+                    "source": "sideslip",
+                    "property": "position",
+                    "axis": "x",
+                    "scale": 0.048,
+                    "min": -0.009,
+                    "max": 0.009,
+                    "responseSeconds": 0.3
+                  },
+                  {
+                    "node": "OH6-fuel",
+                    "source": "OH6.fuelPounds",
+                    "property": "rotation",
+                    "axis": "z",
+                    "keys": [
+                      [
+                        0,
+                        -2.36
+                      ],
+                      [
+                        4,
+                        2.36
+                      ]
+                    ],
+                    "responseSeconds": 1,
+                    "missing": "hold"
+                  },
+                  {
+                    "node": "OH6-fuel",
+                    "source": "OH6.fuel.available",
+                    "property": "visible",
+                    "scale": 1,
+                    "missing": "hide"
+                  },
+                  {
+                    "node": "OH6-oil-pressure",
+                    "source": "rpm",
+                    "property": "rotation",
+                    "axis": "z",
+                    "keys": [
+                      [
+                        0,
+                        -2.36
+                      ],
+                      [
+                        0.4,
+                        0.7552000000000003
+                      ],
+                      [
+                        1,
+                        1.1013333333333328
+                      ]
+                    ],
+                    "responseSeconds": 0.8,
+                    "missing": "hold"
+                  },
+                  {
+                    "node": "OH6-oil-pressure",
+                    "source": "OH6.oil-pressure.available",
+                    "property": "visible",
+                    "scale": 1,
+                    "missing": "hide"
+                  },
+                  {
+                    "node": "OH6-oil-temperature",
+                    "source": "rpm",
+                    "property": "rotation",
+                    "axis": "z",
+                    "keys": [
+                      [
+                        0,
+                        -1.7306666666666666
+                      ],
+                      [
+                        1,
+                        0.15733333333333333
+                      ]
+                    ],
+                    "responseSeconds": 0,
+                    "missing": "hold"
+                  },
+                  {
+                    "node": "OH6-oil-temperature",
+                    "source": "OH6.oil-temperature.available",
+                    "property": "visible",
+                    "scale": 1,
+                    "missing": "hide"
+                  },
+                  {
+                    "node": "OH6-gas-producer",
+                    "source": "rpm",
+                    "property": "rotation",
+                    "axis": "z",
+                    "keys": [
+                      [
+                        0,
+                        -2.36
+                      ],
+                      [
+                        0.25,
+                        0.21454545454545437
+                      ],
+                      [
+                        1,
+                        1.5447272727272727
+                      ]
+                    ],
+                    "responseSeconds": 0.6,
+                    "missing": "hold"
+                  },
+                  {
+                    "node": "OH6-gas-producer",
+                    "source": "OH6.gas-producer.available",
+                    "property": "visible",
+                    "scale": 1,
+                    "missing": "hide"
+                  },
+                  {
+                    "node": "OH6-compass-drum",
+                    "source": "OH6.trueHeading",
+                    "property": "rotation",
+                    "axis": "y",
+                    "scale": -1,
+                    "period": 6.283185307179586,
+                    "responseSeconds": 0.15
+                  },
+                  {
+                    "node": "OH6-cyclic--1",
+                    "source": "pitchInput",
+                    "property": "rotation",
+                    "axis": "x",
+                    "scale": -0.15
+                  },
+                  {
+                    "node": "OH6-cyclic--1",
+                    "source": "rollInput",
+                    "property": "rotation",
+                    "axis": "z",
+                    "scale": 0.15
+                  },
+                  {
+                    "node": "OH6-collective--1",
+                    "source": "power",
                     "property": "rotation",
                     "axis": "x",
                     "scale": -0.4
                   },
                   {
-                    "node": "control-stick",
+                    "node": "OH6-pedal--1--1",
+                    "source": "yawInput",
+                    "property": "position",
+                    "axis": "z",
+                    "scale": 0.04
+                  },
+                  {
+                    "node": "OH6-pedal--1-1",
+                    "source": "yawInput",
+                    "property": "position",
+                    "axis": "z",
+                    "scale": -0.04
+                  },
+                  {
+                    "node": "OH6-cyclic-1",
                     "source": "pitchInput",
                     "property": "rotation",
                     "axis": "x",
-                    "scale": -0.22
+                    "scale": -0.15
                   },
                   {
-                    "node": "control-stick",
+                    "node": "OH6-cyclic-1",
                     "source": "rollInput",
                     "property": "rotation",
                     "axis": "z",
-                    "scale": 0.22
+                    "scale": 0.15
                   },
                   {
-                    "node": "collective",
+                    "node": "OH6-collective-1",
                     "source": "power",
                     "property": "rotation",
                     "axis": "x",
-                    "scale": -0.45
+                    "scale": -0.4
                   },
                   {
-                    "node": "control-stick_1",
-                    "source": "pitchInput",
-                    "property": "rotation",
-                    "axis": "x",
-                    "scale": -0.22
-                  },
-                  {
-                    "node": "control-stick_1",
-                    "source": "rollInput",
-                    "property": "rotation",
+                    "node": "OH6-pedal-1--1",
+                    "source": "yawInput",
+                    "property": "position",
                     "axis": "z",
-                    "scale": 0.22
+                    "scale": 0.04
+                  },
+                  {
+                    "node": "OH6-pedal-1-1",
+                    "source": "yawInput",
+                    "property": "position",
+                    "axis": "z",
+                    "scale": -0.04
                   }
-                ]
+                ],
+                "derived": {
+                  "OH6.knots": {
+                    "op": "divide",
+                    "args": [
+                      "airspeed",
+                      0.514444
+                    ]
+                  },
+                  "OH6.feet": {
+                    "op": "divide",
+                    "args": [
+                      "altitude",
+                      0.3048
+                    ]
+                  },
+                  "OH6.northYaw": {
+                    "op": "subtract",
+                    "args": [
+                      3.141592653589793,
+                      "heading"
+                    ]
+                  },
+                  "OH6.trueHeading": {
+                    "op": "modulo",
+                    "args": [
+                      "OH6.northYaw",
+                      6.283185307179586
+                    ]
+                  },
+                  "OH6.climb": {
+                    "op": "multiply",
+                    "args": [
+                      "verticalSpeed",
+                      0.19685039370078738
+                    ]
+                  },
+                  "OH6.rightYawRate": {
+                    "op": "multiply",
+                    "args": [
+                      "yawRate",
+                      -1
+                    ]
+                  },
+                  "OH6.fuelOnBoard": {
+                    "op": "coalesce",
+                    "args": [
+                      "OH6.fuelKg",
+                      "OH6.fuelCapacity"
+                    ]
+                  },
+                  "OH6.fuelPounds": {
+                    "op": "multiply",
+                    "args": [
+                      "OH6.fuelOnBoard",
+                      0.0220462
+                    ]
+                  },
+                  "OH6.altimeter-2.availableValue": {
+                    "op": "coalesce",
+                    "args": [
+                      "OH6.feet",
+                      -100000000000000000000
+                    ]
+                  },
+                  "OH6.altimeter-2.available": {
+                    "op": "greater",
+                    "args": [
+                      "OH6.altimeter-2.availableValue",
+                      -100000000000000000000
+                    ]
+                  },
+                  "OH6.altimeter-1.availableValue": {
+                    "op": "coalesce",
+                    "args": [
+                      "OH6.feet",
+                      -100000000000000000000
+                    ]
+                  },
+                  "OH6.altimeter-1.available": {
+                    "op": "greater",
+                    "args": [
+                      "OH6.altimeter-1.availableValue",
+                      -100000000000000000000
+                    ]
+                  },
+                  "OH6.altimeter-0.availableValue": {
+                    "op": "coalesce",
+                    "args": [
+                      "OH6.feet",
+                      -100000000000000000000
+                    ]
+                  },
+                  "OH6.altimeter-0.available": {
+                    "op": "greater",
+                    "args": [
+                      "OH6.altimeter-0.availableValue",
+                      -100000000000000000000
+                    ]
+                  },
+                  "OH6.attitude-bank.availableValue": {
+                    "op": "coalesce",
+                    "args": [
+                      "roll",
+                      -100000000000000000000
+                    ]
+                  },
+                  "OH6.attitude-bank.available": {
+                    "op": "greater",
+                    "args": [
+                      "OH6.attitude-bank.availableValue",
+                      -100000000000000000000
+                    ]
+                  },
+                  "OH6.attitude-pitch.availableValue": {
+                    "op": "coalesce",
+                    "args": [
+                      "pitch",
+                      -100000000000000000000
+                    ]
+                  },
+                  "OH6.attitude-pitch.available": {
+                    "op": "greater",
+                    "args": [
+                      "OH6.attitude-pitch.availableValue",
+                      -100000000000000000000
+                    ]
+                  },
+                  "OH6.airspeed.availableValue": {
+                    "op": "coalesce",
+                    "args": [
+                      "OH6.knots",
+                      -100000000000000000000
+                    ]
+                  },
+                  "OH6.airspeed.available": {
+                    "op": "greater",
+                    "args": [
+                      "OH6.airspeed.availableValue",
+                      -100000000000000000000
+                    ]
+                  },
+                  "OH6.torque.availableValue": {
+                    "op": "coalesce",
+                    "args": [
+                      "power",
+                      -100000000000000000000
+                    ]
+                  },
+                  "OH6.torque.available": {
+                    "op": "greater",
+                    "args": [
+                      "OH6.torque.availableValue",
+                      -100000000000000000000
+                    ]
+                  },
+                  "OH6.climb.availableValue": {
+                    "op": "coalesce",
+                    "args": [
+                      "OH6.climb",
+                      -100000000000000000000
+                    ]
+                  },
+                  "OH6.climb.available": {
+                    "op": "greater",
+                    "args": [
+                      "OH6.climb.availableValue",
+                      -100000000000000000000
+                    ]
+                  },
+                  "OH6.heading.availableValue": {
+                    "op": "coalesce",
+                    "args": [
+                      "OH6.trueHeading",
+                      -100000000000000000000
+                    ]
+                  },
+                  "OH6.heading.available": {
+                    "op": "greater",
+                    "args": [
+                      "OH6.heading.availableValue",
+                      -100000000000000000000
+                    ]
+                  },
+                  "OH6.tachometer-rotor.availableValue": {
+                    "op": "coalesce",
+                    "args": [
+                      "rpm",
+                      -100000000000000000000
+                    ]
+                  },
+                  "OH6.tachometer-rotor.available": {
+                    "op": "greater",
+                    "args": [
+                      "OH6.tachometer-rotor.availableValue",
+                      -100000000000000000000
+                    ]
+                  },
+                  "OH6.tachometer-turbine.availableValue": {
+                    "op": "coalesce",
+                    "args": [
+                      "rpm",
+                      -100000000000000000000
+                    ]
+                  },
+                  "OH6.tachometer-turbine.available": {
+                    "op": "greater",
+                    "args": [
+                      "OH6.tachometer-turbine.availableValue",
+                      -100000000000000000000
+                    ]
+                  },
+                  "OH6.turbine-temperature.availableValue": {
+                    "op": "coalesce",
+                    "args": [
+                      "rpm",
+                      -100000000000000000000
+                    ]
+                  },
+                  "OH6.turbine-temperature.available": {
+                    "op": "greater",
+                    "args": [
+                      "OH6.turbine-temperature.availableValue",
+                      -100000000000000000000
+                    ]
+                  },
+                  "OH6.turn-turn.availableValue": {
+                    "op": "coalesce",
+                    "args": [
+                      "OH6.rightYawRate",
+                      -100000000000000000000
+                    ]
+                  },
+                  "OH6.turn-turn.available": {
+                    "op": "greater",
+                    "args": [
+                      "OH6.turn-turn.availableValue",
+                      -100000000000000000000
+                    ]
+                  },
+                  "OH6.fuel.availableValue": {
+                    "op": "coalesce",
+                    "args": [
+                      "OH6.fuelPounds",
+                      -100000000000000000000
+                    ]
+                  },
+                  "OH6.fuel.available": {
+                    "op": "greater",
+                    "args": [
+                      "OH6.fuel.availableValue",
+                      -100000000000000000000
+                    ]
+                  },
+                  "OH6.oil-pressure.availableValue": {
+                    "op": "coalesce",
+                    "args": [
+                      "rpm",
+                      -100000000000000000000
+                    ]
+                  },
+                  "OH6.oil-pressure.available": {
+                    "op": "greater",
+                    "args": [
+                      "OH6.oil-pressure.availableValue",
+                      -100000000000000000000
+                    ]
+                  },
+                  "OH6.oil-temperature.availableValue": {
+                    "op": "coalesce",
+                    "args": [
+                      "rpm",
+                      -100000000000000000000
+                    ]
+                  },
+                  "OH6.oil-temperature.available": {
+                    "op": "greater",
+                    "args": [
+                      "OH6.oil-temperature.availableValue",
+                      -100000000000000000000
+                    ]
+                  },
+                  "OH6.gas-producer.availableValue": {
+                    "op": "coalesce",
+                    "args": [
+                      "rpm",
+                      -100000000000000000000
+                    ]
+                  },
+                  "OH6.gas-producer.available": {
+                    "op": "greater",
+                    "args": [
+                      "OH6.gas-producer.availableValue",
+                      -100000000000000000000
+                    ]
+                  }
+                },
+                "sources": {
+                  "OH6.fuelKg": {
+                    "component": "aircraftState",
+                    "path": [
+                      "fuel"
+                    ]
+                  },
+                  "OH6.fuelCapacity": {
+                    "component": "aircraft",
+                    "path": [
+                      "spec",
+                      "fuel",
+                      "capacity"
+                    ]
+                  }
+                }
               },
               "animation": {
                 "bindings": [
@@ -811,7 +1499,61 @@
                     ]
                   }
                 }
-              }
+              },
+              "displays": [
+                {
+                  "page": "text",
+                  "style": "boeing",
+                  "size": [
+                    0.08728767123287672,
+                    0.014684210526315787
+                  ],
+                  "lines": [
+                    "FM  34.50"
+                  ],
+                  "center": [
+                    0.194,
+                    1.52129,
+                    1.10105
+                  ],
+                  "normal": [
+                    0,
+                    0.11249,
+                    -0.99365
+                  ],
+                  "up": [
+                    0,
+                    0.99365,
+                    0.11249
+                  ]
+                },
+                {
+                  "page": "text",
+                  "style": "boeing",
+                  "size": [
+                    0.108,
+                    0.016578947368421054
+                  ],
+                  "lines": [
+                    "VHF 122.90"
+                  ],
+                  "center": [
+                    0,
+                    1.28058,
+                    1.03403
+                  ],
+                  "normal": [
+                    0,
+                    0.40855,
+                    -0.91274
+                  ],
+                  "up": [
+                    0,
+                    0.91274,
+                    0.40855
+                  ]
+                }
+              ]
             },
             "collisionParts": [
               {

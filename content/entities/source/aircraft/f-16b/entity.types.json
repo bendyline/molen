@@ -721,6 +721,20 @@
                       "angleOfAttack"
                     ]
                   },
+                  "loadFactor": {
+                    "component": "aircraftState",
+                    "path": [
+                      "loadFactor"
+                    ]
+                  },
+                  "engine1": {
+                    "component": "aircraftState",
+                    "path": [
+                      "engines",
+                      "engine-1",
+                      "rpm"
+                    ]
+                  },
                   "pitchInput": {
                     "component": "aircraftInput",
                     "path": [
@@ -756,9 +770,37 @@
                     "path": [
                       "flapPosition"
                     ]
+                  },
+                  "F16.fuelKg": {
+                    "component": "aircraftState",
+                    "path": [
+                      "fuel"
+                    ]
+                  },
+                  "F16.fuelCapacity": {
+                    "component": "aircraft",
+                    "path": [
+                      "spec",
+                      "fuel",
+                      "capacity"
+                    ]
                   }
                 },
                 "derived": {
+                  "F16.fuelOnBoard": {
+                    "op": "coalesce",
+                    "args": [
+                      "F16.fuelKg",
+                      "F16.fuelCapacity"
+                    ]
+                  },
+                  "F16.fuelThousands": {
+                    "op": "multiply",
+                    "args": [
+                      "F16.fuelOnBoard",
+                      0.00220462
+                    ]
+                  },
                   "knots": {
                     "op": "multiply",
                     "args": [
@@ -815,59 +857,59 @@
                       1000
                     ]
                   },
-                  "F16.front-attitude-837-bank.availableValue": {
+                  "F16.front-attitude-bank.availableValue": {
                     "op": "coalesce",
                     "args": [
                       "roll",
                       -100000000000000000000
                     ]
                   },
-                  "F16.front-attitude-837-bank.available": {
+                  "F16.front-attitude-bank.available": {
                     "op": "greater",
                     "args": [
-                      "F16.front-attitude-837-bank.availableValue",
+                      "F16.front-attitude-bank.availableValue",
                       -100000000000000000000
                     ]
                   },
-                  "F16.front-attitude-837-pitch.availableValue": {
+                  "F16.front-attitude-pitch.availableValue": {
                     "op": "coalesce",
                     "args": [
                       "pitch",
                       -100000000000000000000
                     ]
                   },
-                  "F16.front-attitude-837-pitch.available": {
+                  "F16.front-attitude-pitch.available": {
                     "op": "greater",
                     "args": [
-                      "F16.front-attitude-837-pitch.availableValue",
+                      "F16.front-attitude-pitch.availableValue",
                       -100000000000000000000
                     ]
                   },
-                  "F16.front-attitude-951-bank.availableValue": {
+                  "F16.front-standby-bank.availableValue": {
                     "op": "coalesce",
                     "args": [
                       "roll",
                       -100000000000000000000
                     ]
                   },
-                  "F16.front-attitude-951-bank.available": {
+                  "F16.front-standby-bank.available": {
                     "op": "greater",
                     "args": [
-                      "F16.front-attitude-951-bank.availableValue",
+                      "F16.front-standby-bank.availableValue",
                       -100000000000000000000
                     ]
                   },
-                  "F16.front-attitude-951-pitch.availableValue": {
+                  "F16.front-standby-pitch.availableValue": {
                     "op": "coalesce",
                     "args": [
                       "pitch",
                       -100000000000000000000
                     ]
                   },
-                  "F16.front-attitude-951-pitch.available": {
+                  "F16.front-standby-pitch.available": {
                     "op": "greater",
                     "args": [
-                      "F16.front-attitude-951-pitch.availableValue",
+                      "F16.front-standby-pitch.availableValue",
                       -100000000000000000000
                     ]
                   },
@@ -1086,17 +1128,17 @@
                       -1
                     ]
                   },
-                  "F16.front-heading.availableValue": {
+                  "F16.front-HSI.availableValue": {
                     "op": "coalesce",
                     "args": [
                       "trueHeading",
                       -100000000000000000000
                     ]
                   },
-                  "F16.front-heading.available": {
+                  "F16.front-HSI.available": {
                     "op": "greater",
                     "args": [
-                      "F16.front-heading.availableValue",
+                      "F16.front-HSI.availableValue",
                       -100000000000000000000
                     ]
                   },
@@ -1114,73 +1156,157 @@
                       -100000000000000000000
                     ]
                   },
-                  "F16.front-AOA.availableValue": {
+                  "F16.F16-front-AOA.availableValue": {
                     "op": "coalesce",
                     "args": [
                       "aoaDegrees",
                       -100000000000000000000
                     ]
                   },
-                  "F16.front-AOA.available": {
+                  "F16.F16-front-AOA.available": {
                     "op": "greater",
                     "args": [
-                      "F16.front-AOA.availableValue",
+                      "F16.F16-front-AOA.availableValue",
                       -100000000000000000000
                     ]
                   },
-                  "F16.rear-attitude-697-bank.availableValue": {
+                  "F16.front-fuel-flow.availableValue": {
+                    "op": "coalesce",
+                    "args": [
+                      "engine1",
+                      -100000000000000000000
+                    ]
+                  },
+                  "F16.front-fuel-flow.available": {
+                    "op": "greater",
+                    "args": [
+                      "F16.front-fuel-flow.availableValue",
+                      -100000000000000000000
+                    ]
+                  },
+                  "F16.front-RPM.availableValue": {
+                    "op": "coalesce",
+                    "args": [
+                      "engine1",
+                      -100000000000000000000
+                    ]
+                  },
+                  "F16.front-RPM.available": {
+                    "op": "greater",
+                    "args": [
+                      "F16.front-RPM.availableValue",
+                      -100000000000000000000
+                    ]
+                  },
+                  "F16.front-nozzle.availableValue": {
+                    "op": "coalesce",
+                    "args": [
+                      "engine1",
+                      -100000000000000000000
+                    ]
+                  },
+                  "F16.front-nozzle.available": {
+                    "op": "greater",
+                    "args": [
+                      "F16.front-nozzle.availableValue",
+                      -100000000000000000000
+                    ]
+                  },
+                  "F16.front-FTIT.availableValue": {
+                    "op": "coalesce",
+                    "args": [
+                      "engine1",
+                      -100000000000000000000
+                    ]
+                  },
+                  "F16.front-FTIT.available": {
+                    "op": "greater",
+                    "args": [
+                      "F16.front-FTIT.availableValue",
+                      -100000000000000000000
+                    ]
+                  },
+                  "F16.front-oil.availableValue": {
+                    "op": "coalesce",
+                    "args": [
+                      "engine1",
+                      -100000000000000000000
+                    ]
+                  },
+                  "F16.front-oil.available": {
+                    "op": "greater",
+                    "args": [
+                      "F16.front-oil.availableValue",
+                      -100000000000000000000
+                    ]
+                  },
+                  "F16.front-fuel.availableValue": {
+                    "op": "coalesce",
+                    "args": [
+                      "F16.fuelThousands",
+                      -100000000000000000000
+                    ]
+                  },
+                  "F16.front-fuel.available": {
+                    "op": "greater",
+                    "args": [
+                      "F16.front-fuel.availableValue",
+                      -100000000000000000000
+                    ]
+                  },
+                  "F16.rear-attitude-bank.availableValue": {
                     "op": "coalesce",
                     "args": [
                       "roll",
                       -100000000000000000000
                     ]
                   },
-                  "F16.rear-attitude-697-bank.available": {
+                  "F16.rear-attitude-bank.available": {
                     "op": "greater",
                     "args": [
-                      "F16.rear-attitude-697-bank.availableValue",
+                      "F16.rear-attitude-bank.availableValue",
                       -100000000000000000000
                     ]
                   },
-                  "F16.rear-attitude-697-pitch.availableValue": {
+                  "F16.rear-attitude-pitch.availableValue": {
                     "op": "coalesce",
                     "args": [
                       "pitch",
                       -100000000000000000000
                     ]
                   },
-                  "F16.rear-attitude-697-pitch.available": {
+                  "F16.rear-attitude-pitch.available": {
                     "op": "greater",
                     "args": [
-                      "F16.rear-attitude-697-pitch.availableValue",
+                      "F16.rear-attitude-pitch.availableValue",
                       -100000000000000000000
                     ]
                   },
-                  "F16.rear-attitude-904-bank.availableValue": {
+                  "F16.rear-standby-bank.availableValue": {
                     "op": "coalesce",
                     "args": [
                       "roll",
                       -100000000000000000000
                     ]
                   },
-                  "F16.rear-attitude-904-bank.available": {
+                  "F16.rear-standby-bank.available": {
                     "op": "greater",
                     "args": [
-                      "F16.rear-attitude-904-bank.availableValue",
+                      "F16.rear-standby-bank.availableValue",
                       -100000000000000000000
                     ]
                   },
-                  "F16.rear-attitude-904-pitch.availableValue": {
+                  "F16.rear-standby-pitch.availableValue": {
                     "op": "coalesce",
                     "args": [
                       "pitch",
                       -100000000000000000000
                     ]
                   },
-                  "F16.rear-attitude-904-pitch.available": {
+                  "F16.rear-standby-pitch.available": {
                     "op": "greater",
                     "args": [
-                      "F16.rear-attitude-904-pitch.availableValue",
+                      "F16.rear-standby-pitch.availableValue",
                       -100000000000000000000
                     ]
                   },
@@ -1198,218 +1324,59 @@
                       -100000000000000000000
                     ]
                   },
-                  "F16.rear-altimeter.availableValue": {
+                  "F16.rear-altimeter-2.availableValue": {
                     "op": "coalesce",
                     "args": [
-                      "altitudeHundreds",
+                      "feet",
                       -100000000000000000000
                     ]
                   },
-                  "F16.rear-altimeter.available": {
+                  "F16.rear-altimeter-2.available": {
                     "op": "greater",
                     "args": [
-                      "F16.rear-altimeter.availableValue",
+                      "F16.rear-altimeter-2.availableValue",
                       -100000000000000000000
                     ]
                   },
-                  "F16.rear-altitude-counter.magnitude": {
-                    "op": "abs",
-                    "args": [
-                      "feet"
-                    ]
-                  },
-                  "F16.rear-altitude-counter.negative": {
-                    "op": "less",
+                  "F16.rear-altimeter-1.availableValue": {
+                    "op": "coalesce",
                     "args": [
                       "feet",
-                      0
+                      -100000000000000000000
                     ]
                   },
-                  "F16.rear-altitude-counter.rounded": {
-                    "op": "add",
-                    "args": [
-                      "F16.rear-altitude-counter.magnitude",
-                      0.5
-                    ]
-                  },
-                  "F16.rear-altitude-counter.whole": {
-                    "op": "floor",
-                    "args": [
-                      "F16.rear-altitude-counter.rounded"
-                    ]
-                  },
-                  "F16.rear-altitude-counter.positive": {
+                  "F16.rear-altimeter-1.available": {
                     "op": "greater",
                     "args": [
-                      "F16.rear-altitude-counter.whole",
-                      -1
+                      "F16.rear-altimeter-1.availableValue",
+                      -100000000000000000000
                     ]
                   },
-                  "F16.rear-altitude-counter.inRange": {
-                    "op": "less",
+                  "F16.rear-altimeter-0.availableValue": {
+                    "op": "coalesce",
                     "args": [
-                      "F16.rear-altitude-counter.whole",
-                      100000
+                      "feet",
+                      -100000000000000000000
                     ]
                   },
-                  "F16.rear-altitude-counter.valid": {
-                    "op": "and",
+                  "F16.rear-altimeter-0.available": {
+                    "op": "greater",
                     "args": [
-                      "F16.rear-altitude-counter.positive",
-                      "F16.rear-altitude-counter.inRange"
+                      "F16.rear-altimeter-0.availableValue",
+                      -100000000000000000000
                     ]
                   },
-                  "F16.rear-altitude-counter.0.quotient": {
-                    "op": "divide",
-                    "args": [
-                      "F16.rear-altitude-counter.whole",
-                      10000
-                    ]
-                  },
-                  "F16.rear-altitude-counter.0.integer": {
-                    "op": "floor",
-                    "args": [
-                      "F16.rear-altitude-counter.0.quotient"
-                    ]
-                  },
-                  "F16.rear-altitude-counter.0.digit": {
-                    "op": "modulo",
-                    "args": [
-                      "F16.rear-altitude-counter.0.integer",
-                      10
-                    ]
-                  },
-                  "F16.rear-altitude-counter.0.display": {
-                    "op": "if",
-                    "args": [
-                      "F16.rear-altitude-counter.valid",
-                      "F16.rear-altitude-counter.0.digit",
-                      -1
-                    ]
-                  },
-                  "F16.rear-altitude-counter.1.quotient": {
-                    "op": "divide",
-                    "args": [
-                      "F16.rear-altitude-counter.whole",
-                      1000
-                    ]
-                  },
-                  "F16.rear-altitude-counter.1.integer": {
-                    "op": "floor",
-                    "args": [
-                      "F16.rear-altitude-counter.1.quotient"
-                    ]
-                  },
-                  "F16.rear-altitude-counter.1.digit": {
-                    "op": "modulo",
-                    "args": [
-                      "F16.rear-altitude-counter.1.integer",
-                      10
-                    ]
-                  },
-                  "F16.rear-altitude-counter.1.display": {
-                    "op": "if",
-                    "args": [
-                      "F16.rear-altitude-counter.valid",
-                      "F16.rear-altitude-counter.1.digit",
-                      -1
-                    ]
-                  },
-                  "F16.rear-altitude-counter.2.quotient": {
-                    "op": "divide",
-                    "args": [
-                      "F16.rear-altitude-counter.whole",
-                      100
-                    ]
-                  },
-                  "F16.rear-altitude-counter.2.integer": {
-                    "op": "floor",
-                    "args": [
-                      "F16.rear-altitude-counter.2.quotient"
-                    ]
-                  },
-                  "F16.rear-altitude-counter.2.digit": {
-                    "op": "modulo",
-                    "args": [
-                      "F16.rear-altitude-counter.2.integer",
-                      10
-                    ]
-                  },
-                  "F16.rear-altitude-counter.2.display": {
-                    "op": "if",
-                    "args": [
-                      "F16.rear-altitude-counter.valid",
-                      "F16.rear-altitude-counter.2.digit",
-                      -1
-                    ]
-                  },
-                  "F16.rear-altitude-counter.3.quotient": {
-                    "op": "divide",
-                    "args": [
-                      "F16.rear-altitude-counter.whole",
-                      10
-                    ]
-                  },
-                  "F16.rear-altitude-counter.3.integer": {
-                    "op": "floor",
-                    "args": [
-                      "F16.rear-altitude-counter.3.quotient"
-                    ]
-                  },
-                  "F16.rear-altitude-counter.3.digit": {
-                    "op": "modulo",
-                    "args": [
-                      "F16.rear-altitude-counter.3.integer",
-                      10
-                    ]
-                  },
-                  "F16.rear-altitude-counter.3.display": {
-                    "op": "if",
-                    "args": [
-                      "F16.rear-altitude-counter.valid",
-                      "F16.rear-altitude-counter.3.digit",
-                      -1
-                    ]
-                  },
-                  "F16.rear-altitude-counter.4.quotient": {
-                    "op": "divide",
-                    "args": [
-                      "F16.rear-altitude-counter.whole",
-                      1
-                    ]
-                  },
-                  "F16.rear-altitude-counter.4.integer": {
-                    "op": "floor",
-                    "args": [
-                      "F16.rear-altitude-counter.4.quotient"
-                    ]
-                  },
-                  "F16.rear-altitude-counter.4.digit": {
-                    "op": "modulo",
-                    "args": [
-                      "F16.rear-altitude-counter.4.integer",
-                      10
-                    ]
-                  },
-                  "F16.rear-altitude-counter.4.display": {
-                    "op": "if",
-                    "args": [
-                      "F16.rear-altitude-counter.valid",
-                      "F16.rear-altitude-counter.4.digit",
-                      -1
-                    ]
-                  },
-                  "F16.rear-heading.availableValue": {
+                  "F16.rear-HSI.availableValue": {
                     "op": "coalesce",
                     "args": [
                       "trueHeading",
                       -100000000000000000000
                     ]
                   },
-                  "F16.rear-heading.available": {
+                  "F16.rear-HSI.available": {
                     "op": "greater",
                     "args": [
-                      "F16.rear-heading.availableValue",
+                      "F16.rear-HSI.availableValue",
                       -100000000000000000000
                     ]
                   },
@@ -1427,17 +1394,101 @@
                       -100000000000000000000
                     ]
                   },
-                  "F16.rear-AOA.availableValue": {
+                  "F16.F16-rear-AOA.availableValue": {
                     "op": "coalesce",
                     "args": [
                       "aoaDegrees",
                       -100000000000000000000
                     ]
                   },
-                  "F16.rear-AOA.available": {
+                  "F16.F16-rear-AOA.available": {
                     "op": "greater",
                     "args": [
-                      "F16.rear-AOA.availableValue",
+                      "F16.F16-rear-AOA.availableValue",
+                      -100000000000000000000
+                    ]
+                  },
+                  "F16.rear-fuel-flow.availableValue": {
+                    "op": "coalesce",
+                    "args": [
+                      "engine1",
+                      -100000000000000000000
+                    ]
+                  },
+                  "F16.rear-fuel-flow.available": {
+                    "op": "greater",
+                    "args": [
+                      "F16.rear-fuel-flow.availableValue",
+                      -100000000000000000000
+                    ]
+                  },
+                  "F16.rear-RPM.availableValue": {
+                    "op": "coalesce",
+                    "args": [
+                      "engine1",
+                      -100000000000000000000
+                    ]
+                  },
+                  "F16.rear-RPM.available": {
+                    "op": "greater",
+                    "args": [
+                      "F16.rear-RPM.availableValue",
+                      -100000000000000000000
+                    ]
+                  },
+                  "F16.rear-nozzle.availableValue": {
+                    "op": "coalesce",
+                    "args": [
+                      "engine1",
+                      -100000000000000000000
+                    ]
+                  },
+                  "F16.rear-nozzle.available": {
+                    "op": "greater",
+                    "args": [
+                      "F16.rear-nozzle.availableValue",
+                      -100000000000000000000
+                    ]
+                  },
+                  "F16.rear-FTIT.availableValue": {
+                    "op": "coalesce",
+                    "args": [
+                      "engine1",
+                      -100000000000000000000
+                    ]
+                  },
+                  "F16.rear-FTIT.available": {
+                    "op": "greater",
+                    "args": [
+                      "F16.rear-FTIT.availableValue",
+                      -100000000000000000000
+                    ]
+                  },
+                  "F16.rear-oil.availableValue": {
+                    "op": "coalesce",
+                    "args": [
+                      "engine1",
+                      -100000000000000000000
+                    ]
+                  },
+                  "F16.rear-oil.available": {
+                    "op": "greater",
+                    "args": [
+                      "F16.rear-oil.availableValue",
+                      -100000000000000000000
+                    ]
+                  },
+                  "F16.rear-G.availableValue": {
+                    "op": "coalesce",
+                    "args": [
+                      "loadFactor",
+                      -100000000000000000000
+                    ]
+                  },
+                  "F16.rear-G.available": {
+                    "op": "greater",
+                    "args": [
+                      "F16.rear-G.availableValue",
                       -100000000000000000000
                     ]
                   },
@@ -1500,7 +1551,7 @@
                 },
                 "bindings": [
                   {
-                    "node": "F16-front-attitude-837-bank",
+                    "node": "F16-front-attitude-bank",
                     "source": "roll",
                     "property": "rotation",
                     "axis": "z",
@@ -1509,31 +1560,30 @@
                     "responseSeconds": 0.08
                   },
                   {
-                    "node": "F16-front-attitude-837-pitch",
+                    "node": "F16-front-attitude-pitch",
                     "source": "pitch",
-                    "property": "position",
-                    "axis": "y",
-                    "scale": -0.07728,
-                    "min": -0.02208,
-                    "max": 0.02208,
+                    "property": "rotation",
+                    "axis": "x",
+                    "scale": -1,
+                    "period": 6.283185307179586,
                     "responseSeconds": 0.08
                   },
                   {
-                    "node": "F16-front-attitude-837-bank",
-                    "source": "F16.front-attitude-837-bank.available",
+                    "node": "F16-front-attitude-bank",
+                    "source": "F16.front-attitude-bank.available",
                     "property": "visible",
                     "scale": 1,
                     "missing": "hide"
                   },
                   {
-                    "node": "F16-front-attitude-837-pitch",
-                    "source": "F16.front-attitude-837-pitch.available",
+                    "node": "F16-front-attitude-pitch",
+                    "source": "F16.front-attitude-pitch.available",
                     "property": "visible",
                     "scale": 1,
                     "missing": "hide"
                   },
                   {
-                    "node": "F16-front-attitude-951-bank",
+                    "node": "F16-front-standby-bank",
                     "source": "roll",
                     "property": "rotation",
                     "axis": "z",
@@ -1542,25 +1592,24 @@
                     "responseSeconds": 0.08
                   },
                   {
-                    "node": "F16-front-attitude-951-pitch",
+                    "node": "F16-front-standby-pitch",
                     "source": "pitch",
-                    "property": "position",
-                    "axis": "y",
-                    "scale": -0.05460000000000001,
-                    "min": -0.015600000000000001,
-                    "max": 0.015600000000000001,
+                    "property": "rotation",
+                    "axis": "x",
+                    "scale": -1,
+                    "period": 6.283185307179586,
                     "responseSeconds": 0.08
                   },
                   {
-                    "node": "F16-front-attitude-951-bank",
-                    "source": "F16.front-attitude-951-bank.available",
+                    "node": "F16-front-standby-bank",
+                    "source": "F16.front-standby-bank.available",
                     "property": "visible",
                     "scale": 1,
                     "missing": "hide"
                   },
                   {
-                    "node": "F16-front-attitude-951-pitch",
-                    "source": "F16.front-attitude-951-pitch.available",
+                    "node": "F16-front-standby-pitch",
+                    "source": "F16.front-standby-pitch.available",
                     "property": "visible",
                     "scale": 1,
                     "missing": "hide"
@@ -3472,16 +3521,17 @@
                     ]
                   },
                   {
-                    "node": "F16-front-heading-card",
+                    "node": "F16-front-HSI-card",
                     "source": "trueHeading",
                     "property": "rotation",
                     "axis": "z",
                     "scale": -1,
-                    "period": 6.283185307179586
+                    "period": 6.283185307179586,
+                    "responseSeconds": 0.15
                   },
                   {
-                    "node": "F16-front-heading-card",
-                    "source": "F16.front-heading.available",
+                    "node": "F16-front-HSI-card",
+                    "source": "F16.front-HSI.available",
                     "property": "visible",
                     "scale": 1,
                     "missing": "hide"
@@ -3528,17 +3578,212 @@
                     "source": "aoaDegrees",
                     "property": "position",
                     "axis": "y",
-                    "scale": 0.0024,
-                    "offset": -0.018,
-                    "min": -0.035,
-                    "max": 0.035
+                    "keys": [
+                      [
+                        -10,
+                        0
+                      ],
+                      [
+                        30,
+                        0.07
+                      ]
+                    ],
+                    "responseSeconds": 0.2
                   },
                   {
                     "node": "F16-front-AOA",
-                    "source": "F16.front-AOA.available",
+                    "source": "F16.F16-front-AOA.available",
                     "property": "visible",
                     "scale": 1,
                     "missing": "hide"
+                  },
+                  {
+                    "node": "F16-front-fuel-flow",
+                    "source": "engine1",
+                    "property": "rotation",
+                    "axis": "z",
+                    "keys": [
+                      [
+                        0,
+                        -2.4
+                      ],
+                      [
+                        0.65,
+                        -1.8599999999999999
+                      ],
+                      [
+                        1,
+                        1.3199999999999998
+                      ]
+                    ],
+                    "responseSeconds": 0,
+                    "missing": "hold"
+                  },
+                  {
+                    "node": "F16-front-fuel-flow",
+                    "source": "F16.front-fuel-flow.available",
+                    "property": "visible",
+                    "scale": 1,
+                    "missing": "hide"
+                  },
+                  {
+                    "node": "F16-front-RPM",
+                    "source": "engine1",
+                    "property": "rotation",
+                    "axis": "z",
+                    "keys": [
+                      [
+                        0,
+                        -2.4
+                      ],
+                      [
+                        1,
+                        1.9636363636363634
+                      ]
+                    ],
+                    "responseSeconds": 0,
+                    "missing": "hold"
+                  },
+                  {
+                    "node": "F16-front-RPM",
+                    "source": "F16.front-RPM.available",
+                    "property": "visible",
+                    "scale": 1,
+                    "missing": "hide"
+                  },
+                  {
+                    "node": "F16-front-nozzle",
+                    "source": "engine1",
+                    "property": "rotation",
+                    "axis": "z",
+                    "keys": [
+                      [
+                        0,
+                        2.4
+                      ],
+                      [
+                        0.65,
+                        1.6800000000000002
+                      ],
+                      [
+                        0.9,
+                        -1.8239999999999998
+                      ],
+                      [
+                        1,
+                        0.96
+                      ]
+                    ],
+                    "responseSeconds": 0,
+                    "missing": "hold"
+                  },
+                  {
+                    "node": "F16-front-nozzle",
+                    "source": "F16.front-nozzle.available",
+                    "property": "visible",
+                    "scale": 1,
+                    "missing": "hide"
+                  },
+                  {
+                    "node": "F16-front-FTIT",
+                    "source": "engine1",
+                    "property": "rotation",
+                    "axis": "z",
+                    "keys": [
+                      [
+                        0,
+                        -2.2399999999999998
+                      ],
+                      [
+                        0.65,
+                        -0.3999999999999999
+                      ],
+                      [
+                        1,
+                        1.3599999999999999
+                      ]
+                    ],
+                    "responseSeconds": 0,
+                    "missing": "hold"
+                  },
+                  {
+                    "node": "F16-front-FTIT",
+                    "source": "F16.front-FTIT.available",
+                    "property": "visible",
+                    "scale": 1,
+                    "missing": "hide"
+                  },
+                  {
+                    "node": "F16-front-oil",
+                    "source": "engine1",
+                    "property": "rotation",
+                    "axis": "z",
+                    "keys": [
+                      [
+                        0,
+                        -2.4
+                      ],
+                      [
+                        0.65,
+                        -0.7679999999999998
+                      ],
+                      [
+                        1,
+                        0.28800000000000026
+                      ]
+                    ],
+                    "responseSeconds": 0,
+                    "missing": "hold"
+                  },
+                  {
+                    "node": "F16-front-oil",
+                    "source": "F16.front-oil.available",
+                    "property": "visible",
+                    "scale": 1,
+                    "missing": "hide"
+                  },
+                  {
+                    "node": "F16-front-fuel",
+                    "source": "F16.fuelThousands",
+                    "property": "rotation",
+                    "axis": "z",
+                    "keys": [
+                      [
+                        0,
+                        -2.4
+                      ],
+                      [
+                        7,
+                        2.4
+                      ]
+                    ],
+                    "responseSeconds": 0,
+                    "missing": "hold"
+                  },
+                  {
+                    "node": "F16-front-fuel",
+                    "source": "F16.front-fuel.available",
+                    "property": "visible",
+                    "scale": 1,
+                    "missing": "hide"
+                  },
+                  {
+                    "node": "F16-front-gear-lamp-0",
+                    "source": "gearDown",
+                    "property": "visible",
+                    "scale": 1
+                  },
+                  {
+                    "node": "F16-front-gear-lamp-1",
+                    "source": "gearDown",
+                    "property": "visible",
+                    "scale": 1
+                  },
+                  {
+                    "node": "F16-front-gear-lamp-2",
+                    "source": "gearDown",
+                    "property": "visible",
+                    "scale": 1
                   },
                   {
                     "node": "F16-front-sidestick",
@@ -3576,25 +3821,7 @@
                     "scale": -0.055
                   },
                   {
-                    "node": "F16-front-gear-lamp-0",
-                    "source": "gearDown",
-                    "property": "visible",
-                    "scale": 1
-                  },
-                  {
-                    "node": "F16-front-gear-lamp-1",
-                    "source": "gearDown",
-                    "property": "visible",
-                    "scale": 1
-                  },
-                  {
-                    "node": "F16-front-gear-lamp-2",
-                    "source": "gearDown",
-                    "property": "visible",
-                    "scale": 1
-                  },
-                  {
-                    "node": "F16-rear-attitude-697-bank",
+                    "node": "F16-rear-attitude-bank",
                     "source": "roll",
                     "property": "rotation",
                     "axis": "z",
@@ -3603,31 +3830,30 @@
                     "responseSeconds": 0.08
                   },
                   {
-                    "node": "F16-rear-attitude-697-pitch",
+                    "node": "F16-rear-attitude-pitch",
                     "source": "pitch",
-                    "property": "position",
-                    "axis": "y",
-                    "scale": -0.080178,
-                    "min": -0.022907999999999998,
-                    "max": 0.022907999999999998,
+                    "property": "rotation",
+                    "axis": "x",
+                    "scale": -1,
+                    "period": 6.283185307179586,
                     "responseSeconds": 0.08
                   },
                   {
-                    "node": "F16-rear-attitude-697-bank",
-                    "source": "F16.rear-attitude-697-bank.available",
+                    "node": "F16-rear-attitude-bank",
+                    "source": "F16.rear-attitude-bank.available",
                     "property": "visible",
                     "scale": 1,
                     "missing": "hide"
                   },
                   {
-                    "node": "F16-rear-attitude-697-pitch",
-                    "source": "F16.rear-attitude-697-pitch.available",
+                    "node": "F16-rear-attitude-pitch",
+                    "source": "F16.rear-attitude-pitch.available",
                     "property": "visible",
                     "scale": 1,
                     "missing": "hide"
                   },
                   {
-                    "node": "F16-rear-attitude-904-bank",
+                    "node": "F16-rear-standby-bank",
                     "source": "roll",
                     "property": "rotation",
                     "axis": "z",
@@ -3636,25 +3862,24 @@
                     "responseSeconds": 0.08
                   },
                   {
-                    "node": "F16-rear-attitude-904-pitch",
+                    "node": "F16-rear-standby-pitch",
                     "source": "pitch",
-                    "property": "position",
-                    "axis": "y",
-                    "scale": -0.054033,
-                    "min": -0.015437999999999999,
-                    "max": 0.015437999999999999,
+                    "property": "rotation",
+                    "axis": "x",
+                    "scale": -1,
+                    "period": 6.283185307179586,
                     "responseSeconds": 0.08
                   },
                   {
-                    "node": "F16-rear-attitude-904-bank",
-                    "source": "F16.rear-attitude-904-bank.available",
+                    "node": "F16-rear-standby-bank",
+                    "source": "F16.rear-standby-bank.available",
                     "property": "visible",
                     "scale": 1,
                     "missing": "hide"
                   },
                   {
-                    "node": "F16-rear-attitude-904-pitch",
-                    "source": "F16.rear-attitude-904-pitch.available",
+                    "node": "F16-rear-standby-pitch",
+                    "source": "F16.rear-standby-pitch.available",
                     "property": "visible",
                     "scale": 1,
                     "missing": "hide"
@@ -3713,1869 +3938,65 @@
                     "missing": "hide"
                   },
                   {
-                    "node": "F16-rear-altimeter",
-                    "source": "altitudeHundreds",
+                    "node": "F16-rear-altimeter-2",
+                    "source": "F16.rear-altimeter-2.available",
+                    "property": "visible",
+                    "scale": 1,
+                    "missing": "hide"
+                  },
+                  {
+                    "node": "F16-rear-altimeter-1",
+                    "source": "F16.rear-altimeter-1.available",
+                    "property": "visible",
+                    "scale": 1,
+                    "missing": "hide"
+                  },
+                  {
+                    "node": "F16-rear-altimeter-0",
+                    "source": "F16.rear-altimeter-0.available",
+                    "property": "visible",
+                    "scale": 1,
+                    "missing": "hide"
+                  },
+                  {
+                    "node": "F16-rear-altimeter-0",
+                    "source": "feet",
                     "property": "rotation",
                     "axis": "z",
-                    "keys": [
-                      [
-                        0,
-                        0
-                      ],
-                      [
-                        1000,
-                        6.283185307179586
-                      ]
-                    ],
-                    "responseSeconds": 0,
+                    "scale": 0.006283185307179587,
                     "period": 6.283185307179586,
-                    "missing": "hold"
+                    "responseSeconds": 0.15
                   },
                   {
-                    "node": "F16-rear-altimeter",
-                    "source": "F16.rear-altimeter.available",
-                    "property": "visible",
-                    "scale": 1,
-                    "missing": "hide"
+                    "node": "F16-rear-altimeter-1",
+                    "source": "feet",
+                    "property": "rotation",
+                    "axis": "z",
+                    "scale": 0.0006283185307179586,
+                    "period": 6.283185307179586,
+                    "responseSeconds": 0.15
                   },
                   {
-                    "node": "F16-rear-altitude-counter-minus",
-                    "source": "F16.rear-altitude-counter.negative",
-                    "property": "visible",
-                    "scale": 1,
-                    "missing": "hide"
+                    "node": "F16-rear-altimeter-2",
+                    "source": "feet",
+                    "property": "rotation",
+                    "axis": "z",
+                    "scale": 0.00006283185307179586,
+                    "period": 6.283185307179586,
+                    "responseSeconds": 0.15
                   },
                   {
-                    "node": "F16-rear-altitude-counter-0-0",
-                    "source": "F16.rear-altitude-counter.0.display",
-                    "property": "visible",
-                    "missing": "hide",
-                    "keys": [
-                      [
-                        -1,
-                        0
-                      ],
-                      [
-                        0,
-                        1
-                      ],
-                      [
-                        1,
-                        0
-                      ],
-                      [
-                        2,
-                        1
-                      ],
-                      [
-                        3,
-                        1
-                      ],
-                      [
-                        4,
-                        0
-                      ],
-                      [
-                        5,
-                        1
-                      ],
-                      [
-                        6,
-                        1
-                      ],
-                      [
-                        7,
-                        1
-                      ],
-                      [
-                        8,
-                        1
-                      ],
-                      [
-                        9,
-                        1
-                      ]
-                    ]
-                  },
-                  {
-                    "node": "F16-rear-altitude-counter-0-1",
-                    "source": "F16.rear-altitude-counter.0.display",
-                    "property": "visible",
-                    "missing": "hide",
-                    "keys": [
-                      [
-                        -1,
-                        0
-                      ],
-                      [
-                        0,
-                        1
-                      ],
-                      [
-                        1,
-                        1
-                      ],
-                      [
-                        2,
-                        1
-                      ],
-                      [
-                        3,
-                        1
-                      ],
-                      [
-                        4,
-                        1
-                      ],
-                      [
-                        5,
-                        0
-                      ],
-                      [
-                        6,
-                        0
-                      ],
-                      [
-                        7,
-                        1
-                      ],
-                      [
-                        8,
-                        1
-                      ],
-                      [
-                        9,
-                        1
-                      ]
-                    ]
-                  },
-                  {
-                    "node": "F16-rear-altitude-counter-0-2",
-                    "source": "F16.rear-altitude-counter.0.display",
-                    "property": "visible",
-                    "missing": "hide",
-                    "keys": [
-                      [
-                        -1,
-                        0
-                      ],
-                      [
-                        0,
-                        1
-                      ],
-                      [
-                        1,
-                        1
-                      ],
-                      [
-                        2,
-                        0
-                      ],
-                      [
-                        3,
-                        1
-                      ],
-                      [
-                        4,
-                        1
-                      ],
-                      [
-                        5,
-                        1
-                      ],
-                      [
-                        6,
-                        1
-                      ],
-                      [
-                        7,
-                        1
-                      ],
-                      [
-                        8,
-                        1
-                      ],
-                      [
-                        9,
-                        1
-                      ]
-                    ]
-                  },
-                  {
-                    "node": "F16-rear-altitude-counter-0-3",
-                    "source": "F16.rear-altitude-counter.0.display",
-                    "property": "visible",
-                    "missing": "hide",
-                    "keys": [
-                      [
-                        -1,
-                        0
-                      ],
-                      [
-                        0,
-                        1
-                      ],
-                      [
-                        1,
-                        0
-                      ],
-                      [
-                        2,
-                        1
-                      ],
-                      [
-                        3,
-                        1
-                      ],
-                      [
-                        4,
-                        0
-                      ],
-                      [
-                        5,
-                        1
-                      ],
-                      [
-                        6,
-                        1
-                      ],
-                      [
-                        7,
-                        0
-                      ],
-                      [
-                        8,
-                        1
-                      ],
-                      [
-                        9,
-                        1
-                      ]
-                    ]
-                  },
-                  {
-                    "node": "F16-rear-altitude-counter-0-4",
-                    "source": "F16.rear-altitude-counter.0.display",
-                    "property": "visible",
-                    "missing": "hide",
-                    "keys": [
-                      [
-                        -1,
-                        0
-                      ],
-                      [
-                        0,
-                        1
-                      ],
-                      [
-                        1,
-                        0
-                      ],
-                      [
-                        2,
-                        1
-                      ],
-                      [
-                        3,
-                        0
-                      ],
-                      [
-                        4,
-                        0
-                      ],
-                      [
-                        5,
-                        0
-                      ],
-                      [
-                        6,
-                        1
-                      ],
-                      [
-                        7,
-                        0
-                      ],
-                      [
-                        8,
-                        1
-                      ],
-                      [
-                        9,
-                        0
-                      ]
-                    ]
-                  },
-                  {
-                    "node": "F16-rear-altitude-counter-0-5",
-                    "source": "F16.rear-altitude-counter.0.display",
-                    "property": "visible",
-                    "missing": "hide",
-                    "keys": [
-                      [
-                        -1,
-                        0
-                      ],
-                      [
-                        0,
-                        1
-                      ],
-                      [
-                        1,
-                        0
-                      ],
-                      [
-                        2,
-                        0
-                      ],
-                      [
-                        3,
-                        0
-                      ],
-                      [
-                        4,
-                        1
-                      ],
-                      [
-                        5,
-                        1
-                      ],
-                      [
-                        6,
-                        1
-                      ],
-                      [
-                        7,
-                        0
-                      ],
-                      [
-                        8,
-                        1
-                      ],
-                      [
-                        9,
-                        1
-                      ]
-                    ]
-                  },
-                  {
-                    "node": "F16-rear-altitude-counter-0-6",
-                    "source": "F16.rear-altitude-counter.0.display",
-                    "property": "visible",
-                    "missing": "hide",
-                    "keys": [
-                      [
-                        -1,
-                        0
-                      ],
-                      [
-                        0,
-                        0
-                      ],
-                      [
-                        1,
-                        0
-                      ],
-                      [
-                        2,
-                        1
-                      ],
-                      [
-                        3,
-                        1
-                      ],
-                      [
-                        4,
-                        1
-                      ],
-                      [
-                        5,
-                        1
-                      ],
-                      [
-                        6,
-                        1
-                      ],
-                      [
-                        7,
-                        0
-                      ],
-                      [
-                        8,
-                        1
-                      ],
-                      [
-                        9,
-                        1
-                      ]
-                    ]
-                  },
-                  {
-                    "node": "F16-rear-altitude-counter-1-0",
-                    "source": "F16.rear-altitude-counter.1.display",
-                    "property": "visible",
-                    "missing": "hide",
-                    "keys": [
-                      [
-                        -1,
-                        0
-                      ],
-                      [
-                        0,
-                        1
-                      ],
-                      [
-                        1,
-                        0
-                      ],
-                      [
-                        2,
-                        1
-                      ],
-                      [
-                        3,
-                        1
-                      ],
-                      [
-                        4,
-                        0
-                      ],
-                      [
-                        5,
-                        1
-                      ],
-                      [
-                        6,
-                        1
-                      ],
-                      [
-                        7,
-                        1
-                      ],
-                      [
-                        8,
-                        1
-                      ],
-                      [
-                        9,
-                        1
-                      ]
-                    ]
-                  },
-                  {
-                    "node": "F16-rear-altitude-counter-1-1",
-                    "source": "F16.rear-altitude-counter.1.display",
-                    "property": "visible",
-                    "missing": "hide",
-                    "keys": [
-                      [
-                        -1,
-                        0
-                      ],
-                      [
-                        0,
-                        1
-                      ],
-                      [
-                        1,
-                        1
-                      ],
-                      [
-                        2,
-                        1
-                      ],
-                      [
-                        3,
-                        1
-                      ],
-                      [
-                        4,
-                        1
-                      ],
-                      [
-                        5,
-                        0
-                      ],
-                      [
-                        6,
-                        0
-                      ],
-                      [
-                        7,
-                        1
-                      ],
-                      [
-                        8,
-                        1
-                      ],
-                      [
-                        9,
-                        1
-                      ]
-                    ]
-                  },
-                  {
-                    "node": "F16-rear-altitude-counter-1-2",
-                    "source": "F16.rear-altitude-counter.1.display",
-                    "property": "visible",
-                    "missing": "hide",
-                    "keys": [
-                      [
-                        -1,
-                        0
-                      ],
-                      [
-                        0,
-                        1
-                      ],
-                      [
-                        1,
-                        1
-                      ],
-                      [
-                        2,
-                        0
-                      ],
-                      [
-                        3,
-                        1
-                      ],
-                      [
-                        4,
-                        1
-                      ],
-                      [
-                        5,
-                        1
-                      ],
-                      [
-                        6,
-                        1
-                      ],
-                      [
-                        7,
-                        1
-                      ],
-                      [
-                        8,
-                        1
-                      ],
-                      [
-                        9,
-                        1
-                      ]
-                    ]
-                  },
-                  {
-                    "node": "F16-rear-altitude-counter-1-3",
-                    "source": "F16.rear-altitude-counter.1.display",
-                    "property": "visible",
-                    "missing": "hide",
-                    "keys": [
-                      [
-                        -1,
-                        0
-                      ],
-                      [
-                        0,
-                        1
-                      ],
-                      [
-                        1,
-                        0
-                      ],
-                      [
-                        2,
-                        1
-                      ],
-                      [
-                        3,
-                        1
-                      ],
-                      [
-                        4,
-                        0
-                      ],
-                      [
-                        5,
-                        1
-                      ],
-                      [
-                        6,
-                        1
-                      ],
-                      [
-                        7,
-                        0
-                      ],
-                      [
-                        8,
-                        1
-                      ],
-                      [
-                        9,
-                        1
-                      ]
-                    ]
-                  },
-                  {
-                    "node": "F16-rear-altitude-counter-1-4",
-                    "source": "F16.rear-altitude-counter.1.display",
-                    "property": "visible",
-                    "missing": "hide",
-                    "keys": [
-                      [
-                        -1,
-                        0
-                      ],
-                      [
-                        0,
-                        1
-                      ],
-                      [
-                        1,
-                        0
-                      ],
-                      [
-                        2,
-                        1
-                      ],
-                      [
-                        3,
-                        0
-                      ],
-                      [
-                        4,
-                        0
-                      ],
-                      [
-                        5,
-                        0
-                      ],
-                      [
-                        6,
-                        1
-                      ],
-                      [
-                        7,
-                        0
-                      ],
-                      [
-                        8,
-                        1
-                      ],
-                      [
-                        9,
-                        0
-                      ]
-                    ]
-                  },
-                  {
-                    "node": "F16-rear-altitude-counter-1-5",
-                    "source": "F16.rear-altitude-counter.1.display",
-                    "property": "visible",
-                    "missing": "hide",
-                    "keys": [
-                      [
-                        -1,
-                        0
-                      ],
-                      [
-                        0,
-                        1
-                      ],
-                      [
-                        1,
-                        0
-                      ],
-                      [
-                        2,
-                        0
-                      ],
-                      [
-                        3,
-                        0
-                      ],
-                      [
-                        4,
-                        1
-                      ],
-                      [
-                        5,
-                        1
-                      ],
-                      [
-                        6,
-                        1
-                      ],
-                      [
-                        7,
-                        0
-                      ],
-                      [
-                        8,
-                        1
-                      ],
-                      [
-                        9,
-                        1
-                      ]
-                    ]
-                  },
-                  {
-                    "node": "F16-rear-altitude-counter-1-6",
-                    "source": "F16.rear-altitude-counter.1.display",
-                    "property": "visible",
-                    "missing": "hide",
-                    "keys": [
-                      [
-                        -1,
-                        0
-                      ],
-                      [
-                        0,
-                        0
-                      ],
-                      [
-                        1,
-                        0
-                      ],
-                      [
-                        2,
-                        1
-                      ],
-                      [
-                        3,
-                        1
-                      ],
-                      [
-                        4,
-                        1
-                      ],
-                      [
-                        5,
-                        1
-                      ],
-                      [
-                        6,
-                        1
-                      ],
-                      [
-                        7,
-                        0
-                      ],
-                      [
-                        8,
-                        1
-                      ],
-                      [
-                        9,
-                        1
-                      ]
-                    ]
-                  },
-                  {
-                    "node": "F16-rear-altitude-counter-2-0",
-                    "source": "F16.rear-altitude-counter.2.display",
-                    "property": "visible",
-                    "missing": "hide",
-                    "keys": [
-                      [
-                        -1,
-                        0
-                      ],
-                      [
-                        0,
-                        1
-                      ],
-                      [
-                        1,
-                        0
-                      ],
-                      [
-                        2,
-                        1
-                      ],
-                      [
-                        3,
-                        1
-                      ],
-                      [
-                        4,
-                        0
-                      ],
-                      [
-                        5,
-                        1
-                      ],
-                      [
-                        6,
-                        1
-                      ],
-                      [
-                        7,
-                        1
-                      ],
-                      [
-                        8,
-                        1
-                      ],
-                      [
-                        9,
-                        1
-                      ]
-                    ]
-                  },
-                  {
-                    "node": "F16-rear-altitude-counter-2-1",
-                    "source": "F16.rear-altitude-counter.2.display",
-                    "property": "visible",
-                    "missing": "hide",
-                    "keys": [
-                      [
-                        -1,
-                        0
-                      ],
-                      [
-                        0,
-                        1
-                      ],
-                      [
-                        1,
-                        1
-                      ],
-                      [
-                        2,
-                        1
-                      ],
-                      [
-                        3,
-                        1
-                      ],
-                      [
-                        4,
-                        1
-                      ],
-                      [
-                        5,
-                        0
-                      ],
-                      [
-                        6,
-                        0
-                      ],
-                      [
-                        7,
-                        1
-                      ],
-                      [
-                        8,
-                        1
-                      ],
-                      [
-                        9,
-                        1
-                      ]
-                    ]
-                  },
-                  {
-                    "node": "F16-rear-altitude-counter-2-2",
-                    "source": "F16.rear-altitude-counter.2.display",
-                    "property": "visible",
-                    "missing": "hide",
-                    "keys": [
-                      [
-                        -1,
-                        0
-                      ],
-                      [
-                        0,
-                        1
-                      ],
-                      [
-                        1,
-                        1
-                      ],
-                      [
-                        2,
-                        0
-                      ],
-                      [
-                        3,
-                        1
-                      ],
-                      [
-                        4,
-                        1
-                      ],
-                      [
-                        5,
-                        1
-                      ],
-                      [
-                        6,
-                        1
-                      ],
-                      [
-                        7,
-                        1
-                      ],
-                      [
-                        8,
-                        1
-                      ],
-                      [
-                        9,
-                        1
-                      ]
-                    ]
-                  },
-                  {
-                    "node": "F16-rear-altitude-counter-2-3",
-                    "source": "F16.rear-altitude-counter.2.display",
-                    "property": "visible",
-                    "missing": "hide",
-                    "keys": [
-                      [
-                        -1,
-                        0
-                      ],
-                      [
-                        0,
-                        1
-                      ],
-                      [
-                        1,
-                        0
-                      ],
-                      [
-                        2,
-                        1
-                      ],
-                      [
-                        3,
-                        1
-                      ],
-                      [
-                        4,
-                        0
-                      ],
-                      [
-                        5,
-                        1
-                      ],
-                      [
-                        6,
-                        1
-                      ],
-                      [
-                        7,
-                        0
-                      ],
-                      [
-                        8,
-                        1
-                      ],
-                      [
-                        9,
-                        1
-                      ]
-                    ]
-                  },
-                  {
-                    "node": "F16-rear-altitude-counter-2-4",
-                    "source": "F16.rear-altitude-counter.2.display",
-                    "property": "visible",
-                    "missing": "hide",
-                    "keys": [
-                      [
-                        -1,
-                        0
-                      ],
-                      [
-                        0,
-                        1
-                      ],
-                      [
-                        1,
-                        0
-                      ],
-                      [
-                        2,
-                        1
-                      ],
-                      [
-                        3,
-                        0
-                      ],
-                      [
-                        4,
-                        0
-                      ],
-                      [
-                        5,
-                        0
-                      ],
-                      [
-                        6,
-                        1
-                      ],
-                      [
-                        7,
-                        0
-                      ],
-                      [
-                        8,
-                        1
-                      ],
-                      [
-                        9,
-                        0
-                      ]
-                    ]
-                  },
-                  {
-                    "node": "F16-rear-altitude-counter-2-5",
-                    "source": "F16.rear-altitude-counter.2.display",
-                    "property": "visible",
-                    "missing": "hide",
-                    "keys": [
-                      [
-                        -1,
-                        0
-                      ],
-                      [
-                        0,
-                        1
-                      ],
-                      [
-                        1,
-                        0
-                      ],
-                      [
-                        2,
-                        0
-                      ],
-                      [
-                        3,
-                        0
-                      ],
-                      [
-                        4,
-                        1
-                      ],
-                      [
-                        5,
-                        1
-                      ],
-                      [
-                        6,
-                        1
-                      ],
-                      [
-                        7,
-                        0
-                      ],
-                      [
-                        8,
-                        1
-                      ],
-                      [
-                        9,
-                        1
-                      ]
-                    ]
-                  },
-                  {
-                    "node": "F16-rear-altitude-counter-2-6",
-                    "source": "F16.rear-altitude-counter.2.display",
-                    "property": "visible",
-                    "missing": "hide",
-                    "keys": [
-                      [
-                        -1,
-                        0
-                      ],
-                      [
-                        0,
-                        0
-                      ],
-                      [
-                        1,
-                        0
-                      ],
-                      [
-                        2,
-                        1
-                      ],
-                      [
-                        3,
-                        1
-                      ],
-                      [
-                        4,
-                        1
-                      ],
-                      [
-                        5,
-                        1
-                      ],
-                      [
-                        6,
-                        1
-                      ],
-                      [
-                        7,
-                        0
-                      ],
-                      [
-                        8,
-                        1
-                      ],
-                      [
-                        9,
-                        1
-                      ]
-                    ]
-                  },
-                  {
-                    "node": "F16-rear-altitude-counter-3-0",
-                    "source": "F16.rear-altitude-counter.3.display",
-                    "property": "visible",
-                    "missing": "hide",
-                    "keys": [
-                      [
-                        -1,
-                        0
-                      ],
-                      [
-                        0,
-                        1
-                      ],
-                      [
-                        1,
-                        0
-                      ],
-                      [
-                        2,
-                        1
-                      ],
-                      [
-                        3,
-                        1
-                      ],
-                      [
-                        4,
-                        0
-                      ],
-                      [
-                        5,
-                        1
-                      ],
-                      [
-                        6,
-                        1
-                      ],
-                      [
-                        7,
-                        1
-                      ],
-                      [
-                        8,
-                        1
-                      ],
-                      [
-                        9,
-                        1
-                      ]
-                    ]
-                  },
-                  {
-                    "node": "F16-rear-altitude-counter-3-1",
-                    "source": "F16.rear-altitude-counter.3.display",
-                    "property": "visible",
-                    "missing": "hide",
-                    "keys": [
-                      [
-                        -1,
-                        0
-                      ],
-                      [
-                        0,
-                        1
-                      ],
-                      [
-                        1,
-                        1
-                      ],
-                      [
-                        2,
-                        1
-                      ],
-                      [
-                        3,
-                        1
-                      ],
-                      [
-                        4,
-                        1
-                      ],
-                      [
-                        5,
-                        0
-                      ],
-                      [
-                        6,
-                        0
-                      ],
-                      [
-                        7,
-                        1
-                      ],
-                      [
-                        8,
-                        1
-                      ],
-                      [
-                        9,
-                        1
-                      ]
-                    ]
-                  },
-                  {
-                    "node": "F16-rear-altitude-counter-3-2",
-                    "source": "F16.rear-altitude-counter.3.display",
-                    "property": "visible",
-                    "missing": "hide",
-                    "keys": [
-                      [
-                        -1,
-                        0
-                      ],
-                      [
-                        0,
-                        1
-                      ],
-                      [
-                        1,
-                        1
-                      ],
-                      [
-                        2,
-                        0
-                      ],
-                      [
-                        3,
-                        1
-                      ],
-                      [
-                        4,
-                        1
-                      ],
-                      [
-                        5,
-                        1
-                      ],
-                      [
-                        6,
-                        1
-                      ],
-                      [
-                        7,
-                        1
-                      ],
-                      [
-                        8,
-                        1
-                      ],
-                      [
-                        9,
-                        1
-                      ]
-                    ]
-                  },
-                  {
-                    "node": "F16-rear-altitude-counter-3-3",
-                    "source": "F16.rear-altitude-counter.3.display",
-                    "property": "visible",
-                    "missing": "hide",
-                    "keys": [
-                      [
-                        -1,
-                        0
-                      ],
-                      [
-                        0,
-                        1
-                      ],
-                      [
-                        1,
-                        0
-                      ],
-                      [
-                        2,
-                        1
-                      ],
-                      [
-                        3,
-                        1
-                      ],
-                      [
-                        4,
-                        0
-                      ],
-                      [
-                        5,
-                        1
-                      ],
-                      [
-                        6,
-                        1
-                      ],
-                      [
-                        7,
-                        0
-                      ],
-                      [
-                        8,
-                        1
-                      ],
-                      [
-                        9,
-                        1
-                      ]
-                    ]
-                  },
-                  {
-                    "node": "F16-rear-altitude-counter-3-4",
-                    "source": "F16.rear-altitude-counter.3.display",
-                    "property": "visible",
-                    "missing": "hide",
-                    "keys": [
-                      [
-                        -1,
-                        0
-                      ],
-                      [
-                        0,
-                        1
-                      ],
-                      [
-                        1,
-                        0
-                      ],
-                      [
-                        2,
-                        1
-                      ],
-                      [
-                        3,
-                        0
-                      ],
-                      [
-                        4,
-                        0
-                      ],
-                      [
-                        5,
-                        0
-                      ],
-                      [
-                        6,
-                        1
-                      ],
-                      [
-                        7,
-                        0
-                      ],
-                      [
-                        8,
-                        1
-                      ],
-                      [
-                        9,
-                        0
-                      ]
-                    ]
-                  },
-                  {
-                    "node": "F16-rear-altitude-counter-3-5",
-                    "source": "F16.rear-altitude-counter.3.display",
-                    "property": "visible",
-                    "missing": "hide",
-                    "keys": [
-                      [
-                        -1,
-                        0
-                      ],
-                      [
-                        0,
-                        1
-                      ],
-                      [
-                        1,
-                        0
-                      ],
-                      [
-                        2,
-                        0
-                      ],
-                      [
-                        3,
-                        0
-                      ],
-                      [
-                        4,
-                        1
-                      ],
-                      [
-                        5,
-                        1
-                      ],
-                      [
-                        6,
-                        1
-                      ],
-                      [
-                        7,
-                        0
-                      ],
-                      [
-                        8,
-                        1
-                      ],
-                      [
-                        9,
-                        1
-                      ]
-                    ]
-                  },
-                  {
-                    "node": "F16-rear-altitude-counter-3-6",
-                    "source": "F16.rear-altitude-counter.3.display",
-                    "property": "visible",
-                    "missing": "hide",
-                    "keys": [
-                      [
-                        -1,
-                        0
-                      ],
-                      [
-                        0,
-                        0
-                      ],
-                      [
-                        1,
-                        0
-                      ],
-                      [
-                        2,
-                        1
-                      ],
-                      [
-                        3,
-                        1
-                      ],
-                      [
-                        4,
-                        1
-                      ],
-                      [
-                        5,
-                        1
-                      ],
-                      [
-                        6,
-                        1
-                      ],
-                      [
-                        7,
-                        0
-                      ],
-                      [
-                        8,
-                        1
-                      ],
-                      [
-                        9,
-                        1
-                      ]
-                    ]
-                  },
-                  {
-                    "node": "F16-rear-altitude-counter-4-0",
-                    "source": "F16.rear-altitude-counter.4.display",
-                    "property": "visible",
-                    "missing": "hide",
-                    "keys": [
-                      [
-                        -1,
-                        0
-                      ],
-                      [
-                        0,
-                        1
-                      ],
-                      [
-                        1,
-                        0
-                      ],
-                      [
-                        2,
-                        1
-                      ],
-                      [
-                        3,
-                        1
-                      ],
-                      [
-                        4,
-                        0
-                      ],
-                      [
-                        5,
-                        1
-                      ],
-                      [
-                        6,
-                        1
-                      ],
-                      [
-                        7,
-                        1
-                      ],
-                      [
-                        8,
-                        1
-                      ],
-                      [
-                        9,
-                        1
-                      ]
-                    ]
-                  },
-                  {
-                    "node": "F16-rear-altitude-counter-4-1",
-                    "source": "F16.rear-altitude-counter.4.display",
-                    "property": "visible",
-                    "missing": "hide",
-                    "keys": [
-                      [
-                        -1,
-                        0
-                      ],
-                      [
-                        0,
-                        1
-                      ],
-                      [
-                        1,
-                        1
-                      ],
-                      [
-                        2,
-                        1
-                      ],
-                      [
-                        3,
-                        1
-                      ],
-                      [
-                        4,
-                        1
-                      ],
-                      [
-                        5,
-                        0
-                      ],
-                      [
-                        6,
-                        0
-                      ],
-                      [
-                        7,
-                        1
-                      ],
-                      [
-                        8,
-                        1
-                      ],
-                      [
-                        9,
-                        1
-                      ]
-                    ]
-                  },
-                  {
-                    "node": "F16-rear-altitude-counter-4-2",
-                    "source": "F16.rear-altitude-counter.4.display",
-                    "property": "visible",
-                    "missing": "hide",
-                    "keys": [
-                      [
-                        -1,
-                        0
-                      ],
-                      [
-                        0,
-                        1
-                      ],
-                      [
-                        1,
-                        1
-                      ],
-                      [
-                        2,
-                        0
-                      ],
-                      [
-                        3,
-                        1
-                      ],
-                      [
-                        4,
-                        1
-                      ],
-                      [
-                        5,
-                        1
-                      ],
-                      [
-                        6,
-                        1
-                      ],
-                      [
-                        7,
-                        1
-                      ],
-                      [
-                        8,
-                        1
-                      ],
-                      [
-                        9,
-                        1
-                      ]
-                    ]
-                  },
-                  {
-                    "node": "F16-rear-altitude-counter-4-3",
-                    "source": "F16.rear-altitude-counter.4.display",
-                    "property": "visible",
-                    "missing": "hide",
-                    "keys": [
-                      [
-                        -1,
-                        0
-                      ],
-                      [
-                        0,
-                        1
-                      ],
-                      [
-                        1,
-                        0
-                      ],
-                      [
-                        2,
-                        1
-                      ],
-                      [
-                        3,
-                        1
-                      ],
-                      [
-                        4,
-                        0
-                      ],
-                      [
-                        5,
-                        1
-                      ],
-                      [
-                        6,
-                        1
-                      ],
-                      [
-                        7,
-                        0
-                      ],
-                      [
-                        8,
-                        1
-                      ],
-                      [
-                        9,
-                        1
-                      ]
-                    ]
-                  },
-                  {
-                    "node": "F16-rear-altitude-counter-4-4",
-                    "source": "F16.rear-altitude-counter.4.display",
-                    "property": "visible",
-                    "missing": "hide",
-                    "keys": [
-                      [
-                        -1,
-                        0
-                      ],
-                      [
-                        0,
-                        1
-                      ],
-                      [
-                        1,
-                        0
-                      ],
-                      [
-                        2,
-                        1
-                      ],
-                      [
-                        3,
-                        0
-                      ],
-                      [
-                        4,
-                        0
-                      ],
-                      [
-                        5,
-                        0
-                      ],
-                      [
-                        6,
-                        1
-                      ],
-                      [
-                        7,
-                        0
-                      ],
-                      [
-                        8,
-                        1
-                      ],
-                      [
-                        9,
-                        0
-                      ]
-                    ]
-                  },
-                  {
-                    "node": "F16-rear-altitude-counter-4-5",
-                    "source": "F16.rear-altitude-counter.4.display",
-                    "property": "visible",
-                    "missing": "hide",
-                    "keys": [
-                      [
-                        -1,
-                        0
-                      ],
-                      [
-                        0,
-                        1
-                      ],
-                      [
-                        1,
-                        0
-                      ],
-                      [
-                        2,
-                        0
-                      ],
-                      [
-                        3,
-                        0
-                      ],
-                      [
-                        4,
-                        1
-                      ],
-                      [
-                        5,
-                        1
-                      ],
-                      [
-                        6,
-                        1
-                      ],
-                      [
-                        7,
-                        0
-                      ],
-                      [
-                        8,
-                        1
-                      ],
-                      [
-                        9,
-                        1
-                      ]
-                    ]
-                  },
-                  {
-                    "node": "F16-rear-altitude-counter-4-6",
-                    "source": "F16.rear-altitude-counter.4.display",
-                    "property": "visible",
-                    "missing": "hide",
-                    "keys": [
-                      [
-                        -1,
-                        0
-                      ],
-                      [
-                        0,
-                        0
-                      ],
-                      [
-                        1,
-                        0
-                      ],
-                      [
-                        2,
-                        1
-                      ],
-                      [
-                        3,
-                        1
-                      ],
-                      [
-                        4,
-                        1
-                      ],
-                      [
-                        5,
-                        1
-                      ],
-                      [
-                        6,
-                        1
-                      ],
-                      [
-                        7,
-                        0
-                      ],
-                      [
-                        8,
-                        1
-                      ],
-                      [
-                        9,
-                        1
-                      ]
-                    ]
-                  },
-                  {
-                    "node": "F16-rear-heading-card",
+                    "node": "F16-rear-HSI-card",
                     "source": "trueHeading",
                     "property": "rotation",
                     "axis": "z",
                     "scale": -1,
-                    "period": 6.283185307179586
+                    "period": 6.283185307179586,
+                    "responseSeconds": 0.15
                   },
                   {
-                    "node": "F16-rear-heading-card",
-                    "source": "F16.rear-heading.available",
+                    "node": "F16-rear-HSI-card",
+                    "source": "F16.rear-HSI.available",
                     "property": "visible",
                     "scale": 1,
                     "missing": "hide"
@@ -5622,17 +4043,216 @@
                     "source": "aoaDegrees",
                     "property": "position",
                     "axis": "y",
-                    "scale": 0.0024,
-                    "offset": -0.018,
-                    "min": -0.035,
-                    "max": 0.035
+                    "keys": [
+                      [
+                        -10,
+                        0
+                      ],
+                      [
+                        30,
+                        0.07
+                      ]
+                    ],
+                    "responseSeconds": 0.2
                   },
                   {
                     "node": "F16-rear-AOA",
-                    "source": "F16.rear-AOA.available",
+                    "source": "F16.F16-rear-AOA.available",
                     "property": "visible",
                     "scale": 1,
                     "missing": "hide"
+                  },
+                  {
+                    "node": "F16-rear-fuel-flow",
+                    "source": "engine1",
+                    "property": "rotation",
+                    "axis": "z",
+                    "keys": [
+                      [
+                        0,
+                        -2.4
+                      ],
+                      [
+                        0.65,
+                        -1.8599999999999999
+                      ],
+                      [
+                        1,
+                        1.3199999999999998
+                      ]
+                    ],
+                    "responseSeconds": 0,
+                    "missing": "hold"
+                  },
+                  {
+                    "node": "F16-rear-fuel-flow",
+                    "source": "F16.rear-fuel-flow.available",
+                    "property": "visible",
+                    "scale": 1,
+                    "missing": "hide"
+                  },
+                  {
+                    "node": "F16-rear-RPM",
+                    "source": "engine1",
+                    "property": "rotation",
+                    "axis": "z",
+                    "keys": [
+                      [
+                        0,
+                        -2.4
+                      ],
+                      [
+                        1,
+                        1.9636363636363634
+                      ]
+                    ],
+                    "responseSeconds": 0,
+                    "missing": "hold"
+                  },
+                  {
+                    "node": "F16-rear-RPM",
+                    "source": "F16.rear-RPM.available",
+                    "property": "visible",
+                    "scale": 1,
+                    "missing": "hide"
+                  },
+                  {
+                    "node": "F16-rear-nozzle",
+                    "source": "engine1",
+                    "property": "rotation",
+                    "axis": "z",
+                    "keys": [
+                      [
+                        0,
+                        2.4
+                      ],
+                      [
+                        0.65,
+                        1.6800000000000002
+                      ],
+                      [
+                        0.9,
+                        -1.8239999999999998
+                      ],
+                      [
+                        1,
+                        0.96
+                      ]
+                    ],
+                    "responseSeconds": 0,
+                    "missing": "hold"
+                  },
+                  {
+                    "node": "F16-rear-nozzle",
+                    "source": "F16.rear-nozzle.available",
+                    "property": "visible",
+                    "scale": 1,
+                    "missing": "hide"
+                  },
+                  {
+                    "node": "F16-rear-FTIT",
+                    "source": "engine1",
+                    "property": "rotation",
+                    "axis": "z",
+                    "keys": [
+                      [
+                        0,
+                        -2.2399999999999998
+                      ],
+                      [
+                        0.65,
+                        -0.3999999999999999
+                      ],
+                      [
+                        1,
+                        1.3599999999999999
+                      ]
+                    ],
+                    "responseSeconds": 0,
+                    "missing": "hold"
+                  },
+                  {
+                    "node": "F16-rear-FTIT",
+                    "source": "F16.rear-FTIT.available",
+                    "property": "visible",
+                    "scale": 1,
+                    "missing": "hide"
+                  },
+                  {
+                    "node": "F16-rear-oil",
+                    "source": "engine1",
+                    "property": "rotation",
+                    "axis": "z",
+                    "keys": [
+                      [
+                        0,
+                        -2.4
+                      ],
+                      [
+                        0.65,
+                        -0.7679999999999998
+                      ],
+                      [
+                        1,
+                        0.28800000000000026
+                      ]
+                    ],
+                    "responseSeconds": 0,
+                    "missing": "hold"
+                  },
+                  {
+                    "node": "F16-rear-oil",
+                    "source": "F16.rear-oil.available",
+                    "property": "visible",
+                    "scale": 1,
+                    "missing": "hide"
+                  },
+                  {
+                    "node": "F16-rear-G",
+                    "source": "loadFactor",
+                    "property": "rotation",
+                    "axis": "z",
+                    "keys": [
+                      [
+                        -5,
+                        -2
+                      ],
+                      [
+                        0,
+                        0
+                      ],
+                      [
+                        10,
+                        4
+                      ]
+                    ],
+                    "responseSeconds": 0,
+                    "missing": "hold"
+                  },
+                  {
+                    "node": "F16-rear-G",
+                    "source": "F16.rear-G.available",
+                    "property": "visible",
+                    "scale": 1,
+                    "missing": "hide"
+                  },
+                  {
+                    "node": "F16-rear-gear-lamp-0",
+                    "source": "gearDown",
+                    "property": "visible",
+                    "scale": 1
+                  },
+                  {
+                    "node": "F16-rear-gear-lamp-1",
+                    "source": "gearDown",
+                    "property": "visible",
+                    "scale": 1
+                  },
+                  {
+                    "node": "F16-rear-gear-lamp-2",
+                    "source": "gearDown",
+                    "property": "visible",
+                    "scale": 1
                   },
                   {
                     "node": "F16-rear-sidestick",
@@ -5668,24 +4288,6 @@
                     "property": "position",
                     "axis": "z",
                     "scale": -0.055
-                  },
-                  {
-                    "node": "F16-rear-gear-lamp-0",
-                    "source": "gearDown",
-                    "property": "visible",
-                    "scale": 1
-                  },
-                  {
-                    "node": "F16-rear-gear-lamp-1",
-                    "source": "gearDown",
-                    "property": "visible",
-                    "scale": 1
-                  },
-                  {
-                    "node": "F16-rear-gear-lamp-2",
-                    "source": "gearDown",
-                    "property": "visible",
-                    "scale": 1
                   }
                 ]
               },
@@ -5839,7 +4441,133 @@
                 ],
                 "round": true,
                 "center": -6.3
-              }
+              },
+              "displays": [
+                {
+                  "page": "radar",
+                  "style": "mono",
+                  "size": [
+                    0.1368,
+                    0.1264
+                  ],
+                  "engine": "fighter",
+                  "lines": [
+                    "A-A   SAFE",
+                    "",
+                    "1 AIM-9L    9 AIM-9L",
+                    "",
+                    "GUN 510    SCP NORM"
+                  ],
+                  "center": [
+                    0.004,
+                    1.9464,
+                    5.514
+                  ],
+                  "normal": [
+                    0,
+                    0,
+                    -1
+                  ],
+                  "up": [
+                    0,
+                    1,
+                    0
+                  ]
+                },
+                {
+                  "page": "text",
+                  "style": "mono",
+                  "size": [
+                    0.1408,
+                    0.1168
+                  ],
+                  "engine": "fighter",
+                  "lines": [
+                    "A-A   SAFE",
+                    "",
+                    "1 AIM-9L    9 AIM-9L",
+                    "",
+                    "GUN 510    SCP NORM"
+                  ],
+                  "center": [
+                    0.2112,
+                    2.2824,
+                    5.514
+                  ],
+                  "normal": [
+                    0,
+                    0,
+                    -1
+                  ],
+                  "up": [
+                    0,
+                    1,
+                    0
+                  ]
+                },
+                {
+                  "page": "radar",
+                  "style": "mono",
+                  "size": [
+                    0.1328,
+                    0.11952
+                  ],
+                  "engine": "fighter",
+                  "lines": [
+                    "A-A   SAFE",
+                    "",
+                    "1 AIM-9L    9 AIM-9L",
+                    "",
+                    "GUN 510    SCP NORM"
+                  ],
+                  "center": [
+                    -0.09794,
+                    2.58446,
+                    3.754
+                  ],
+                  "normal": [
+                    0,
+                    0,
+                    -1
+                  ],
+                  "up": [
+                    0,
+                    1,
+                    0
+                  ]
+                },
+                {
+                  "page": "text",
+                  "style": "mono",
+                  "size": [
+                    0.14608,
+                    0.11952
+                  ],
+                  "engine": "fighter",
+                  "lines": [
+                    "A-A   SAFE",
+                    "",
+                    "1 AIM-9L    9 AIM-9L",
+                    "",
+                    "GUN 510    SCP NORM"
+                  ],
+                  "center": [
+                    0.09296,
+                    2.58446,
+                    3.754
+                  ],
+                  "normal": [
+                    0,
+                    0,
+                    -1
+                  ],
+                  "up": [
+                    0,
+                    1,
+                    0
+                  ]
+                }
+              ]
             },
             "airplane": {
               "wingPosition": [
@@ -6166,6 +4894,20 @@
                 "angleOfAttack"
               ]
             },
+            "loadFactor": {
+              "component": "aircraftState",
+              "path": [
+                "loadFactor"
+              ]
+            },
+            "engine1": {
+              "component": "aircraftState",
+              "path": [
+                "engines",
+                "engine-1",
+                "rpm"
+              ]
+            },
             "pitchInput": {
               "component": "aircraftInput",
               "path": [
@@ -6202,6 +4944,20 @@
                 "flapPosition"
               ]
             },
+            "F16.fuelKg": {
+              "component": "aircraftState",
+              "path": [
+                "fuel"
+              ]
+            },
+            "F16.fuelCapacity": {
+              "component": "aircraft",
+              "path": [
+                "spec",
+                "fuel",
+                "capacity"
+              ]
+            },
             "canopy": {
               "component": "aircraftState",
               "path": [
@@ -6225,6 +4981,20 @@
             }
           },
           "derived": {
+            "F16.fuelOnBoard": {
+              "op": "coalesce",
+              "args": [
+                "F16.fuelKg",
+                "F16.fuelCapacity"
+              ]
+            },
+            "F16.fuelThousands": {
+              "op": "multiply",
+              "args": [
+                "F16.fuelOnBoard",
+                0.00220462
+              ]
+            },
             "knots": {
               "op": "multiply",
               "args": [
@@ -6281,59 +5051,59 @@
                 1000
               ]
             },
-            "F16.front-attitude-837-bank.availableValue": {
+            "F16.front-attitude-bank.availableValue": {
               "op": "coalesce",
               "args": [
                 "roll",
                 -100000000000000000000
               ]
             },
-            "F16.front-attitude-837-bank.available": {
+            "F16.front-attitude-bank.available": {
               "op": "greater",
               "args": [
-                "F16.front-attitude-837-bank.availableValue",
+                "F16.front-attitude-bank.availableValue",
                 -100000000000000000000
               ]
             },
-            "F16.front-attitude-837-pitch.availableValue": {
+            "F16.front-attitude-pitch.availableValue": {
               "op": "coalesce",
               "args": [
                 "pitch",
                 -100000000000000000000
               ]
             },
-            "F16.front-attitude-837-pitch.available": {
+            "F16.front-attitude-pitch.available": {
               "op": "greater",
               "args": [
-                "F16.front-attitude-837-pitch.availableValue",
+                "F16.front-attitude-pitch.availableValue",
                 -100000000000000000000
               ]
             },
-            "F16.front-attitude-951-bank.availableValue": {
+            "F16.front-standby-bank.availableValue": {
               "op": "coalesce",
               "args": [
                 "roll",
                 -100000000000000000000
               ]
             },
-            "F16.front-attitude-951-bank.available": {
+            "F16.front-standby-bank.available": {
               "op": "greater",
               "args": [
-                "F16.front-attitude-951-bank.availableValue",
+                "F16.front-standby-bank.availableValue",
                 -100000000000000000000
               ]
             },
-            "F16.front-attitude-951-pitch.availableValue": {
+            "F16.front-standby-pitch.availableValue": {
               "op": "coalesce",
               "args": [
                 "pitch",
                 -100000000000000000000
               ]
             },
-            "F16.front-attitude-951-pitch.available": {
+            "F16.front-standby-pitch.available": {
               "op": "greater",
               "args": [
-                "F16.front-attitude-951-pitch.availableValue",
+                "F16.front-standby-pitch.availableValue",
                 -100000000000000000000
               ]
             },
@@ -6552,17 +5322,17 @@
                 -1
               ]
             },
-            "F16.front-heading.availableValue": {
+            "F16.front-HSI.availableValue": {
               "op": "coalesce",
               "args": [
                 "trueHeading",
                 -100000000000000000000
               ]
             },
-            "F16.front-heading.available": {
+            "F16.front-HSI.available": {
               "op": "greater",
               "args": [
-                "F16.front-heading.availableValue",
+                "F16.front-HSI.availableValue",
                 -100000000000000000000
               ]
             },
@@ -6580,73 +5350,157 @@
                 -100000000000000000000
               ]
             },
-            "F16.front-AOA.availableValue": {
+            "F16.F16-front-AOA.availableValue": {
               "op": "coalesce",
               "args": [
                 "aoaDegrees",
                 -100000000000000000000
               ]
             },
-            "F16.front-AOA.available": {
+            "F16.F16-front-AOA.available": {
               "op": "greater",
               "args": [
-                "F16.front-AOA.availableValue",
+                "F16.F16-front-AOA.availableValue",
                 -100000000000000000000
               ]
             },
-            "F16.rear-attitude-697-bank.availableValue": {
+            "F16.front-fuel-flow.availableValue": {
+              "op": "coalesce",
+              "args": [
+                "engine1",
+                -100000000000000000000
+              ]
+            },
+            "F16.front-fuel-flow.available": {
+              "op": "greater",
+              "args": [
+                "F16.front-fuel-flow.availableValue",
+                -100000000000000000000
+              ]
+            },
+            "F16.front-RPM.availableValue": {
+              "op": "coalesce",
+              "args": [
+                "engine1",
+                -100000000000000000000
+              ]
+            },
+            "F16.front-RPM.available": {
+              "op": "greater",
+              "args": [
+                "F16.front-RPM.availableValue",
+                -100000000000000000000
+              ]
+            },
+            "F16.front-nozzle.availableValue": {
+              "op": "coalesce",
+              "args": [
+                "engine1",
+                -100000000000000000000
+              ]
+            },
+            "F16.front-nozzle.available": {
+              "op": "greater",
+              "args": [
+                "F16.front-nozzle.availableValue",
+                -100000000000000000000
+              ]
+            },
+            "F16.front-FTIT.availableValue": {
+              "op": "coalesce",
+              "args": [
+                "engine1",
+                -100000000000000000000
+              ]
+            },
+            "F16.front-FTIT.available": {
+              "op": "greater",
+              "args": [
+                "F16.front-FTIT.availableValue",
+                -100000000000000000000
+              ]
+            },
+            "F16.front-oil.availableValue": {
+              "op": "coalesce",
+              "args": [
+                "engine1",
+                -100000000000000000000
+              ]
+            },
+            "F16.front-oil.available": {
+              "op": "greater",
+              "args": [
+                "F16.front-oil.availableValue",
+                -100000000000000000000
+              ]
+            },
+            "F16.front-fuel.availableValue": {
+              "op": "coalesce",
+              "args": [
+                "F16.fuelThousands",
+                -100000000000000000000
+              ]
+            },
+            "F16.front-fuel.available": {
+              "op": "greater",
+              "args": [
+                "F16.front-fuel.availableValue",
+                -100000000000000000000
+              ]
+            },
+            "F16.rear-attitude-bank.availableValue": {
               "op": "coalesce",
               "args": [
                 "roll",
                 -100000000000000000000
               ]
             },
-            "F16.rear-attitude-697-bank.available": {
+            "F16.rear-attitude-bank.available": {
               "op": "greater",
               "args": [
-                "F16.rear-attitude-697-bank.availableValue",
+                "F16.rear-attitude-bank.availableValue",
                 -100000000000000000000
               ]
             },
-            "F16.rear-attitude-697-pitch.availableValue": {
+            "F16.rear-attitude-pitch.availableValue": {
               "op": "coalesce",
               "args": [
                 "pitch",
                 -100000000000000000000
               ]
             },
-            "F16.rear-attitude-697-pitch.available": {
+            "F16.rear-attitude-pitch.available": {
               "op": "greater",
               "args": [
-                "F16.rear-attitude-697-pitch.availableValue",
+                "F16.rear-attitude-pitch.availableValue",
                 -100000000000000000000
               ]
             },
-            "F16.rear-attitude-904-bank.availableValue": {
+            "F16.rear-standby-bank.availableValue": {
               "op": "coalesce",
               "args": [
                 "roll",
                 -100000000000000000000
               ]
             },
-            "F16.rear-attitude-904-bank.available": {
+            "F16.rear-standby-bank.available": {
               "op": "greater",
               "args": [
-                "F16.rear-attitude-904-bank.availableValue",
+                "F16.rear-standby-bank.availableValue",
                 -100000000000000000000
               ]
             },
-            "F16.rear-attitude-904-pitch.availableValue": {
+            "F16.rear-standby-pitch.availableValue": {
               "op": "coalesce",
               "args": [
                 "pitch",
                 -100000000000000000000
               ]
             },
-            "F16.rear-attitude-904-pitch.available": {
+            "F16.rear-standby-pitch.available": {
               "op": "greater",
               "args": [
-                "F16.rear-attitude-904-pitch.availableValue",
+                "F16.rear-standby-pitch.availableValue",
                 -100000000000000000000
               ]
             },
@@ -6664,218 +5518,59 @@
                 -100000000000000000000
               ]
             },
-            "F16.rear-altimeter.availableValue": {
+            "F16.rear-altimeter-2.availableValue": {
               "op": "coalesce",
               "args": [
-                "altitudeHundreds",
+                "feet",
                 -100000000000000000000
               ]
             },
-            "F16.rear-altimeter.available": {
+            "F16.rear-altimeter-2.available": {
               "op": "greater",
               "args": [
-                "F16.rear-altimeter.availableValue",
+                "F16.rear-altimeter-2.availableValue",
                 -100000000000000000000
               ]
             },
-            "F16.rear-altitude-counter.magnitude": {
-              "op": "abs",
-              "args": [
-                "feet"
-              ]
-            },
-            "F16.rear-altitude-counter.negative": {
-              "op": "less",
+            "F16.rear-altimeter-1.availableValue": {
+              "op": "coalesce",
               "args": [
                 "feet",
-                0
+                -100000000000000000000
               ]
             },
-            "F16.rear-altitude-counter.rounded": {
-              "op": "add",
-              "args": [
-                "F16.rear-altitude-counter.magnitude",
-                0.5
-              ]
-            },
-            "F16.rear-altitude-counter.whole": {
-              "op": "floor",
-              "args": [
-                "F16.rear-altitude-counter.rounded"
-              ]
-            },
-            "F16.rear-altitude-counter.positive": {
+            "F16.rear-altimeter-1.available": {
               "op": "greater",
               "args": [
-                "F16.rear-altitude-counter.whole",
-                -1
+                "F16.rear-altimeter-1.availableValue",
+                -100000000000000000000
               ]
             },
-            "F16.rear-altitude-counter.inRange": {
-              "op": "less",
+            "F16.rear-altimeter-0.availableValue": {
+              "op": "coalesce",
               "args": [
-                "F16.rear-altitude-counter.whole",
-                100000
+                "feet",
+                -100000000000000000000
               ]
             },
-            "F16.rear-altitude-counter.valid": {
-              "op": "and",
+            "F16.rear-altimeter-0.available": {
+              "op": "greater",
               "args": [
-                "F16.rear-altitude-counter.positive",
-                "F16.rear-altitude-counter.inRange"
+                "F16.rear-altimeter-0.availableValue",
+                -100000000000000000000
               ]
             },
-            "F16.rear-altitude-counter.0.quotient": {
-              "op": "divide",
-              "args": [
-                "F16.rear-altitude-counter.whole",
-                10000
-              ]
-            },
-            "F16.rear-altitude-counter.0.integer": {
-              "op": "floor",
-              "args": [
-                "F16.rear-altitude-counter.0.quotient"
-              ]
-            },
-            "F16.rear-altitude-counter.0.digit": {
-              "op": "modulo",
-              "args": [
-                "F16.rear-altitude-counter.0.integer",
-                10
-              ]
-            },
-            "F16.rear-altitude-counter.0.display": {
-              "op": "if",
-              "args": [
-                "F16.rear-altitude-counter.valid",
-                "F16.rear-altitude-counter.0.digit",
-                -1
-              ]
-            },
-            "F16.rear-altitude-counter.1.quotient": {
-              "op": "divide",
-              "args": [
-                "F16.rear-altitude-counter.whole",
-                1000
-              ]
-            },
-            "F16.rear-altitude-counter.1.integer": {
-              "op": "floor",
-              "args": [
-                "F16.rear-altitude-counter.1.quotient"
-              ]
-            },
-            "F16.rear-altitude-counter.1.digit": {
-              "op": "modulo",
-              "args": [
-                "F16.rear-altitude-counter.1.integer",
-                10
-              ]
-            },
-            "F16.rear-altitude-counter.1.display": {
-              "op": "if",
-              "args": [
-                "F16.rear-altitude-counter.valid",
-                "F16.rear-altitude-counter.1.digit",
-                -1
-              ]
-            },
-            "F16.rear-altitude-counter.2.quotient": {
-              "op": "divide",
-              "args": [
-                "F16.rear-altitude-counter.whole",
-                100
-              ]
-            },
-            "F16.rear-altitude-counter.2.integer": {
-              "op": "floor",
-              "args": [
-                "F16.rear-altitude-counter.2.quotient"
-              ]
-            },
-            "F16.rear-altitude-counter.2.digit": {
-              "op": "modulo",
-              "args": [
-                "F16.rear-altitude-counter.2.integer",
-                10
-              ]
-            },
-            "F16.rear-altitude-counter.2.display": {
-              "op": "if",
-              "args": [
-                "F16.rear-altitude-counter.valid",
-                "F16.rear-altitude-counter.2.digit",
-                -1
-              ]
-            },
-            "F16.rear-altitude-counter.3.quotient": {
-              "op": "divide",
-              "args": [
-                "F16.rear-altitude-counter.whole",
-                10
-              ]
-            },
-            "F16.rear-altitude-counter.3.integer": {
-              "op": "floor",
-              "args": [
-                "F16.rear-altitude-counter.3.quotient"
-              ]
-            },
-            "F16.rear-altitude-counter.3.digit": {
-              "op": "modulo",
-              "args": [
-                "F16.rear-altitude-counter.3.integer",
-                10
-              ]
-            },
-            "F16.rear-altitude-counter.3.display": {
-              "op": "if",
-              "args": [
-                "F16.rear-altitude-counter.valid",
-                "F16.rear-altitude-counter.3.digit",
-                -1
-              ]
-            },
-            "F16.rear-altitude-counter.4.quotient": {
-              "op": "divide",
-              "args": [
-                "F16.rear-altitude-counter.whole",
-                1
-              ]
-            },
-            "F16.rear-altitude-counter.4.integer": {
-              "op": "floor",
-              "args": [
-                "F16.rear-altitude-counter.4.quotient"
-              ]
-            },
-            "F16.rear-altitude-counter.4.digit": {
-              "op": "modulo",
-              "args": [
-                "F16.rear-altitude-counter.4.integer",
-                10
-              ]
-            },
-            "F16.rear-altitude-counter.4.display": {
-              "op": "if",
-              "args": [
-                "F16.rear-altitude-counter.valid",
-                "F16.rear-altitude-counter.4.digit",
-                -1
-              ]
-            },
-            "F16.rear-heading.availableValue": {
+            "F16.rear-HSI.availableValue": {
               "op": "coalesce",
               "args": [
                 "trueHeading",
                 -100000000000000000000
               ]
             },
-            "F16.rear-heading.available": {
+            "F16.rear-HSI.available": {
               "op": "greater",
               "args": [
-                "F16.rear-heading.availableValue",
+                "F16.rear-HSI.availableValue",
                 -100000000000000000000
               ]
             },
@@ -6893,17 +5588,101 @@
                 -100000000000000000000
               ]
             },
-            "F16.rear-AOA.availableValue": {
+            "F16.F16-rear-AOA.availableValue": {
               "op": "coalesce",
               "args": [
                 "aoaDegrees",
                 -100000000000000000000
               ]
             },
-            "F16.rear-AOA.available": {
+            "F16.F16-rear-AOA.available": {
               "op": "greater",
               "args": [
-                "F16.rear-AOA.availableValue",
+                "F16.F16-rear-AOA.availableValue",
+                -100000000000000000000
+              ]
+            },
+            "F16.rear-fuel-flow.availableValue": {
+              "op": "coalesce",
+              "args": [
+                "engine1",
+                -100000000000000000000
+              ]
+            },
+            "F16.rear-fuel-flow.available": {
+              "op": "greater",
+              "args": [
+                "F16.rear-fuel-flow.availableValue",
+                -100000000000000000000
+              ]
+            },
+            "F16.rear-RPM.availableValue": {
+              "op": "coalesce",
+              "args": [
+                "engine1",
+                -100000000000000000000
+              ]
+            },
+            "F16.rear-RPM.available": {
+              "op": "greater",
+              "args": [
+                "F16.rear-RPM.availableValue",
+                -100000000000000000000
+              ]
+            },
+            "F16.rear-nozzle.availableValue": {
+              "op": "coalesce",
+              "args": [
+                "engine1",
+                -100000000000000000000
+              ]
+            },
+            "F16.rear-nozzle.available": {
+              "op": "greater",
+              "args": [
+                "F16.rear-nozzle.availableValue",
+                -100000000000000000000
+              ]
+            },
+            "F16.rear-FTIT.availableValue": {
+              "op": "coalesce",
+              "args": [
+                "engine1",
+                -100000000000000000000
+              ]
+            },
+            "F16.rear-FTIT.available": {
+              "op": "greater",
+              "args": [
+                "F16.rear-FTIT.availableValue",
+                -100000000000000000000
+              ]
+            },
+            "F16.rear-oil.availableValue": {
+              "op": "coalesce",
+              "args": [
+                "engine1",
+                -100000000000000000000
+              ]
+            },
+            "F16.rear-oil.available": {
+              "op": "greater",
+              "args": [
+                "F16.rear-oil.availableValue",
+                -100000000000000000000
+              ]
+            },
+            "F16.rear-G.availableValue": {
+              "op": "coalesce",
+              "args": [
+                "loadFactor",
+                -100000000000000000000
+              ]
+            },
+            "F16.rear-G.available": {
+              "op": "greater",
+              "args": [
+                "F16.rear-G.availableValue",
                 -100000000000000000000
               ]
             },
@@ -6966,7 +5745,7 @@
           },
           "bindings": [
             {
-              "node": "F16-front-attitude-837-bank",
+              "node": "F16-front-attitude-bank",
               "source": "roll",
               "property": "rotation",
               "axis": "z",
@@ -6975,31 +5754,30 @@
               "responseSeconds": 0.08
             },
             {
-              "node": "F16-front-attitude-837-pitch",
+              "node": "F16-front-attitude-pitch",
               "source": "pitch",
-              "property": "position",
-              "axis": "y",
-              "scale": -0.07728,
-              "min": -0.02208,
-              "max": 0.02208,
+              "property": "rotation",
+              "axis": "x",
+              "scale": -1,
+              "period": 6.283185307179586,
               "responseSeconds": 0.08
             },
             {
-              "node": "F16-front-attitude-837-bank",
-              "source": "F16.front-attitude-837-bank.available",
+              "node": "F16-front-attitude-bank",
+              "source": "F16.front-attitude-bank.available",
               "property": "visible",
               "scale": 1,
               "missing": "hide"
             },
             {
-              "node": "F16-front-attitude-837-pitch",
-              "source": "F16.front-attitude-837-pitch.available",
+              "node": "F16-front-attitude-pitch",
+              "source": "F16.front-attitude-pitch.available",
               "property": "visible",
               "scale": 1,
               "missing": "hide"
             },
             {
-              "node": "F16-front-attitude-951-bank",
+              "node": "F16-front-standby-bank",
               "source": "roll",
               "property": "rotation",
               "axis": "z",
@@ -7008,25 +5786,24 @@
               "responseSeconds": 0.08
             },
             {
-              "node": "F16-front-attitude-951-pitch",
+              "node": "F16-front-standby-pitch",
               "source": "pitch",
-              "property": "position",
-              "axis": "y",
-              "scale": -0.05460000000000001,
-              "min": -0.015600000000000001,
-              "max": 0.015600000000000001,
+              "property": "rotation",
+              "axis": "x",
+              "scale": -1,
+              "period": 6.283185307179586,
               "responseSeconds": 0.08
             },
             {
-              "node": "F16-front-attitude-951-bank",
-              "source": "F16.front-attitude-951-bank.available",
+              "node": "F16-front-standby-bank",
+              "source": "F16.front-standby-bank.available",
               "property": "visible",
               "scale": 1,
               "missing": "hide"
             },
             {
-              "node": "F16-front-attitude-951-pitch",
-              "source": "F16.front-attitude-951-pitch.available",
+              "node": "F16-front-standby-pitch",
+              "source": "F16.front-standby-pitch.available",
               "property": "visible",
               "scale": 1,
               "missing": "hide"
@@ -8938,16 +7715,17 @@
               ]
             },
             {
-              "node": "F16-front-heading-card",
+              "node": "F16-front-HSI-card",
               "source": "trueHeading",
               "property": "rotation",
               "axis": "z",
               "scale": -1,
-              "period": 6.283185307179586
+              "period": 6.283185307179586,
+              "responseSeconds": 0.15
             },
             {
-              "node": "F16-front-heading-card",
-              "source": "F16.front-heading.available",
+              "node": "F16-front-HSI-card",
+              "source": "F16.front-HSI.available",
               "property": "visible",
               "scale": 1,
               "missing": "hide"
@@ -8994,17 +7772,212 @@
               "source": "aoaDegrees",
               "property": "position",
               "axis": "y",
-              "scale": 0.0024,
-              "offset": -0.018,
-              "min": -0.035,
-              "max": 0.035
+              "keys": [
+                [
+                  -10,
+                  0
+                ],
+                [
+                  30,
+                  0.07
+                ]
+              ],
+              "responseSeconds": 0.2
             },
             {
               "node": "F16-front-AOA",
-              "source": "F16.front-AOA.available",
+              "source": "F16.F16-front-AOA.available",
               "property": "visible",
               "scale": 1,
               "missing": "hide"
+            },
+            {
+              "node": "F16-front-fuel-flow",
+              "source": "engine1",
+              "property": "rotation",
+              "axis": "z",
+              "keys": [
+                [
+                  0,
+                  -2.4
+                ],
+                [
+                  0.65,
+                  -1.8599999999999999
+                ],
+                [
+                  1,
+                  1.3199999999999998
+                ]
+              ],
+              "responseSeconds": 0,
+              "missing": "hold"
+            },
+            {
+              "node": "F16-front-fuel-flow",
+              "source": "F16.front-fuel-flow.available",
+              "property": "visible",
+              "scale": 1,
+              "missing": "hide"
+            },
+            {
+              "node": "F16-front-RPM",
+              "source": "engine1",
+              "property": "rotation",
+              "axis": "z",
+              "keys": [
+                [
+                  0,
+                  -2.4
+                ],
+                [
+                  1,
+                  1.9636363636363634
+                ]
+              ],
+              "responseSeconds": 0,
+              "missing": "hold"
+            },
+            {
+              "node": "F16-front-RPM",
+              "source": "F16.front-RPM.available",
+              "property": "visible",
+              "scale": 1,
+              "missing": "hide"
+            },
+            {
+              "node": "F16-front-nozzle",
+              "source": "engine1",
+              "property": "rotation",
+              "axis": "z",
+              "keys": [
+                [
+                  0,
+                  2.4
+                ],
+                [
+                  0.65,
+                  1.6800000000000002
+                ],
+                [
+                  0.9,
+                  -1.8239999999999998
+                ],
+                [
+                  1,
+                  0.96
+                ]
+              ],
+              "responseSeconds": 0,
+              "missing": "hold"
+            },
+            {
+              "node": "F16-front-nozzle",
+              "source": "F16.front-nozzle.available",
+              "property": "visible",
+              "scale": 1,
+              "missing": "hide"
+            },
+            {
+              "node": "F16-front-FTIT",
+              "source": "engine1",
+              "property": "rotation",
+              "axis": "z",
+              "keys": [
+                [
+                  0,
+                  -2.2399999999999998
+                ],
+                [
+                  0.65,
+                  -0.3999999999999999
+                ],
+                [
+                  1,
+                  1.3599999999999999
+                ]
+              ],
+              "responseSeconds": 0,
+              "missing": "hold"
+            },
+            {
+              "node": "F16-front-FTIT",
+              "source": "F16.front-FTIT.available",
+              "property": "visible",
+              "scale": 1,
+              "missing": "hide"
+            },
+            {
+              "node": "F16-front-oil",
+              "source": "engine1",
+              "property": "rotation",
+              "axis": "z",
+              "keys": [
+                [
+                  0,
+                  -2.4
+                ],
+                [
+                  0.65,
+                  -0.7679999999999998
+                ],
+                [
+                  1,
+                  0.28800000000000026
+                ]
+              ],
+              "responseSeconds": 0,
+              "missing": "hold"
+            },
+            {
+              "node": "F16-front-oil",
+              "source": "F16.front-oil.available",
+              "property": "visible",
+              "scale": 1,
+              "missing": "hide"
+            },
+            {
+              "node": "F16-front-fuel",
+              "source": "F16.fuelThousands",
+              "property": "rotation",
+              "axis": "z",
+              "keys": [
+                [
+                  0,
+                  -2.4
+                ],
+                [
+                  7,
+                  2.4
+                ]
+              ],
+              "responseSeconds": 0,
+              "missing": "hold"
+            },
+            {
+              "node": "F16-front-fuel",
+              "source": "F16.front-fuel.available",
+              "property": "visible",
+              "scale": 1,
+              "missing": "hide"
+            },
+            {
+              "node": "F16-front-gear-lamp-0",
+              "source": "gearDown",
+              "property": "visible",
+              "scale": 1
+            },
+            {
+              "node": "F16-front-gear-lamp-1",
+              "source": "gearDown",
+              "property": "visible",
+              "scale": 1
+            },
+            {
+              "node": "F16-front-gear-lamp-2",
+              "source": "gearDown",
+              "property": "visible",
+              "scale": 1
             },
             {
               "node": "F16-front-sidestick",
@@ -9042,25 +8015,7 @@
               "scale": -0.055
             },
             {
-              "node": "F16-front-gear-lamp-0",
-              "source": "gearDown",
-              "property": "visible",
-              "scale": 1
-            },
-            {
-              "node": "F16-front-gear-lamp-1",
-              "source": "gearDown",
-              "property": "visible",
-              "scale": 1
-            },
-            {
-              "node": "F16-front-gear-lamp-2",
-              "source": "gearDown",
-              "property": "visible",
-              "scale": 1
-            },
-            {
-              "node": "F16-rear-attitude-697-bank",
+              "node": "F16-rear-attitude-bank",
               "source": "roll",
               "property": "rotation",
               "axis": "z",
@@ -9069,31 +8024,30 @@
               "responseSeconds": 0.08
             },
             {
-              "node": "F16-rear-attitude-697-pitch",
+              "node": "F16-rear-attitude-pitch",
               "source": "pitch",
-              "property": "position",
-              "axis": "y",
-              "scale": -0.080178,
-              "min": -0.022907999999999998,
-              "max": 0.022907999999999998,
+              "property": "rotation",
+              "axis": "x",
+              "scale": -1,
+              "period": 6.283185307179586,
               "responseSeconds": 0.08
             },
             {
-              "node": "F16-rear-attitude-697-bank",
-              "source": "F16.rear-attitude-697-bank.available",
+              "node": "F16-rear-attitude-bank",
+              "source": "F16.rear-attitude-bank.available",
               "property": "visible",
               "scale": 1,
               "missing": "hide"
             },
             {
-              "node": "F16-rear-attitude-697-pitch",
-              "source": "F16.rear-attitude-697-pitch.available",
+              "node": "F16-rear-attitude-pitch",
+              "source": "F16.rear-attitude-pitch.available",
               "property": "visible",
               "scale": 1,
               "missing": "hide"
             },
             {
-              "node": "F16-rear-attitude-904-bank",
+              "node": "F16-rear-standby-bank",
               "source": "roll",
               "property": "rotation",
               "axis": "z",
@@ -9102,25 +8056,24 @@
               "responseSeconds": 0.08
             },
             {
-              "node": "F16-rear-attitude-904-pitch",
+              "node": "F16-rear-standby-pitch",
               "source": "pitch",
-              "property": "position",
-              "axis": "y",
-              "scale": -0.054033,
-              "min": -0.015437999999999999,
-              "max": 0.015437999999999999,
+              "property": "rotation",
+              "axis": "x",
+              "scale": -1,
+              "period": 6.283185307179586,
               "responseSeconds": 0.08
             },
             {
-              "node": "F16-rear-attitude-904-bank",
-              "source": "F16.rear-attitude-904-bank.available",
+              "node": "F16-rear-standby-bank",
+              "source": "F16.rear-standby-bank.available",
               "property": "visible",
               "scale": 1,
               "missing": "hide"
             },
             {
-              "node": "F16-rear-attitude-904-pitch",
-              "source": "F16.rear-attitude-904-pitch.available",
+              "node": "F16-rear-standby-pitch",
+              "source": "F16.rear-standby-pitch.available",
               "property": "visible",
               "scale": 1,
               "missing": "hide"
@@ -9179,1869 +8132,65 @@
               "missing": "hide"
             },
             {
-              "node": "F16-rear-altimeter",
-              "source": "altitudeHundreds",
+              "node": "F16-rear-altimeter-2",
+              "source": "F16.rear-altimeter-2.available",
+              "property": "visible",
+              "scale": 1,
+              "missing": "hide"
+            },
+            {
+              "node": "F16-rear-altimeter-1",
+              "source": "F16.rear-altimeter-1.available",
+              "property": "visible",
+              "scale": 1,
+              "missing": "hide"
+            },
+            {
+              "node": "F16-rear-altimeter-0",
+              "source": "F16.rear-altimeter-0.available",
+              "property": "visible",
+              "scale": 1,
+              "missing": "hide"
+            },
+            {
+              "node": "F16-rear-altimeter-0",
+              "source": "feet",
               "property": "rotation",
               "axis": "z",
-              "keys": [
-                [
-                  0,
-                  0
-                ],
-                [
-                  1000,
-                  6.283185307179586
-                ]
-              ],
-              "responseSeconds": 0,
+              "scale": 0.006283185307179587,
               "period": 6.283185307179586,
-              "missing": "hold"
+              "responseSeconds": 0.15
             },
             {
-              "node": "F16-rear-altimeter",
-              "source": "F16.rear-altimeter.available",
-              "property": "visible",
-              "scale": 1,
-              "missing": "hide"
+              "node": "F16-rear-altimeter-1",
+              "source": "feet",
+              "property": "rotation",
+              "axis": "z",
+              "scale": 0.0006283185307179586,
+              "period": 6.283185307179586,
+              "responseSeconds": 0.15
             },
             {
-              "node": "F16-rear-altitude-counter-minus",
-              "source": "F16.rear-altitude-counter.negative",
-              "property": "visible",
-              "scale": 1,
-              "missing": "hide"
+              "node": "F16-rear-altimeter-2",
+              "source": "feet",
+              "property": "rotation",
+              "axis": "z",
+              "scale": 0.00006283185307179586,
+              "period": 6.283185307179586,
+              "responseSeconds": 0.15
             },
             {
-              "node": "F16-rear-altitude-counter-0-0",
-              "source": "F16.rear-altitude-counter.0.display",
-              "property": "visible",
-              "missing": "hide",
-              "keys": [
-                [
-                  -1,
-                  0
-                ],
-                [
-                  0,
-                  1
-                ],
-                [
-                  1,
-                  0
-                ],
-                [
-                  2,
-                  1
-                ],
-                [
-                  3,
-                  1
-                ],
-                [
-                  4,
-                  0
-                ],
-                [
-                  5,
-                  1
-                ],
-                [
-                  6,
-                  1
-                ],
-                [
-                  7,
-                  1
-                ],
-                [
-                  8,
-                  1
-                ],
-                [
-                  9,
-                  1
-                ]
-              ]
-            },
-            {
-              "node": "F16-rear-altitude-counter-0-1",
-              "source": "F16.rear-altitude-counter.0.display",
-              "property": "visible",
-              "missing": "hide",
-              "keys": [
-                [
-                  -1,
-                  0
-                ],
-                [
-                  0,
-                  1
-                ],
-                [
-                  1,
-                  1
-                ],
-                [
-                  2,
-                  1
-                ],
-                [
-                  3,
-                  1
-                ],
-                [
-                  4,
-                  1
-                ],
-                [
-                  5,
-                  0
-                ],
-                [
-                  6,
-                  0
-                ],
-                [
-                  7,
-                  1
-                ],
-                [
-                  8,
-                  1
-                ],
-                [
-                  9,
-                  1
-                ]
-              ]
-            },
-            {
-              "node": "F16-rear-altitude-counter-0-2",
-              "source": "F16.rear-altitude-counter.0.display",
-              "property": "visible",
-              "missing": "hide",
-              "keys": [
-                [
-                  -1,
-                  0
-                ],
-                [
-                  0,
-                  1
-                ],
-                [
-                  1,
-                  1
-                ],
-                [
-                  2,
-                  0
-                ],
-                [
-                  3,
-                  1
-                ],
-                [
-                  4,
-                  1
-                ],
-                [
-                  5,
-                  1
-                ],
-                [
-                  6,
-                  1
-                ],
-                [
-                  7,
-                  1
-                ],
-                [
-                  8,
-                  1
-                ],
-                [
-                  9,
-                  1
-                ]
-              ]
-            },
-            {
-              "node": "F16-rear-altitude-counter-0-3",
-              "source": "F16.rear-altitude-counter.0.display",
-              "property": "visible",
-              "missing": "hide",
-              "keys": [
-                [
-                  -1,
-                  0
-                ],
-                [
-                  0,
-                  1
-                ],
-                [
-                  1,
-                  0
-                ],
-                [
-                  2,
-                  1
-                ],
-                [
-                  3,
-                  1
-                ],
-                [
-                  4,
-                  0
-                ],
-                [
-                  5,
-                  1
-                ],
-                [
-                  6,
-                  1
-                ],
-                [
-                  7,
-                  0
-                ],
-                [
-                  8,
-                  1
-                ],
-                [
-                  9,
-                  1
-                ]
-              ]
-            },
-            {
-              "node": "F16-rear-altitude-counter-0-4",
-              "source": "F16.rear-altitude-counter.0.display",
-              "property": "visible",
-              "missing": "hide",
-              "keys": [
-                [
-                  -1,
-                  0
-                ],
-                [
-                  0,
-                  1
-                ],
-                [
-                  1,
-                  0
-                ],
-                [
-                  2,
-                  1
-                ],
-                [
-                  3,
-                  0
-                ],
-                [
-                  4,
-                  0
-                ],
-                [
-                  5,
-                  0
-                ],
-                [
-                  6,
-                  1
-                ],
-                [
-                  7,
-                  0
-                ],
-                [
-                  8,
-                  1
-                ],
-                [
-                  9,
-                  0
-                ]
-              ]
-            },
-            {
-              "node": "F16-rear-altitude-counter-0-5",
-              "source": "F16.rear-altitude-counter.0.display",
-              "property": "visible",
-              "missing": "hide",
-              "keys": [
-                [
-                  -1,
-                  0
-                ],
-                [
-                  0,
-                  1
-                ],
-                [
-                  1,
-                  0
-                ],
-                [
-                  2,
-                  0
-                ],
-                [
-                  3,
-                  0
-                ],
-                [
-                  4,
-                  1
-                ],
-                [
-                  5,
-                  1
-                ],
-                [
-                  6,
-                  1
-                ],
-                [
-                  7,
-                  0
-                ],
-                [
-                  8,
-                  1
-                ],
-                [
-                  9,
-                  1
-                ]
-              ]
-            },
-            {
-              "node": "F16-rear-altitude-counter-0-6",
-              "source": "F16.rear-altitude-counter.0.display",
-              "property": "visible",
-              "missing": "hide",
-              "keys": [
-                [
-                  -1,
-                  0
-                ],
-                [
-                  0,
-                  0
-                ],
-                [
-                  1,
-                  0
-                ],
-                [
-                  2,
-                  1
-                ],
-                [
-                  3,
-                  1
-                ],
-                [
-                  4,
-                  1
-                ],
-                [
-                  5,
-                  1
-                ],
-                [
-                  6,
-                  1
-                ],
-                [
-                  7,
-                  0
-                ],
-                [
-                  8,
-                  1
-                ],
-                [
-                  9,
-                  1
-                ]
-              ]
-            },
-            {
-              "node": "F16-rear-altitude-counter-1-0",
-              "source": "F16.rear-altitude-counter.1.display",
-              "property": "visible",
-              "missing": "hide",
-              "keys": [
-                [
-                  -1,
-                  0
-                ],
-                [
-                  0,
-                  1
-                ],
-                [
-                  1,
-                  0
-                ],
-                [
-                  2,
-                  1
-                ],
-                [
-                  3,
-                  1
-                ],
-                [
-                  4,
-                  0
-                ],
-                [
-                  5,
-                  1
-                ],
-                [
-                  6,
-                  1
-                ],
-                [
-                  7,
-                  1
-                ],
-                [
-                  8,
-                  1
-                ],
-                [
-                  9,
-                  1
-                ]
-              ]
-            },
-            {
-              "node": "F16-rear-altitude-counter-1-1",
-              "source": "F16.rear-altitude-counter.1.display",
-              "property": "visible",
-              "missing": "hide",
-              "keys": [
-                [
-                  -1,
-                  0
-                ],
-                [
-                  0,
-                  1
-                ],
-                [
-                  1,
-                  1
-                ],
-                [
-                  2,
-                  1
-                ],
-                [
-                  3,
-                  1
-                ],
-                [
-                  4,
-                  1
-                ],
-                [
-                  5,
-                  0
-                ],
-                [
-                  6,
-                  0
-                ],
-                [
-                  7,
-                  1
-                ],
-                [
-                  8,
-                  1
-                ],
-                [
-                  9,
-                  1
-                ]
-              ]
-            },
-            {
-              "node": "F16-rear-altitude-counter-1-2",
-              "source": "F16.rear-altitude-counter.1.display",
-              "property": "visible",
-              "missing": "hide",
-              "keys": [
-                [
-                  -1,
-                  0
-                ],
-                [
-                  0,
-                  1
-                ],
-                [
-                  1,
-                  1
-                ],
-                [
-                  2,
-                  0
-                ],
-                [
-                  3,
-                  1
-                ],
-                [
-                  4,
-                  1
-                ],
-                [
-                  5,
-                  1
-                ],
-                [
-                  6,
-                  1
-                ],
-                [
-                  7,
-                  1
-                ],
-                [
-                  8,
-                  1
-                ],
-                [
-                  9,
-                  1
-                ]
-              ]
-            },
-            {
-              "node": "F16-rear-altitude-counter-1-3",
-              "source": "F16.rear-altitude-counter.1.display",
-              "property": "visible",
-              "missing": "hide",
-              "keys": [
-                [
-                  -1,
-                  0
-                ],
-                [
-                  0,
-                  1
-                ],
-                [
-                  1,
-                  0
-                ],
-                [
-                  2,
-                  1
-                ],
-                [
-                  3,
-                  1
-                ],
-                [
-                  4,
-                  0
-                ],
-                [
-                  5,
-                  1
-                ],
-                [
-                  6,
-                  1
-                ],
-                [
-                  7,
-                  0
-                ],
-                [
-                  8,
-                  1
-                ],
-                [
-                  9,
-                  1
-                ]
-              ]
-            },
-            {
-              "node": "F16-rear-altitude-counter-1-4",
-              "source": "F16.rear-altitude-counter.1.display",
-              "property": "visible",
-              "missing": "hide",
-              "keys": [
-                [
-                  -1,
-                  0
-                ],
-                [
-                  0,
-                  1
-                ],
-                [
-                  1,
-                  0
-                ],
-                [
-                  2,
-                  1
-                ],
-                [
-                  3,
-                  0
-                ],
-                [
-                  4,
-                  0
-                ],
-                [
-                  5,
-                  0
-                ],
-                [
-                  6,
-                  1
-                ],
-                [
-                  7,
-                  0
-                ],
-                [
-                  8,
-                  1
-                ],
-                [
-                  9,
-                  0
-                ]
-              ]
-            },
-            {
-              "node": "F16-rear-altitude-counter-1-5",
-              "source": "F16.rear-altitude-counter.1.display",
-              "property": "visible",
-              "missing": "hide",
-              "keys": [
-                [
-                  -1,
-                  0
-                ],
-                [
-                  0,
-                  1
-                ],
-                [
-                  1,
-                  0
-                ],
-                [
-                  2,
-                  0
-                ],
-                [
-                  3,
-                  0
-                ],
-                [
-                  4,
-                  1
-                ],
-                [
-                  5,
-                  1
-                ],
-                [
-                  6,
-                  1
-                ],
-                [
-                  7,
-                  0
-                ],
-                [
-                  8,
-                  1
-                ],
-                [
-                  9,
-                  1
-                ]
-              ]
-            },
-            {
-              "node": "F16-rear-altitude-counter-1-6",
-              "source": "F16.rear-altitude-counter.1.display",
-              "property": "visible",
-              "missing": "hide",
-              "keys": [
-                [
-                  -1,
-                  0
-                ],
-                [
-                  0,
-                  0
-                ],
-                [
-                  1,
-                  0
-                ],
-                [
-                  2,
-                  1
-                ],
-                [
-                  3,
-                  1
-                ],
-                [
-                  4,
-                  1
-                ],
-                [
-                  5,
-                  1
-                ],
-                [
-                  6,
-                  1
-                ],
-                [
-                  7,
-                  0
-                ],
-                [
-                  8,
-                  1
-                ],
-                [
-                  9,
-                  1
-                ]
-              ]
-            },
-            {
-              "node": "F16-rear-altitude-counter-2-0",
-              "source": "F16.rear-altitude-counter.2.display",
-              "property": "visible",
-              "missing": "hide",
-              "keys": [
-                [
-                  -1,
-                  0
-                ],
-                [
-                  0,
-                  1
-                ],
-                [
-                  1,
-                  0
-                ],
-                [
-                  2,
-                  1
-                ],
-                [
-                  3,
-                  1
-                ],
-                [
-                  4,
-                  0
-                ],
-                [
-                  5,
-                  1
-                ],
-                [
-                  6,
-                  1
-                ],
-                [
-                  7,
-                  1
-                ],
-                [
-                  8,
-                  1
-                ],
-                [
-                  9,
-                  1
-                ]
-              ]
-            },
-            {
-              "node": "F16-rear-altitude-counter-2-1",
-              "source": "F16.rear-altitude-counter.2.display",
-              "property": "visible",
-              "missing": "hide",
-              "keys": [
-                [
-                  -1,
-                  0
-                ],
-                [
-                  0,
-                  1
-                ],
-                [
-                  1,
-                  1
-                ],
-                [
-                  2,
-                  1
-                ],
-                [
-                  3,
-                  1
-                ],
-                [
-                  4,
-                  1
-                ],
-                [
-                  5,
-                  0
-                ],
-                [
-                  6,
-                  0
-                ],
-                [
-                  7,
-                  1
-                ],
-                [
-                  8,
-                  1
-                ],
-                [
-                  9,
-                  1
-                ]
-              ]
-            },
-            {
-              "node": "F16-rear-altitude-counter-2-2",
-              "source": "F16.rear-altitude-counter.2.display",
-              "property": "visible",
-              "missing": "hide",
-              "keys": [
-                [
-                  -1,
-                  0
-                ],
-                [
-                  0,
-                  1
-                ],
-                [
-                  1,
-                  1
-                ],
-                [
-                  2,
-                  0
-                ],
-                [
-                  3,
-                  1
-                ],
-                [
-                  4,
-                  1
-                ],
-                [
-                  5,
-                  1
-                ],
-                [
-                  6,
-                  1
-                ],
-                [
-                  7,
-                  1
-                ],
-                [
-                  8,
-                  1
-                ],
-                [
-                  9,
-                  1
-                ]
-              ]
-            },
-            {
-              "node": "F16-rear-altitude-counter-2-3",
-              "source": "F16.rear-altitude-counter.2.display",
-              "property": "visible",
-              "missing": "hide",
-              "keys": [
-                [
-                  -1,
-                  0
-                ],
-                [
-                  0,
-                  1
-                ],
-                [
-                  1,
-                  0
-                ],
-                [
-                  2,
-                  1
-                ],
-                [
-                  3,
-                  1
-                ],
-                [
-                  4,
-                  0
-                ],
-                [
-                  5,
-                  1
-                ],
-                [
-                  6,
-                  1
-                ],
-                [
-                  7,
-                  0
-                ],
-                [
-                  8,
-                  1
-                ],
-                [
-                  9,
-                  1
-                ]
-              ]
-            },
-            {
-              "node": "F16-rear-altitude-counter-2-4",
-              "source": "F16.rear-altitude-counter.2.display",
-              "property": "visible",
-              "missing": "hide",
-              "keys": [
-                [
-                  -1,
-                  0
-                ],
-                [
-                  0,
-                  1
-                ],
-                [
-                  1,
-                  0
-                ],
-                [
-                  2,
-                  1
-                ],
-                [
-                  3,
-                  0
-                ],
-                [
-                  4,
-                  0
-                ],
-                [
-                  5,
-                  0
-                ],
-                [
-                  6,
-                  1
-                ],
-                [
-                  7,
-                  0
-                ],
-                [
-                  8,
-                  1
-                ],
-                [
-                  9,
-                  0
-                ]
-              ]
-            },
-            {
-              "node": "F16-rear-altitude-counter-2-5",
-              "source": "F16.rear-altitude-counter.2.display",
-              "property": "visible",
-              "missing": "hide",
-              "keys": [
-                [
-                  -1,
-                  0
-                ],
-                [
-                  0,
-                  1
-                ],
-                [
-                  1,
-                  0
-                ],
-                [
-                  2,
-                  0
-                ],
-                [
-                  3,
-                  0
-                ],
-                [
-                  4,
-                  1
-                ],
-                [
-                  5,
-                  1
-                ],
-                [
-                  6,
-                  1
-                ],
-                [
-                  7,
-                  0
-                ],
-                [
-                  8,
-                  1
-                ],
-                [
-                  9,
-                  1
-                ]
-              ]
-            },
-            {
-              "node": "F16-rear-altitude-counter-2-6",
-              "source": "F16.rear-altitude-counter.2.display",
-              "property": "visible",
-              "missing": "hide",
-              "keys": [
-                [
-                  -1,
-                  0
-                ],
-                [
-                  0,
-                  0
-                ],
-                [
-                  1,
-                  0
-                ],
-                [
-                  2,
-                  1
-                ],
-                [
-                  3,
-                  1
-                ],
-                [
-                  4,
-                  1
-                ],
-                [
-                  5,
-                  1
-                ],
-                [
-                  6,
-                  1
-                ],
-                [
-                  7,
-                  0
-                ],
-                [
-                  8,
-                  1
-                ],
-                [
-                  9,
-                  1
-                ]
-              ]
-            },
-            {
-              "node": "F16-rear-altitude-counter-3-0",
-              "source": "F16.rear-altitude-counter.3.display",
-              "property": "visible",
-              "missing": "hide",
-              "keys": [
-                [
-                  -1,
-                  0
-                ],
-                [
-                  0,
-                  1
-                ],
-                [
-                  1,
-                  0
-                ],
-                [
-                  2,
-                  1
-                ],
-                [
-                  3,
-                  1
-                ],
-                [
-                  4,
-                  0
-                ],
-                [
-                  5,
-                  1
-                ],
-                [
-                  6,
-                  1
-                ],
-                [
-                  7,
-                  1
-                ],
-                [
-                  8,
-                  1
-                ],
-                [
-                  9,
-                  1
-                ]
-              ]
-            },
-            {
-              "node": "F16-rear-altitude-counter-3-1",
-              "source": "F16.rear-altitude-counter.3.display",
-              "property": "visible",
-              "missing": "hide",
-              "keys": [
-                [
-                  -1,
-                  0
-                ],
-                [
-                  0,
-                  1
-                ],
-                [
-                  1,
-                  1
-                ],
-                [
-                  2,
-                  1
-                ],
-                [
-                  3,
-                  1
-                ],
-                [
-                  4,
-                  1
-                ],
-                [
-                  5,
-                  0
-                ],
-                [
-                  6,
-                  0
-                ],
-                [
-                  7,
-                  1
-                ],
-                [
-                  8,
-                  1
-                ],
-                [
-                  9,
-                  1
-                ]
-              ]
-            },
-            {
-              "node": "F16-rear-altitude-counter-3-2",
-              "source": "F16.rear-altitude-counter.3.display",
-              "property": "visible",
-              "missing": "hide",
-              "keys": [
-                [
-                  -1,
-                  0
-                ],
-                [
-                  0,
-                  1
-                ],
-                [
-                  1,
-                  1
-                ],
-                [
-                  2,
-                  0
-                ],
-                [
-                  3,
-                  1
-                ],
-                [
-                  4,
-                  1
-                ],
-                [
-                  5,
-                  1
-                ],
-                [
-                  6,
-                  1
-                ],
-                [
-                  7,
-                  1
-                ],
-                [
-                  8,
-                  1
-                ],
-                [
-                  9,
-                  1
-                ]
-              ]
-            },
-            {
-              "node": "F16-rear-altitude-counter-3-3",
-              "source": "F16.rear-altitude-counter.3.display",
-              "property": "visible",
-              "missing": "hide",
-              "keys": [
-                [
-                  -1,
-                  0
-                ],
-                [
-                  0,
-                  1
-                ],
-                [
-                  1,
-                  0
-                ],
-                [
-                  2,
-                  1
-                ],
-                [
-                  3,
-                  1
-                ],
-                [
-                  4,
-                  0
-                ],
-                [
-                  5,
-                  1
-                ],
-                [
-                  6,
-                  1
-                ],
-                [
-                  7,
-                  0
-                ],
-                [
-                  8,
-                  1
-                ],
-                [
-                  9,
-                  1
-                ]
-              ]
-            },
-            {
-              "node": "F16-rear-altitude-counter-3-4",
-              "source": "F16.rear-altitude-counter.3.display",
-              "property": "visible",
-              "missing": "hide",
-              "keys": [
-                [
-                  -1,
-                  0
-                ],
-                [
-                  0,
-                  1
-                ],
-                [
-                  1,
-                  0
-                ],
-                [
-                  2,
-                  1
-                ],
-                [
-                  3,
-                  0
-                ],
-                [
-                  4,
-                  0
-                ],
-                [
-                  5,
-                  0
-                ],
-                [
-                  6,
-                  1
-                ],
-                [
-                  7,
-                  0
-                ],
-                [
-                  8,
-                  1
-                ],
-                [
-                  9,
-                  0
-                ]
-              ]
-            },
-            {
-              "node": "F16-rear-altitude-counter-3-5",
-              "source": "F16.rear-altitude-counter.3.display",
-              "property": "visible",
-              "missing": "hide",
-              "keys": [
-                [
-                  -1,
-                  0
-                ],
-                [
-                  0,
-                  1
-                ],
-                [
-                  1,
-                  0
-                ],
-                [
-                  2,
-                  0
-                ],
-                [
-                  3,
-                  0
-                ],
-                [
-                  4,
-                  1
-                ],
-                [
-                  5,
-                  1
-                ],
-                [
-                  6,
-                  1
-                ],
-                [
-                  7,
-                  0
-                ],
-                [
-                  8,
-                  1
-                ],
-                [
-                  9,
-                  1
-                ]
-              ]
-            },
-            {
-              "node": "F16-rear-altitude-counter-3-6",
-              "source": "F16.rear-altitude-counter.3.display",
-              "property": "visible",
-              "missing": "hide",
-              "keys": [
-                [
-                  -1,
-                  0
-                ],
-                [
-                  0,
-                  0
-                ],
-                [
-                  1,
-                  0
-                ],
-                [
-                  2,
-                  1
-                ],
-                [
-                  3,
-                  1
-                ],
-                [
-                  4,
-                  1
-                ],
-                [
-                  5,
-                  1
-                ],
-                [
-                  6,
-                  1
-                ],
-                [
-                  7,
-                  0
-                ],
-                [
-                  8,
-                  1
-                ],
-                [
-                  9,
-                  1
-                ]
-              ]
-            },
-            {
-              "node": "F16-rear-altitude-counter-4-0",
-              "source": "F16.rear-altitude-counter.4.display",
-              "property": "visible",
-              "missing": "hide",
-              "keys": [
-                [
-                  -1,
-                  0
-                ],
-                [
-                  0,
-                  1
-                ],
-                [
-                  1,
-                  0
-                ],
-                [
-                  2,
-                  1
-                ],
-                [
-                  3,
-                  1
-                ],
-                [
-                  4,
-                  0
-                ],
-                [
-                  5,
-                  1
-                ],
-                [
-                  6,
-                  1
-                ],
-                [
-                  7,
-                  1
-                ],
-                [
-                  8,
-                  1
-                ],
-                [
-                  9,
-                  1
-                ]
-              ]
-            },
-            {
-              "node": "F16-rear-altitude-counter-4-1",
-              "source": "F16.rear-altitude-counter.4.display",
-              "property": "visible",
-              "missing": "hide",
-              "keys": [
-                [
-                  -1,
-                  0
-                ],
-                [
-                  0,
-                  1
-                ],
-                [
-                  1,
-                  1
-                ],
-                [
-                  2,
-                  1
-                ],
-                [
-                  3,
-                  1
-                ],
-                [
-                  4,
-                  1
-                ],
-                [
-                  5,
-                  0
-                ],
-                [
-                  6,
-                  0
-                ],
-                [
-                  7,
-                  1
-                ],
-                [
-                  8,
-                  1
-                ],
-                [
-                  9,
-                  1
-                ]
-              ]
-            },
-            {
-              "node": "F16-rear-altitude-counter-4-2",
-              "source": "F16.rear-altitude-counter.4.display",
-              "property": "visible",
-              "missing": "hide",
-              "keys": [
-                [
-                  -1,
-                  0
-                ],
-                [
-                  0,
-                  1
-                ],
-                [
-                  1,
-                  1
-                ],
-                [
-                  2,
-                  0
-                ],
-                [
-                  3,
-                  1
-                ],
-                [
-                  4,
-                  1
-                ],
-                [
-                  5,
-                  1
-                ],
-                [
-                  6,
-                  1
-                ],
-                [
-                  7,
-                  1
-                ],
-                [
-                  8,
-                  1
-                ],
-                [
-                  9,
-                  1
-                ]
-              ]
-            },
-            {
-              "node": "F16-rear-altitude-counter-4-3",
-              "source": "F16.rear-altitude-counter.4.display",
-              "property": "visible",
-              "missing": "hide",
-              "keys": [
-                [
-                  -1,
-                  0
-                ],
-                [
-                  0,
-                  1
-                ],
-                [
-                  1,
-                  0
-                ],
-                [
-                  2,
-                  1
-                ],
-                [
-                  3,
-                  1
-                ],
-                [
-                  4,
-                  0
-                ],
-                [
-                  5,
-                  1
-                ],
-                [
-                  6,
-                  1
-                ],
-                [
-                  7,
-                  0
-                ],
-                [
-                  8,
-                  1
-                ],
-                [
-                  9,
-                  1
-                ]
-              ]
-            },
-            {
-              "node": "F16-rear-altitude-counter-4-4",
-              "source": "F16.rear-altitude-counter.4.display",
-              "property": "visible",
-              "missing": "hide",
-              "keys": [
-                [
-                  -1,
-                  0
-                ],
-                [
-                  0,
-                  1
-                ],
-                [
-                  1,
-                  0
-                ],
-                [
-                  2,
-                  1
-                ],
-                [
-                  3,
-                  0
-                ],
-                [
-                  4,
-                  0
-                ],
-                [
-                  5,
-                  0
-                ],
-                [
-                  6,
-                  1
-                ],
-                [
-                  7,
-                  0
-                ],
-                [
-                  8,
-                  1
-                ],
-                [
-                  9,
-                  0
-                ]
-              ]
-            },
-            {
-              "node": "F16-rear-altitude-counter-4-5",
-              "source": "F16.rear-altitude-counter.4.display",
-              "property": "visible",
-              "missing": "hide",
-              "keys": [
-                [
-                  -1,
-                  0
-                ],
-                [
-                  0,
-                  1
-                ],
-                [
-                  1,
-                  0
-                ],
-                [
-                  2,
-                  0
-                ],
-                [
-                  3,
-                  0
-                ],
-                [
-                  4,
-                  1
-                ],
-                [
-                  5,
-                  1
-                ],
-                [
-                  6,
-                  1
-                ],
-                [
-                  7,
-                  0
-                ],
-                [
-                  8,
-                  1
-                ],
-                [
-                  9,
-                  1
-                ]
-              ]
-            },
-            {
-              "node": "F16-rear-altitude-counter-4-6",
-              "source": "F16.rear-altitude-counter.4.display",
-              "property": "visible",
-              "missing": "hide",
-              "keys": [
-                [
-                  -1,
-                  0
-                ],
-                [
-                  0,
-                  0
-                ],
-                [
-                  1,
-                  0
-                ],
-                [
-                  2,
-                  1
-                ],
-                [
-                  3,
-                  1
-                ],
-                [
-                  4,
-                  1
-                ],
-                [
-                  5,
-                  1
-                ],
-                [
-                  6,
-                  1
-                ],
-                [
-                  7,
-                  0
-                ],
-                [
-                  8,
-                  1
-                ],
-                [
-                  9,
-                  1
-                ]
-              ]
-            },
-            {
-              "node": "F16-rear-heading-card",
+              "node": "F16-rear-HSI-card",
               "source": "trueHeading",
               "property": "rotation",
               "axis": "z",
               "scale": -1,
-              "period": 6.283185307179586
+              "period": 6.283185307179586,
+              "responseSeconds": 0.15
             },
             {
-              "node": "F16-rear-heading-card",
-              "source": "F16.rear-heading.available",
+              "node": "F16-rear-HSI-card",
+              "source": "F16.rear-HSI.available",
               "property": "visible",
               "scale": 1,
               "missing": "hide"
@@ -11088,17 +8237,216 @@
               "source": "aoaDegrees",
               "property": "position",
               "axis": "y",
-              "scale": 0.0024,
-              "offset": -0.018,
-              "min": -0.035,
-              "max": 0.035
+              "keys": [
+                [
+                  -10,
+                  0
+                ],
+                [
+                  30,
+                  0.07
+                ]
+              ],
+              "responseSeconds": 0.2
             },
             {
               "node": "F16-rear-AOA",
-              "source": "F16.rear-AOA.available",
+              "source": "F16.F16-rear-AOA.available",
               "property": "visible",
               "scale": 1,
               "missing": "hide"
+            },
+            {
+              "node": "F16-rear-fuel-flow",
+              "source": "engine1",
+              "property": "rotation",
+              "axis": "z",
+              "keys": [
+                [
+                  0,
+                  -2.4
+                ],
+                [
+                  0.65,
+                  -1.8599999999999999
+                ],
+                [
+                  1,
+                  1.3199999999999998
+                ]
+              ],
+              "responseSeconds": 0,
+              "missing": "hold"
+            },
+            {
+              "node": "F16-rear-fuel-flow",
+              "source": "F16.rear-fuel-flow.available",
+              "property": "visible",
+              "scale": 1,
+              "missing": "hide"
+            },
+            {
+              "node": "F16-rear-RPM",
+              "source": "engine1",
+              "property": "rotation",
+              "axis": "z",
+              "keys": [
+                [
+                  0,
+                  -2.4
+                ],
+                [
+                  1,
+                  1.9636363636363634
+                ]
+              ],
+              "responseSeconds": 0,
+              "missing": "hold"
+            },
+            {
+              "node": "F16-rear-RPM",
+              "source": "F16.rear-RPM.available",
+              "property": "visible",
+              "scale": 1,
+              "missing": "hide"
+            },
+            {
+              "node": "F16-rear-nozzle",
+              "source": "engine1",
+              "property": "rotation",
+              "axis": "z",
+              "keys": [
+                [
+                  0,
+                  2.4
+                ],
+                [
+                  0.65,
+                  1.6800000000000002
+                ],
+                [
+                  0.9,
+                  -1.8239999999999998
+                ],
+                [
+                  1,
+                  0.96
+                ]
+              ],
+              "responseSeconds": 0,
+              "missing": "hold"
+            },
+            {
+              "node": "F16-rear-nozzle",
+              "source": "F16.rear-nozzle.available",
+              "property": "visible",
+              "scale": 1,
+              "missing": "hide"
+            },
+            {
+              "node": "F16-rear-FTIT",
+              "source": "engine1",
+              "property": "rotation",
+              "axis": "z",
+              "keys": [
+                [
+                  0,
+                  -2.2399999999999998
+                ],
+                [
+                  0.65,
+                  -0.3999999999999999
+                ],
+                [
+                  1,
+                  1.3599999999999999
+                ]
+              ],
+              "responseSeconds": 0,
+              "missing": "hold"
+            },
+            {
+              "node": "F16-rear-FTIT",
+              "source": "F16.rear-FTIT.available",
+              "property": "visible",
+              "scale": 1,
+              "missing": "hide"
+            },
+            {
+              "node": "F16-rear-oil",
+              "source": "engine1",
+              "property": "rotation",
+              "axis": "z",
+              "keys": [
+                [
+                  0,
+                  -2.4
+                ],
+                [
+                  0.65,
+                  -0.7679999999999998
+                ],
+                [
+                  1,
+                  0.28800000000000026
+                ]
+              ],
+              "responseSeconds": 0,
+              "missing": "hold"
+            },
+            {
+              "node": "F16-rear-oil",
+              "source": "F16.rear-oil.available",
+              "property": "visible",
+              "scale": 1,
+              "missing": "hide"
+            },
+            {
+              "node": "F16-rear-G",
+              "source": "loadFactor",
+              "property": "rotation",
+              "axis": "z",
+              "keys": [
+                [
+                  -5,
+                  -2
+                ],
+                [
+                  0,
+                  0
+                ],
+                [
+                  10,
+                  4
+                ]
+              ],
+              "responseSeconds": 0,
+              "missing": "hold"
+            },
+            {
+              "node": "F16-rear-G",
+              "source": "F16.rear-G.available",
+              "property": "visible",
+              "scale": 1,
+              "missing": "hide"
+            },
+            {
+              "node": "F16-rear-gear-lamp-0",
+              "source": "gearDown",
+              "property": "visible",
+              "scale": 1
+            },
+            {
+              "node": "F16-rear-gear-lamp-1",
+              "source": "gearDown",
+              "property": "visible",
+              "scale": 1
+            },
+            {
+              "node": "F16-rear-gear-lamp-2",
+              "source": "gearDown",
+              "property": "visible",
+              "scale": 1
             },
             {
               "node": "F16-rear-sidestick",
@@ -11134,24 +8482,6 @@
               "property": "position",
               "axis": "z",
               "scale": -0.055
-            },
-            {
-              "node": "F16-rear-gear-lamp-0",
-              "source": "gearDown",
-              "property": "visible",
-              "scale": 1
-            },
-            {
-              "node": "F16-rear-gear-lamp-1",
-              "source": "gearDown",
-              "property": "visible",
-              "scale": 1
-            },
-            {
-              "node": "F16-rear-gear-lamp-2",
-              "source": "gearDown",
-              "property": "visible",
-              "scale": 1
             },
             {
               "node": "F16-flaperon--1",

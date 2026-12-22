@@ -15,6 +15,7 @@ import {
   roundedBox,
   switchGeometry,
 } from './cockpit-parts.mjs';
+import { detailKit } from './mesh-kit.mjs';
 import { controlColumn, controlWheel, stamp } from './transport-deck.mjs';
 import { buildTransport, transportFrame } from './transport-kit.mjs';
 
@@ -46,16 +47,31 @@ function throttle(k, P, side) {
  * throttles; cream headliner and seats; ram's-horn wheels on floor columns. The engine start
  * buttons and battery switch sit low on the pilot's panel, the parking brake handle under it. */
 const cj4Deck = {
+  style: 'collins',
   colors: {
-    panel: '#6e787f',
-    console: '#4a5156',
-    glare: '#1d2023',
-    lining: '#c9c2b2',
+    panel: '#67727a',
+    console: '#5c676e',
+    glare: '#1f2225',
+    lining: '#c4bba8',
+    ceiling: '#cfc7b4',
+    overhead: '#cbc3b0',
+    partition: '#beb5a2',
+    door: '#8b7358',
+    trim: '#8f8a80',
     floor: '#8a8377',
-    seat: '#d3c9b1',
-    bezel: '#7a838a',
+    bezel: '#4a5359',
   },
-  seat: { width: 0.42, armrests: 1 },
+  look: { face: '#4a5359', ink: '#e9ebe6', edge: '#39424a' },
+  // Cream leather on black shells.
+  seat: {
+    width: 0.44,
+    armrests: 'inboard',
+    palette: { cushion: '#c0b59c', trim: '#b2a68c', shell: '#2a2b2d', pad: '#c0b59c' },
+  },
+  // No switch panel overhead: a slim cream strip carries the lights and air outlets.
+  overhead: { length: 0.74, width: 0.2, drop: 0.014, corner: 0.03 },
+  // Light cabin trim round a wood-faced door, shut behind the crew.
+  partition: { behind: 0.78, door: { half: 0.21, height: 1.18 } },
   pedals: { style: 'airliner', scale: 0.85, lean: 0.34 },
   leverSpacing: 0.05,
   control(c, { P }) {
@@ -76,22 +92,41 @@ const cj4Deck = {
     throttle(k, P, index ? 1 : -1);
   },
   build(c) {
-    const { d, m, P, sy, sz, floor, overhead: o } = c,
+    const { d, m, P, sy, floor, overhead: o, fascia } = c,
       [, , ez] = c.eye,
-      z = sz;
+      z = c.boardZ,
+      face = z - 0.005;
+    // Four portrait displays: engine readings stand over the captain's map.
     const W = 0.19,
       H = 0.235,
-      Y = sy + 0.03;
-    c.screen(d, 0.376, Y, z, W, H, 'pfd', { horizon: 'horizon-0' });
-    c.screen(d, 0.157, Y, z, W, H, 'map');
-    c.screen(d, -0.157, Y, z, W, H, 'synoptic');
-    c.screen(d, -0.376, Y, z, W, H, 'pfd', { horizon: 'horizon-3' });
+      Y = sy + 0.05;
+    c.screen('cj4-map-0', {
+      at: [0.163, Y - 0.046, face],
+      size: [W, 0.142],
+      page: 'nd',
+      bezel: { around: { left: 0.011, right: 0.011, top: 0.0005, bottom: 0.011 } },
+    });
+    c.screen('cj4-engine', {
+      at: [0.163, Y + 0.072, face],
+      size: [W, 0.09],
+      page: 'engine',
+      engine: 'turbofan',
+      bezel: { around: { left: 0.011, right: 0.011, top: 0.011, bottom: 0.0005 } },
+    });
+    c.screen('cj4-systems', { at: [-0.163, Y, face], size: [W, H], page: 'systems' });
+    for (const [i, x] of [0.38, -0.38].entries())
+      c.screen(`cj4-pfd-${i}`, { at: [x, Y, face], size: [W, H], page: 'pfd' });
     // Centre strip: standby over the gear handle and its three greens.
-    c.standby(d, 0, sy + 0.115, z, 0.058);
-    d.box([0.07, 0.11, 0.005], [0, sy + 0.005, z - 0.0025], m.bezel);
-    for (const y of [0.03, 0.005, -0.02])
-      d.box([0.01, 0.01, 0.004], [-0.022, sy + y, z - 0.006], m.green);
-    c.text(d, 'GEAR', [0.012, sy + 0.05, z - 0.006], 0.006);
+    c.screen('cj4-standby', { at: [0, sy + 0.122, face], size: [0.066, 0.066], page: 'standby' });
+    c.gearPlate('cj4-gear-plate', {
+      at: [0, sy + 0.005, z],
+      size: [0.088, 0.13],
+      rows: [
+        { row: 'c:NOSE/green c:LH/green c:RH/green', h: 0.6, live: 'lit' },
+        { row: 'x', h: 2 },
+        { row: 'x:LDG_GEAR', h: 0.4 },
+      ],
+    });
     const gear = c.control('cockpit-gear', [0.012, sy, z - 0.006], [0, 0, 0], {
       action: 'gear',
       motion: rot('x', -0.7, 0.35),
@@ -100,17 +135,24 @@ const cj4Deck = {
       gearHandleGeometry(t, { style: 'ga', scale: 1.5, palette: P }),
     );
     // Glareshield: the flight guidance controller between the display control panels.
-    d.box([0.62, 0.062, 0.03], [0, sy + 0.2, z - 0.032], m.bezel);
-    for (let q = 0; q < 9; q++)
-      d.box([0.03, 0.014, 0.006], [(q - 4) * 0.06, sy + 0.21, z - 0.049], d.dark);
-    for (const x of [-0.2, 0, 0.2]) c.tools.knob(x, sy + 0.185, z - 0.049, 0.009);
-    for (const side of [-1, 1]) {
-      d.box([0.11, 0.055, 0.026], [side * 0.39, sy + 0.195, z - 0.03], m.bezel);
-      for (const dx of [-0.03, 0.03]) c.tools.knob(side * 0.39 + dx, sy + 0.19, z - 0.045, 0.008);
-    }
+    const strip = (name, x, wide, rows) =>
+      c.plate(name, { at: [x, fascia.y, fascia.z], size: [wide, fascia.h], rows });
+    strip('cj4-fgp-left', 0.12, 0.236, [
+      'b:FD b:VS b:FLC b:NAV b:HDG',
+      'k:CRS1 k:SPD k:HDG b:APPR',
+    ]);
+    strip('cj4-fgp-right', -0.12, 0.236, [
+      'b:VNAV b:ALT b:YD b:AP b:FD',
+      'b:BANK k:ALT k:CRS2 b:DISC',
+    ]);
+    for (const side of [-1, 1])
+      strip(`cj4-dcp-${side}`, side * 0.32, 0.156, [
+        'k:MENU b:REFS b:NAV k:DATA',
+        'k:BARO b:RDR k:RNG c:WARN',
+      ]);
     // Pilot's lower panel: engine start buttons and the battery switch; parking brake under it.
     for (const [i, x] of [0.44, 0.39].entries()) {
-      c.text(d, `ENG ${i + 1}`, [x, sy - 0.118, z - 0.002], 0.0055);
+      c.text(d, `ENG ${i + 1}`, [x, sy - 0.118, z - 0.001], 0.0055);
       const start = c.control(`cockpit-engine-${i}`, [x, sy - 0.145, z - 0.001], [0, 0, 0], {
         action: 'engine',
         engine: i,
@@ -170,23 +212,28 @@ const cj4Deck = {
         [0, (top + foreTop) / 2 + 0.001, (joint + fore) / 2],
         [Math.PI / 2 - lean, 0, 0],
       );
-    for (const x of [0.061, -0.061]) {
-      slope.box([0.118, 0.19, 0.01], [x, 0, -0.005], m.bezel);
-      c.screen(slope, x, 0.045, -0.011, 0.09, 0.055, 'cdu', { bezel: m.bezel });
-      for (let r = 0; r < 4; r++)
-        for (let q = 0; q < 5; q++)
-          slope.box(
-            [0.014, 0.011, 0.004],
-            [x + (q - 2) * 0.019, -0.022 - r * 0.018, -0.012],
-            d.dark,
-          );
+    for (const [i, x] of [0.061, -0.061].entries()) {
+      c.keypad(
+        `cj4-fms-${i}`,
+        {
+          at: [x, 0, 0],
+          size: [0.118, 0.19],
+          screen: [0.092, 0.07],
+          lines: ['ACT LEGS   1/3', 'BETTE  FL180', 'ACK    FL410', 'EBONY  FL410', 'DIST 184 NM'],
+        },
+        slope.root.parent,
+      );
     }
+    c.plate('cj4-quadrant-plate', {
+      at: [0, top, ez + 0.285],
+      rotation: [Math.PI / 2, 0, 0],
+      size: [0.16, 0.2],
+      thick: 0.0015,
+      rows: [{ row: 'x', h: 5 }, 'x:SPD_BRK x:THROTTLE x:FLAPS'],
+    });
     const quad = c.face('cj4-quadrant', [0, top + 0.001, 0], [Math.PI / 2, 0, 0]);
     for (const x of [0.025, -0.025]) quad.box([0.009, 0.12, 0.003], [x, ez + 0.36, 0], P.black);
     for (const x of [0.07, -0.07]) quad.box([0.009, 0.1, 0.003], [x, ez + 0.28, 0], P.black);
-    c.text(quad, 'SPD BRK', [0.058, ez + 0.2, -0.002], 0.006);
-    c.text(quad, 'FLAPS', [-0.058, ez + 0.2, -0.002], 0.006);
-    c.text(quad, 'THROTTLE', [0, ez + 0.275, -0.002], 0.006);
     const brake = c.control('cockpit-speedbrake', [0.07, top, ez + 0.27], [0, 0, 0], {
       action: 'speedBrake',
       motion: rot('x', -0.6),
@@ -206,22 +253,38 @@ const cj4Deck = {
         palette: { ...P, white: P.alloy },
       }),
     );
-    const aft = c.face('cj4-pedestal-aft', [0, top - 0.039, ez - 0.1], [Math.PI / 2 - 0.04, 0, 0]);
-    aft.box([0.14, 0.26, 0.008], [0, 0, -0.004], m.bezel);
-    for (const [x, y] of [
-      [-0.035, 0.06],
-      [0.035, 0.06],
-      [0, -0.05],
-    ])
-      aft.box([0.022, 0.022, 0.012], [x, y, -0.012], d.dark);
-    // Overhead: lights and the cabin air outlets.
-    const roof = c.face('cj4-overhead', [0, o.y - 0.028, o.z], [-Math.PI / 2, 0, Math.PI]);
-    for (let q = 0; q < 6; q++)
-      roof.box([0.016, 0.02, 0.012], [(q - 2.5) * 0.06, 0.1, -0.006], d.dark);
-    for (const x of [-0.18, 0.18])
-      stamp(roof, [x, -0.08, 0], [0, 0, 0], (t) =>
-        eyeballVentGeometry(t, { radius: 0.03, palette: P }),
-      );
+    // Trim and pressurization heads aft.
+    for (const [i, [at, rows]] of [
+      [0.002, ['x:RUDDER x:AIL', 'K:TRIM t:TRIM', 'b:SEC h:DUMP']],
+      [-0.128, ['x:CABIN x:PITCH', 'k:ALT t:TRIM', 'b:TEST b:MUTE']],
+    ].entries())
+      c.plate(`cj4-aft-${i}`, {
+        at: [0, top - 0.043 - (0.002 - at) * 0.032, ez + at - 0.03],
+        rotation: [Math.PI / 2 - 0.032, 0, 0],
+        size: [0.15, 0.126],
+        rows,
+      });
+    // Ceiling strip: the seat belt sign, reading lights and air outlets.
+    c.plate(
+      'cj4-belt-sign',
+      {
+        at: [0, -o.l / 2 + 0.07, 0],
+        size: [0.13, 0.035],
+        rows: ['c:NO_SMOKING c:FASTEN_BELTS'],
+        look: { face: '#2a2c2d' },
+        screws: false,
+      },
+      o.face,
+    );
+    const strip2 = detailKit(o.face, 'cj4-ceiling');
+    for (const x of [-0.062, 0.062]) {
+      for (const y of [-0.13, 0.12])
+        stamp(strip2, [x, y, 0], [0, 0, 0], (t) =>
+          eyeballVentGeometry(t, { radius: 0.024, palette: P }),
+        );
+      strip2.box([0.022, 0.2, 0.006], [x, 0.26, -0.002], P.white);
+    }
+    strip2.finish();
   },
 };
 

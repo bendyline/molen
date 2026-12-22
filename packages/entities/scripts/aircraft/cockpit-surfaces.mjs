@@ -5,6 +5,7 @@ import { Float32BufferAttribute, FrontSide, MeshStandardMaterial, Vector3 } from
 import library from '../../../../content/entities/source/cockpit-materials/library.json' with {
   type: 'json',
 };
+import { lineCabin } from './cabin-shell.mjs';
 import { cabinSides } from './cabin-sides.mjs';
 import { lineSeatFrames } from './cockpit-fit.mjs';
 import {
@@ -13,6 +14,7 @@ import {
   letteringTag,
   textureCockpitLettering,
 } from './cockpit-lettering.mjs';
+import { gaugeTag, gaugeTexture } from './gauge-atlas.mjs';
 
 export const cockpitFinishLibrary = library;
 const finishes = library.finishes;
@@ -209,32 +211,52 @@ export function finishAircraftCockpit(model, spec, slug, eyes) {
   // exterior paint (often near white) inside: line them in dark cockpit trim.
   const eye = spec.pilotEye;
   const crew = eyes ?? (Math.abs(eye[0]) > 0.15 ? [eye, [-eye[0], eye[1], eye[2]]] : [eye]);
-  for (const assembly of cabinSides(model, spec, slug, crew))
+  for (const assembly of cabinSides(model, spec, slug))
     finishCockpit(assembly, (mesh) => {
       if (mesh.material.name === 'sill-finish') return { finish: profile.panel, role: 'liner' };
       if (mesh.material.name === 'sill-inset') return { finish: 'rubber', role: 'seal' };
       if (mesh.material.name === 'detail-alloy') return { finish: 'brushed', role: 'hardware' };
     });
-  lineSeatFrames(
-    model,
-    crew.map((point) => new Vector3(...point)),
+  // Interior parts are never lined, declared or not (an OH-6's rear cabin, a seat), nor
+  // rotating ones.
+  const interior = [
+    ...new Set([...(spec.visual.interior?.nodes ?? []), 'flight-controls']),
+    /interior|cockpit|seat|rotor|blade|propeller/i,
+  ];
+  const trim = { ...liningColours(spec), ...model.userData.cabinLining };
+  delete model.userData.cabinLining;
+  const lining = (surface) =>
     new MeshStandardMaterial({
-      name: 'cockpit-frame-lining',
-      color: '#3a4044',
+      name: `cockpit-${surface}-lining`,
+      color: trim[surface],
       metalness: 0.05,
       roughness: 0.85,
       side: FrontSide,
-    }),
-    {
-      // Interior parts are never lined, declared or not (an OH-6's rear cabin, a seat), nor
-      // rotating ones.
-      exclude: [
-        ...new Set([...(spec.visual.interior?.nodes ?? []), 'flight-controls']),
-        /interior|cockpit|seat|rotor|blade|propeller/i,
-      ],
-    },
+    });
+  lineSeatFrames(
+    model,
+    crew.map((point) => new Vector3(...point)),
+    lining('frame'),
+    { exclude: interior, inset: trim.inset && trim.inset * 0.75 },
+  );
+  lineCabin(
+    model,
+    crew,
+    { ceiling: lining('ceiling'), wall: lining('wall'), floor: lining('floor') },
+    { interior, inset: trim.inset },
   );
   return model;
+}
+
+/** Lining colours for a type whose builder sets none as `model.userData.cabinLining` (any of
+ * `frame`, `ceiling`, `wall` and `floor`): the dark grey of a fighter's tub, pale trim over dark
+ * carpet in anything with a cabin. `inset` sets the lining further in than its usual 4 mm: on a very
+ * large airframe that is less than the import rounds a long panel's corners by. */
+function liningColours(spec) {
+  const eye = spec.pilotEye;
+  return Math.abs(eye[0]) < 0.15
+    ? { frame: '#3a4044', ceiling: '#4a5054', wall: '#4a5054', floor: '#33383b' }
+    : { frame: '#3a4044', ceiling: '#a5a49c', wall: '#6d6f6d', floor: '#34373a' };
 }
 
 /** Canonical source swatches; aircraft bundles embed byte-identical copies for portable GLBs. */
@@ -252,7 +274,10 @@ export async function writeCockpitFinishLibrary() {
 export function embedCockpitTextures(bytes) {
   const jsonSize = bytes.readUInt32LE(12);
   const doc = JSON.parse(bytes.subarray(20, 20 + jsonSize).toString());
-  const selected = doc.materials?.filter((m) => m.extras?.[tag] || m.extras?.[letteringTag]) ?? [];
+  const selected =
+    doc.materials?.filter(
+      (m) => m.extras?.[tag] || m.extras?.[letteringTag] || m.extras?.[gaugeTag],
+    ) ?? [];
   if (!selected.length) return bytes;
   const parts = [bytes.subarray(28 + jsonSize, 28 + jsonSize + doc.buffers[0].byteLength)];
   let length = parts[0].length;
@@ -262,19 +287,26 @@ export function embedCockpitTextures(bytes) {
   const sampler = doc.samplers.length;
   doc.samplers.push({ magFilter: 9729, minFilter: 9987, wrapS: 10497, wrapT: 10497 });
   const fontSampler = doc.samplers.length;
-  if (selected.some((m) => m.extras?.[letteringTag]))
+  if (selected.some((m) => m.extras?.[letteringTag] || m.extras?.[gaugeTag]))
     doc.samplers.push({ magFilter: 9729, minFilter: 9987, wrapS: 33071, wrapT: 33071 });
   const textures = new Map();
   for (const material of selected) {
     const kind = material.extras[tag];
-    const font = material.extras[letteringTag];
-    for (const slot of font ? ['lettering'] : ['basecolor', 'roughness', 'normal']) {
-      const key = font ? `font-${font}` : `${kind}-${slot}`;
+    const font = material.extras[letteringTag],
+      gauges = material.extras[gaugeTag];
+    // Lettering and gauge faces are one printed picture each, also lit by the panel lighting.
+    const printed = font || gauges;
+    for (const slot of printed ? ['lettering'] : ['basecolor', 'roughness', 'normal']) {
+      const key = font ? `font-${font}` : gauges ? 'gauges' : `${kind}-${slot}`;
       if (!textures.has(key)) {
         const padding = (4 - (length % 4)) % 4;
         parts.push(Buffer.alloc(padding));
         length += padding;
-        const png = font ? cockpitFontTexture(font) : image(kind, slot),
+        const png = font
+            ? cockpitFontTexture(font)
+            : gauges
+              ? gaugeTexture(gauges)
+              : image(kind, slot),
           view = doc.bufferViews.length;
         doc.bufferViews.push({ buffer: 0, byteOffset: length, byteLength: png.length });
         parts.push(png);
@@ -282,11 +314,11 @@ export function embedCockpitTextures(bytes) {
         const source = doc.images.length;
         doc.images.push({ name: `cockpit-${key}`, bufferView: view, mimeType: 'image/png' });
         const index = doc.textures.length;
-        doc.textures.push({ sampler: font ? fontSampler : sampler, source });
+        doc.textures.push({ sampler: printed ? fontSampler : sampler, source });
         textures.set(key, index);
       }
       const info = { index: textures.get(key) };
-      if (font) {
+      if (printed) {
         material.pbrMetallicRoughness.baseColorTexture = info;
         material.emissiveTexture = info;
       } else if (slot === 'normal')
@@ -319,8 +351,10 @@ export async function writeCockpitTextures(directory, bytes) {
   const fonts = [
     ...new Set(doc.materials?.map((m) => m.extras?.[letteringTag]).filter(Boolean)),
   ].sort();
+  const [gauges] = new Set(doc.materials?.map((m) => m.extras?.[gaugeTag]).filter(Boolean));
   const entries = [];
-  if (kinds.length || fonts.length) await mkdir(`${directory}/textures`, { recursive: true });
+  if (kinds.length || fonts.length || gauges)
+    await mkdir(`${directory}/textures`, { recursive: true });
   for (const kind of kinds)
     for (const slot of ['basecolor', 'roughness', 'normal']) {
       const path = `textures/cockpit-${kind}-${slot}.png`;
@@ -331,6 +365,11 @@ export async function writeCockpitTextures(directory, bytes) {
     const path = `textures/cockpit-font-${font}.png`;
     await writeFile(`${directory}/${path}`, cockpitFontTexture(font));
     entries.push({ id: `cockpit-font-${font}`, path });
+  }
+  if (gauges) {
+    const path = 'textures/cockpit-gauges.png';
+    await writeFile(`${directory}/${path}`, gaugeTexture(gauges));
+    entries.push({ id: 'cockpit-gauges', path });
   }
   // The manifest lists exactly these entries, so a finish or font atlas the model no longer uses
   // must not linger from an earlier build (check-source-bundles rejects unlisted files).

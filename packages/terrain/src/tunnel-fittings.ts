@@ -120,6 +120,8 @@ export interface TerrainTunnelSection {
   d: number;
   /** The floor, and the top (the roof or lid, or the higher of an open stretch's wall tops). */
   y: number;
+  /** How far the floor rises for each meter to the right: where a bore lands on its road. */
+  tilt: number;
   top: number;
   /** The top of the wall on each side: an open stretch's differ, else `top`. */
   leftTop: number;
@@ -166,7 +168,7 @@ type Point = readonly [number, number, number];
 
 /** A point of a section: `o` meters across it, `lift` over its floor. */
 function at(s: TerrainTunnelSection, o: number, lift: number): [number, number, number] {
-  return [s.x + s.nx * o, s.y + lift, s.z + s.nz * o];
+  return [s.x + s.nx * o, s.y + s.tilt * o + lift, s.z + s.nz * o];
 }
 
 /** The section a fraction `t` of the way between two of one stretch: everything in it is linear. */
@@ -179,6 +181,7 @@ function between(
   return {
     d: mix(a.d, b.d),
     y: mix(a.y, b.y),
+    tilt: mix(a.tilt, b.tilt),
     top: mix(a.top, b.top),
     leftTop: mix(a.leftTop, b.leftTop),
     rightTop: mix(a.rightTop, b.rightTop),

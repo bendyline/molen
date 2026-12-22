@@ -71,6 +71,7 @@ import {
   type EarthWorldgen,
   earthClipStart,
   earthDetailPackage,
+  earthDrawsOffscreen,
   earthFixedTerrainBudget,
   earthNightBudget,
   earthNightFactor,
@@ -163,10 +164,11 @@ import { airportStart } from './airport-start.js';
 import { startExplorerAudio } from './audio.js';
 import { autopilotOptions, autopilotPose } from './autopilot.js';
 import {
-  selectedAmbientOcclusion,
   selectedAntialias,
   selectedLogarithmicDepth,
   selectedRendererBackend,
+  selectedScreenEffects,
+  selectedWebGpuOcclusion,
 } from './backend-options.js';
 import { type ExplorerWorldgenContent, loadExplorerContent } from './content.js';
 import { createExplorerDioramas, DIORAMA_SITES, selectedDiorama } from './dioramas.js';
@@ -962,6 +964,7 @@ async function main(): Promise<void> {
     ...(params.get('release') === '0' ? { releaseUploadedGeometry: false } : {}),
   });
   const { lowMemory, memoryBudget, initialLevel: guessedLevel } = profile;
+  const screenEffects = selectedScreenEffects(params);
   let performanceLevel = automaticQuality ? guessedLevel : earthQualityLevel(quality);
   // `?tier=N` holds one adaptive tier, for measurements that compare like with like.
   const pinnedTier = params.has('tier') ? Number(params.get('tier')) : undefined;
@@ -1054,6 +1057,8 @@ async function main(): Promise<void> {
     // `?drawLists=0` has three walk every tile in view every frame, instead of drawing settled
     // ones from the draws it last made of them, for comparison (WebGL).
     listRenderGroups: params.get('drawLists') !== '0',
+    // `?hidden=0` draws what stands behind buildings too, for comparison (WebGL).
+    cullHidden: params.get('hidden') !== '0',
     // `?shadowHold=0` draws the sun's shadow map every frame, however coarse or dark.
     holdShadows: params.get('shadowHold') !== '0',
     // Keep silhouette and surface-marking edges smooth when adaptive quality renders below the
@@ -1068,7 +1073,14 @@ async function main(): Promise<void> {
     // `?depth=log` draws with logarithmic depth instead, for comparison.
     ...(selectedLogarithmicDepth(params)
       ? { logarithmicDepthBuffer: true }
-      : { reverseDepthBuffer: true }),
+      : {
+          reverseDepthBuffer: true,
+          offscreenFrame: earthDrawsOffscreen(
+            pinnedTier ?? Math.max(profile.qualityCeiling, performanceLevel),
+            lowMemory,
+            screenEffects,
+          ),
+        }),
     powerPreference: 'high-performance',
     preserveDrawingBuffer: false,
     onDeviceLost: (reason) => {
@@ -1082,17 +1094,20 @@ async function main(): Promise<void> {
     },
   });
   startupStage('renderer');
-  // Ambient occlusion (WebGPU): creases, corners and the ground at building and tree bases darken
-  // a little. `?ao=1` turns it on: see selectedAmbientOcclusion for why it is off otherwise.
-  const occlusionWanted = selectedAmbientOcclusion(params);
-  viewer.renderer.setAmbientOcclusion(occlusionWanted);
+  // Ambient occlusion on WebGPU: creases, corners and the ground at building and tree bases darken
+  // a little. `?ao=1` turns it on: see selectedWebGpuOcclusion for why it is off otherwise. On
+  // WebGL it comes with the level (`effects`, below).
+  const occlusionWanted = viewer.renderer.backend === 'webgpu' && selectedWebGpuOcclusion(params);
+  if (occlusionWanted) viewer.renderer.setAmbientOcclusion(true);
   let occlusionOn = occlusionWanted;
-  // Wakes, the lamp-highlight cap and deferred tunnel fittings, as Earth View has them.
+  // Wakes, the lamp-highlight cap, screen effects and deferred tunnel fittings, as Earth View has
+  // them.
   const effects = new EarthViewEffects({
     renderer: viewer.renderer,
     lowMemory,
     level: performanceLevel,
     deferTunnelFittings: lowMemory && adaptive,
+    screenEffects,
   });
   const wakes = effects.wakes;
   const waterMaterial = await createTerrainWaterMaterialAsync(
@@ -1728,6 +1743,13 @@ async function main(): Promise<void> {
   const maybeStream = fixedEarth?.stream ?? pyramidEarth?.stream;
   if (maybeStream === undefined) throw new Error('terrain stream was not created');
   const stream = maybeStream;
+  // `?probe=1` hands scripts/test-views what it poses, measures and draws with.
+  if (params.get('probe') === '1')
+    (globalThis as { molenExplorerProbe?: unknown }).molenExplorerProbe = {
+      viewer,
+      stream,
+      camera,
+    };
   const dioramasEnabled =
     !loaded.synthetic &&
     params.get('dioramas') !== '0' &&
@@ -1804,6 +1826,8 @@ async function main(): Promise<void> {
   // buildings do not gain their shadows in a ring around an aircraft. `?farShadows=0` leaves it
   // out, for comparison.
   if (params.get('farShadows') !== '0') viewer.renderer.setFarShadowCasters(stream.object);
+  // And near the ground from a finer map in front of the camera; `?nearShadows=0` leaves it out.
+  const nearShadows = params.get('nearShadows') !== '0' && viewer.renderer.backend === 'webgl';
   const gpuTimer = viewer.renderer.createGpuTimer();
   // `?renderScale=1.5` draws more pixels than the tier asks for and lets the browser scale the
   // frame down: supersampling, to see what it does for thin distant edges that flicker.
@@ -3753,6 +3777,7 @@ async function main(): Promise<void> {
         Math.hypot(walker.velocity.x, walker.velocity.z),
       );
     effects.updateWater(waterTime, camera.pos, waterOrigin, vehicles);
+    effects.updateScreen();
     setTerrainWaterTime(waterMaterial, waterTime, [waterOrigin[0], waterOrigin[2]], rainIntensity);
     // The pattern stays fixed to the ground across rebases, and the weather's lying snow (the
     // Snow level control) whitens it above the snow line, drawn in rendered height.
@@ -3846,6 +3871,7 @@ async function main(): Promise<void> {
                 flightCamera.lookAt[2] - camera.pos[2],
               )
             : 0,
+          nearShadows,
         ),
       );
     }

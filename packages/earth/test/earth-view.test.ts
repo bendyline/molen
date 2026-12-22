@@ -88,6 +88,8 @@ vi.mock('@bendyline/molen-client', async (importOriginal) => {
         setHaze: () => {},
         setLens: () => {},
         setLensFocus: () => {},
+        setAmbientOcclusion: () => {},
+        setBloom: () => {},
         setWeatherTimeOverride: () => {},
         drawAfterLens: () => () => {},
         setSize: (width: number, height: number) => {

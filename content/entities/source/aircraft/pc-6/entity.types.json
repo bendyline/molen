@@ -226,6 +226,12 @@
                       "yawRate"
                     ]
                   },
+                  "sideslip": {
+                    "component": "aircraftState",
+                    "path": [
+                      "sideslip"
+                    ]
+                  },
                   "flapPosition": {
                     "component": "aircraftState",
                     "path": [
@@ -301,18 +307,18 @@
                       6.283185307179586
                     ]
                   },
-                  "rpmPercent": {
+                  "propRpm": {
                     "op": "multiply",
                     "args": [
                       "engine1",
-                      100
+                      2000
                     ]
                   },
-                  "turnDegrees": {
+                  "rightYawRate": {
                     "op": "multiply",
                     "args": [
                       "yawRate",
-                      -57.29577951308232
+                      -1
                     ]
                   },
                   "Porter.speed.availableValue": {
@@ -357,17 +363,17 @@
                       -100000000000000000000
                     ]
                   },
-                  "Porter.altimeter-0.availableValue": {
+                  "Porter.altimeter-2.availableValue": {
                     "op": "coalesce",
                     "args": [
                       "feet",
                       -100000000000000000000
                     ]
                   },
-                  "Porter.altimeter-0.available": {
+                  "Porter.altimeter-2.available": {
                     "op": "greater",
                     "args": [
-                      "Porter.altimeter-0.availableValue",
+                      "Porter.altimeter-2.availableValue",
                       -100000000000000000000
                     ]
                   },
@@ -385,17 +391,17 @@
                       -100000000000000000000
                     ]
                   },
-                  "Porter.altimeter-2.availableValue": {
+                  "Porter.altimeter-0.availableValue": {
                     "op": "coalesce",
                     "args": [
                       "feet",
                       -100000000000000000000
                     ]
                   },
-                  "Porter.altimeter-2.available": {
+                  "Porter.altimeter-0.available": {
                     "op": "greater",
                     "args": [
-                      "Porter.altimeter-2.availableValue",
+                      "Porter.altimeter-0.availableValue",
                       -100000000000000000000
                     ]
                   },
@@ -427,20 +433,6 @@
                       -100000000000000000000
                     ]
                   },
-                  "Porter.turn.availableValue": {
-                    "op": "coalesce",
-                    "args": [
-                      "turnDegrees",
-                      -100000000000000000000
-                    ]
-                  },
-                  "Porter.turn.available": {
-                    "op": "greater",
-                    "args": [
-                      "Porter.turn.availableValue",
-                      -100000000000000000000
-                    ]
-                  },
                   "Porter.standby-attitude-bank.availableValue": {
                     "op": "coalesce",
                     "args": [
@@ -469,17 +461,17 @@
                       -100000000000000000000
                     ]
                   },
-                  "Porter.rpm.availableValue": {
+                  "Porter.turn-turn.availableValue": {
                     "op": "coalesce",
                     "args": [
-                      "rpmPercent",
+                      "rightYawRate",
                       -100000000000000000000
                     ]
                   },
-                  "Porter.rpm.available": {
+                  "Porter.turn-turn.available": {
                     "op": "greater",
                     "args": [
-                      "Porter.rpm.availableValue",
+                      "Porter.turn-turn.availableValue",
                       -100000000000000000000
                     ]
                   },
@@ -497,17 +489,101 @@
                       -100000000000000000000
                     ]
                   },
-                  "Porter.compass.availableValue": {
+                  "Porter.torque.availableValue": {
                     "op": "coalesce",
                     "args": [
-                      "trueHeading",
+                      "engine1",
                       -100000000000000000000
                     ]
                   },
-                  "Porter.compass.available": {
+                  "Porter.torque.available": {
                     "op": "greater",
                     "args": [
-                      "Porter.compass.availableValue",
+                      "Porter.torque.availableValue",
+                      -100000000000000000000
+                    ]
+                  },
+                  "Porter.itt.availableValue": {
+                    "op": "coalesce",
+                    "args": [
+                      "engine1",
+                      -100000000000000000000
+                    ]
+                  },
+                  "Porter.itt.available": {
+                    "op": "greater",
+                    "args": [
+                      "Porter.itt.availableValue",
+                      -100000000000000000000
+                    ]
+                  },
+                  "Porter.rpm.availableValue": {
+                    "op": "coalesce",
+                    "args": [
+                      "propRpm",
+                      -100000000000000000000
+                    ]
+                  },
+                  "Porter.rpm.available": {
+                    "op": "greater",
+                    "args": [
+                      "Porter.rpm.availableValue",
+                      -100000000000000000000
+                    ]
+                  },
+                  "Porter.gas-generator.availableValue": {
+                    "op": "coalesce",
+                    "args": [
+                      "engine1",
+                      -100000000000000000000
+                    ]
+                  },
+                  "Porter.gas-generator.available": {
+                    "op": "greater",
+                    "args": [
+                      "Porter.gas-generator.availableValue",
+                      -100000000000000000000
+                    ]
+                  },
+                  "Porter.fuel-flow.availableValue": {
+                    "op": "coalesce",
+                    "args": [
+                      "engine1",
+                      -100000000000000000000
+                    ]
+                  },
+                  "Porter.fuel-flow.available": {
+                    "op": "greater",
+                    "args": [
+                      "Porter.fuel-flow.availableValue",
+                      -100000000000000000000
+                    ]
+                  },
+                  "Porter.oil-pressure.availableValue": {
+                    "op": "coalesce",
+                    "args": [
+                      "engine1",
+                      -100000000000000000000
+                    ]
+                  },
+                  "Porter.oil-pressure.available": {
+                    "op": "greater",
+                    "args": [
+                      "Porter.oil-pressure.availableValue",
+                      -100000000000000000000
+                    ]
+                  },
+                  "Porter.oil-temperature.availableValue": {
+                    "op": "coalesce",
+                    "args": [
+                      "engine1",
+                      -100000000000000000000
+                    ]
+                  },
+                  "Porter.oil-temperature.available": {
+                    "op": "greater",
+                    "args": [
+                      "Porter.oil-temperature.availableValue",
                       -100000000000000000000
                     ]
                   }
@@ -578,11 +654,10 @@
                   {
                     "node": "Porter-attitude-pitch",
                     "source": "pitch",
-                    "property": "position",
-                    "axis": "y",
-                    "scale": -0.0966,
-                    "min": -0.0276,
-                    "max": 0.0276,
+                    "property": "rotation",
+                    "axis": "x",
+                    "scale": -1,
+                    "period": 6.283185307179586,
                     "responseSeconds": 0.08
                   },
                   {
@@ -600,8 +675,8 @@
                     "missing": "hide"
                   },
                   {
-                    "node": "Porter-altimeter-0",
-                    "source": "Porter.altimeter-0.available",
+                    "node": "Porter-altimeter-2",
+                    "source": "Porter.altimeter-2.available",
                     "property": "visible",
                     "scale": 1,
                     "missing": "hide"
@@ -614,8 +689,8 @@
                     "missing": "hide"
                   },
                   {
-                    "node": "Porter-altimeter-2",
-                    "source": "Porter.altimeter-2.available",
+                    "node": "Porter-altimeter-0",
+                    "source": "Porter.altimeter-0.available",
                     "property": "visible",
                     "scale": 1,
                     "missing": "hide"
@@ -648,16 +723,16 @@
                     "responseSeconds": 0.15
                   },
                   {
-                    "node": "Porter-heading-drum",
+                    "node": "Porter-heading-card",
                     "source": "trueHeading",
                     "property": "rotation",
-                    "axis": "y",
+                    "axis": "z",
                     "scale": -1,
                     "period": 6.283185307179586,
                     "responseSeconds": 0.15
                   },
                   {
-                    "node": "Porter-heading-drum",
+                    "node": "Porter-heading-card",
                     "source": "Porter.heading.available",
                     "property": "visible",
                     "scale": 1,
@@ -671,15 +746,15 @@
                     "keys": [
                       [
                         -2000,
-                        -2.5
+                        -4.2
                       ],
                       [
                         0,
-                        0
+                        -1.5707963267948966
                       ],
                       [
                         2000,
-                        2.5
+                        1.05
                       ]
                     ],
                     "responseSeconds": 0.5,
@@ -688,35 +763,6 @@
                   {
                     "node": "Porter-vsi",
                     "source": "Porter.vsi.available",
-                    "property": "visible",
-                    "scale": 1,
-                    "missing": "hide"
-                  },
-                  {
-                    "node": "Porter-turn",
-                    "source": "turnDegrees",
-                    "property": "rotation",
-                    "axis": "z",
-                    "keys": [
-                      [
-                        -6,
-                        -0.6
-                      ],
-                      [
-                        0,
-                        0
-                      ],
-                      [
-                        6,
-                        0.6
-                      ]
-                    ],
-                    "responseSeconds": 0,
-                    "missing": "hold"
-                  },
-                  {
-                    "node": "Porter-turn",
-                    "source": "Porter.turn.available",
                     "property": "visible",
                     "scale": 1,
                     "missing": "hide"
@@ -733,11 +779,10 @@
                   {
                     "node": "Porter-standby-attitude-pitch",
                     "source": "pitch",
-                    "property": "position",
-                    "axis": "y",
-                    "scale": -0.07035000000000001,
-                    "min": -0.0201,
-                    "max": 0.0201,
+                    "property": "rotation",
+                    "axis": "x",
+                    "scale": -1,
+                    "period": 6.283185307179586,
                     "responseSeconds": 0.08
                   },
                   {
@@ -755,22 +800,136 @@
                     "missing": "hide"
                   },
                   {
-                    "node": "Porter-rpm",
-                    "source": "rpmPercent",
+                    "node": "Porter-turn-turn",
+                    "source": "rightYawRate",
+                    "property": "rotation",
+                    "axis": "z",
+                    "scale": 6.875493541569879,
+                    "min": -0.9,
+                    "max": 0.9,
+                    "responseSeconds": 0.25
+                  },
+                  {
+                    "node": "Porter-turn-turn",
+                    "source": "Porter.turn-turn.available",
+                    "property": "visible",
+                    "scale": 1,
+                    "missing": "hide"
+                  },
+                  {
+                    "node": "Porter-turn-ball",
+                    "source": "sideslip",
+                    "property": "position",
+                    "axis": "x",
+                    "scale": 0.0512,
+                    "min": -0.0096,
+                    "max": 0.0096,
+                    "responseSeconds": 0.3
+                  },
+                  {
+                    "node": "Porter-flaps",
+                    "source": "flapPosition",
                     "property": "rotation",
                     "axis": "z",
                     "keys": [
                       [
                         0,
-                        0
+                        -1.6
                       ],
                       [
-                        50,
-                        2.7
+                        1,
+                        1.6
+                      ]
+                    ],
+                    "responseSeconds": 0,
+                    "missing": "hold"
+                  },
+                  {
+                    "node": "Porter-flaps",
+                    "source": "Porter.flaps.available",
+                    "property": "visible",
+                    "scale": 1,
+                    "missing": "hide"
+                  },
+                  {
+                    "node": "Porter-torque",
+                    "source": "engine1",
+                    "property": "rotation",
+                    "axis": "z",
+                    "keys": [
+                      [
+                        0,
+                        -2.2
                       ],
                       [
-                        100,
-                        5.4
+                        0.25,
+                        -1.496
+                      ],
+                      [
+                        0.85,
+                        0.6160000000000001
+                      ],
+                      [
+                        1,
+                        1.408
+                      ]
+                    ],
+                    "responseSeconds": 0,
+                    "missing": "hold"
+                  },
+                  {
+                    "node": "Porter-torque",
+                    "source": "Porter.torque.available",
+                    "property": "visible",
+                    "scale": 1,
+                    "missing": "hide"
+                  },
+                  {
+                    "node": "Porter-itt",
+                    "source": "engine1",
+                    "property": "rotation",
+                    "axis": "z",
+                    "keys": [
+                      [
+                        0,
+                        -2.112
+                      ],
+                      [
+                        0.25,
+                        0.08800000000000008
+                      ],
+                      [
+                        0.85,
+                        0.528
+                      ],
+                      [
+                        1,
+                        0.8799999999999999
+                      ]
+                    ],
+                    "responseSeconds": 0,
+                    "missing": "hold"
+                  },
+                  {
+                    "node": "Porter-itt",
+                    "source": "Porter.itt.available",
+                    "property": "visible",
+                    "scale": 1,
+                    "missing": "hide"
+                  },
+                  {
+                    "node": "Porter-rpm",
+                    "source": "propRpm",
+                    "property": "rotation",
+                    "axis": "z",
+                    "keys": [
+                      [
+                        0,
+                        -2.2
+                      ],
+                      [
+                        2600,
+                        2.2
                       ]
                     ],
                     "responseSeconds": 0.25,
@@ -784,26 +943,133 @@
                     "missing": "hide"
                   },
                   {
-                    "node": "Porter-flaps",
-                    "source": "flapPosition",
+                    "node": "Porter-gas-generator",
+                    "source": "engine1",
                     "property": "rotation",
                     "axis": "z",
                     "keys": [
                       [
                         0,
-                        -1
+                        -2.2
+                      ],
+                      [
+                        0.25,
+                        -0.1200000000000001
+                      ],
+                      [
+                        0.85,
+                        1.48
                       ],
                       [
                         1,
-                        1
+                        1.7200000000000002
                       ]
                     ],
                     "responseSeconds": 0,
                     "missing": "hold"
                   },
                   {
-                    "node": "Porter-flaps",
-                    "source": "Porter.flaps.available",
+                    "node": "Porter-gas-generator",
+                    "source": "Porter.gas-generator.available",
+                    "property": "visible",
+                    "scale": 1,
+                    "missing": "hide"
+                  },
+                  {
+                    "node": "Porter-fuel-flow",
+                    "source": "engine1",
+                    "property": "rotation",
+                    "axis": "z",
+                    "keys": [
+                      [
+                        0,
+                        -2.2
+                      ],
+                      [
+                        0.25,
+                        -1.32
+                      ],
+                      [
+                        0.85,
+                        0.8066666666666666
+                      ],
+                      [
+                        1,
+                        1.2466666666666666
+                      ]
+                    ],
+                    "responseSeconds": 0,
+                    "missing": "hold"
+                  },
+                  {
+                    "node": "Porter-fuel-flow",
+                    "source": "Porter.fuel-flow.available",
+                    "property": "visible",
+                    "scale": 1,
+                    "missing": "hide"
+                  },
+                  {
+                    "node": "Porter-oil-pressure",
+                    "source": "engine1",
+                    "property": "rotation",
+                    "axis": "z",
+                    "keys": [
+                      [
+                        0,
+                        -2.2
+                      ],
+                      [
+                        0.25,
+                        -0.3666666666666667
+                      ],
+                      [
+                        0.85,
+                        1.1
+                      ],
+                      [
+                        1,
+                        1.1733333333333338
+                      ]
+                    ],
+                    "responseSeconds": 0,
+                    "missing": "hold"
+                  },
+                  {
+                    "node": "Porter-oil-pressure",
+                    "source": "Porter.oil-pressure.available",
+                    "property": "visible",
+                    "scale": 1,
+                    "missing": "hide"
+                  },
+                  {
+                    "node": "Porter-oil-temperature",
+                    "source": "engine1",
+                    "property": "rotation",
+                    "axis": "z",
+                    "keys": [
+                      [
+                        0,
+                        -1.6500000000000001
+                      ],
+                      [
+                        0.25,
+                        -0.07333333333333325
+                      ],
+                      [
+                        0.85,
+                        0.3666666666666667
+                      ],
+                      [
+                        1,
+                        0.5133333333333336
+                      ]
+                    ],
+                    "responseSeconds": 0,
+                    "missing": "hold"
+                  },
+                  {
+                    "node": "Porter-oil-temperature",
+                    "source": "Porter.oil-temperature.available",
                     "property": "visible",
                     "scale": 1,
                     "missing": "hide"
@@ -879,16 +1145,138 @@
                     "scale": -1,
                     "period": 6.283185307179586,
                     "responseSeconds": 0.15
-                  },
-                  {
-                    "node": "Porter-compass-drum",
-                    "source": "Porter.compass.available",
-                    "property": "visible",
-                    "scale": 1,
-                    "missing": "hide"
                   }
                 ]
-              }
+              },
+              "displays": [
+                {
+                  "page": "text",
+                  "style": "mono",
+                  "size": [
+                    0.122,
+                    0.021
+                  ],
+                  "lines": [
+                    "118.30 121.90  110.50 113.90"
+                  ],
+                  "center": [
+                    -0.3498,
+                    2.01997,
+                    2.3074
+                  ],
+                  "normal": [
+                    0,
+                    -0.18799,
+                    -0.98217
+                  ],
+                  "up": [
+                    0,
+                    0.98217,
+                    -0.18799
+                  ]
+                },
+                {
+                  "page": "text",
+                  "style": "mono",
+                  "size": [
+                    0.122,
+                    0.021
+                  ],
+                  "lines": [
+                    "118.30 121.90  110.50 113.90"
+                  ],
+                  "center": [
+                    -0.3498,
+                    1.9686,
+                    2.31723
+                  ],
+                  "normal": [
+                    0,
+                    -0.18799,
+                    -0.98217
+                  ],
+                  "up": [
+                    0,
+                    0.98217,
+                    -0.18799
+                  ]
+                },
+                {
+                  "page": "text",
+                  "style": "mono",
+                  "size": [
+                    0.074,
+                    0.017
+                  ],
+                  "lines": [
+                    "ADF 362  STBY 245"
+                  ],
+                  "center": [
+                    -0.3278,
+                    1.91994,
+                    2.32654
+                  ],
+                  "normal": [
+                    0,
+                    -0.18799,
+                    -0.98217
+                  ],
+                  "up": [
+                    0,
+                    0.98217,
+                    -0.18799
+                  ]
+                },
+                {
+                  "page": "text",
+                  "style": "mono",
+                  "size": [
+                    0.084,
+                    0.018
+                  ],
+                  "lines": [
+                    "1200  ALT  FL045"
+                  ],
+                  "center": [
+                    -0.3378,
+                    1.88547,
+                    2.33314
+                  ],
+                  "normal": [
+                    0,
+                    -0.18799,
+                    -0.98217
+                  ],
+                  "up": [
+                    0,
+                    0.98217,
+                    -0.18799
+                  ]
+                },
+                {
+                  "page": "nd",
+                  "style": "garmin",
+                  "size": [
+                    0.081,
+                    0.061
+                  ],
+                  "center": [
+                    0.43541,
+                    1.69215,
+                    2.26586
+                  ],
+                  "normal": [
+                    -0.09983,
+                    0.41558,
+                    -0.90406
+                  ],
+                  "up": [
+                    0,
+                    0.9086,
+                    0.41767
+                  ]
+                }
+              ]
             },
             "airplane": {
               "wingPosition": [
@@ -1204,6 +1592,12 @@
                 "yawRate"
               ]
             },
+            "sideslip": {
+              "component": "aircraftState",
+              "path": [
+                "sideslip"
+              ]
+            },
             "flapPosition": {
               "component": "aircraftState",
               "path": [
@@ -1279,18 +1673,18 @@
                 6.283185307179586
               ]
             },
-            "rpmPercent": {
+            "propRpm": {
               "op": "multiply",
               "args": [
                 "engine1",
-                100
+                2000
               ]
             },
-            "turnDegrees": {
+            "rightYawRate": {
               "op": "multiply",
               "args": [
                 "yawRate",
-                -57.29577951308232
+                -1
               ]
             },
             "Porter.speed.availableValue": {
@@ -1335,17 +1729,17 @@
                 -100000000000000000000
               ]
             },
-            "Porter.altimeter-0.availableValue": {
+            "Porter.altimeter-2.availableValue": {
               "op": "coalesce",
               "args": [
                 "feet",
                 -100000000000000000000
               ]
             },
-            "Porter.altimeter-0.available": {
+            "Porter.altimeter-2.available": {
               "op": "greater",
               "args": [
-                "Porter.altimeter-0.availableValue",
+                "Porter.altimeter-2.availableValue",
                 -100000000000000000000
               ]
             },
@@ -1363,17 +1757,17 @@
                 -100000000000000000000
               ]
             },
-            "Porter.altimeter-2.availableValue": {
+            "Porter.altimeter-0.availableValue": {
               "op": "coalesce",
               "args": [
                 "feet",
                 -100000000000000000000
               ]
             },
-            "Porter.altimeter-2.available": {
+            "Porter.altimeter-0.available": {
               "op": "greater",
               "args": [
-                "Porter.altimeter-2.availableValue",
+                "Porter.altimeter-0.availableValue",
                 -100000000000000000000
               ]
             },
@@ -1405,20 +1799,6 @@
                 -100000000000000000000
               ]
             },
-            "Porter.turn.availableValue": {
-              "op": "coalesce",
-              "args": [
-                "turnDegrees",
-                -100000000000000000000
-              ]
-            },
-            "Porter.turn.available": {
-              "op": "greater",
-              "args": [
-                "Porter.turn.availableValue",
-                -100000000000000000000
-              ]
-            },
             "Porter.standby-attitude-bank.availableValue": {
               "op": "coalesce",
               "args": [
@@ -1447,17 +1827,17 @@
                 -100000000000000000000
               ]
             },
-            "Porter.rpm.availableValue": {
+            "Porter.turn-turn.availableValue": {
               "op": "coalesce",
               "args": [
-                "rpmPercent",
+                "rightYawRate",
                 -100000000000000000000
               ]
             },
-            "Porter.rpm.available": {
+            "Porter.turn-turn.available": {
               "op": "greater",
               "args": [
-                "Porter.rpm.availableValue",
+                "Porter.turn-turn.availableValue",
                 -100000000000000000000
               ]
             },
@@ -1475,17 +1855,101 @@
                 -100000000000000000000
               ]
             },
-            "Porter.compass.availableValue": {
+            "Porter.torque.availableValue": {
               "op": "coalesce",
               "args": [
-                "trueHeading",
+                "engine1",
                 -100000000000000000000
               ]
             },
-            "Porter.compass.available": {
+            "Porter.torque.available": {
               "op": "greater",
               "args": [
-                "Porter.compass.availableValue",
+                "Porter.torque.availableValue",
+                -100000000000000000000
+              ]
+            },
+            "Porter.itt.availableValue": {
+              "op": "coalesce",
+              "args": [
+                "engine1",
+                -100000000000000000000
+              ]
+            },
+            "Porter.itt.available": {
+              "op": "greater",
+              "args": [
+                "Porter.itt.availableValue",
+                -100000000000000000000
+              ]
+            },
+            "Porter.rpm.availableValue": {
+              "op": "coalesce",
+              "args": [
+                "propRpm",
+                -100000000000000000000
+              ]
+            },
+            "Porter.rpm.available": {
+              "op": "greater",
+              "args": [
+                "Porter.rpm.availableValue",
+                -100000000000000000000
+              ]
+            },
+            "Porter.gas-generator.availableValue": {
+              "op": "coalesce",
+              "args": [
+                "engine1",
+                -100000000000000000000
+              ]
+            },
+            "Porter.gas-generator.available": {
+              "op": "greater",
+              "args": [
+                "Porter.gas-generator.availableValue",
+                -100000000000000000000
+              ]
+            },
+            "Porter.fuel-flow.availableValue": {
+              "op": "coalesce",
+              "args": [
+                "engine1",
+                -100000000000000000000
+              ]
+            },
+            "Porter.fuel-flow.available": {
+              "op": "greater",
+              "args": [
+                "Porter.fuel-flow.availableValue",
+                -100000000000000000000
+              ]
+            },
+            "Porter.oil-pressure.availableValue": {
+              "op": "coalesce",
+              "args": [
+                "engine1",
+                -100000000000000000000
+              ]
+            },
+            "Porter.oil-pressure.available": {
+              "op": "greater",
+              "args": [
+                "Porter.oil-pressure.availableValue",
+                -100000000000000000000
+              ]
+            },
+            "Porter.oil-temperature.availableValue": {
+              "op": "coalesce",
+              "args": [
+                "engine1",
+                -100000000000000000000
+              ]
+            },
+            "Porter.oil-temperature.available": {
+              "op": "greater",
+              "args": [
+                "Porter.oil-temperature.availableValue",
                 -100000000000000000000
               ]
             }
@@ -1556,11 +2020,10 @@
             {
               "node": "Porter-attitude-pitch",
               "source": "pitch",
-              "property": "position",
-              "axis": "y",
-              "scale": -0.0966,
-              "min": -0.0276,
-              "max": 0.0276,
+              "property": "rotation",
+              "axis": "x",
+              "scale": -1,
+              "period": 6.283185307179586,
               "responseSeconds": 0.08
             },
             {
@@ -1578,8 +2041,8 @@
               "missing": "hide"
             },
             {
-              "node": "Porter-altimeter-0",
-              "source": "Porter.altimeter-0.available",
+              "node": "Porter-altimeter-2",
+              "source": "Porter.altimeter-2.available",
               "property": "visible",
               "scale": 1,
               "missing": "hide"
@@ -1592,8 +2055,8 @@
               "missing": "hide"
             },
             {
-              "node": "Porter-altimeter-2",
-              "source": "Porter.altimeter-2.available",
+              "node": "Porter-altimeter-0",
+              "source": "Porter.altimeter-0.available",
               "property": "visible",
               "scale": 1,
               "missing": "hide"
@@ -1626,16 +2089,16 @@
               "responseSeconds": 0.15
             },
             {
-              "node": "Porter-heading-drum",
+              "node": "Porter-heading-card",
               "source": "trueHeading",
               "property": "rotation",
-              "axis": "y",
+              "axis": "z",
               "scale": -1,
               "period": 6.283185307179586,
               "responseSeconds": 0.15
             },
             {
-              "node": "Porter-heading-drum",
+              "node": "Porter-heading-card",
               "source": "Porter.heading.available",
               "property": "visible",
               "scale": 1,
@@ -1649,15 +2112,15 @@
               "keys": [
                 [
                   -2000,
-                  -2.5
+                  -4.2
                 ],
                 [
                   0,
-                  0
+                  -1.5707963267948966
                 ],
                 [
                   2000,
-                  2.5
+                  1.05
                 ]
               ],
               "responseSeconds": 0.5,
@@ -1666,35 +2129,6 @@
             {
               "node": "Porter-vsi",
               "source": "Porter.vsi.available",
-              "property": "visible",
-              "scale": 1,
-              "missing": "hide"
-            },
-            {
-              "node": "Porter-turn",
-              "source": "turnDegrees",
-              "property": "rotation",
-              "axis": "z",
-              "keys": [
-                [
-                  -6,
-                  -0.6
-                ],
-                [
-                  0,
-                  0
-                ],
-                [
-                  6,
-                  0.6
-                ]
-              ],
-              "responseSeconds": 0,
-              "missing": "hold"
-            },
-            {
-              "node": "Porter-turn",
-              "source": "Porter.turn.available",
               "property": "visible",
               "scale": 1,
               "missing": "hide"
@@ -1711,11 +2145,10 @@
             {
               "node": "Porter-standby-attitude-pitch",
               "source": "pitch",
-              "property": "position",
-              "axis": "y",
-              "scale": -0.07035000000000001,
-              "min": -0.0201,
-              "max": 0.0201,
+              "property": "rotation",
+              "axis": "x",
+              "scale": -1,
+              "period": 6.283185307179586,
               "responseSeconds": 0.08
             },
             {
@@ -1733,22 +2166,136 @@
               "missing": "hide"
             },
             {
-              "node": "Porter-rpm",
-              "source": "rpmPercent",
+              "node": "Porter-turn-turn",
+              "source": "rightYawRate",
+              "property": "rotation",
+              "axis": "z",
+              "scale": 6.875493541569879,
+              "min": -0.9,
+              "max": 0.9,
+              "responseSeconds": 0.25
+            },
+            {
+              "node": "Porter-turn-turn",
+              "source": "Porter.turn-turn.available",
+              "property": "visible",
+              "scale": 1,
+              "missing": "hide"
+            },
+            {
+              "node": "Porter-turn-ball",
+              "source": "sideslip",
+              "property": "position",
+              "axis": "x",
+              "scale": 0.0512,
+              "min": -0.0096,
+              "max": 0.0096,
+              "responseSeconds": 0.3
+            },
+            {
+              "node": "Porter-flaps",
+              "source": "flapPosition",
               "property": "rotation",
               "axis": "z",
               "keys": [
                 [
                   0,
-                  0
+                  -1.6
                 ],
                 [
-                  50,
-                  2.7
+                  1,
+                  1.6
+                ]
+              ],
+              "responseSeconds": 0,
+              "missing": "hold"
+            },
+            {
+              "node": "Porter-flaps",
+              "source": "Porter.flaps.available",
+              "property": "visible",
+              "scale": 1,
+              "missing": "hide"
+            },
+            {
+              "node": "Porter-torque",
+              "source": "engine1",
+              "property": "rotation",
+              "axis": "z",
+              "keys": [
+                [
+                  0,
+                  -2.2
                 ],
                 [
-                  100,
-                  5.4
+                  0.25,
+                  -1.496
+                ],
+                [
+                  0.85,
+                  0.6160000000000001
+                ],
+                [
+                  1,
+                  1.408
+                ]
+              ],
+              "responseSeconds": 0,
+              "missing": "hold"
+            },
+            {
+              "node": "Porter-torque",
+              "source": "Porter.torque.available",
+              "property": "visible",
+              "scale": 1,
+              "missing": "hide"
+            },
+            {
+              "node": "Porter-itt",
+              "source": "engine1",
+              "property": "rotation",
+              "axis": "z",
+              "keys": [
+                [
+                  0,
+                  -2.112
+                ],
+                [
+                  0.25,
+                  0.08800000000000008
+                ],
+                [
+                  0.85,
+                  0.528
+                ],
+                [
+                  1,
+                  0.8799999999999999
+                ]
+              ],
+              "responseSeconds": 0,
+              "missing": "hold"
+            },
+            {
+              "node": "Porter-itt",
+              "source": "Porter.itt.available",
+              "property": "visible",
+              "scale": 1,
+              "missing": "hide"
+            },
+            {
+              "node": "Porter-rpm",
+              "source": "propRpm",
+              "property": "rotation",
+              "axis": "z",
+              "keys": [
+                [
+                  0,
+                  -2.2
+                ],
+                [
+                  2600,
+                  2.2
                 ]
               ],
               "responseSeconds": 0.25,
@@ -1762,26 +2309,133 @@
               "missing": "hide"
             },
             {
-              "node": "Porter-flaps",
-              "source": "flapPosition",
+              "node": "Porter-gas-generator",
+              "source": "engine1",
               "property": "rotation",
               "axis": "z",
               "keys": [
                 [
                   0,
-                  -1
+                  -2.2
+                ],
+                [
+                  0.25,
+                  -0.1200000000000001
+                ],
+                [
+                  0.85,
+                  1.48
                 ],
                 [
                   1,
-                  1
+                  1.7200000000000002
                 ]
               ],
               "responseSeconds": 0,
               "missing": "hold"
             },
             {
-              "node": "Porter-flaps",
-              "source": "Porter.flaps.available",
+              "node": "Porter-gas-generator",
+              "source": "Porter.gas-generator.available",
+              "property": "visible",
+              "scale": 1,
+              "missing": "hide"
+            },
+            {
+              "node": "Porter-fuel-flow",
+              "source": "engine1",
+              "property": "rotation",
+              "axis": "z",
+              "keys": [
+                [
+                  0,
+                  -2.2
+                ],
+                [
+                  0.25,
+                  -1.32
+                ],
+                [
+                  0.85,
+                  0.8066666666666666
+                ],
+                [
+                  1,
+                  1.2466666666666666
+                ]
+              ],
+              "responseSeconds": 0,
+              "missing": "hold"
+            },
+            {
+              "node": "Porter-fuel-flow",
+              "source": "Porter.fuel-flow.available",
+              "property": "visible",
+              "scale": 1,
+              "missing": "hide"
+            },
+            {
+              "node": "Porter-oil-pressure",
+              "source": "engine1",
+              "property": "rotation",
+              "axis": "z",
+              "keys": [
+                [
+                  0,
+                  -2.2
+                ],
+                [
+                  0.25,
+                  -0.3666666666666667
+                ],
+                [
+                  0.85,
+                  1.1
+                ],
+                [
+                  1,
+                  1.1733333333333338
+                ]
+              ],
+              "responseSeconds": 0,
+              "missing": "hold"
+            },
+            {
+              "node": "Porter-oil-pressure",
+              "source": "Porter.oil-pressure.available",
+              "property": "visible",
+              "scale": 1,
+              "missing": "hide"
+            },
+            {
+              "node": "Porter-oil-temperature",
+              "source": "engine1",
+              "property": "rotation",
+              "axis": "z",
+              "keys": [
+                [
+                  0,
+                  -1.6500000000000001
+                ],
+                [
+                  0.25,
+                  -0.07333333333333325
+                ],
+                [
+                  0.85,
+                  0.3666666666666667
+                ],
+                [
+                  1,
+                  0.5133333333333336
+                ]
+              ],
+              "responseSeconds": 0,
+              "missing": "hold"
+            },
+            {
+              "node": "Porter-oil-temperature",
+              "source": "Porter.oil-temperature.available",
               "property": "visible",
               "scale": 1,
               "missing": "hide"
@@ -1857,13 +2511,6 @@
               "scale": -1,
               "period": 6.283185307179586,
               "responseSeconds": 0.15
-            },
-            {
-              "node": "Porter-compass-drum",
-              "source": "Porter.compass.available",
-              "property": "visible",
-              "scale": 1,
-              "missing": "hide"
             },
             {
               "node": "Porter-flap-inner--1",

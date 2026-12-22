@@ -21,6 +21,7 @@
  *   node packages/entities/scripts/preview-fleet.mjs                 # every preview and sheet
  *   node packages/entities/scripts/preview-fleet.mjs --ids=slug,slug # those previews, no sheets
  *   node packages/entities/scripts/preview-fleet.mjs --sheets        # only the contact sheets
+ *   node packages/entities/scripts/preview-fleet.mjs --sheets=aircraft # only those collections'
  */
 import { readdir, readFile, stat, writeFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
@@ -35,7 +36,11 @@ const selection = process.argv
   .find((arg) => arg.startsWith('--ids='))
   ?.slice(6)
   .split(',');
-const sheetsOnly = process.argv.includes('--sheets');
+const sheetNames = process.argv
+  .find((arg) => arg.startsWith('--sheets='))
+  ?.slice(9)
+  .split(',');
+const sheetsOnly = process.argv.includes('--sheets') || sheetNames !== undefined;
 const categories = ['vehicles', 'cycles', 'watercraft', 'transit', 'aircraft'];
 
 // Scene captures are 1000 × 750 and turntable captures 900 × 650. The exterior camera frames
@@ -238,7 +243,12 @@ if (!sheetsOnly) {
   console.log(`${written} previews written`);
 }
 if (!selection) {
-  for (const sheet of await collections(all)) {
+  const sheets = await collections(all);
+  const unknown = sheetNames?.find((name) => !sheets.some((sheet) => sheet.name === name));
+  if (unknown !== undefined)
+    throw new Error(`No sheet named "${unknown}": ${sheets.map((s) => s.name).join(', ')}.`);
+  for (const sheet of sheets) {
+    if (sheetNames && !sheetNames.includes(sheet.name)) continue;
     const members = sheet.slugs.map((slug) => {
       const bundle = all.get(slug);
       if (!bundle) throw new Error(`Roster slug ${slug} has no source bundle.`);

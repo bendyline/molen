@@ -414,7 +414,7 @@ import {
 } from './trains';
 import { earthTypeHasLivery, earthTypeLiveryRoles } from './type-catalog';
 import { type EarthSailStatus, EarthVehicles } from './vehicles';
-import { EarthViewEffects } from './view-effects';
+import { type EarthScreenEffects, EarthViewEffects, earthDrawsOffscreen } from './view-effects';
 import {
   type EarthViewInsets,
   type EarthViewInsetsOptions,
@@ -1021,6 +1021,14 @@ export interface EarthViewOptions {
    * `LENS_DEFAULTS`; omitted or `false`, no lens. Change it with `setCameraLens`.
    */
   cameraLens?: LensSettings | false;
+  /**
+   * Screen effects on WebGL, drawn at the High and Ultra performance levels and never with
+   * `lowMemory`: ambient occlusion, which takes the sky's light from corners, ledges and the feet
+   * of walls, and bloom, a small glow round lamps, lit windows and the sun on water, stronger at
+   * night. Both by default; `{ occlusion: false }` or `{ bloom: false }` leaves one out, `false`
+   * both. Markers are drawn after them, as they are.
+   */
+  screenEffects?: EarthScreenEffects | false;
   style?: EarthViewStyle;
   /** Keyboard target (default the canvas, which should have `tabindex="0"`). */
   keyTarget?: NavigationKeyTarget;
@@ -2506,6 +2514,11 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
     cameraNear: 1,
     cameraFar: 500_000,
     reverseDepthBuffer: true,
+    offscreenFrame: earthDrawsOffscreen(
+      automatic ? qualityCeiling : level,
+      lowMemory,
+      options.screenEffects,
+    ),
     releaseContextOnDispose: true,
     releaseUploadedGeometry: releaseUploads,
     autoWorldOrigin: { threshold: 1_000, gridSize: 250 },
@@ -2520,7 +2533,12 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
     worldTier = tier;
   }
   // Wakes, the lamp-highlight cap and deferred tunnel fittings, as World Explorer has them.
-  const effects = new EarthViewEffects({ renderer, lowMemory, level });
+  const effects = new EarthViewEffects({
+    renderer,
+    lowMemory,
+    level,
+    ...(options.screenEffects !== undefined ? { screenEffects: options.screenEffects } : {}),
+  });
   const wakes = effects.wakes;
   const disposers: Array<() => void> = [() => viewer.dispose(), () => effects.dispose()];
   disposers.push(() => {
@@ -7525,8 +7543,11 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
     ): {
       center: [number, number, number];
       radius: number;
+      near?: { center: [number, number, number]; radius: number };
       far: { center: [number, number, number]; radius: number };
     } => {
+      // Only WebGL draws the finer map in front of a camera near the ground.
+      const nested = renderer.backend === 'webgl';
       if (playback) {
         const [x, y, z] = current.position;
         const ground = groundHeight(x, z) ?? y;
@@ -7536,6 +7557,7 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
           current.direction,
           ground,
           Math.hypot(current.lookAt[0] - x, current.lookAt[1] - y, current.lookAt[2] - z),
+          nested,
         );
       }
       // A staged shot frames its subject, as a flown aircraft's camera does.
@@ -7548,14 +7570,24 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
           current.direction,
           groundHeight(x, z) ?? y,
           staged,
+          nested,
         );
       }
       if (mode === 'orbit' || pending !== undefined) {
         const state = orbit.state;
-        const radius = Math.min(2_500, Math.max(150, state.range * 1.2));
+        const framed = state.range * 1.2;
+        const radius = Math.min(2_500, Math.max(150, framed));
         return {
           center: [state.target[0], state.target[1], state.target[2]],
           radius,
+          ...(nested && framed * 3 <= radius
+            ? {
+                near: {
+                  center: [state.target[0], state.target[1], state.target[2]],
+                  radius: framed,
+                },
+              }
+            : {}),
           far: {
             center: [state.target[0], state.target[1], state.target[2]],
             radius: Math.min(6_000, Math.max(2_000, radius * 4)),
@@ -7572,6 +7604,7 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
         // High on a tower's deck, the walker's shadows are round the deck, not the street below.
         walking && walker.ready && walker.feet.y - ground > 20 ? walker.feet.y : ground,
         Math.hypot(current.lookAt[0] - x, current.lookAt[1] - y, current.lookAt[2] - z),
+        nested,
       );
     };
     // At a quality drawn without a frame rate to keep (`earthFixedFarShadow`: 'cinema', or
@@ -7583,6 +7616,7 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
     ): {
       center: [number, number, number];
       radius: number;
+      near?: { center: [number, number, number]; radius: number };
       far: { center: [number, number, number]; radius: number; mapSize?: number };
     } => {
       const focus = viewShadowFocus(current, playback);
@@ -7751,6 +7785,7 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
       const intensity = rain?.kind === 'rain' ? (rain.intensity ?? 0) : 0;
       const seconds = current ? current.world.tick * current.world.dt : 0;
       effects.updateWater(seconds, pose.position, origin, current?.vehicles);
+      effects.updateScreen();
       setTerrainWaterTime(water, seconds, [origin[0], origin[2]], intensity);
       setTerrainPavementRain(pavementMaterial, intensity, seconds);
       for (const material of groundMaterials) {

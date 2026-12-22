@@ -2,7 +2,6 @@
  * Navy SAC exterior drawing and separate D-model front/RIO panel references.
  */
 
-import { aircraftPanelTools as panelTools } from '../vehicle-interiors.mjs';
 import { cockpitBulkhead, windscreenHood } from './cockpit-fit.mjs';
 import {
   bar,
@@ -15,6 +14,9 @@ import {
   stickGeometry,
   tube,
 } from './cockpit-parts.mjs';
+import { crewSeat } from './cockpit-seats.mjs';
+import { artBox, artLine, artText, consolePanels, controlPanel, hood } from './console-panels.mjs';
+import { glassScreen } from './glass-screens.mjs';
 import { hudSpec } from './hud-combiner.mjs';
 import { instrumentGeometry } from './instrument-geometry.mjs';
 import {
@@ -30,7 +32,20 @@ import {
   T,
   wing,
 } from './mesh-kit.mjs';
-import { mfdPage } from './mfd-page.mjs';
+import { ruledSkin } from './ruled-skin.mjs';
+import {
+  breakers,
+  CONSOLE,
+  fighterCell,
+  GULL,
+  octagonScreen,
+  rivets,
+  sillLug,
+  tapeIndicator,
+  tapeScale,
+  throttleSlots,
+  wallPanel,
+} from './us-fighter-kit.mjs';
 
 /** Tomcat rudder pedal, drawn at its pad center: a tall plate with five raised tread ribs, a
  * heel shelf and an outboard toe guard, hung forward on a bent arm. The top leans forward. */
@@ -244,35 +259,6 @@ const ring3d = (s) =>
 const same = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]) < 1e-7;
 const distinct = (points) =>
   points.filter((p, i) => !same(p, points[(i + points.length - 1) % points.length]));
-/** Ruled skin between rings of 3D points; unlike loft, each point carries its own z. */
-function ruled(d, rings, material, skip = () => false) {
-  const n = rings[0].length;
-  for (let i = 0; i < rings.length - 1; i++) {
-    const center = rings[i].reduce((s, q) => [s[0] + q[0] / n, s[1] + q[1] / n], [0, 0]);
-    for (let j = 0; j < n; j++) {
-      if (skip(i, j)) continue;
-      const p = distinct([
-        rings[i][j],
-        rings[i + 1][j],
-        rings[i + 1][(j + 1) % n],
-        rings[i][(j + 1) % n],
-      ]);
-      if (p.length < 3) continue;
-      const normal = [0, 0, 0];
-      for (let k = 0; k < p.length; k++) {
-        const a = p[k],
-          b = p[(k + 1) % p.length];
-        normal[0] += (a[1] - b[1]) * (a[2] + b[2]);
-        normal[1] += (a[2] - b[2]) * (a[0] + b[0]);
-        normal[2] += (a[0] - b[0]) * (a[1] + b[1]);
-      }
-      if (Math.hypot(...normal) < 1e-6) continue;
-      const out = (p[0][0] + p[1][0]) / 2 - center[0],
-        up = (p[0][1] + p[1][1]) / 2 - center[1];
-      sheet(d, p, material, normal[0] * out + normal[1] * up < 0 ? normal.map((v) => -v) : normal);
-    }
-  }
-}
 // Half-breadth of the cockpit shoulder at a height, so skin lines stay on the surface.
 const shoulderX = (z, y) => {
   const s = railStation([z, lookup(column(canopy, 1), z), lookup(column(canopy, 2), z)]);
@@ -414,14 +400,9 @@ export function buildF14D(s) {
     radome = index(10),
     open = [index(8.5), index(4.65)],
     outer = (i) => distinct(rings[i].filter((_, j) => j >= CAP && j <= RING - CAP));
-  ruled(d, rings.slice(0, radome + 1), nose);
   // Cockpit aperture from just ahead of the panel to the bulkhead behind the RIO.
-  ruled(
-    d,
-    rings.slice(radome),
-    paint,
-    (i, j) => i + radome >= open[0] && i + radome < open[1] && (j < CAP || j >= RING - CAP),
-  );
+  const aperture = (i, j) => i >= open[0] && i < open[1] && (j < CAP || j >= RING - CAP);
+  ruledSkin(d, rings, (i, j) => (aperture(i, j) ? null : i < radome ? nose : paint));
   sheet(d, distinct(rings[0]), nose, [0, 0, 1]);
   sheet(d, distinct(rings.at(-1)), paint, [0, 0, -1]);
   d.rod([0, 2.075, 12.07], [0, 2.075, 12.3235], 0.009, metal);
@@ -529,7 +510,7 @@ export function buildF14D(s) {
       ng = group(root, `F14-nacelle-${side}`, [side * ENGINE_X, 0, 0]),
       nd = detailKit(ng, ng.name),
       local = ([x, y, z]) => [x - side * ENGINE_X, y, z];
-    ruled(
+    ruledSkin(
       nd,
       flank.map((ring) => ring.map(local)),
       paint,
@@ -976,7 +957,7 @@ export function buildF14D(s) {
     });
   }
   // Pancake deck, tunnel roof and beavertail between the nacelles.
-  ruled(
+  ruledSkin(
     d,
     centerBody.map(([z, h, t, b]) => [
       [h, t, z],
@@ -1170,14 +1151,24 @@ function f14Cockpits(root, m) {
   let hudOutline;
   const cabin = group(root, 'cockpit'),
     d = detailKit(cabin, 'F14-cabin'),
-    pt = panelTools(d),
-    ins = instrumentGeometry(cabin, 'F14');
-  const { bindings, derived, ink, black, amber } = ins,
-    panel = mat('F14-panel', '#525b5d', { side: T.DoubleSide }),
-    seat = mat('F14-cushion', '#4c5348'),
-    belt = mat('F14-harness', '#a4a28d');
-  // A flush panel screw head (facing local -Z): six triangles where a sphere spent forty.
-  const screw = new T.CircleGeometry(0.0024, 6).rotateY(Math.PI);
+    ins = instrumentGeometry(cabin, 'F14', { style: 'military' });
+  // Dark gull grey plates and walls round black instruments, consoles and padded coamings
+  // (the VF-2 F-14D photograph in the reference sheet).
+  const { bindings, derived } = ins,
+    panel = mat('F14-panel', '#596165', { side: T.DoubleSide }),
+    wall = mat('F14-wall', '#565d61', { roughness: 0.85, side: T.DoubleSide }),
+    deckBlack = mat('F14-console', '#1f2325', { roughness: 0.85, side: T.DoubleSide }),
+    floorGrey = mat('F14-floor', '#383e42', { roughness: 0.9, side: T.DoubleSide }),
+    sill = mat('F14-sill', '#3a4043', { roughness: 0.8, side: T.DoubleSide }),
+    cowl = mat('F14-cowl', '#25282a', { roughness: 0.95, side: T.DoubleSide }),
+    black = mat('F14-case', '#1b1f21', { roughness: 0.7 }),
+    P = partPalette();
+  root.userData.cabinLining = {
+    frame: '#4a5155',
+    ceiling: '#4a5155',
+    wall: '#565d61',
+    floor: '#383e42',
+  };
   const sources = Object.fromEntries(
     [
       'airspeed',
@@ -1185,6 +1176,7 @@ function f14Cockpits(root, m) {
       'roll',
       'yaw',
       'verticalSpeed',
+      'altitudeAGL',
       'angleOfAttack',
       'gearPosition',
       'flapPosition',
@@ -1194,6 +1186,8 @@ function f14Cockpits(root, m) {
     ]),
   );
   sources.altitude = { component: 'transform', path: ['pos', 1] };
+  for (const i of [1, 2])
+    sources[`engine${i}`] = { component: 'aircraftState', path: ['engines', `engine-${i}`, 'rpm'] };
   for (const [key, property] of [
     ['pitchInput', 'pitch'],
     ['rollInput', 'roll'],
@@ -1205,6 +1199,8 @@ function f14Cockpits(root, m) {
     knots: { op: 'multiply', args: ['trueAirspeed', 1.9438444924406] },
     feet: { op: 'multiply', args: ['altitude', 3.2808398950131] },
     altitudeHundreds: { op: 'modulo', args: ['feet', 1000] },
+    // Radar height in thousands of feet; the needle stops at the top of its scale above 5,000 ft.
+    radarThousands: { op: 'multiply', args: ['altitudeAGL', 0.0032808398950131] },
     verticalFpm: { op: 'multiply', args: ['verticalSpeed', 196.85039370079] },
     headingRaw: { op: 'subtract', args: [Math.PI, 'yaw'] },
     trueHeading: { op: 'modulo', args: ['headingRaw', Math.PI * 2] },
@@ -1213,6 +1209,25 @@ function f14Cockpits(root, m) {
     gearDown: { op: 'greater', args: ['gear', 0.999] },
     gearExposed: { op: 'greater', args: ['gear', 0.02] },
   });
+  // A quantity the simulation lacks: what the gauge reads with the engine stopped and running.
+  const steady = (value) => [
+    [0, value],
+    [1, value],
+  ];
+  const round = (label, spot, r, top, ticks, caption, scale, labels) =>
+    ins.dial(
+      label,
+      spot,
+      r,
+      'engine1',
+      [
+        [0, -2.4],
+        [top, 2.4],
+      ],
+      ticks,
+      caption,
+      { reads: scale, tickLabels: labels, numeralHeight: 0.26 },
+    );
   // Coordinates are measured from the two different normalized foldouts (FO-3 / FO-4).
   for (const rear of [false, true]) {
     const prefix = rear ? 'RIO' : 'pilot',
@@ -1255,114 +1270,40 @@ function f14Cockpits(root, m) {
           [699, 459],
           [688, 451],
         ];
-    const holes = [];
     const box = (u, v, w, h, material = black, depth = 0.015) =>
       d.box([w * k, h * k, depth], at(u, v, -0.03 + depth / 2), material);
-    const text = (label, u, v, h = 7, material = ink, role = 'panel') =>
-      d.text(label, at(u, v, -0.034), h * k, Math.PI, material, role);
-    const circleHole = (u, v, r) =>
-      Array.from({ length: 40 }, (_, i) =>
-        at(u + Math.cos((i * Math.PI) / 20) * r, v + Math.sin((i * Math.PI) / 20) * r),
-      );
-    const rect = (u, v, w, h, dz = 0) =>
-      [
-        [-0.5, -0.5],
-        [0.5, -0.5],
-        [0.5, 0.5],
-        [-0.5, 0.5],
-      ].map(([a, b]) => at(u + a * w, v + b * h, dz));
-    const display = (label, u, v, w, h, live = false) => {
-      const outer = [
-        [-0.5, -0.38],
-        [-0.38, -0.5],
-        [0.38, -0.5],
-        [0.5, -0.38],
-        [0.5, 0.38],
-        [0.38, 0.5],
-        [-0.38, 0.5],
-        [-0.5, 0.38],
-      ].map(([a, b]) => at(u + a * w, v + b * h, -0.015));
-      const window = rect(u, v, w * 0.76, h * 0.73, -0.015);
-      sheet(d, outer, black, [0, 0, -1], live ? [window] : []);
-      for (let j = 0; j < outer.length; j++) {
-        const a = outer[j],
-          b = outer[(j + 1) % outer.length];
-        quad(d, a, b, [b[0], b[1], z + 0.06], [a[0], a[1], z + 0.06], black, [
-          a[0] - at(u, v)[0],
-          a[1] - at(u, v)[1],
-          0,
-        ]);
-      }
-      for (const side of [-1, 1])
-        for (let j = 0; j < 6; j++) {
-          box(u + side * (w / 2 - 5), v - h * 0.36 + j * h * 0.144, 5, 7, panel);
-          box(u - w * 0.35 + j * w * 0.14, v + side * (h / 2 - 5), 6, 5, panel);
-        }
-      text(label, u, v + h * 0.37, 5);
-      if (live) {
-        const hpos = at(u, v - 11, 0.015);
-        ins.horizon(`${prefix}-${label}`, hpos, w * k * 0.65, h * k * 0.48, {
-          blankBackdrop: true,
-        });
-        ins.readout(
-          `${prefix}-${label}-speed`,
-          at(u - 30, v + 19, -0.047),
-          'knots',
-          3,
-          0.012,
-          ink,
-          false,
-          true,
-        );
-        ins.readout(
-          `${prefix}-${label}-altitude`,
-          at(u + 22, v + 19, -0.047),
-          'feet',
-          5,
-          0.011,
-          ink,
-          true,
-          true,
-        );
-        text('TAS', u - 30, v + 29, 4, ink, 'display');
-        text('GEO FT', u + 22, v + 29, 4, ink, 'display');
-      }
-      // Blank formats for the displays the flight model does not drive.
-      else
-        mfdPage(
-          d,
-          at(u, v - h * 0.05, -0.017),
-          w * 0.7 * k,
-          h * 0.6 * k,
-          { NAV: 'nav', DD: 'radar', PTID: 'tactical' }[label] ?? 'radar',
-        );
-    };
-    const standby = rear ? [708, 356, 21] : [668, 356, 25];
-    holes.push(circleHole(...standby));
-    holes.push(
-      rear ? rect(1017, 393, 106 * 0.76, 93 * 0.73) : rect(754, 393, 108 * 0.76, 115 * 0.73),
-    );
+    /** A unit on the panel's face, given in foldout pixels. */
+    const unit = (name, u, v, w, h, options, dz = -0.001) =>
+      controlPanel(cabin, `F14-${prefix}-${name}`, {
+        at: at(u, v, dz),
+        rotation: [0, 0, 0],
+        size: [w * k, h * k],
+        look: CONSOLE,
+        ...options,
+      });
+    const display = (label, u, v, w, h, page) =>
+      octagonScreen(cabin, `F14-${prefix}-${label}`, {
+        at: at(u, v, -0.012),
+        size: [w * k, h * k],
+        lit: 0.134,
+        options: { page, style: 'mono', engine: 'fighter' },
+      });
     sheet(
       d,
       edge.map((p) => at(...p)),
       panel,
       [0, 0, -1],
-      holes,
     );
-    outline(
+    rivets(
       d,
-      edge.map((p) => at(...p, -0.015)),
-      0.009,
-      black,
+      edge.filter((_, i) => i % 2 === 0).map((p) => at(...p, -0.001)),
+      m.metal,
+      0.0045,
     );
-    for (let j = 0; j < edge.length; j += 2) {
-      const p = at(...edge[j], -0.021);
-      d.add(new T.SphereGeometry(0.0035, 6, 4), m.metal, p);
-    }
     // Black glareshield hood over the windscreen floor (cockpit-fit windscreenHood). The VF-33
     // seat view shows the outside straight down to the HUD unit; here the sill rails met in a
     // shallow V at the windscreen tip above the HUD body. Edges sit inside the 24 mm sill rail.
-    if (!rear)
+    if (!rear) {
       windscreenHood(
         d,
         canopy,
@@ -1375,7 +1316,7 @@ function f14Cockpits(root, m) {
           [8.9, 3.055],
           [9, 2.995],
         ],
-        black,
+        cowl,
         {
           brow: edge.slice(1, 9).map((p) => at(...p)),
           deck: canopy[1][2] + 0.006,
@@ -1383,19 +1324,51 @@ function f14Cockpits(root, m) {
           lift: 0.0235,
         },
       );
-    ins.horizon(
+      // Its padded lip, the thick edge the pilot sees over the instruments.
+      const lip = Array.from({ length: 13 }, (_, i) => {
+        const a = (i / 12) * Math.PI,
+          c = Math.cos(a),
+          s = Math.sin(a);
+        return [
+          0.394 * Math.sign(c) * Math.pow(Math.abs(c), 0.5),
+          3.02 + 0.112 * Math.pow(Math.max(0, s), 0.5),
+        ];
+      });
+      hood(d, {
+        edge: lip,
+        z,
+        over: 0.045,
+        thick: 0.022,
+        front: lip.map(([x, y]) => [x * 0.99, y + 0.012, z + 0.03]),
+        material: cowl,
+      });
+    } else {
+      // The deep padded coaming over the RIO's panel, closed forward behind the pilot's seat.
+      const lip = [
+          [0.452, 2.79],
+          [0.44, 2.97],
+          [0.29, 3.02],
+          [0.262, 3.156],
+          [-0.262, 3.156],
+          [-0.29, 3.02],
+          [-0.42, 2.98],
+          [-0.452, 2.79],
+        ],
+        ahead = lip.map(([x, y]) => [x, Math.min(y, 3.1) - 0.05, z + 0.24]);
+      hood(d, { edge: lip, z, over: 0.075, thick: 0.03, front: ahead, material: cowl });
+      sheet(d, [...ahead, [-0.47, 2.0, z + 0.24], [0.47, 2.0, z + 0.24]], deckBlack, [0, 0, 1]);
+    }
+    ins.attitude(
       `${prefix}-standby`,
-      at(standby[0], standby[1], 0.01),
-      standby[2] * k * 1.76,
-      standby[2] * k * 1.76,
-      { round: true, blankBackdrop: true },
+      rear ? at(708, 356, -0.004) : at(668, 356, -0.004),
+      rear ? 0.038 : 0.041,
     );
     const speed = rear ? [667, 405, 18] : [581, 379, 18],
-      alt = rear ? [710, 405, 19] : [581, 418, 18],
+      alt = rear ? [710, 405, 18] : [581, 418, 18],
       vsi = rear ? [667, 365, 17] : [621, 379, 18];
     ins.dial(
       `${prefix}-airspeed`,
-      at(speed[0], speed[1], -0.008),
+      at(speed[0], speed[1], -0.004),
       speed[2] * k,
       'knots',
       [
@@ -1415,7 +1388,7 @@ function f14Cockpits(root, m) {
     );
     ins.dial(
       `${prefix}-altimeter`,
-      at(alt[0], alt[1], -0.008),
+      at(alt[0], alt[1], -0.004),
       alt[2] * k,
       'altitudeHundreds',
       [
@@ -1423,7 +1396,7 @@ function f14Cockpits(root, m) {
         [1000, Math.PI * 2],
       ],
       [0, 100, 200, 300, 400, 500, 600, 700, 800, 900],
-      'GEO FT',
+      'FEET',
       {
         period: Math.PI * 2,
         tickLabels: Object.fromEntries(Array.from({ length: 10 }, (_, i) => [i * 100, i])),
@@ -1431,7 +1404,7 @@ function f14Cockpits(root, m) {
     );
     ins.dial(
       `${prefix}-vertical-speed`,
-      at(vsi[0], vsi[1], -0.008),
+      at(vsi[0], vsi[1], -0.004),
       vsi[2] * k,
       'verticalFpm',
       [
@@ -1453,9 +1426,15 @@ function f14Cockpits(root, m) {
         },
       },
     );
+    const hdg = rear ? [673, 454, 21] : [667, 415, 24];
+    ins.directional(`${prefix}-HSI`, at(hdg[0], hdg[1], -0.004), hdg[2] * k, 'trueHeading', {
+      cdi: true,
+    });
     if (!rear) {
-      display('FLIGHT', 754, 393, 108, 115, true);
-      display('NAV', 866, 390, 111, 111, false);
+      // The pilot's two multiple display indicators: attitude under the HUD, navigation beside it.
+      // The navigation page carries his moving map, so it is declared first.
+      display('NAV', 866, 390, 111, 111, 'hsd');
+      display('FLIGHT', 754, 393, 108, 115, 'pfd');
       // The HUD is physical glass; the client draws its collimated symbology (visual.hud).
       const hp = [
         [693, 294],
@@ -1487,108 +1466,74 @@ function f14Cockpits(root, m) {
         black,
       );
       box(754, 309, 103, 35, black, 0.12);
-      text('HUD', 754, 310, 7);
-      box(656, 295, 22, 58, black);
-      text('AOA DEG', 656, 322, 4);
-      const ag = group(cabin, 'F14-AOA', at(656, 312, -0.035)),
-        ad = detailKit(ag, ag.name);
-      ad.box([0.023, 0.003, 0.002], [0, 0, 0], ink);
-      ad.finish();
-      bindings.push({
-        node: ag.name,
-        source: 'aoaDegrees',
-        property: 'position',
-        axis: 'y',
-        keys: [
-          [-10, 0],
-          [40, 0.075],
+      unit('HUD-face', 754, 309, 98, 31, { rows: ['k:BRT t:MODE t:TEST k:TRIM'] }, -0.0305);
+      // Angle of attack and wing sweep on vertical tapes either side of the HUD, in housings that
+      // stand out past the padded lip, which would otherwise cut across the scales.
+      for (const x of [656, 834]) d.box([21 * k, 59 * k, 0.075], at(x, 295, -0.042), black);
+      const share = (v, low, high) => (v - low) / (high - low);
+      tapeIndicator(ins, cabin, 'F14-AOA-scale', {
+        at: at(656, 295, -0.085),
+        size: [22 * k, 60 * k],
+        face:
+          artText('AOA', 0, 47, 5.6) +
+          tapeScale(-10, -37, 45, [-10, 0, 10, 20, 30, 40], { size: 6 }),
+        tapes: [
+          {
+            name: 'F14-AOA',
+            x: -0.0135,
+            from: -0.037,
+            to: 0.045,
+            source: 'aoaDegrees',
+            width: 0.011,
+            keys: [
+              [-10, 0],
+              [40, 1],
+            ],
+          },
         ],
       });
-      box(834, 297, 20, 54, black);
-      text('SWEEP', 834, 326, 4);
-      const sg = group(cabin, 'F14-sweep-pointer', at(834, 315, -0.035)),
-        sd = detailKit(sg, sg.name);
-      sd.box([0.025, 0.003, 0.002], [0, 0, 0], ink);
-      sd.finish();
-      bindings.push({
-        node: sg.name,
-        source: 'sweepDegrees',
-        property: 'position',
-        axis: 'y',
-        keys: [
-          [20, 0],
-          [68, 0.075],
+      tapeIndicator(ins, cabin, 'F14-sweep-scale', {
+        at: at(834, 295, -0.085),
+        size: [22 * k, 60 * k],
+        face:
+          artText('SWEEP', 0, 47, 5.6) +
+          tapeScale(-10, 45, -37, [20, 30, 40, 50, 60, 70], { size: 6 }),
+        tapes: [
+          {
+            name: 'F14-sweep-pointer',
+            x: -0.0135,
+            from: 0.045,
+            to: -0.037,
+            source: 'sweepDegrees',
+            width: 0.011,
+            keys: [
+              [20, 0],
+              [68, share(68, 20, 70)],
+            ],
+          },
         ],
       });
-      ins.available('AOA', 'aoaDegrees', ag.name);
-      ins.available('sweep', 'sweepDegrees', sg.name);
-      for (let j = 0; j < 6; j++) {
-        box(656, 312 - j * 8, 10, 1, ink);
-        box(834, 315 - j * 8, 10, 1, ink);
-      }
-      for (const [u, v, r, label] of [
-        [621, 418, 18, 'RAD ALT'],
-        [848, 247, 20, 'COMPASS'],
-      ]) {
-        pt.gauge(...at(u, v).slice(0, 2), z - 0.01, r * k, black, false);
-        text(label, u, v, 4);
-        text('--', u, v + 7, 5, amber, 'display');
-      }
-      for (const [u, v, w, h, label] of [
-        [641, 513, 80, 107, 'ENGINE'],
-        [870, 519, 72, 100, 'FUEL'],
-        [786, 510, 29, 29, 'CLOCK'],
-        [932, 502, 30, 30, 'OXY'],
-      ]) {
-        box(u, v, w, h);
-        text(label, u, v - h * 0.28, 5);
-        text('--', u, v, 8, amber, 'display');
-      }
-      for (const [u, label] of [
-        [616, 'RPM'],
-        [641, 'EGT'],
-        [666, 'FF'],
-      ]) {
-        text(label, u, 491, 4);
-        for (const offset of [-5, 5]) {
-          d.rod(at(u + offset, 502, -0.035), at(u + offset, 548, -0.035), 0.0007, ink);
-          for (let j = 0; j < 7; j++)
-            d.rod(
-              at(u + offset, 502 + j * 7, -0.035),
-              at(u + offset + 2, 502 + j * 7, -0.035),
-              0.0005,
-              ink,
-            );
-        }
-        text('--', u, 555, 5, amber, 'display');
-      }
-      for (const [u, v, label] of [
-        [562, 493, 'HYD'],
-        [584, 493, 'OIL'],
-        [562, 521, 'CABIN'],
-        [584, 521, 'BRAKE'],
-      ]) {
-        pt.gauge(...at(u, v).slice(0, 2), z - 0.02, 10 * k, black, false);
-        text(label, u, v + 14, 3);
-        text('--', u, v, 4, amber, 'display');
-      }
-      for (const side of [-1, 1]) {
-        text(side === 1 ? 'R' : 'L', 870 + side * 20, 493, 5);
-        d.rod(at(870 + side * 20, 502, -0.035), at(870 + side * 20, 545, -0.035), 0.0007, ink);
-        for (let j = 0; j < 6; j++)
-          d.rod(
-            at(870 + side * 20, 502 + j * 8, -0.035),
-            at(870 + side * 20 + 3, 502 + j * 8, -0.035),
-            0.0005,
-            ink,
-          );
-      }
+      ins.dial(
+        'radar-altimeter',
+        at(621, 418, -0.004),
+        18 * k,
+        'radarThousands',
+        [
+          [0, -2.4],
+          [5, 2.4],
+        ],
+        [0, 1, 2, 3, 4, 5],
+        'RADAR X1000',
+        { numeralHeight: 0.26 },
+      );
+      ins.directional('compass', at(848, 250, -0.02), 16 * k, 'trueHeading');
+      d.rod(at(848, 262, -0.012), at(846, 292, 0.02), 0.005, black);
       // Sloped knee panels continue below the main display edge.
       for (const [u, v, w, h] of [
         [610, 513, 158, 110],
         [755, 513, 122, 110],
         [895, 513, 138, 110],
-      ]) {
+      ])
         sheet(
           d,
           [
@@ -1600,37 +1545,204 @@ function f14Cockpits(root, m) {
           panel,
           [0, 0, -1],
         );
-      }
+      // Engine instrument group: speed, turbine temperature and fuel flow for each engine on
+      // vertical tapes, the left engine's index left of each scale and the right one's right.
+      const scales = [
+        [
+          -44,
+          'RPM',
+          ['', 20, 40, 60, 80, 100],
+          [
+            [0, 0],
+            [1.1, 1],
+          ],
+        ],
+        [
+          0,
+          'EGT',
+          [0, 2, 4, 6, 8, 10],
+          [
+            [0, 0.03],
+            [0.65, 0.42],
+            [0.9, 0.66],
+            [1, 0.86],
+          ],
+        ],
+        [
+          44,
+          'FF',
+          [0, 2, 4, 6, 8, 10],
+          [
+            [0, 0],
+            [0.65, 0.1],
+            [0.9, 0.42],
+            [1, 0.84],
+          ],
+        ],
+      ];
+      tapeIndicator(ins, cabin, 'F14-engine-tapes', {
+        at: at(641, 513, 0.006),
+        size: [80 * k, 104 * k],
+        face: scales
+          .map(
+            ([x, word, labels]) =>
+              artText(word, x, -80, 6.4) +
+              tapeScale(x - 13, -68, 66, labels, { side: 1, size: 6 }) +
+              artLine([x + 9, 68], [x + 9, -66], 0.7, '#eceadf') +
+              artText('L', x - 18, 80, 5) +
+              artText('R', x + 14, 80, 5),
+          )
+          .join(''),
+        tapes: scales.flatMap(([x, word, , keys]) =>
+          [1, 2].map((engine) => ({
+            name: `F14-${word}-${engine}`,
+            x: (x + (engine === 1 ? -17 : 13.5)) / 1000,
+            from: -0.068,
+            to: 0.066,
+            source: `engine${engine}`,
+            keys,
+          })),
+        ),
+      });
+      const small = (label, u, v, top, scale, caption = label) =>
+        round(label, at(u, v, 0.021), 10.5 * k, top, [0, top / 2, top], caption, scale, {
+          0: 0,
+          [top / 2]: '',
+          [top]: top,
+        });
+      small('HYD', 562, 487, 5, [
+        [0, 0],
+        [0.3, 3],
+        [1, 3],
+      ]);
+      small('OIL', 585, 487, 100, [
+        [0, 0],
+        [0.65, 38],
+        [1, 56],
+      ]);
+      small('CABIN', 562, 514, 50, steady(8));
+      small('NOZ', 585, 514, 100, [
+        [0, 100],
+        [0.65, 88],
+        [0.9, 12],
+        [1, 74],
+      ]);
+      // Under the displays: their control panel, the clock, fuel tapes and liquid oxygen.
+      unit(
+        'display-control',
+        742,
+        500,
+        68,
+        68,
+        {
+          title: 'DISPLAY CONTROL',
+          rows: ['k:HUD k:VDI k:HSI', 'b:TO b:CRUISE b:A-A b:A-G b:LDG', 'K:STEER t:ILS t:TAPE'],
+        },
+        0.024,
+      );
+      ins.clock('clock', at(794, 487, 0.021), 14 * k, 9.7);
+      const tank = (x, share_) =>
+        artBox(x, 66 - share_ * 67, 6, share_ * 134, '#eceadf') +
+        tapeScale(x + 6, -66, 68, [0, 2, 4, 6, 8, 10], { size: 6 });
+      tapeIndicator(ins, cabin, 'F14-fuel-tapes', {
+        at: at(870, 513, 0.006),
+        size: [66 * k, 100 * k],
+        face:
+          artText('FUEL QTY', 0, -80, 6.4) +
+          tank(-34, 0.62) +
+          tank(12, 0.6) +
+          artText('L', -34, 78, 5) +
+          artText('R', 12, 78, 5),
+        tapes: [],
+      });
+      unit('totalizer', 932, 474, 44, 26, { rows: ['w:TOTAL_12.4', 'w:BINGO_4.0'] }, 0.024);
+      round('LOX', at(932, 515, 0.021), 14 * k, 20, [0, 5, 10, 15, 20], 'OXY LITERS', steady(14));
+      unit('gear-lights', 585, 340, 38, 14, { rows: [], screws: false });
     } else {
-      display('DD', 862, 283, 244, 100);
-      display('PTID', 862, 420, 163, 157);
-      display('FLIGHT', 1017, 393, 106, 93, true);
-      // Separate keypad rows and knobs around the digital display, matching the D layout.
+      // Digital display on top with its key banks, the 8 in tactical display under it, and the
+      // third multiple display indicator to the right (the VF-2 photograph shows all three).
+      d.box([244 * k, 100 * k, 0.09], at(862, 283, 0.02), black);
+      display('FLIGHT', 1017, 393, 96, 96, 'pfd');
+      glassScreen(cabin, 'F14-RIO-PTID', {
+        at: at(862, 420, -0.02),
+        size: [0.2032, 0.2032],
+        page: 'hsd',
+        style: 'mono',
+        engine: 'fighter',
+        bezel: {
+          around: { left: 0.058, right: 0.058, top: 0.05, bottom: 0.05 },
+          depth: 0.03,
+          colour: '#1d2123',
+          keyColour: '#737b7e',
+          keys: { left: 6, right: 6, top: 5, bottom: 5 },
+          knobs: [
+            [-0.138, 0.13, 0.009],
+            [0.138, 0.13, 0.009],
+            [-0.138, -0.13, 0.009],
+            [0.138, -0.13, 0.009],
+          ],
+        },
+      });
+      glassScreen(cabin, 'F14-RIO-DD', {
+        at: at(862, 283, -0.032),
+        size: [0.128, 0.128],
+        page: 'radar',
+        style: 'mono',
+        engine: 'fighter',
+        bezel: {
+          width: [0.018, 0.026],
+          depth: 0.016,
+          colour: '#24292b',
+          keyColour: '#737b7e',
+          keys: { top: 5, bottom: 5, left: 5, right: 5 },
+        },
+      });
       for (const side of [-1, 1])
-        for (let row = 0; row < 3; row++)
-          for (let col = 0; col < 4; col++)
-            box(862 + side * (73 + col * 9), 299 + row * 11, 6, 7, panel);
-      for (const side of [-1, 1])
-        for (let j = 0; j < 4; j++) {
-          const p = at(862 + side * (73 + j * 14), 259, -0.035);
-          d.add(new T.CylinderGeometry(0.005, 0.006, 0.009, 10).rotateX(Math.PI / 2), m.metal, p);
-        }
-      box(862, 184, 68, 37);
-      text('STATUS', 862, 184, 5);
-      d.rod(at(803, 210, -0.08), at(918, 210, -0.08), 0.012, black);
-      for (const [u, v, w, h, label] of [
-        [738, 484, 77, 90, 'DATA'],
-        [981, 483, 66, 93, 'CAUTION'],
-        [1064, 542, 82, 80, 'ENTRY'],
-      ]) {
-        box(u, v, w, h);
-        text(label, u, v, 5);
-      }
-      // RIO control is a display hand-controller, not a second pilot's flight stick: a short
-      // palm grip with a thumb castle on a shelf under the PTID.
-      box(862, 580, 81, 80);
-      const hc = at(862, 560, -0.1);
-      d.add(place(roundedBox([0.12, 0.016, 0.1], 0.006), hc), black);
+        unit(
+          `DD-keys-${side}`,
+          862 - side * 82,
+          283,
+          76,
+          94,
+          {
+            rows:
+              side > 0
+                ? ['k:VIDEO k:GAIN k:ERASE', 't:MLC t:AGC t:PRF', 'b*4', 'b*4', 'b*4']
+                : ['k:BRT k:CONT k:EL', 't:AZ t:BARS t:STT', 'b*4', 'b*4', 'b*4'],
+          },
+          -0.0255,
+        );
+      glassScreen(cabin, 'F14-RIO-status', {
+        at: at(862, 208, -0.04),
+        size: [0.115, 0.046],
+        page: 'text',
+        style: 'mono',
+        lines: ['IRST RDY  TCS RDY', 'DL 1  INS ALN'],
+        bezel: { width: 0.012, depth: 0.05, colour: '#1d2123' },
+      });
+      d.rod(at(803, 222, -0.1), at(918, 222, -0.1), 0.011, black);
+      for (const u of [803, 918]) d.rod(at(u, 222, -0.1), at(u, 236, 0), 0.009, black);
+      unit('sensor', 738, 486, 74, 82, {
+        title: 'SENSOR SLAVE',
+        rows: ['K:RADAR K:IRST K:TCS', 't:SLAVE t:MAN t:AUTO'],
+      });
+      unit('cautions', 981, 486, 64, 86, {
+        legend: 3,
+        rows: [
+          'c:OXY_LOW c:L_FUEL',
+          'c:CABIN c:R_FUEL',
+          'c:CANOPY/#79602a c:NAV_COMP',
+          'c:COOL_AIR c:FUZE',
+          'c:SENS_COND c:IFF',
+        ],
+      });
+      // The pedestal between the RIO's knees: the data entry unit over the sensor hand control, a
+      // display hand-controller, not a second pilot's flight stick: a short palm grip with a thumb
+      // castle on a shelf under the PTID.
+      beveledBox(d, [0.17, 0.2, 0.12], at(862, 560, 0.045), deckBlack, 0.006);
+      unit('entry', 862, 534, 80, 58, { rows: ['w:069/12.4', 'b*6', 'b*6'] }, -0.017);
+      const hc = at(862, 578, -0.09);
+      d.add(place(roundedBox([0.12, 0.016, 0.13], 0.006), hc), black);
       const hcu = group(cabin, 'F14-RIO-hand-control', [hc[0], hc[1] + 0.008, hc[2] - 0.01]),
         hcd = detailKit(hcu, hcu.name);
       hcd.add(
@@ -1644,7 +1756,7 @@ function f14Cockpits(root, m) {
           ],
           12,
         ),
-        black,
+        P.grip,
       );
       hcd.add(
         lathe(
@@ -1658,289 +1770,242 @@ function f14Cockpits(root, m) {
           ],
           12,
         ),
-        black,
+        P.grip,
       );
       hcd.add(
         place(new T.CylinderGeometry(0.0045, 0.0045, 0.006, 10), [0.006, 0.097, 0.004]),
-        d.red,
+        P.red,
       );
-      hcd.add(place(roundedBox([0.012, 0.014, 0.01], 0.002), [-0.014, 0.08, -0.004]), m.metal);
       hcd.finish();
     }
-    const hdg = rear ? [673, 460, 22] : [668, 410, 24];
-    pt.gauge(...at(hdg[0], hdg[1]).slice(0, 2), z - 0.012, hdg[2] * k, black, false);
-    const hg = group(cabin, `F14-${prefix}-heading`, at(hdg[0], hdg[1], -0.03)),
-      hd = detailKit(hg, hg.name),
-      r = hdg[2] * k * 0.85;
-    for (let deg = 0; deg < 360; deg += 10) {
-      const a = (deg * Math.PI) / 180,
-        p = (rr) => [-Math.sin(a) * rr, Math.cos(a) * rr, 0];
-      hd.rod(p(r * 0.87), p(r), 0.0007, ink);
-      if (deg % 30 === 0)
-        hd.text(
-          deg % 90 ? String(deg / 10) : ['N', 'E', 'S', 'W'][deg / 90],
-          p(r * 0.67),
-          0.006,
-          Math.PI,
-          ink,
-        );
-    }
-    hd.finish();
-    bindings.push({
-      node: hg.name,
-      source: 'trueHeading',
-      property: 'rotation',
-      axis: 'z',
-      scale: -1,
-      period: Math.PI * 2,
-    });
-    ins.available(`${prefix}-heading`, 'trueHeading', hg.name);
-    d.rod(
-      at(hdg[0], hdg[1] - hdg[2], -0.035),
-      at(hdg[0], hdg[1] - hdg[2] + 5, -0.035),
-      0.001,
-      amber,
-    );
-    const sz = rear ? 5.9 : 7.6,
-      base = rear ? 2.01 : 1.94;
-    // The two tub floors share a riser between the stations.
-    if (rear) {
-      d.box([0.89, 0.09, 0.205], [0, 1.974, 6.9], black);
-      d.box([0.124, 0.489, 0.104], [0, 2.254, 6.44], panel);
-      d.box([0.125, 0.07, 0.105], [0, 3.184, 6.457], black);
-    } else d.box([0.061, 0.042, 0.065], [-0.055, 2.738, 8.284], panel);
-    d.box([0.96, 0.035, 1.55], [0, base, sz + 0.15], black);
-    for (const side of [-1, 1]) {
-      d.box([0.134, 0.171, 1.28], [side * 0.39, base + 0.093, sz + 0.1], black);
-      d.box([0.062, 0.46, 0.39], [side * 0.175, base + 0.233, sz + 0.131], panel);
-      d.box([0.17, 0.24, 1.35], [side * 0.39, base + 0.29, sz + 0.1], panel);
-      const labels = rear
-        ? side === 1
-          ? ['DATA', 'COOLING', 'ICS', 'SENSOR', 'TACAN', 'V/UHF']
-          : ['POWER', 'LIGHTS', 'IFF', 'DATA', 'COMM', 'REMOTE']
-        : side === 1
-          ? ['VENT', 'ICS', 'COMM', 'TACAN', 'THROTTLE', 'FLAPS']
-          : ['TEST', 'LIGHTS', 'AIR COND', 'ENGINE', 'OXYGEN', 'CAUTION'];
-      for (let j = 0; j < 6; j++) {
-        const pg = group(cabin, `F14-${prefix}-console-${side}-${j}`, [
-          side * 0.39,
-          base + 0.43,
-          sz - 0.44 + j * 0.22,
-        ]);
-        pg.rotation.x = Math.PI / 2;
-        const pd = detailKit(pg, pg.name);
-        pd.box([0.15, 0.19, 0.014], [0, 0, 0.007], black);
-        if (labels[j] !== 'THROTTLE') pd.text(labels[j], [0, 0.065, -0.003], 0.009, Math.PI, ink);
-        for (const a of [-1, 1])
-          for (const b of [-1, 1]) pd.add(screw.clone(), m.metal, [a * 0.066, b * 0.082, -0.0005]);
-        if (labels[j] === 'ENGINE' || labels[j] === 'FLAPS') {
-          // The crank and engine switches, and the flap handle, are control stations.
-        } else if (labels[j] === 'THROTTLE') {
-          // Throttle quadrant: two slots with IDLE / MIL / MAX detent marks beside them.
-          for (const x of [-0.03, 0.035])
-            pd.add(place(roundedBox([0.012, 0.15, 0.002], 0.0008), [x, 0, -0.0008]), black);
-          for (const [y, mark] of [
-            [-0.06, 'IDLE'],
-            [0.03, 'MIL'],
-            [0.07, 'MAX'],
-          ]) {
-            pd.text(mark, [-0.062, y, -0.002], 0.0055, Math.PI, ink);
-            pd.add(place(roundedBox([0.006, 0.0015, 0.001], 0.0004), [0.002, y, -0.0012]), ink);
-          }
-        } else if (labels[j] === 'CAUTION') {
-          for (let row = 0; row < 5; row++)
-            for (let col = 0; col < 3; col++) {
-              pd.box(
-                [0.035, 0.018, 0.003],
-                [(col - 1) * 0.043, 0.032 - row * 0.024, -0.002],
-                panel,
-              );
-              pd.box(
-                [0.028, 0.012, 0.004],
-                [(col - 1) * 0.043, 0.032 - row * 0.024, -0.004],
-                black,
-              );
-            }
-        } else {
-          for (let q = 0; q < 2 + (j % 2); q++) {
-            const xx = (q - (1 + (j % 2)) / 2) * 0.04;
-            pd.add(new T.CylinderGeometry(0.011, 0.013, 0.014, 10).rotateX(Math.PI / 2), black, [
-              xx,
-              0.025,
-              -0.009,
-            ]);
-            pd.rod([xx - 0.006, 0.025, -0.017], [xx + 0.006, 0.025, -0.017], 0.001, ink);
-          }
-          for (let q = 0; q < 2 + (j % 3); q++) {
-            const xx = (q - (1 + (j % 3)) / 2) * 0.032;
-            pd.add(new T.CylinderGeometry(0.006, 0.006, 0.004, 10).rotateX(Math.PI / 2), m.metal, [
-              xx,
-              -0.032,
-              -0.002,
-            ]);
-            pd.rod([xx, -0.032, -0.004], [xx, -0.04, -0.022], 0.0025, m.metal);
-          }
-          pd.text(j % 2 ? 'OFF   ON' : 'MODE', [0, -0.067, -0.003], 0.006, Math.PI, ink);
-        }
-        pd.finish();
-      }
-    }
-    const sg = group(cabin, `F14-${prefix}-seat`, [0, base + 0.45, sz + 0.02]);
-    sg.rotation.x = -0.29;
-    const sd = detailKit(sg, sg.name);
-    beveledBox(sd, [0.46, 0.11, 0.46], [0, 0, 0.13], seat);
-    beveledBox(sd, [0.49, 0.74, 0.11], [0, 0.42, -0.14], seat);
-    beveledBox(sd, [0.29, 0.24, 0.15], [0, 0.9, -0.14], black);
-    for (const side of [-1, 1]) {
-      sd.rod([side * 0.25, -0.1, -0.18], [side * 0.25, 1, -0.18], 0.021, m.metal);
-      sd.rod([side * 0.17, 0.7, -0.07], [side * 0.04, 0.1, 0.025], 0.025, belt);
-    }
-    sd.finish();
-    if (!rear) {
-      // Tomcat stick: a long column raked toward the pilot out of a square boot plate, the
-      // B-8-family grip on top (trim hat, weapon release, trigger, nosewheel-steering button).
-      const st = group(cabin, 'F14-control-stick', [0, base + 0.12, sz + 0.65]),
-        dd = detailKit(st, st.name),
-        P = partPalette();
-      dd.add(place(roundedBox([0.15, 0.012, 0.15], 0.01), [0, -0.004, 0]), black);
-      for (const [x, z] of [
-        [-0.062, -0.062],
-        [0.062, -0.062],
-        [-0.062, 0.062],
-        [0.062, 0.062],
-      ])
-        dd.add(place(new T.CylinderGeometry(0.004, 0.004, 0.004, 10), [x, 0.003, z]), m.metal);
-      stickGeometry(dd, { style: 'b8', height: 0.39, rake: -0.06, shaft: 0.0135, scale: 1.08 });
-      // A collar where the grip's quick-disconnect meets the column.
-      dd.add(
-        place(new T.CylinderGeometry(0.017, 0.017, 0.014, 16), [0, 0.37, -0.057], [-0.15, 0, 0]),
-        P.steel,
-      );
-      dd.finish();
-      bindings.push(
-        {
-          node: st.name,
-          source: 'pitchInput',
-          property: 'rotation',
-          axis: 'x',
-          scale: -0.18,
-        },
-        {
-          node: st.name,
-          source: 'rollInput',
-          property: 'rotation',
-          axis: 'z',
-          scale: 0.25,
-        },
-      );
-      for (const side of [-1, 1]) {
-        const p = group(cabin, `F14-pedal-${side}`, [side * 0.15, base + 0.1, sz + 1.01]),
-          pd = detailKit(p, p.name);
-        tomcatPedal(pd, side);
-        pd.finish();
-        bindings.push({
-          node: p.name,
-          source: 'yawInput',
-          property: 'position',
-          axis: 'z',
-          scale: -side * 0.07,
-        });
-      }
-      for (let j = 0; j < 2; j++) {
-        // Twin throttles: the outboard (left engine) grip carries the speed brake, cage and
-        // mic switches; the inboard one is a plain hand rest with the finger lift.
-        const t = group(cabin, `F14-throttle-${j}`, [0.36 + j * 0.065, base + 0.4, sz + 0.45]),
-          td = detailKit(t, t.name);
-        tomcatThrottle(td, j === 1);
-        td.finish();
-        bindings.push({
-          node: t.name,
-          source: 'power',
-          property: 'rotation',
-          axis: 'x',
-          scale: 0.65,
-          offset: -0.3,
-        });
-      }
-      for (let j = 0; j < 3; j++) {
-        const l = group(cabin, `F14-gear-lamp-${j}`, at(575 + j * 10, 340, -0.035)),
-          ld = detailKit(l, l.name);
-        ld.box([0.011, 0.009, 0.002], [0, 0, 0], d.green);
-        ld.finish();
-        bindings.push({
-          node: l.name,
-          source: 'gearDown',
-          property: 'visible',
-          scale: 1,
-        });
-      }
-    }
   }
-  // Tub walls rise to a shelf, then a liner follows the canopy rail so nothing shows the hollow body.
-  const rails = canopy.filter(([z]) => z <= 8.5 && z >= 4.65);
-  for (const side of [-1, 1]) {
-    sheet(
-      d,
-      [
-        [side * 0.55, 1.85, 4.65],
-        [side * 0.55, 1.85, 8.5],
-        [side * 0.55, 2.7, 8.5],
-        [side * 0.55, 2.7, 4.65],
-      ],
-      panel,
-      [-side, 0, 0],
-    );
-    for (let i = 0; i < rails.length - 1; i++) {
-      const [z0, w0, y0] = rails[i],
-        [z1, w1, y1] = rails[i + 1];
-      quad(
-        d,
-        [side * 0.55, 2.7, z0],
-        [side * 0.55, 2.7, z1],
-        [side * (w1 - 0.012), y1 - 0.004, z1],
-        [side * (w0 - 0.012), y0 - 0.004, z0],
-        panel,
-        [-side, 0.2, 0],
-      );
+  // The tub: grey walls with flush covers, the grey sill rail with its square lock lugs, black
+  // consoles. The RIO sits higher, his deck and floor a step above the pilot's.
+  const rails = canopy
+      .filter(([z]) => z <= 8.5 && z >= 4.65)
+      .map(([z, w, y]) => [z, w - 0.012, y])
+      .reverse(),
+    paint = { wall, sill, deck: deckBlack, floor: floorGrey, bulkhead: wall },
+    decks = [2.35, 2.42],
+    floors = [1.94, 2.01];
+  const front = fighterCell(cabin, d, {
+    rails,
+    floor: floors[0],
+    deck: decks[0],
+    outer: 0.52,
+    inner: 0.3,
+    z: { aft: 6.74, seat: 6.98, console: 8.27, front: 8.5 },
+    ends: [false, false],
+    ledge: {
+      wide: (zz) => 0.06 - 0.03 * Math.max(0, Math.min(1, (zz - 7.8) / 0.4)),
+      drop: 0.03,
+      lip: 0.035,
+    },
+    paint,
+  });
+  const back = fighterCell(cabin, d, {
+    rails,
+    floor: floors[1],
+    deck: decks[1],
+    outer: 0.52,
+    inner: 0.3,
+    z: { aft: 4.66, seat: 5.2, console: 6.48, front: 6.74 },
+    ends: [true, false],
+    trim: front.trim,
+    ledge: { wide: 0.06, drop: 0.03, lip: 0.035 },
+    paint,
+  });
+  for (const side of [-1, 1])
+    for (let i = 0; i < 10; i++) {
+      const zz = 5.0 + i * 0.345,
+        cell = zz < 6.74 ? back : front;
+      sillLug(front.trim, cell.ledgeAt(side, zz, 0.034), m.metal, black, 0.9);
     }
-  }
-  // Bulkhead behind the RIO closes the tub under the aft canopy frame.
-  const aft = canopy.at(-1);
-  sheet(
-    d,
+  front.trim.finish();
+  const bank = (rear, side, start, list) =>
+    consolePanels(
+      cabin,
+      `F14-${rear ? 'RIO' : 'pilot'}-console-${side > 0 ? 'left' : 'right'}`,
+      { x: side * 0.402, y: decks[rear ? 1 : 0], front: start, width: 0.172, look: CONSOLE },
+      list,
+    );
+  bank(false, 1, 8.2, [
+    [0.3, { rows: ['x'], draw: throttleSlots([-23, 42], 190, 0) }],
+    [0.13, { title: 'FUEL MGMT', rows: ['t:WING t:DUMP g:FEED t:TANK'] }],
+    [0.15, { title: 'AFCS', rows: ['t:PITCH t:ROLL t:YAW', 'K:ALT t:ENGAGE K:VEC'] }],
+    [0.11, { title: 'INLET RAMPS', rows: ['t:L t:R k:TEMP'] }],
+    [0.16, { title: 'V/UHF', rows: ['w:251.600 k:CHAN', 'k:VOL K:MODE t:SQL'] }],
+    [0.13, { title: 'TACAN', rows: ['w:37_X k:CHAN k:VOL'] }],
+    [0.12, { title: 'ICS', rows: ['k:VOL K:AMPL t:MIC'] }],
+    [0.12, { rows: ['x b:G_VALVE x'] }],
+  ]);
+  bank(false, -1, 8.25, [
     [
-      [0.55, 1.85, 4.66],
-      [0.55, 2.7, 4.66],
-      [aft[1] - 0.012, aft[2] - 0.004, 4.66],
-      [-(aft[1] - 0.012), aft[2] - 0.004, 4.66],
-      [-0.55, 2.7, 4.66],
-      [-0.55, 1.85, 4.66],
+      0.19,
+      {
+        legend: 3,
+        rows: [
+          'c:L_GEN c:R_GEN c:HYD_PRESS',
+          'c:L_OIL_HOT c:R_OIL_HOT c:RUDDER',
+          'c:L_FUEL c:R_FUEL c:YAW_STAB',
+          'c:WING_SWP c:FLAP c:LADDER/#79602a',
+          'c:BLEED c:INLET c:AUTOPLT',
+        ],
+      },
     ],
-    black,
-    [0, 0, 1],
+    [0.11, { title: 'MASTER GEN', rows: ['t:L t:EMERG t:R'] }],
+    [0.09, { title: 'COMPASS', rows: ['k:LAT K:MODE'] }],
+    [0.14, { rows: ['x'] }],
+    [0.15, { title: 'AIR CONDITION', rows: ['k:TEMP t:AUTO', 'b:RAM b:L b:R b:BOTH'] }],
+    [0.16, { title: 'MASTER LIGHT', rows: ['k:INSTR k:CONS k:FORM', 't:POS t:TAIL t:A-COL'] }],
+    [0.13, { title: 'MASTER TEST', rows: ['K:TEST g:HYD_XFER'] }],
+    [0.13, { title: 'OXYGEN', rows: ['d:FLOW t:ON/green'] }],
+    [0.12, { title: 'ARA-63', rows: ['k:CHAN t:PWR b:BIT'] }],
+  ]);
+  bank(true, 1, 6.46, [
+    [0.2, { title: 'SENSOR CONTROL', rows: ['K:TCS K:IRST k:FOCUS', 't:AUTO t:WIDE t:NARR'] }],
+    [0.12, { title: 'LIQUID COOLING', rows: ['t:RDR t:AWG k:TEMP'] }],
+    [0.16, { title: 'V/UHF', rows: ['w:251.600 k:CHAN', 'k:VOL K:MODE t:SQL'] }],
+    [0.13, { title: 'TACAN', rows: ['w:37_X k:CHAN k:VOL'] }],
+    [0.13, { title: 'ICS', rows: ['k:VOL K:AMPL t:MIC'] }],
+    [0.13, { title: 'KY-58', rows: ['K:FILL k:VOL t:DELAY'] }],
+    [0.12, { title: 'EJECT CMD', rows: ['T:MCO/yellow t:OXY'] }],
+  ]);
+  bank(true, -1, 6.46, [
+    [0.16, { title: 'DATA LINK', rows: ['K:MODE k:ADDR', 't:PWR t:ANT t:TEST'] }],
+    [0.16, { title: 'IFF', rows: ['w:1200 w:4', 't:M1 t:M2 t:M3 t:MC'] }],
+    [0.13, { title: 'DECM', rows: ['K:MODE k:VOL c:STBY/#79602a'] }],
+    [0.16, { title: 'AN/ALE-47', rows: ['w:30 w:60', 't:PWR K:PRGM t:BYP'] }],
+    [0.16, { title: 'INTERIOR LTS', rows: ['k:INSTR k:CONS k:FLOOD', 't:TEST k:MAP'] }],
+    [0.12, { title: 'MULTI STATUS', rows: ['K:SEL t:REC b:TEST'] }],
+    [0.12, { title: 'POWER', rows: ['t:RDR t:TCS t:IRST'] }],
+  ]);
+  // On the walls: flush covers beside the pilot, circuit breakers beside the RIO.
+  for (const side of [-1, 1]) {
+    for (const [i, zz] of [7.12, 7.52].entries())
+      wallPanel(cabin, `F14-cover-${side}-${i}`, side, front.wallAt(side, zz, 2.72), {
+        size: [0.36, 0.34],
+        look: GULL,
+        rows: [],
+      });
+    wallPanel(cabin, `F14-breakers-${side}`, side, back.wallAt(side, 5.62, 2.73), {
+      size: [0.3, 0.26],
+      look: CONSOLE,
+      title: side > 0 ? 'CIRCUIT BREAKERS' : 'CIRCUIT BREAKERS',
+      draw: breakers(12, 9, 22),
+      rows: [],
+    });
+    wallPanel(cabin, `F14-aft-cover-${side}`, side, back.wallAt(side, 6.0, 2.73), {
+      size: [0.34, 0.3],
+      look: GULL,
+      rows: [],
+    });
+  }
+  // The step between the two floors, and the deck behind the RIO.
+  d.box([1.0, 0.07, 0.02], [0, 1.975, 6.75], wall);
+  d.box([0.94, 0.62, 0.03], [0, 2.6, 5.16], wall);
+  quad(
+    d,
+    [0.46, 2.93, 4.67],
+    [0.46, 2.93, 5.17],
+    [-0.46, 2.93, 5.17],
+    [-0.46, 2.93, 4.67],
+    floorGrey,
+    [0, 1, 0],
   );
+  // Martin-Baker SJU-17 NACES seats: black cushions and headbox, the yellow-and-black loop between
+  // the thighs.
+  const seatPaint = {
+    cushion: mat('F14-cushion', '#3c423d', { roughness: 0.94 }),
+    shell: mat('F14-seat-shell', '#272b2d', { roughness: 0.75 }),
+    strap: mat('F14-harness', '#6e7264', { roughness: 0.95 }),
+  };
+  for (const [name, y, zz, floor] of [
+    ['pilot', 2.52, 7.52, floors[0]],
+    ['RIO', 2.64, 5.82, floors[1]],
+  ]) {
+    const sg = group(cabin, `F14-${name}-seat`, [0, y, zz]),
+      sd = detailKit(sg, sg.name);
+    crewSeat(sd, 'martin', { floor: y - floor, recline: 0.3, palette: seatPaint });
+    sd.finish();
+    d.box([0.36, y - floor - 0.18, 0.36], [0, (y - 0.18 + floor) / 2, zz + 0.2], black);
+  }
+  // Tomcat stick: a long column raked toward the pilot out of a square boot plate, the
+  // B-8-family grip on top (trim hat, weapon release, trigger, nosewheel-steering button).
+  const base = floors[0],
+    sz = 7.6;
+  const st = group(cabin, 'F14-control-stick', [0, base + 0.12, sz + 0.65]),
+    dd = detailKit(st, st.name);
+  d.box([0.17, 0.12, 0.17], [0, base + 0.055, sz + 0.65], black);
+  dd.add(place(roundedBox([0.15, 0.012, 0.15], 0.01), [0, -0.004, 0]), black);
+  stickGeometry(dd, { style: 'b8', height: 0.5, rake: -0.1, shaft: 0.0135, scale: 1.08 });
+  dd.finish();
+  bindings.push(
+    { node: st.name, source: 'pitchInput', property: 'rotation', axis: 'x', scale: -0.18 },
+    { node: st.name, source: 'rollInput', property: 'rotation', axis: 'z', scale: 0.25 },
+  );
+  for (const side of [-1, 1]) {
+    const p = group(cabin, `F14-pedal-${side}`, [side * 0.15, base + 0.1, sz + 1.01]),
+      pd = detailKit(p, p.name);
+    tomcatPedal(pd, side);
+    pd.finish();
+    bindings.push({
+      node: p.name,
+      source: 'yawInput',
+      property: 'position',
+      axis: 'z',
+      scale: -side * 0.07,
+    });
+  }
+  for (let j = 0; j < 2; j++) {
+    // Twin throttles: the outboard (left engine) grip carries the speed brake, cage and
+    // mic switches; the inboard one is a plain hand rest with the finger lift.
+    const t = group(cabin, `F14-throttle-${j}`, [0.36 + j * 0.065, base + 0.4, sz + 0.45]),
+      td = detailKit(t, t.name);
+    tomcatThrottle(td, j === 1);
+    td.finish();
+    bindings.push({
+      node: t.name,
+      source: 'power',
+      property: 'rotation',
+      axis: 'x',
+      scale: 0.65,
+      offset: -0.3,
+    });
+  }
+  for (let j = 0; j < 3; j++) {
+    const l = group(cabin, `F14-gear-lamp-${j}`, [
+        (754 - 575 - j * 10) * 0.0018,
+        2.94 + 60 * 0.0018,
+        8.28 - 0.007,
+      ]),
+      ld = detailKit(l, l.name);
+    ld.box([0.012, 0.012, 0.003], [0, 0, 0], d.green);
+    ld.finish();
+    bindings.push({ node: l.name, source: 'gearDown', property: 'visible', scale: 1 });
+  }
   // Pilot's vertical panels either side of the knee panels, from the console tops to the main
-  // panel edge: the gear and parking-brake handles on the left, the hook handle on the right.
+  // panel edge: the gear and parking-brake handles on the left, the hook handle on the right. The
+  // walls lean in over them towards the narrow sill, so the handles stand low and inboard.
   for (const side of [-1, 1]) {
     const plate = [
-      [0.4, 2.36],
-      [0.545, 2.36],
-      [0.545, 2.69],
-      [0.49, 2.79],
-      [0.4, 2.85],
+      [0.4, 2.35],
+      [0.512, 2.35],
+      [0.482, 2.48],
+      [0.4, 2.765],
     ].map(([x, y]) => [side * x, y, 8.292]);
-    sheet(d, plate, black, [0, 0, -1]);
-    for (const [x, y] of [
-      [0.41, 2.38],
-      [0.535, 2.38],
-      [0.535, 2.68],
-      [0.41, 2.83],
-    ])
-      d.add(screw.clone(), m.metal, [side * x, y, 8.2905]);
-  }
-  // The footwell under the knee panels runs forward to the pedals: closed walls, a floor and a
-  // forward bulkhead, so the nose skin never shows past the stick.
-  for (const side of [-1, 1])
+    sheet(d, plate, deckBlack, [0, 0, -1]);
+    rivets(
+      d,
+      [
+        [0.41, 2.37],
+        [0.49, 2.37],
+        [0.41, 2.7],
+      ].map(([x, y]) => [side * x, y, 8.2905]),
+      m.metal,
+    );
+    // The footwell under the knee panels runs forward to the pedals: closed walls, a floor and a
+    // forward bulkhead, so the nose skin never shows past the stick.
     sheet(
       d,
       [
@@ -1949,9 +2014,16 @@ function f14Cockpits(root, m) {
         [side * 0.4, 2.65, 8.96],
         [side * 0.4, 2.65, 8.29],
       ],
-      panel,
+      wall,
       [-side, 0, 0],
     );
+  }
+  wallPanel(cabin, 'F14-emergency-stores', 1, front.wallAt(1, 8.12, 2.66), {
+    size: [0.085, 0.062],
+    look: CONSOLE,
+    screws: false,
+    rows: ['h:EMER_JETT/yellow'],
+  });
   sheet(
     d,
     [
@@ -1960,43 +2032,44 @@ function f14Cockpits(root, m) {
       [-0.4, 2.65, 8.96],
       [0.4, 2.65, 8.96],
     ],
-    panel,
+    wall,
     [0, 0, -1],
   );
   sheet(
     d,
     [
-      [0.4, 1.958, 8.5],
+      [0.4, 1.958, 8.49],
       [0.4, 1.958, 8.96],
       [-0.4, 1.958, 8.96],
-      [-0.4, 1.958, 8.5],
+      [-0.4, 1.958, 8.49],
     ],
-    black,
+    floorGrey,
     [0, 1, 0],
   );
   // Close the fuselage behind the panel, its glare-shield sides and the vertical panels up to the
   // canopy sill, so no painted skin shows past the panel edge.
-  cockpitBulkhead(d, root, { z: 8.37, yFrom: 2.62, yTo: 2.98, material: panel });
+  cockpitBulkhead(d, root, { z: 8.37, yFrom: 2.62, yTo: 2.98, material: wall });
   d.finish();
   // Where the controls are on the pilot's side (NATOPS cockpit foldouts): landing gear and
   // parking brake handles on the left vertical panel, flap handle forward of the throttles,
   // speed brake on the outboard throttle grip, hook handle on the right vertical panel, canopy
   // control on the right wall under the sill, engine crank and fuel-control switches on the
   // right console's engine panel.
-  const top = [Math.PI / 2, 0, 0];
+  const top = [Math.PI / 2, 0, 0],
+    canopySpot = front.wallAt(-1, 7.86, 2.72);
   const stations = [
     {
       action: 'gear',
       style: 'jet',
-      at: [0.468, 2.655, 8.286],
+      at: [0.432, 2.52, 8.288],
       label: 'LDG GEAR',
-      labelAt: [0, -0.042, -0.002],
+      labelAt: [0, 0.036, -0.002],
       labelHeight: 0.007,
     },
     {
       action: 'brake',
       style: 'tee',
-      at: [0.468, 2.46, 8.286],
+      at: [0.444, 2.42, 8.288],
       label: 'PARK BRK',
       labelAt: [0, 0.03, -0.002],
       labelHeight: 0.007,
@@ -2006,7 +2079,7 @@ function f14Cockpits(root, m) {
       style: 'lever',
       height: 0.06,
       scale: 0.75,
-      at: [0.452, 2.371, 8.235],
+      at: [0.452, 2.355, 8.235],
       gate: { size: [0.028, 0.07], marks: 3, upright: true },
     },
     {
@@ -2019,7 +2092,7 @@ function f14Cockpits(root, m) {
     {
       action: 'tailHook',
       style: 'hook',
-      at: [-0.468, 2.64, 8.286],
+      at: [-0.432, 2.52, 8.288],
       label: 'HOOK',
       labelAt: [0, 0.035, -0.002],
       labelHeight: 0.007,
@@ -2027,7 +2100,7 @@ function f14Cockpits(root, m) {
     {
       action: 'canopy',
       style: 'canopy',
-      at: [-0.546, 2.55, 7.86],
+      at: [canopySpot.at[0] + 0.004, canopySpot.at[1], canopySpot.at[2]],
       rotation: [0, -Math.PI / 2, 0],
       label: 'CANOPY',
       labelAt: [0, -0.03, -0.002],
@@ -2036,7 +2109,7 @@ function f14Cockpits(root, m) {
     {
       action: 'engine',
       style: 'toggle',
-      at: [-0.345, 2.371, 7.8],
+      at: [-0.352, 2.3545, 7.79],
       rotation: top,
       label: 'CRANK',
       labelAt: [0, 0.04, -0.002],
@@ -2046,7 +2119,7 @@ function f14Cockpits(root, m) {
       action: 'engine',
       engine: 0,
       style: 'guarded',
-      at: [-0.39, 2.371, 7.8],
+      at: [-0.402, 2.3545, 7.79],
       rotation: top,
       label: 'L ENG',
       labelAt: [0, 0.04, -0.002],
@@ -2056,7 +2129,7 @@ function f14Cockpits(root, m) {
       action: 'engine',
       engine: 1,
       style: 'guarded',
-      at: [-0.435, 2.371, 7.8],
+      at: [-0.452, 2.3545, 7.79],
       rotation: top,
       label: 'R ENG',
       labelAt: [0, 0.04, -0.002],

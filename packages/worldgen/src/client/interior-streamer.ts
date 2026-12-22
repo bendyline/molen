@@ -150,6 +150,17 @@ interface Region {
   /** Every door of the region in one mesh, with its leaves' closed vertices to swing them from. */
   doors?: { mesh: THREE.Mesh; positions: Float32Array; normals: Float32Array };
 }
+/** The sites whose rooms are in the scene, their openings no longer covered. */
+const publishedSites = new WeakSet<InteriorSite>();
+
+/**
+ * Whether a building's rooms are in the scene now, so it may be seen through where it has openings
+ * on two sides; until then a cover closes every one.
+ */
+export function interiorPublished(site: InteriorSite): boolean {
+  return publishedSites.has(site);
+}
+
 /** Seconds a door takes to swing fully open or shut. */
 const DOOR_SWING_SECONDS = 0.7;
 /** Default reach of {@link InteriorStreamer.doorAt}. */
@@ -421,6 +432,7 @@ export class InteriorStreamer {
     entry.object.removeFromParent();
     disposeWorldgenObject(entry.object);
     delete entry.object;
+    publishedSites.delete(entry.site);
     delete entry.plan;
     this.counters.bytes -= entry.bytes;
     entry.bytes = 0;
@@ -784,6 +796,7 @@ export class InteriorStreamer {
   private publish(entry: Entry, plan: InteriorPlan | undefined): void {
     if (entry.object === undefined) return;
     entry.region.root.add(entry.object);
+    publishedSites.add(entry.site);
     // A tower's lifts answer once its floors are in the scene, not while they are being prepared:
     // a viewer moved to a storey before then would drop through a floor that is not shown yet.
     if (plan?.tower) {

@@ -1,27 +1,39 @@
 import { describe, expect, it } from 'vitest';
-import { fitLegend, textGeometry, textWidth } from '../scripts/aircraft/flight-deck-kit.mjs';
+import { fitLegend } from '../scripts/aircraft/control-plates.mjs';
+import { artText, artTextWidth } from '../scripts/aircraft/gauge-atlas.mjs';
 
-// The A320's glareshield push-lights: 44 x 26 mm lenses, legends at 30% of the lens height inside
-// 84% of its width and 80% of its height, as the kit's lamp() lays them out.
-const lens = (w, h, text) => fitLegend(text, w * 0.84, h * 0.8, h * 0.3);
+// Glareshield push-lights such as the A320's MASTER WARN: legends at 30% of the lens height inside
+// 86% of its width and 78% of its height, as control-plates' lamp() lays them out.
+const lens = (w, h, text) => fitLegend(text, w * 0.86, h * 0.78, h * 0.3);
 const fits = (w, h, { lines, height }) => {
-  for (const line of lines) expect(textWidth(line, height)).toBeLessThanOrEqual(w * 0.84 + 1e-9);
-  expect(height * (lines.length * 1.4 - 0.4)).toBeLessThanOrEqual(h * 0.8 + 1e-9);
+  for (const line of lines) expect(artTextWidth(line, height)).toBeLessThanOrEqual(w * 0.86 + 1e-9);
+  expect(height * (lines.length * 1.4 - 0.4)).toBeLessThanOrEqual(h * 0.78 + 1e-9);
 };
 
 describe('flight-deck legends', () => {
-  it('measures what textGeometry draws', () => {
-    const g = textGeometry('MASTER', 0.01);
-    g.computeBoundingBox();
-    const { min, max } = g.boundingBox;
-    // The last column's run stops 0.15 px short of the advance.
-    expect(max.x - min.x).toBeCloseTo(textWidth('MASTER', 0.01) - 0.0003, 6);
+  it('measures what artText prints', () => {
+    const print = artText('MASTER', 0, 0, 10),
+      scale = Number(/scale\(([\d.]+)\)/.exec(print)[1]),
+      // The outline is all coordinate pairs: x first.
+      xs = / d="([^"]+)"/
+        .exec(print)[1]
+        .match(/-?\d*\.?\d+/g)
+        .map(Number)
+        .filter((_, i) => i % 2 === 0),
+      drawn = (Math.max(...xs) - Math.min(...xs)) * scale,
+      width = artTextWidth('MASTER', 10);
+    // The advance holds the letters and the slight space beside the first and last.
+    expect(drawn).toBeLessThanOrEqual(width);
+    expect(drawn).toBeGreaterThan(width * 0.93);
   });
 
-  it('stacks MASTER over WARN at full size rather than squeezing one line', () => {
-    const fit = lens(0.044, 0.026, 'MASTER WARN');
+  it('stacks MASTER over WARN rather than squeezing one line', () => {
+    const fit = lens(0.044, 0.026, 'MASTER WARN'),
+      widest = (text) => (0.044 * 0.86) / artTextWidth(text, 1);
     expect(fit.lines).toEqual(['MASTER', 'WARN']);
-    expect(fit.height).toBeCloseTo(0.026 * 0.3, 9);
+    // As large as the longer word allows, and well over what one line would have left.
+    expect(fit.height).toBeCloseTo(Math.min(0.026 * 0.3, widest('MASTER')), 9);
+    expect(fit.height).toBeGreaterThan(widest('MASTER WARN') * 1.5);
     fits(0.044, 0.026, fit);
   });
 

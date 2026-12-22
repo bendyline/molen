@@ -241,18 +241,18 @@ Type: `molen.entities.aircraft.beech_18`.
 
 | Livery id | Appearance | Photographs |
 | --- | --- | --- |
+| `executive-white-and-yellow` | Executive D18S white and yellow (N7618B) | [Photo](https://commons.wikimedia.org/wiki/File:Beechcraft_D18S_Twin_Beech_-_DPLA_-_90ef321242ce1c6d7ab221d9774b3412_(page_18).jpg) |
 | `us-navy-snb-1` | US Navy SNB-1 Kansan C-55 | [Photo](https://commons.wikimedia.org/wiki/File:N145SC_(Bu51025)_Beech_SNB-1_Kansan_(US_Navy)_PAE_02AUG13_(9424635997).jpg) |
 | `royal-canadian-navy-expeditor` | Royal Canadian Navy Expeditor 2312 | [Photo](https://commons.wikimedia.org/wiki/File:CF-SEB_RCAF_2312_Beech_3NM_Expeditor_Shearwater_Aviation_Museum_NS_18.6.25_(54626170478).jpg) |
 | `usaaf-c-45f-olive-drab` | USAAF C-45F olive drab | [Photo](https://commons.wikimedia.org/wiki/File:Barksdale_Global_Power_Museum_September_2015_18_(Beechcraft_C-45F_Expeditor).jpg) |
-| `executive-white-and-yellow` | Executive D18S white and yellow (N7618B) | [Photo](https://commons.wikimedia.org/wiki/File:Beechcraft_D18S_Twin_Beech_-_DPLA_-_90ef321242ce1c6d7ab221d9774b3412_(page_18).jpg) |
+
+**Executive D18S white and yellow (N7618B).** D18S executive transport in the colors of the referenced Smithsonian aircraft: white upper fuselage, fins and tailplane over pale yellow wings, nacelles and cowlings, with a teal cheatline along the cabin. Fictional registration N7618B on the rear fuselage; operator names and badges omitted. Colors approximate.
 
 **US Navy SNB-1 Kansan C-55.** SNB-1 Kansan Bu 51025 in 1942-43 Navy trainer markings as preserved: aluminum lacquer overall, the star-in-disc insignia on the rear fuselage, upper left and lower right wing, U.S. NAVY aft and the C-55 station code ahead of it, SNB-1 and 51025 high on the fins. Colors approximate.
 
 **Royal Canadian Navy Expeditor 2312.** Expeditor 3NM 2312 of the Royal Canadian Navy, Shearwater, as preserved: natural metal, ROYAL CANADIAN NAVY above the cabin windows, the maple-leaf roundel on the rear fuselage and wings, a blue-white-red fin flash with the serial above it on both fins. Colors approximate; small stencils omitted.
 
 **USAAF C-45F olive drab.** C-45F Expeditor in the USAAF olive drab over neutral gray of the referenced museum aircraft, the demarcation low on the fuselage and nacelles, with 1943 star-and-bar insignia on the rear fuselage, upper left and lower right wing. Serial and unit markings not visible in the photograph are omitted; colors approximate.
-
-**Executive D18S white and yellow (N7618B).** D18S executive transport in the colors of the referenced Smithsonian aircraft: white upper fuselage, fins and tailplane over pale yellow wings, nacelles and cowlings, with a teal cheatline along the cabin. Fictional registration N7618B on the rear fuselage; operator names and badges omitted. Colors approximate.
 
 ### Bell 206B JetRanger
 

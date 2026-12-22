@@ -29,6 +29,7 @@
 // target, at rest in Orbit), docs-src/guide/rendering.md.
 
 import * as THREE from 'three';
+import { screenProgram, screenTexture } from './gl-pass';
 
 /** A lens's character. Every field is optional; `resolveLens({})` is the defaults. */
 export interface LensSettings {
@@ -106,12 +107,6 @@ export interface LensFrame {
   /** 0–1: how far depth of field and the vignette have come in (the grade is always whole). */
   amount: number;
 }
-
-const VERTEX = `#version 300 es
-void main() {
-  vec2 corner = vec2(float((gl_VertexID << 1) & 2), float(gl_VertexID & 2));
-  gl_Position = vec4(corner * 2.0 - 1.0, 0.5, 1.0);
-}`;
 
 const FRAGMENT = `#version 300 es
 precision highp float;
@@ -333,43 +328,24 @@ export class LensPass {
   }
 
   private build(gl: WebGL2RenderingContext): boolean {
-    const program = gl.createProgram();
-    const vertexArray = gl.createVertexArray();
-    if (program === null || vertexArray === null) return false;
-    const shaders: WebGLShader[] = [];
-    try {
-      for (const [type, source] of [
-        [gl.VERTEX_SHADER, VERTEX],
-        [gl.FRAGMENT_SHADER, FRAGMENT],
-      ] as const) {
-        const shader = gl.createShader(type);
-        if (shader === null) throw new Error('no shader');
-        shaders.push(shader);
-        gl.shaderSource(shader, source);
-        gl.compileShader(shader);
-        gl.attachShader(program, shader);
-      }
-      gl.linkProgram(program);
-      if (!gl.getProgramParameter(program, gl.LINK_STATUS)) throw new Error('no program');
-      // Samplers: the frame on unit 0, depth on unit 1.
-      this.renderer.state.useProgram(program);
-      gl.uniform1i(gl.getUniformLocation(program, 'frame'), 0);
-      gl.uniform1i(gl.getUniformLocation(program, 'depthMap'), 1);
-      this.locations = {
-        inverseProjection: gl.getUniformLocation(program, 'inverseProjection'),
-        focus: gl.getUniformLocation(program, 'focus'),
-        grade: gl.getUniformLocation(program, 'grade'),
-      };
-      this.program = program;
-      this.vertexArray = vertexArray;
-      return true;
-    } catch {
-      gl.deleteProgram(program);
-      gl.deleteVertexArray(vertexArray);
+    const program = screenProgram(gl, FRAGMENT);
+    const vertexArray = program === undefined ? null : gl.createVertexArray();
+    if (program === undefined || vertexArray === null) {
+      if (program !== undefined) gl.deleteProgram(program);
       return false;
-    } finally {
-      for (const shader of shaders) gl.deleteShader(shader);
     }
+    // Samplers: the frame on unit 0, depth on unit 1.
+    this.renderer.state.useProgram(program);
+    gl.uniform1i(gl.getUniformLocation(program, 'frame'), 0);
+    gl.uniform1i(gl.getUniformLocation(program, 'depthMap'), 1);
+    this.locations = {
+      inverseProjection: gl.getUniformLocation(program, 'inverseProjection'),
+      focus: gl.getUniformLocation(program, 'focus'),
+      grade: gl.getUniformLocation(program, 'grade'),
+    };
+    this.program = program;
+    this.vertexArray = vertexArray;
+    return true;
   }
 
   private allocate(gl: WebGL2RenderingContext, width: number, height: number): boolean {
@@ -385,17 +361,9 @@ export class LensPass {
       this.release(gl);
       return false;
     }
-    const texture = (target: WebGLTexture, format: number, filter: number): void => {
-      state.bindTexture(gl.TEXTURE_2D, target);
-      gl.texStorage2D(gl.TEXTURE_2D, 1, format, width, height);
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, filter);
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, filter);
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-    };
     // The target's own formats: a blit copies depth only between identical formats.
-    texture(colorTexture, gl.RGBA8, gl.LINEAR);
-    texture(depthTexture, gl.DEPTH_COMPONENT32F, gl.NEAREST);
+    screenTexture(this.renderer, colorTexture, gl.RGBA8, width, height, gl.LINEAR);
+    screenTexture(this.renderer, depthTexture, gl.DEPTH_COMPONENT32F, width, height, gl.NEAREST);
     state.unbindTexture();
     const current = this.renderer.getRenderTarget();
     state.bindFramebuffer(gl.FRAMEBUFFER, framebuffer);

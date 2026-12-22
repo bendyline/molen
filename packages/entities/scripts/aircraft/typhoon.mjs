@@ -2,10 +2,12 @@
  * +Z forward, +X pilot left. Three-display cockpit, not the proposed large-area-display upgrade.
  */
 
-import { cockpitBulkhead, skinSection, wallAt } from './cockpit-fit.mjs';
-import { bar, leverGeometry, pedalGeometry, stickGeometry } from './cockpit-parts.mjs';
+import { leverGeometry, pedalGeometry, stickGeometry } from './cockpit-parts.mjs';
+import { crewSeat } from './cockpit-seats.mjs';
+import { artBox, consolePanels, controlPanel, hood } from './console-panels.mjs';
+import { fighterTub } from './fighter-tub.mjs';
+import { glassScreen } from './glass-screens.mjs';
 import { hudSpec } from './hud-combiner.mjs';
-import { instrumentGeometry } from './instrument-geometry.mjs';
 import {
   beveledBox,
   cleanGeometry,
@@ -797,29 +799,32 @@ export function buildTyphoon(s) {
 function typhoonCockpit(root, m) {
   const cabin = group(root, 'cockpit'),
     d = detailKit(cabin, 'Typhoon-cabin'),
-    ins = instrumentGeometry(cabin, 'Typhoon'),
-    { bindings, derived, ink, black, amber } = ins;
-  const panel = mat('Typhoon-panel', '#737e81', { side: T.DoubleSide }),
-    button = mat('Typhoon-key', '#3d474a'),
-    green = mat('Typhoon-display', '#89d79c', { emissive: '#27563b', emissiveIntensity: 0.6 }),
-    seat = mat('Typhoon-seat', '#555b37'),
-    belt = mat('Typhoon-harness', '#8e9890');
+    bindings = [],
+    derived = {};
+  // Consoles, pedestal and display bezels are one mid gray; the coaming, the panel behind the
+  // displays, the head-up panel and the padded sills are near-black (Commons "Eurofighter
+  // cockpit int.jpg" and "Eurofighter Cockpit.jpg").
+  const panel = mat('Typhoon-panel', '#5b6468', { side: T.DoubleSide }),
+    // The same gray, set darker where it lies flat under the canopy and takes the whole sky:
+    // console tops and floor.
+    consoleTop = mat('Typhoon-console', '#434a4e', { roughness: 0.8, side: T.DoubleSide }),
+    fascia = mat('Typhoon-fascia', '#2b3033', { roughness: 0.85, side: T.DoubleSide }),
+    pad = mat('Typhoon-pad', '#303230', { roughness: 0.9 }),
+    wall = mat('Typhoon-wall', '#5c666a', { roughness: 0.8, side: T.DoubleSide }),
+    black = mat('Typhoon-black', '#15181a', { roughness: 0.7 }),
+    green = mat('Typhoon-display', '#89d79c', { emissive: '#27563b', emissiveIntensity: 0.6 });
+  root.userData.cabinLining = {
+    frame: '#2c3033',
+    ceiling: '#2c3033',
+    wall: '#4a5256',
+    floor: '#3a4043',
+  };
   const sources = Object.fromEntries(
     [
-      'airspeed',
-      'pitch',
-      'roll',
-      'yaw',
-      'verticalSpeed',
-      'gearPosition',
-      'flapPosition',
-      'loadFactor',
-    ].map((k) => [
-      { airspeed: 'trueAirspeed', gearPosition: 'gear' }[k] ?? k,
-      { component: 'aircraftState', path: [k] },
-    ]),
+      ['gear', 'gearPosition'],
+      ['flapPosition', 'flapPosition'],
+    ].map(([k, v]) => [k, { component: 'aircraftState', path: [v] }]),
   );
-  sources.altitude = { component: 'transform', path: ['pos', 1] };
   for (const [k, v] of [
     ['pitchInput', 'pitch'],
     ['rollInput', 'roll'],
@@ -828,157 +833,110 @@ function typhoonCockpit(root, m) {
   ])
     sources[k] = { component: 'aircraftInput', path: [v] };
   Object.assign(derived, {
-    knots: { op: 'multiply', args: ['trueAirspeed', 1.9438444924406] },
-    feet: { op: 'multiply', args: ['altitude', 3.2808398950131] },
-    verticalFpm: { op: 'multiply', args: ['verticalSpeed', 196.85039370079] },
-    headingRaw: { op: 'subtract', args: [Math.PI, 'yaw'] },
-    trueHeading: { op: 'modulo', args: ['headingRaw', Math.PI * 2] },
     gearDown: { op: 'greater', args: ['gear', 0.999] },
     gearExposed: { op: 'greater', args: ['gear', 0.02] },
   });
   const z = 5.55,
-    rect = (x, y, w, h, dz = 0) =>
-      [
-        [-0.5, -0.5],
-        [0.5, -0.5],
-        [0.5, 0.5],
-        [-0.5, 0.5],
-      ].map(([u, v]) => [x + u * w, y + v * h, z + dz]),
-    txt = (t, x, y, h = 0.008, color = ink, dz = -0.03, role = 'panel') =>
-      d.text(t, [x, y, z + dz], h, Math.PI, color, role);
+    deck = 2.42,
+    floor = 1.72;
+  const { padAt } = fighterTub(d, root, cabin, {
+    z: { aft: 4.02, seat: 4.06, console: 5.34, panel: z, front: 5.83 },
+    y: { floor, deck, skirt: 2.36, sill: 2.8 },
+    inner: 0.268,
+    pad: { wide: 0.06, deep: 0.055, round: 0.018, from: 4.06, to: 5.4, lift: -0.004 },
+    paint: { wall, deck: consoleTop, floor: consoleTop, pad, bulkhead: fascia },
+  });
+  // The panel: dark behind the displays, its lower middle running down into the pedestal.
   const edge = [
-    [-0.44, 2.38],
-    [-0.44, 2.55],
-    [-0.35, 2.82],
-    [-0.24, 2.86],
-    [0.24, 2.86],
-    [0.35, 2.82],
-    [0.44, 2.55],
     [0.44, 2.38],
-    [0.13, 2.38],
-    [0.13, 2.11],
-    [-0.13, 2.11],
-    [-0.13, 2.38],
+    [0.445, 2.56],
+    [0.36, 2.81],
+    [0.24, 2.86],
+    [-0.24, 2.86],
+    [-0.36, 2.81],
+    [-0.445, 2.56],
+    [-0.44, 2.38],
+    [-0.105, 2.36],
+    [0.105, 2.36],
   ];
-  // The main panel face is the same medium gray as the consoles around black display glass and
-  // a black head-up control panel (Commons "Eurofighter Cockpit.jpg", tribp, and "Eurofighter
-  // Typhoon cockpit.jpg", ReaL-FrienD); only the coaming above it is dark.
   sheet(
     d,
     edge.map((p) => [...p, z]),
-    panel,
+    fascia,
     [0, 0, -1],
-    [rect(0.218, 2.59, 0.103, 0.078), rect(-0.255, 2.775, 0.052, 0.042)],
   );
-  // A thin panel-gray rim, not a black frame: the photographed gray panel runs straight into
-  // the coaming with no dark border.
-  outline(
-    d,
-    edge.map((p) => [...p, z - 0.003]),
-    0.005,
-    panel,
-  );
-  for (let i = 0; i < 7; i++) {
-    const a = edge[i],
-      b = edge[i + 1];
-    quad(
-      d,
-      [...a, z],
-      [...b, z],
-      [b[0] * 0.85, b[1] - 0.02, z + 0.26],
-      [a[0] * 0.85, a[1] - 0.02, z + 0.26],
-      button,
-      [0, 1, 0],
-    );
-  }
-  // Three equal 6x6in active areas, center lower. Manufacturer cockpit and BAE dimensions.
-  // The bezels are a shade darker than the panel and nearly touch (4 mm gaps), filling the
-  // panel width as in both photographs.
-  const bezel = mat('Typhoon-bezel', '#5f6a6d');
-  function display(x, y, live = false) {
-    sheet(
-      d,
-      rect(x, y, 0.214, 0.222, -0.009),
-      bezel,
-      [0, 0, -1],
-      live ? [rect(x, y + 0.016, 0.103, 0.078, -0.009)] : [],
-    );
-    sheet(
-      d,
-      rect(x, y, 0.1524, 0.1524, -0.015),
-      black,
-      [0, 0, -1],
-      live ? [rect(x, y + 0.016, 0.103, 0.078, -0.015)] : [],
-    );
-    for (const side of [-1, 1])
-      for (let i = 0; i < 6; i++)
-        d.box([0.012, 0.017, 0.005], [x + side * 0.092, y - 0.064 + i * 0.026, z - 0.02], black);
-    for (let i = 0; i < 6; i++)
-      d.box([0.017, 0.012, 0.005], [x - 0.065 + i * 0.026, y - 0.094, z - 0.02], black);
-    for (const side of [-1, 1])
-      d.add(new T.CylinderGeometry(0.009, 0.01, 0.011, 12).rotateX(Math.PI / 2), button, [
-        x + side * 0.092,
-        y - 0.094,
-        z - 0.026,
-      ]);
-  }
-  display(0.218, 2.574, true);
-  display(0, 2.485);
-  display(-0.218, 2.574);
-  ins.horizon('attitude', [0.218, 2.59, z + 0.01], 0.101, 0.076, { blankBackdrop: true });
-  txt('FLIGHT / SIM', 0.218, 2.638, 0.006, green, undefined, 'display');
-  txt('TAS', 0.256, 2.538, 0.006, green, undefined, 'display');
-  ins.readout('speed', [0.256, 2.523, z - 0.028], 'knots', 3, 0.009, green);
-  txt('GEO FT', 0.18, 2.538, 0.006, green, undefined, 'display');
-  ins.readout('altitude', [0.18, 2.523, z - 0.028], 'feet', 5, 0.008, green, true, true);
-  txt('TRUE', 0, 2.552, 0.007, green, undefined, 'display');
-  txt('FPM', 0, 2.425, 0.006, green, undefined, 'display');
-  ins.readout('vertical-speed', [0, 2.409, z - 0.028], 'verticalFpm', 5, 0.009, green, true, true);
-  const hg = group(cabin, 'Typhoon-heading', [0, 2.487, z - 0.028]),
-    hd = detailKit(hg, hg.name);
-  for (let i = 0; i < 72; i++) {
-    const a = (i * Math.PI) / 36,
-      p = (r) => [-Math.sin(a) * r, Math.cos(a) * r, 0];
-    hd.rod(p(i % 6 ? 0.046 : 0.042), p(0.05), 0.0006, green);
-    if (i % 6 === 0) hd.text(String(i / 2), p(0.033), 0.006, Math.PI, green);
-  }
-  hd.finish();
-  bindings.push({
-    node: hg.name,
-    source: 'trueHeading',
-    property: 'rotation',
-    axis: 'z',
-    scale: -1,
-    period: Math.PI * 2,
+  const rim = [[0.449, 2.66], ...edge.slice(2, 6), [-0.449, 2.66]];
+  hood(d, {
+    edge: rim,
+    z,
+    over: 0.06,
+    thick: 0.026,
+    front: rim.map(([x, y]) => [x * 0.84, y - 0.012, z + 0.3]),
+    material: pad,
   });
-  ins.available('heading', 'trueHeading', hg.name);
-  d.rod([0, 2.54, z - 0.029], [0, 2.532, z - 0.029], 0.001, ink);
-  txt('SYSTEMS', -0.218, 2.62, 0.009, green);
-  txt('ENGINE --', -0.218, 2.587, 0.009, amber, undefined, 'display');
-  txt('FUEL --', -0.218, 2.559, 0.009, amber, undefined, 'display');
-  txt('SENSORS INOP', -0.218, 2.524, 0.007, amber, undefined, 'display');
-  sheet(
-    d,
-    rect(-0.255, 2.775, 0.079, 0.067, -0.01),
-    black,
-    [0, 0, -1],
-    [rect(-0.255, 2.775, 0.052, 0.042, -0.01)],
-  );
-  ins.horizon('standby-attitude', [-0.255, 2.775, z + 0.01], 0.05, 0.04, { blankBackdrop: true });
-  // Projecting head-up control panel beneath wide, nearly round HUD combiner.
-  const cg = group(cabin, 'Typhoon-HUCP', [0, 2.75, z - 0.075]),
-    cd = detailKit(cg, cg.name);
-  beveledBox(cd, [0.246, 0.156, 0.08], [0, 0, 0], button, 0.009);
-  for (let i = 0; i < 5; i++) {
-    cd.box([0.027, 0.021, 0.006], [0.082 - i * 0.041, 0.05, -0.043], panel);
-    cd.text(String(i + 1), [0.082 - i * 0.041, 0.05, -0.047], 0.008, Math.PI, ink);
-  }
-  cd.box([0.155, 0.049, 0.004], [0, -0.014, -0.043], black);
-  cd.text('----  ----', [0, -0.014, -0.047], 0.008, Math.PI, green);
-  for (const side of [-1, 1])
-    for (let i = 0; i < 3; i++)
-      cd.box([0.013, 0.012, 0.006], [side * 0.102, 0.012 - i * 0.022, -0.043], black);
+  // Three equal 6.25 in displays, the middle one lower under the head-up panel. Bezels in the
+  // panel gray with black keys down both sides and along the foot; the map is the pilot's own.
+  const display = (name, x, y, page, extra) =>
+    glassScreen(cabin, `Typhoon-${name}`, {
+      at: [x, y, z - 0.014],
+      size: [0.1585, 0.1585],
+      page,
+      style: 'fighter',
+      engine: 'fighter',
+      bezel: {
+        around: { left: 0.027, right: 0.027, top: 0.02, bottom: 0.036 },
+        depth: 0.022,
+        colour: '#7b8589',
+        keyColour: '#15181a',
+        keys: { left: 6, right: 6, bottom: 6 },
+        knobs: [
+          [-0.092, -0.1, 0.0075],
+          [0.092, -0.1, 0.0075],
+        ],
+      },
+      ...extra,
+    });
+  display('MHDD-centre', 0, 2.474, 'hsd');
+  display('MHDD-left', 0.223, 2.57, 'pfd');
+  display('MHDD-right', -0.223, 2.57, 'engine');
+  glassScreen(cabin, 'Typhoon-standby', {
+    at: [-0.232, 2.752, z - 0.01],
+    size: [0.062, 0.062],
+    page: 'standby',
+    style: 'fighter',
+    bezel: { width: 0.009, depth: 0.016, colour: '#1d2124' },
+  });
+  // The head-up panel stands out from the coaming on its own block: five lit captions over a
+  // green text window, keys at each side, a dark red-brown lens above for the projector.
+  const cg = group(cabin, 'Typhoon-HUCP', [0, 2.752, z - 0.1]),
+    cd = detailKit(cg, cg.name),
+    dark = { face: '#2a2f32', ink: '#dfe3de', line: '#111416', edge: '#2a2f32', key: '#454d51' };
+  cg.rotation.x = 0.12;
+  beveledBox(cd, [0.236, 0.15, 0.13], [0, 0, 0.05], fascia, 0.014);
   cd.finish();
+  controlPanel(cg, 'Typhoon-HUCP-face', {
+    at: [0, 0, -0.0152],
+    rotation: [0, 0, 0],
+    size: [0.224, 0.138],
+    look: dark,
+    rows: [
+      { row: 'c:1/#9fd4ea c:2/#9fd4ea c:3/#9fd4ea c:4/#9fd4ea c:5/#9fd4ea', h: 0.5 },
+      { row: 'x', h: 1.1 },
+      { row: 'k:BRT b b b b k:VOL', h: 0.75 },
+    ],
+    draw: () =>
+      [-1, 1]
+        .flatMap((s) => [0, 1, 2].map((i) => artBox(s * 98, -20 + i * 13, 11, 9, '#0f1214')))
+        .join(''),
+  });
+  glassScreen(cg, 'Typhoon-HUCP-window', {
+    at: [0, 0.01, -0.0205],
+    size: [0.164, 0.048],
+    page: 'text',
+    style: 'mono',
+    lines: ['UHF 251.600  MAN', 'VHF 124.850  TAC 47X'],
+    bezel: { width: 0.004, depth: 0.004, colour: '#14181a' },
+  });
   // HUD optics only; the client draws the collimated symbology through the combiner (visual.hud).
   const hud = group(cabin, 'Typhoon-HUD', [0, 2.93, 5.49]),
     ud = detailKit(hud, hud.name);
@@ -1004,227 +962,223 @@ function typhoonCockpit(root, m) {
     ud.rod([side * 0.045, -0.07, -0.015], [side * 0.191, 0.09, -0.004], 0.004, black);
     ud.box([0.012, 0.022, 0.01], [side * 0.192, 0.09, -0.004], black);
   }
-  beveledBox(ud, [0.25, 0.065, 0.21], [0, -0.1, 0.04], black, 0.008);
+  beveledBox(ud, [0.23, 0.05, 0.16], [0, -0.092, 0.055], black, 0.008);
+  // The projector lens under the glass.
+  ud.box(
+    [0.17, 0.004, 0.11],
+    [0, -0.066, 0.02],
+    mat('Typhoon-lens', '#7a2c1c', { roughness: 0.25 }),
+  );
   ud.finish();
-  const keypad = group(cabin, 'Typhoon-left-keypad', [0.364, 2.68, z - 0.012]),
-    kd = detailKit(keypad, keypad.name);
-  keypad.rotation.z = -0.13;
-  beveledBox(kd, [0.071, 0.167, 0.014], [0, 0, 0], panel, 0.004);
-  kd.box([0.054, 0.025, 0.004], [0, 0.061, -0.01], black);
-  for (let row = 0; row < 5; row++)
-    for (let col = 0; col < 3; col++)
-      kd.box([0.012, 0.013, 0.004], [-0.02 + col * 0.02, 0.027 - row * 0.021, -0.01], black);
-  kd.finish();
-  // Upper-left function keys and caution housings visible around the projecting HUCP.
-  for (let row = 0; row < 3; row++)
-    for (let col = 0; col < 4; col++) {
-      const x = 0.17 + col * 0.025,
-        y = 2.793 - row * 0.026;
-      d.box([0.02, 0.016, 0.004], [x, y, z - 0.014], black);
-      txt(['NAV', 'COM', 'SYS', 'DATA'][col], x, y, 0.0045, ink, -0.017);
-    }
+  // The data-entry keypad on the left quarter, turned toward the pilot; function keys along the
+  // coaming beside the head-up panel, warning lamps either side of it.
+  const keypad = group(cabin, 'Typhoon-left-keypad', [0.396, 2.668, z - 0.03]);
+  keypad.rotation.set(0.06, 0.3, -0.16);
+  controlPanel(keypad, 'Typhoon-keypad-face', {
+    rotation: [0, 0, 0],
+    size: [0.082, 0.176],
+    thick: 0.02,
+    look: { ...dark, key: '#565f63' },
+    rows: [{ row: 'x', h: 1.5 }, 'b*3', 'b*3', 'b*3', 'b*3', 'b*3'],
+  });
+  glassScreen(keypad, 'Typhoon-keypad-window', {
+    at: [0, 0.061, -0.0215],
+    size: [0.058, 0.034],
+    page: 'text',
+    style: 'mono',
+    lines: ['WPT 04', '069/12.4'],
+    bezel: { width: 0.003, depth: 0.004, colour: '#111517' },
+  });
+  controlPanel(cabin, 'Typhoon-function-keys', {
+    at: [0.225, 2.757, z - 0.002],
+    rotation: [0, 0, 0],
+    size: [0.142, 0.092],
+    look: dark,
+    screws: false,
+    rows: ['b:NAV b:COM b:SYS b:DAS b:FFT', 'b:RAD b:PIR b:DTL b:MAN b:XPD'],
+  });
+  for (const side of [-1, 1])
+    controlPanel(cabin, `Typhoon-attention-${side}`, {
+      at: [side * 0.158, 2.832, z - 0.058],
+      rotation: [0, 0, 0],
+      size: [0.046, 0.026],
+      thick: 0.012,
+      screws: false,
+      look: dark,
+      rows: [side > 0 ? 'c:ATTN/#8d2f26' : 'c:ATTN/#8d2f26'],
+    });
+  // Quarter panels slope from the consoles up to the main panel. Left: air outlet, gear lever,
+  // guarded jettison; right: outlet, a small systems display, parking brake and flap override.
+  const grey = {
+      face: '#5d666a',
+      ink: '#f1f3ee',
+      line: '#3d4548',
+      knob: '#1b1e20',
+      edge: '#545d61',
+    },
+    flat = { ...grey, face: '#454c50', line: '#2c3235', edge: '#3f464a' };
+  const tiltA = 0.92;
   for (const side of [-1, 1]) {
-    d.box([0.045, 0.022, 0.016], [side * 0.15, 2.828, z - 0.035], black);
-    txt(side === 1 ? 'WARN' : 'CAUT', side * 0.15, 2.828, 0.005, amber, -0.045);
-  }
-  // Lower center electrical/control panel, kept visually distinct from the flight displays.
-  sheet(d, rect(0, 2.255, 0.23, 0.23, -0.008), panel, [0, 0, -1]);
-  for (let row = 0; row < 4; row++)
-    for (let col = 0; col < 3; col++) {
-      const x = 0.07 - col * 0.045,
-        y = 2.326 - row * 0.044;
-      d.box([0.03, 0.026, 0.006], [x, y, z - 0.018], black);
-      txt(['BATT', 'GEN', 'EPU', 'TEST'][row], x, y, 0.005, ink, -0.022);
-    }
-  d.add(new T.CylinderGeometry(0.021, 0.023, 0.012, 16).rotateX(Math.PI / 2), button, [
-    -0.076,
-    2.31,
-    z - 0.023,
-  ]);
-  txt('EMER', -0.076, 2.344, 0.006);
-  // Sloping front console panels, with round ventilation outlets and guarded selectors.
-  for (const side of [-1, 1]) {
-    const g = group(cabin, `Typhoon-front-console-${side}`, [side * 0.32, 2.28, 5.38]);
-    g.rotation.x = 0.38;
+    const g = group(cabin, `Typhoon-front-console-${side}`, [side * 0.386, 2.523, 5.392]);
+    g.rotation.x = tiltA;
     const gd = detailKit(g, g.name);
-    beveledBox(gd, [0.19, 0.24, 0.025], [0, 0, 0], panel, 0.006);
-    gd.add(
-      new T.CylinderGeometry(0.044, 0.048, 0.013, 24).rotateX(Math.PI / 2),
-      black,
-      [0, 0.064, -0.021],
-    );
-    for (let j = 0; j < 5; j++)
-      gd.add(
-        bar([-0.032, 0.042 + j * 0.011, -0.03], [0.032, 0.042 + j * 0.011, -0.03], 0.002, 8),
-        button,
-      );
-    gd.box([0.048, 0.043, 0.004], [0.039, -0.028, -0.018], amber);
-    gd.add(
-      new T.CylinderGeometry(0.012, 0.014, 0.016, 10).rotateX(Math.PI / 2),
-      black,
-      [0.039, -0.028, -0.028],
-    );
-    // The landing-gear lever (left) and the parking brake and flap selectors (right) are
-    // stations on the outboard half of these panels (end of this function).
-    gd.text(side === 1 ? 'GEAR' : 'BRAKE', [0, -0.088, -0.018], 0.009, Math.PI, ink);
+    beveledBox(gd, [0.158, 0.36, 0.024], [0, 0, 0.012], panel, 0.005);
     gd.finish();
+    controlPanel(g, `Typhoon-front-face-${side}`, {
+      rotation: [0, 0, 0],
+      size: [0.15, 0.352],
+      look: grey,
+      rows:
+        side > 0
+          ? [
+              { row: 'o', h: 1.25 },
+              { row: 'h t:DOOR h', h: 0.8 },
+              { row: 'x', h: 1.15 },
+              { row: 'k:HYD t:NWS k:TRIM', h: 0.75 },
+            ]
+          : [
+              { row: 'o', h: 1.25 },
+              { row: 'x', h: 1.25 },
+              { row: 'x', h: 1 },
+              { row: 'k:DIM t:ANTI k:FLD', h: 0.75 },
+            ],
+    });
   }
-  for (let i = 0; i < 2; i++)
-    d.box([0.017, 0.108, 0.01], [-0.365 + i * 0.028, 2.57, z - 0.014], black);
-  // Tub, individual console plates, ribbed pedals, Mk16A-style seat and harness.
-  // The tub stays inside the forebody and below the sill bridges (no panel edges outside).
-  d.box([0.6, 0.05, 1.9], [0, 1.695, 4.68], panel);
-  sheet(
+  glassScreen(cabin.getObjectByName('Typhoon-front-console--1'), 'Typhoon-systems', {
+    at: [0.004, 0.022, -0.007],
+    size: [0.084, 0.066],
+    page: 'status',
+    style: 'mono',
+    bezel: { width: 0.007, depth: 0.007, colour: '#1a1e20' },
+  });
+  // The pedestal: a sloping face of switches between the knees that runs down to the stick.
+  const slope = [
+    [2.352, 5.52],
+    [2.135, 5.262],
+    [1.95, 5.262],
+    [1.95, 5.62],
+    [2.352, 5.62],
+  ];
+  for (const side of [-1, 1])
+    sheet(
+      d,
+      slope.map(([y, zz]) => [side * 0.105, y, zz]),
+      panel,
+      [side, 0, 0],
+    );
+  quad(
     d,
-    [
-      [-0.32, 1.73],
-      [0.32, 1.73],
-      [0.42, 1.9],
-      [0.435, 2.32],
-      [-0.435, 2.32],
-      [-0.42, 1.9],
-    ].map(([x, y]) => [x, y, 5.82]),
+    [-0.105, ...slope[0]],
+    [0.105, ...slope[0]],
+    [0.105, ...slope[1]],
+    [-0.105, ...slope[1]],
+    panel,
+    [0, 1, -1],
+  );
+  quad(
+    d,
+    [-0.105, ...slope[1]],
+    [0.105, ...slope[1]],
+    [0.105, ...slope[2]],
+    [-0.105, ...slope[2]],
     panel,
     [0, 0, -1],
   );
-  // Fit: dark liners follow the skin from the floor up to the canopy sill, the console tops and the
-  // floor run out to them and a bulkhead closes the nose ahead of the pedals, so no painted skin
-  // shows beside the consoles, around the panel or along the sill (it did all round the old
-  // sloped side walls).
-  sillLiner(d, root, {
-    zFrom: 3.85,
-    zTo: 5.83,
-    yFrom: 1.69,
-    yTo: 2.8,
-    material: panel,
-    zSteps: 20,
-    inset: 0.02,
+  beveledBox(d, [0.15, 0.24, 0.36], [0, floor + 0.115, 5.36], panel, 0.012);
+  controlPanel(cabin, 'Typhoon-pedestal-face', {
+    at: [0, 2.2445, 5.3905],
+    rotation: [Math.atan2(5.52 - 5.262, 2.352 - 2.135), 0, 0],
+    size: [0.198, 0.32],
+    look: grey,
+    rows: [
+      { row: 'k:BARO k:SET', h: 0.8 },
+      { row: 'b:NORM b:STBY/#7e2f28 h', h: 1 },
+      { row: 'b:GPS b:INS b:MLS', h: 0.8 },
+      { row: 't:LGT t:DIM k:FLD', h: 0.9 },
+    ],
   });
-  consoleShelf(d, root, { zFrom: 3.9, zTo: 5.4, y: 2.265, x: 0.45, material: panel, inset: 0.025 });
-  consoleShelf(d, root, {
-    zFrom: 3.85,
-    zTo: 5.83,
-    y: 1.718,
-    x: 0.29,
-    material: panel,
-    steps: 10,
-    inset: 0.025,
-  });
-  cockpitBulkhead(d, root, { z: 5.835, yFrom: 1.69, yTo: 2.5, material: panel });
-  for (const side of [-1, 1]) {
-    d.box([0.18, 0.25, 1.5], [side * 0.36, 2.14, 4.65], panel);
-    const g = group(cabin, `Typhoon-console-${side}`, [side * 0.36, 2.27, 4.55]);
-    g.rotation.x = Math.PI / 2;
-    const gd = detailKit(g, g.name);
-    for (const [i, label] of (side === 1
-      ? ['FUEL', 'POWER', 'START', 'COMM']
-      : ['LIGHT', 'CANOPY', 'OXY', 'ECS']
-    ).entries()) {
-      const v = 0.49 - i * 0.3;
-      gd.box([0.16, 0.27, 0.008], [0, v, 0], panel);
-      outline(
-        gd,
-        [
-          [-0.078, v - 0.13, -0.006],
-          [0.078, v - 0.13, -0.006],
-          [0.078, v + 0.13, -0.006],
-          [-0.078, v + 0.13, -0.006],
+  // Consoles: gray plates with white legends, black rotary knobs, yellow-and-black guards. The
+  // throttle quadrant is forward on the left, engine start behind it.
+  const bank = (side, list) =>
+    consolePanels(
+      cabin,
+      `Typhoon-console-${side > 0 ? 'left' : 'right'}`,
+      { x: side * 0.376, y: deck, front: 5.2, width: 0.206, look: flat },
+      list,
+    );
+  bank(1, [
+    [
+      0.4,
+      {
+        rows: [
+          { row: 't:LP_L t:LP_R h', h: 0.55 },
+          { row: 'x', h: 2.2 },
+          { row: 't:BOOST t:XFEED t:TANK', h: 0.55 },
         ],
-        0.0015,
+        draw: () =>
+          [38, -20]
+            .map(
+              (x) =>
+                artBox(x, 6, 11, 208, '#0c0e0f', 'rx="4"') +
+                [-80, -40, 0, 40, 80].map((y) => artBox(x + 10, y + 6, 5, 0.9, '#f1f3ee')).join(''),
+            )
+            .join(''),
+      },
+    ],
+    [0.17, { title: 'ENGINE START', rows: ['x', { row: 'c:APU c:L_GBX c:R_GBX', h: 0.45 }] }],
+    [0.2, { title: 'COMMS', rows: ['k:UHF k:VHF k:AUD', 'k:MIC k:NAV K:XPDR'] }],
+    [0.16, { rows: ['t:BATT g:EMGY h', 't:L_GEN t:R_GEN t:TRU'] }],
+    [0.19, { title: 'ANTI-G', rows: ['k:FLOW t:TEST o', 't t t'] }],
+  ]);
+  bank(-1, [
+    [0.2, { title: 'LIGHTING', rows: ['k:MHDD k:HUD k:PNL', 'k:FORM t:NAV k:ANTI'] }],
+    [0.2, { title: 'CANOPY', rows: ['x'] }],
+    [0.2, { title: 'ENVIRON', rows: ['K:TEMP k:FLOW', 't:DEMST t:RAM h'] }],
+    [0.17, { title: 'OXYGEN', rows: ['d o T:100%'] }],
+    [0.17, { title: 'DEFENCE AIDS', rows: ['w:AUTO/#7fe08e w:32/#7fe08e', 'b b b b'] }],
+    [0.18, { rows: ['k k k', 't t g'] }],
+  ]);
+  // On the sills: canopy lock lugs and the hand grip at the windscreen arch.
+  for (const side of [-1, 1])
+    for (const zz of [4.42, 4.86, 5.24]) {
+      const [x, y] = padAt(side, zz);
+      d.box([0.034, 0.012, 0.05], [x + side * 0.033, y + 0.02, zz], black);
+      d.rod(
+        [x + side * 0.025, y + 0.027, zz - 0.016],
+        [x + side * 0.025, y + 0.027, zz + 0.016],
+        0.005,
         black,
       );
-      gd.text(label, [0, v + 0.09, -0.009], 0.009, Math.PI, ink);
-      // START (left) and CANOPY (right) carry stations (end of this function).
-      const station = (side === 1 && i === 2) || (side === -1 && i === 1);
-      for (const x of [-0.045, 0.04]) {
-        if (!station) {
-          gd.add(new T.CylinderGeometry(0.0085, 0.0095, 0.01, 16).rotateX(Math.PI / 2), button, [
-            x,
-            v - 0.05,
-            -0.009,
-          ]);
-          gd.add(bar([x, v + 0.015, -0.004], [x, v + 0.022, -0.02], 0.0016, 10, 0.0024), m.metal);
-        }
-        for (const y of [-0.115, 0.115])
-          gd.add(new T.CircleGeometry(0.003, 6).rotateY(Math.PI), black, [x * 1.5, v + y, -0.007]);
-      }
-      if (i === 2 && side === -1) {
-        gd.box([0.038, 0.043, 0.003], [0.02, v - 0.05, -0.009], amber);
-        for (let n = 0; n < 3; n++)
-          gd.rod(
-            [0.001 + n * 0.011, v - 0.071, -0.012],
-            [0.011 + n * 0.011, v - 0.03, -0.012],
-            0.002,
-            black,
-          );
-      }
     }
-    gd.finish();
-  }
-  const sg = group(cabin, 'Typhoon-Mk16A', [0, 2.2, 4.55]);
-  sg.rotation.x = -0.2;
-  const sd = detailKit(sg, sg.name);
-  beveledBox(sd, [0.47, 0.13, 0.5], [0, 0, 0.18], seat);
-  beveledBox(sd, [0.43, 0.68, 0.14], [0, 0.38, -0.08], seat);
-  beveledBox(sd, [0.28, 0.25, 0.18], [0, 0.88, -0.08], black);
-  for (const side of [-1, 1]) {
-    sd.rod([side * 0.25, -0.12, -0.17], [side * 0.25, 1.02, -0.17], 0.022, m.metal);
-    sheet(
-      sd,
-      [
-        [side * 0.08, 0.72, 0.005],
-        [side * 0.14, 0.72, 0.005],
-        [side * 0.1, 0.11, 0.12],
-        [side * 0.04, 0.11, 0.12],
-      ],
-      belt,
-      [0, 0, 1],
-    );
-    sheet(
-      sd,
-      [
-        [side * 0.23, 0.07, 0.3],
-        [side * 0.23, 0.12, 0.35],
-        [0, 0.13, 0.18],
-        [0, 0.08, 0.13],
-      ],
-      belt,
-      [0, 1, 1],
-    );
-    sd.box([0.05, 0.08, 0.14], [side * 0.255, 0.1, 0.17], black);
-  }
-  sd.add(
-    new T.CylinderGeometry(0.035, 0.035, 0.016, 16).rotateX(Math.PI / 2),
-    black,
-    [0, 0.12, 0.19],
-  );
-  sd.ring(0.05, 0.008, [0, 0.12, 0.43], amber);
-  for (let i = 0; i < 12; i++) {
-    const a = (i * Math.PI) / 6;
-    sd.add(new T.SphereGeometry(0.0085, 6, 4), black, [
-      Math.sin(a) * 0.05,
-      0.12 + Math.cos(a) * 0.05,
-      0.43,
-    ]);
-  }
+  // Mk 16A seat in olive with a black shell, its loop handle between the thighs.
+  const seatGroup = group(cabin, 'Typhoon-Mk16A', [0, 2.29, 4.69]),
+    sd = detailKit(seatGroup, seatGroup.name);
+  crewSeat(sd, 'martin', {
+    floor: 2.29 - floor,
+    palette: {
+      cushion: mat('Typhoon-seat', '#474a2e', { roughness: 0.94 }),
+      shell: mat('Typhoon-seat-shell', '#23272a', { roughness: 0.75 }),
+      strap: mat('Typhoon-harness', '#7f8d88', { roughness: 0.95 }),
+    },
+  });
   sd.finish();
-  const stick = group(cabin, 'Typhoon-stick', [0, 1.87, 5.17]),
+  const stick = group(cabin, 'Typhoon-stick', [0, 1.95, 5.165]),
     st = detailKit(stick, stick.name);
   // Tall centre stick in a rubber boot, the Eurofighter grip with its crowded thumb shelf.
-  stickGeometry(st, { style: 'euro', height: 0.5, rake: -0.05, shaft: 0.014, scale: 1.05 });
+  stickGeometry(st, { style: 'euro', height: 0.42, rake: -0.05, shaft: 0.014, scale: 1.05 });
   st.finish();
+  beveledBox(d, [0.13, 1.95 - floor, 0.15], [0, (1.95 + floor) / 2, 5.165], panel, 0.012);
   bindings.push(
     { node: stick.name, source: 'pitchInput', property: 'rotation', axis: 'x', scale: -0.2 },
     { node: stick.name, source: 'rollInput', property: 'rotation', axis: 'z', scale: 0.17 },
   );
   for (let i = 0; i < 2; i++) {
-    const g = group(cabin, `Typhoon-throttle-${i}`, [0.3 + i * 0.06, 2.27, 4.95]),
+    const g = group(cabin, `Typhoon-throttle-${i}`, [0.338 + i * 0.058, deck, 4.99]),
       gd = detailKit(g, g.name);
     // Twin throttles: the outboard (left engine) grip carries the switches, the inboard one is a
     // plain hand rest; a single slot each in the console's quadrant block.
     leverGeometry(gd, { style: i === 1 ? 'hotas-euro' : 'hotas-right', height: 0.075, side: 1 });
     gd.finish();
-    d.box([0.01, 0.003, 0.2], [0.3 + i * 0.06, 2.2745, 4.95], black);
     bindings.push({
       node: g.name,
       source: 'power',
@@ -1235,9 +1189,9 @@ function typhoonCockpit(root, m) {
     });
   }
   for (const side of [-1, 1]) {
-    const g = group(cabin, `Typhoon-pedal-${side}`, [side * 0.15, 1.89, 5.42]),
+    const g = group(cabin, `Typhoon-pedal-${side}`, [side * 0.165, 1.89, 5.52]),
       gd = detailKit(g, g.name);
-    pedalGeometry(gd, { style: 'fighter', side, drop: 0.09, scale: 1.04, lean: 0.32 });
+    pedalGeometry(gd, { style: 'fighter', side, drop: 0.165, scale: 1.04, lean: 0.32 });
     gd.finish();
     bindings.push({
       node: g.name,
@@ -1247,9 +1201,18 @@ function typhoonCockpit(root, m) {
       scale: -side * 0.06,
     });
   }
-  const lamp = group(cabin, 'Typhoon-gear-lamp', [0.35, 2.405, z - 0.03]),
+  const frontAt = (side, u, v, out = 0.004) => [
+      side * 0.386 + u,
+      2.523 + v * Math.cos(tiltA) + out * Math.sin(tiltA),
+      5.392 + v * Math.sin(tiltA) - out * Math.cos(tiltA),
+    ],
+    tilt = [tiltA, 0, 0],
+    top = [Math.PI / 2, 0, 0],
+    plate = (side, zz, dx = 0) => [side * 0.376 + dx, deck + 0.004, zz];
+  const lamp = group(cabin, 'Typhoon-gear-lamp', frontAt(1, -0.05, -0.04, 0.006)),
     ld = detailKit(lamp, lamp.name);
-  ld.box([0.012, 0.012, 0.003], [0, 0, 0], green);
+  lamp.rotation.x = tiltA;
+  ld.box([0.014, 0.014, 0.004], [0, 0, 0], green);
   ld.finish();
   bindings.push({
     node: lamp.name,
@@ -1258,85 +1221,67 @@ function typhoonCockpit(root, m) {
     scale: 1,
     missing: 'hide',
   });
-  txt('GEAR', 0.35, 2.387, 0.006);
   d.finish();
   // Where the controls are (cockpit sources in reference-review.json):
-  // the landing-gear lever on the left front console, the parking brake and flap selectors on the
+  // the landing-gear lever on the left quarter panel, the parking brake and flap selectors on the
   // right one, the airbrake on the outboard throttle grip, the engine and APU switches on the
   // left console behind the throttles, the canopy handle on the right console.
-  const frontAt = (side, u, v) => {
-      const a = 0.38;
-      return [
-        side * 0.32 + u,
-        2.28 + v * Math.cos(a) + 0.0135 * Math.sin(a),
-        5.38 + v * Math.sin(a) - 0.0135 * Math.cos(a),
-      ];
-    },
-    tilt = [0.38, 0, 0],
-    top = [Math.PI / 2, 0, 0],
-    plate = (side, i, dx = 0) => [side * 0.36 + dx, 2.2745, 4.55 + 0.49 - i * 0.3 + 0.02];
   const stations = [
-    { action: 'gear', style: 'jet', scale: 0.78, at: frontAt(1, -0.045, -0.025), rotation: tilt },
+    {
+      action: 'gear',
+      style: 'jet',
+      scale: 0.85,
+      at: frontAt(1, 0.012, -0.045),
+      rotation: tilt,
+      label: 'GEAR',
+      labelAt: [0, 0.034, -0.001],
+      labelHeight: 0.006,
+    },
     {
       action: 'brake',
       style: 'tee',
       scale: 0.75,
-      at: frontAt(-1, -0.045, -0.02),
+      at: frontAt(-1, 0.03, -0.075),
       rotation: tilt,
       label: 'PARK',
-      labelAt: [0, 0.022, -0.002],
+      labelAt: [0, 0.022, -0.001],
       labelHeight: 0.006,
     },
     {
       action: 'flaps',
       style: 'toggle',
       scale: 1.15,
-      at: frontAt(-1, -0.074, 0.07),
+      at: frontAt(-1, -0.035, -0.075),
       rotation: tilt,
       label: 'FLAP',
-      labelAt: [0, -0.026, -0.002],
+      labelAt: [0, 0.024, -0.001],
       labelHeight: 0.006,
     },
     {
       action: 'speedBrake',
       style: 'slider',
       parent: 'Typhoon-throttle-1',
-      at: [0.366, 2.405, 4.9],
+      at: [0.402, deck + 0.135, 4.94],
       rotation: [0, 0, 0],
     },
-    {
+    ...[
+      [0, 'ENG L', 0.055],
+      [1, 'ENG R', 0],
+      [undefined, 'APU', -0.055],
+    ].map(([engine, label, dx]) => ({
       action: 'engine',
-      engine: 0,
+      ...(engine === undefined ? {} : { engine }),
       style: 'guarded',
-      at: plate(1, 2, 0.045),
+      at: plate(1, 4.72, dx),
       rotation: top,
-      label: 'ENG L',
-      labelAt: [0, 0.03, -0.002],
-    },
-    {
-      action: 'engine',
-      engine: 1,
-      style: 'guarded',
-      at: plate(1, 2),
-      rotation: top,
-      label: 'ENG R',
-      labelAt: [0, 0.03, -0.002],
-    },
-    {
-      action: 'engine',
-      style: 'guarded',
-      at: plate(1, 2, -0.045),
-      rotation: top,
-      label: 'APU',
-      labelAt: [0, 0.03, -0.002],
-    },
+      label,
+      labelAt: [0, 0.03, -0.001],
+    })),
     {
       action: 'canopy',
       style: 'canopy',
-      at: plate(-1, 1),
+      at: plate(-1, 4.905),
       rotation: top,
-      label: 'CANOPY',
-      labelAt: [0, -0.045, -0.002],
     },
   ];
   return {
@@ -1347,67 +1292,4 @@ function typhoonCockpit(root, m) {
     stations,
     hud: hudSpec(...hudOutline, { profile: 'euro', field: [35, 25], center: -7.5 }),
   };
-}
-
-/** Sidewall liners from `yFrom` up to the canopy sill, `inset` inside the skin. Each station's
- * column climbs the wall in 1 cm steps and stops below `yTo` where that side's skin ends or jumps
- * to another surface (a shoulder or chine outboard), so the liner meets the sill instead of
- * leaving a painted strip above its last row, and never reaches out through the skin. */
-function sillLiner(
-  d,
-  root,
-  { zFrom, zTo, yFrom, yTo, material, zSteps = 14, ySteps = 8, inset = 0.008 },
-) {
-  for (const side of [1, -1]) {
-    const columns = [];
-    for (let i = 0; i <= zSteps; i++) {
-      const z = zFrom + ((zTo - zFrom) * i) / zSteps,
-        segments = skinSection(root, z);
-      let lo = yFrom,
-        last = wallAt(segments, yFrom, side);
-      if (last === undefined) {
-        columns.push(undefined);
-        continue;
-      }
-      for (let y = yFrom + 0.01; y <= yTo + 1e-9; y += 0.01) {
-        const x = wallAt(segments, y, side);
-        if (x === undefined || Math.abs(x - last) > 0.03) break;
-        lo = y;
-        last = x;
-      }
-      columns.push(
-        Array.from({ length: ySteps + 1 }, (_, j) => {
-          const y = yFrom + ((lo - yFrom) * j) / ySteps,
-            x = wallAt(segments, y, side);
-          return x === undefined ? undefined : [x - side * inset, y, z];
-        }),
-      );
-    }
-    for (let i = 0; i < zSteps; i++)
-      for (let j = 0; j < ySteps; j++) {
-        const corners = [
-          columns[i]?.[j],
-          columns[i + 1]?.[j],
-          columns[i + 1]?.[j + 1],
-          columns[i]?.[j + 1],
-        ];
-        if (corners.every(Boolean)) quad(d, ...corners, material, [-side, 0, 0]);
-      }
-  }
-}
-/** A console top at height `y` from its outboard edge `x` out to the skin, both sides. */
-function consoleShelf(d, root, { zFrom, zTo, y, x, material, steps = 8, inset = 0.008 }) {
-  for (const side of [1, -1]) {
-    const row = [];
-    for (let i = 0; i <= steps; i++) {
-      const z = zFrom + ((zTo - zFrom) * i) / steps,
-        wall = wallAt(skinSection(root, z), y, side);
-      if (wall !== undefined) row.push([z, wall - side * inset]);
-    }
-    for (let i = 0; i + 1 < row.length; i++) {
-      const [z0, w0] = row[i],
-        [z1, w1] = row[i + 1];
-      quad(d, [side * x, y, z0], [side * x, y, z1], [w1, y, z1], [w0, y, z0], material, [0, 1, 0]);
-    }
-  }
 }

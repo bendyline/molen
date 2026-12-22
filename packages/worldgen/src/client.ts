@@ -52,6 +52,7 @@ export {
   InteriorStreamer,
   type InteriorStreamingOptions,
   type InteriorStreamingStats,
+  interiorPublished,
 } from './client/interior-streamer';
 export type { ResolvedMaterialSet, ResolvedMaterialSetOptions } from './client/materials';
 export {

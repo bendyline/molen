@@ -42,6 +42,8 @@ export function stubCreateViewer(actual: typeof Client) {
       setHaze: () => {},
       setLens: () => {},
       setLensFocus: () => {},
+      setAmbientOcclusion: () => {},
+      setBloom: () => {},
       setWeatherTimeOverride: () => {},
       drawAfterLens: () => () => {},
       stats: () => ({ drawCalls: 0, triangles: 0 }),

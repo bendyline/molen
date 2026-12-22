@@ -13,13 +13,15 @@ import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import * as T from 'three';
 import { GLTFExporter } from 'three/addons/exporters/GLTFExporter.js';
-import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { mergeGeometries, mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
 import { completeCockpitControls } from '../../../../../../packages/entities/scripts/aircraft/cockpit-controls.mjs';
 import {
   embedCockpitTextures,
   finishAircraftCockpit,
   writeCockpitTextures,
 } from '../../../../../../packages/entities/scripts/aircraft/cockpit-surfaces.mjs';
+import { finishGauges } from '../../../../../../packages/entities/scripts/aircraft/gauge-atlas.mjs';
+import { declareDisplays } from '../../../../../../packages/entities/scripts/aircraft/glass-screens.mjs';
 import { addRivetRows } from '../../../../../../packages/entities/scripts/vehicle-detail.mjs';
 import { addInterior } from './interior.mjs';
 
@@ -595,6 +597,7 @@ function cabin(parent) {
       else dst.indices.push(start, start + 2, start + 1, start, start + 3, start + 2);
     }
   };
+  const lined = new Map();
   for (let j = 0; j < rows; j++)
     for (let i = 0; i < columns; i++) {
       const q0 = (top * j) / rows,
@@ -608,10 +611,12 @@ function cabin(parent) {
         { q: q0, t: t1 },
       ];
       if (j === 0) rest = rest.slice(1);
+      let whole = j > 0;
       for (const { name, material, field } of glazing) {
         if (!rest) break;
         const [inside, outside] = split(rest, field);
         if (inside?.length > 2) {
+          whole = false;
           emit(name, inside);
           buffer(name).material = material;
         }
@@ -620,12 +625,60 @@ function cabin(parent) {
       if (rest?.length > 2) {
         emit('cabin-panels', rest);
         // The lining stops at the aft bulkhead; nothing behind it can be seen from the cabin.
-        if (28 + q0 * q0 < 126) {
-          emit('cabin-interior', rest, LINING);
-          reveal(rest);
-        }
+        if (28 + q0 * q0 < 126) lined.set(j * columns + i, { polygon: rest, whole });
       }
     }
+  // Away from the windows the lining needs no such fine cells: whole ones join into panels of four
+  // by four, or two by two.
+  const panels = [],
+    joined = new Set(),
+    wrap = (i) => i % columns;
+  for (const size of [4, 2])
+    for (let j = 0; j + size <= rows; j += size)
+      for (let i = 0; i < columns; i += size) {
+        const cells = Array.from(
+          { length: size * size },
+          (_, k) => (j + Math.floor(k / size)) * columns + i + (k % size),
+        );
+        if (!cells.every((cell) => lined.get(cell)?.whole && !joined.has(cell))) continue;
+        for (const cell of cells) joined.add(cell);
+        panels.push([j, i, size]);
+      }
+  const corners = new Set();
+  const mark = (j, i, size) => {
+    for (const [dj, di] of [
+      [0, 0],
+      [size, 0],
+      [size, size],
+      [0, size],
+    ])
+      corners.add((j + dj) * columns + wrap(i + di));
+  };
+  for (const [cell, { polygon }] of lined) {
+    if (joined.has(cell)) continue;
+    mark(Math.floor(cell / columns), cell % columns, 1);
+    emit('cabin-interior', polygon, LINING);
+    reveal(polygon);
+  }
+  for (const panel of panels) mark(...panel);
+  for (const [j, i, size] of panels) {
+    // A panel keeps every corner its finer neighbors have on its edges, so no seam opens.
+    const steps = Array.from({ length: size }, (_, k) => k),
+      edge = [
+        ...steps.map((k) => [k, 0]),
+        ...steps.map((k) => [size, k]),
+        ...steps.map((k) => [size - k, size]),
+        ...steps.map((k) => [0, size - k]),
+      ].filter(([dj, di]) => corners.has((j + dj) * columns + wrap(i + di)));
+    emit(
+      'cabin-interior',
+      edge.map(([dj, di]) => ({
+        q: (top * (j + dj)) / rows,
+        t: ((i + di) * Math.PI * 2) / columns,
+      })),
+      LINING,
+    );
+  }
   for (const [name, data] of buffers) {
     const geometry = new T.BufferGeometry();
     geometry.setAttribute('position', new T.Float32BufferAttribute(data.positions, 3));
@@ -955,6 +1008,64 @@ const pylonTop = spline([
   [152.2, 75.9],
   [156, 75.6],
 ]);
+/** Cut a mesh 7 mm under the body's skin, between it and the lining: what shows above the roof,
+ * and what hangs below it forward of the aft bulkhead (the rest is never seen). */
+function splitAtRoof(geometry) {
+  const { position, normal } = geometry.attributes,
+    parts = { outside: [], inside: [] };
+  const corner = (i) => {
+    const p = new T.Vector3().fromBufferAttribute(position, i),
+      [up, along] = [p.y - KEEL, p.z - DATUM_Z],
+      sta = 100 - (along * cosP + up * sinP) / IN,
+      s = section(sta),
+      across = clamp(Math.abs(p.x) / IN / s.breadth, 0, 1),
+      roof =
+        s.belt + (s.crown - s.belt) * Math.pow(1 - Math.pow(across, UPPER_POWER), 1 / UPPER_POWER);
+    return {
+      p,
+      n: new T.Vector3().fromBufferAttribute(normal, i),
+      sta,
+      over: (up * cosP - along * sinP) / IN - roof + 0.28,
+    };
+  };
+  const corners = Array.from({ length: position.count }, (_, i) => corner(i)),
+    index = geometry.index.array;
+  for (let i = 0; i < index.length; i += 3) {
+    const triangle = [0, 1, 2].map((k) => corners[index[i + k]]);
+    for (const [name, sign] of [
+      ['outside', 1],
+      ['inside', -1],
+    ]) {
+      if (sign < 0 && triangle.every(({ sta }) => sta > 123)) continue;
+      const polygon = triangle.flatMap((a, k) => {
+        const b = triangle[(k + 1) % 3],
+          kept = a.over * sign >= 0 ? [a] : [];
+        if (a.over >= 0 === b.over >= 0) return kept;
+        const t = a.over / (a.over - b.over);
+        return [...kept, { p: a.p.clone().lerp(b.p, t), n: a.n.clone().lerp(b.n, t).normalize() }];
+      });
+      for (let k = 1; k < polygon.length - 1; k++)
+        parts[name].push(polygon[0], polygon[k], polygon[k + 1]);
+    }
+  }
+  return Object.fromEntries(
+    Object.entries(parts).map(([name, list]) => {
+      const part = new T.BufferGeometry();
+      for (const [attribute, key] of [
+        ['position', 'p'],
+        ['normal', 'n'],
+      ])
+        part.setAttribute(
+          attribute,
+          new T.Float32BufferAttribute(
+            list.flatMap((v) => v[key].toArray()),
+            3,
+          ),
+        );
+      return [name, mergeVertices(part, 1e-6)];
+    }),
+  );
+}
 function pylon(parent) {
   const base = 50,
     summit = 77.7,
@@ -996,7 +1107,12 @@ function pylon(parent) {
       .reduce((sum, p) => sum.map((v, i) => v + p[i] / n), [0, 0, 0])
       .map((v, i) => (i === 1 ? v + 0.004 : v));
   rings.push(last.map(() => middle));
-  ringSurface(parent, 'transmission-fairing', rings, olive);
+  // The fairing's foot stands inside the cabin, over the crew's shoulders: below the roof it is the
+  // transmission cover, in the cabin's own trim, and only the part above wears the livery.
+  const fairing = ringSurface(parent, 'transmission-fairing', rings, olive),
+    { outside, inside } = splitAtRoof(fairing.geometry);
+  fairing.geometry = outside;
+  mesh(parent, 'cabin-interior-transmission-cover', inside, green);
   for (const side of [-1, 1]) {
     const inlet = new T.BufferGeometry(),
       a = at(103.8, 69.2, side * 1.4),
@@ -1401,12 +1517,15 @@ function helicopter() {
         }),
       );
   addRivetRows(g, [g.getObjectByName('tail-boom'), g.getObjectByName('cabin-panels')], rows);
-  addInterior(g, interiorLayout, {
+  const interior = addInterior(g, interiorLayout, {
     ...api,
     frame: { position: at(100, 0), pitch: PITCH },
     wall: (sta, wl) => halfBreadth(sta, wl) * IN,
+    crown: (sta) => section(sta).crown,
+    onSkin,
+    windows: [smoothLoop(doorWindow, 3), smoothLoop(cargoWindow, 2)],
   });
-  return g;
+  return { model: g, interior };
 }
 /**
  * Components that should be exactly 0 (sin(PI), tube frames on an axis) come out as ~1e-16
@@ -1432,14 +1551,19 @@ const pinned = JSON.parse(sourceText).files.models.find(
 if (!pinned) throw new Error(`${sourcePath}: models/source.glb has no sha256 pin`);
 const definition = JSON.parse(await readFile(resolve(root, '../entity.types.json'), 'utf8'));
 const controlSpec = Object.values(definition.types)[0].components.aircraft.spec;
-const model = helicopter();
+const { model, interior } = helicopter();
+// Both are this build's own, so a second run starts from the same place as the first.
+controlSpec.visual.interior = interior;
+delete controlSpec.visual.displays;
 // interior.json authors the panel in its own leaning frame; the control module wants its face in
 // the model's frame.
-const panelFace = model.getObjectByName('instrument-panel').getWorldPosition(new T.Vector3());
+const panelFace = model.getObjectByName('instrument-cluster').getWorldPosition(new T.Vector3());
 const controlledModel = completeCockpitControls(model, controlSpec, {
   panelZ: panelFace.z,
   letteringFont: 'technical',
 });
+declareDisplays(controlledModel, controlSpec);
+await finishGauges(controlledModel, controlSpec);
 finishAircraftCockpit(controlledModel, controlSpec, 'oh-6');
 const { completeAircraftArticulation } = await import(
   '../../../../../../packages/entities/scripts/aircraft-articulation.mjs'

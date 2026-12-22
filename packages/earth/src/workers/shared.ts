@@ -32,6 +32,7 @@ import {
   setScratchPoolBytes,
 } from '@bendyline/molen-terrain/client';
 import { installWorldgenWorker } from '@bendyline/molen-worldgen-earth/worker';
+import { MeshoptSimplifier } from 'meshoptimizer/simplifier';
 
 /** What the page posts: one role to serve over a port, a liveness check, or its goodbye. */
 interface SharedRequest {
@@ -65,8 +66,8 @@ function serve(page: PageLink, left?: () => void): void {
   };
   const installers: Record<string, (port: never) => unknown> = {
     elevation: installTerrainElevationWorker,
-    landcover: (port) => installTerrainLandcoverWorker(port, read),
-    surface: (port) => installTerrainSurfaceWorker(port, read),
+    landcover: (port) => installTerrainLandcoverWorker(port, read, MeshoptSimplifier),
+    surface: (port) => installTerrainSurfaceWorker(port, read, MeshoptSimplifier),
     worldgen: (port) => installWorldgenWorker(port, read),
     material: installMaterialBakeWorker,
     semantic: installTerrainSemanticDecoderWorker,

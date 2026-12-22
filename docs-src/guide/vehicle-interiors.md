@@ -210,7 +210,8 @@ Aircraft signals are `airspeed`/`trueAirspeed` (true air-relative speed, m/s),
 `altitude`/`altitudeAGL` (m), `verticalSpeed` (m/s),
 `heading`/`pitch`/`roll` (radians), `rpm`/`power` (0–1), `pitchInput`/`rollInput`/`yawInput`
 and `elevator` (-1–1), `gear`/`flaps` (the positions 0–1 as they travel, 0 up), and
-`engine`/`brake`/`grounded` (0 or 1). Calibration belongs to each model.
+`engine`/`brake`/`grounded` (0 or 1). `fuel` is the kilograms on board: full tanks until some has
+burned, and unavailable for an aircraft without a fuel model. Calibration belongs to each model.
 Additional signals are `groundSpeed` (horizontal m/s), `angleOfAttack`/`sideslip` (radians),
 `pitchRate`/`rollRate`/`yawRate` (rad/s), `loadFactor` (g), and `stalled`/`crashed` (0 or 1).
 Unavailable optional simulation fields stay unavailable. `rpmNormalized` aliases `rpm`.
@@ -343,11 +344,36 @@ for inspecting derived readings without a renderer.
 Gauge motion is only as accurate as its measurement. True airspeed is not indicated airspeed;
 world Y is not a pressure altimeter with a pilot-set reference; normalized engine RPM is not
 turbine N1/N2; sideslip is not a slip/skid ball's lateral specific force. Use correctly modeled
-system readings where available, and identify approximations. Never drive fuel, oil pressure,
-navigation receivers or clocks from unrelated values just to make a needle move. A future
-system can publish those readings through the same component sources without changing the
-gauge renderer. See the FAA's [Flight Instruments chapter](https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-8-flight-instruments)
+system readings where available, and identify approximations. A gauge for something the simulation
+carries, such as fuel on board or height above the ground, reads that and never a fixed amount.
+Never drive fuel quantity, navigation receivers or clocks from unrelated values just to make a
+needle move.
+
+An aircraft's engine and systems gauges are the one exception. The aircraft state carries no oil
+pressure or temperature, turbine, cylinder or coolant temperature, fuel pressure or flow, hydraulic
+pressure, suction or electrical load. These may follow engine speed or power along a curve stated
+in the model's builder (`reads` in the gauge kit), so that a running engine looks alive and a
+stopped one falls to rest. They are plausible, not simulated. A future system can publish the real
+readings through the same component sources without changing the gauge renderer.
+
+See the FAA's [Flight Instruments chapter](https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-8-flight-instruments)
 for instrument principles and distinctions.
+
+### Live flight displays
+
+A glass cockpit declares its screens in `spec.visual.displays`: a page (`pfd`, `nd`, `mfd`,
+`engine`, `systems`, `standby`, `radar`, `text` and others), a style (Garmin, Boeing, Airbus, fighter), and
+the glass's center, normal and size in model coordinates. The aircraft renderer paints them from
+the flight's own readings while the camera is within about three meters of the pilot's eye. No
+canvas exists farther away, so parked aircraft and traffic cost nothing; the model's glass then
+shows a still picture. The primary flight displays repaint 15 times a second. The other pages take
+turns and share one upload about four times a second.
+
+Attitude, speeds, heights, heading, engine speed and power, gear, flaps and fuel are the flight's
+own values. Navigation is not simulated, so no route, waypoint, deviation or engaged autopilot mode
+is drawn. Radio frequencies are fixed examples, and keypad units show a printed sample page. Engine
+temperatures, oil figures and fuel flow on an engine page are approximations that follow engine
+speed and power, as [the wiring rules](#reusable-instrument-wiring) allow.
 
 ## Exterior animation
 

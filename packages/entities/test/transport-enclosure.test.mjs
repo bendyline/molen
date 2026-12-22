@@ -1,11 +1,11 @@
 import { readFile } from 'node:fs/promises';
 import { DoubleSide, Raycaster, Vector3 } from 'three';
-import { beforeAll, describe, expect, it } from 'vitest';
+import { beforeAll, describe, expect, it, vi } from 'vitest';
 import {
   createAircraftInstrumentViews,
   createAircraftVisual,
 } from '../../client/dist/aircraft.mjs';
-import { createModelSignalVisual, readModelSignals } from '../../client/dist/instruments.mjs';
+import { recordDisplayText } from './helpers/display-text.mjs';
 import { GLTFLoader } from './helpers/gltf-loader.mjs';
 
 const base = new URL('../../../content/entities/', import.meta.url);
@@ -128,72 +128,56 @@ describe.each(slugs)('%s flight-deck enclosure', (slug) => {
     });
 
     it('shares the live primary speed and altitude readouts with the chase camera', () => {
+      const written = recordDisplayText();
       const spec = components.aircraft.spec;
       const visual = createAircraftVisual(scene, spec);
-      const views = createAircraftInstrumentViews({ model: scene, spec });
+      const { displays } = visual;
+      const views = createAircraftInstrumentViews({ model: scene, spec, displays });
       expect(views.map((v) => [v.kind, v.unit])).toEqual([
         ['speed', 'kt'],
         ['altitude', 'ft'],
       ]);
-      const digits = (root, name) => {
-        const values = [];
-        const glyph = new RegExp(`^${name}-([0-9])-([0-9])$`);
-        root.traverseVisible((node) => {
-          const match = node.name.match(glyph);
-          if (match) values.push(`${match[1]}${match[2]}`);
-        });
-        return values
-          .sort()
-          .map((v) => v[1])
-          .join('');
-      };
+      // Both pilots have a flight display in front of them, and share the standby between them.
+      const pages = (page) => spec.visual.displays.filter((d) => d.page === page);
+      expect(
+        pages('pfd')
+          .map((d) => Math.sign(d.center[0]))
+          .sort(),
+      ).toEqual([-1, 1]);
+      expect(pages('standby').length).toBeGreaterThan(0);
+      let time = 0;
       for (const [airspeed, altitude, knots, feet] of [
-        [0, 648.31, '0', '2127'],
+        [0, 648.31, '0', '2130'],
         [62.25, 661.42, '121', '2170'],
         [200, 10668, '389', '35000'],
-        [35, -30.48, '68', '100'],
-      ]) {
-        // Alternate between seat and chase distances while the readings change.
-        visual.updateView(airspeed > 0 ? [0, 4, -25] : spec.pilotEye);
-        visual.update(
-          { ...components.aircraftState, airspeed, altitudeAGL: 7.62 },
-          components.aircraftInput,
-          altitude,
-        );
-        scene.updateMatrixWorld(true);
-        for (const name of [
-          'horizon-0',
-          slug === 'a220-300' || slug === 'dash-8-q400' ? 'horizon-4' : 'horizon-3',
-          'standby',
-        ]) {
-          expect(digits(scene, `${name}-speed`)).toBe(knots);
-          expect(digits(scene, `${name}-altitude`)).toBe(feet);
-          expect(scene.getObjectByName(`${name}-altitude-minus`).visible).toBe(altitude < 0);
+        [35, -30.48, '68', '-100'],
+      ])
+        for (const seated of [true, false]) {
+          // Alternate between seat and chase distances while the readings change.
+          time += 1;
+          visual.updateView(seated ? spec.pilotEye : [0, 4, -25]);
+          written.length = 0;
+          visual.update(
+            { ...components.aircraftState, airspeed, altitudeAGL: 7.62 },
+            components.aircraftInput,
+            altitude,
+            { equivalentAirspeed: airspeed },
+            time,
+          );
+          // The screens themselves are painted for someone in the cockpit only. Their altitude
+          // turns in twenties, as a primary display's last drum does.
+          const drum = String(Math.round(altitude / 0.3048 / 20) * 20);
+          if (seated) expect(written).toEqual(expect.arrayContaining([knots, drum]));
+          else expect(written).toEqual([]);
+          for (const view of views) {
+            written.length = 0;
+            view.sync();
+            // The boxed reading is written over the scale, last.
+            expect(written.at(-1)).toBe(view.kind === 'speed' ? knots : feet);
+          }
         }
-        for (const view of views) {
-          view.sync();
-          const name = `horizon-0-${view.kind}`;
-          expect(digits(view.scene, name)).toBe(view.kind === 'speed' ? knots : feet);
-          if (view.kind === 'altitude')
-            expect(view.scene.children.some((n) => n.visible && n.name.includes('-minus'))).toBe(
-              altitude < 0,
-            );
-        }
-      }
-      // A standalone scene has no aircraft camera. Its model bindings must still select
-      // just one glyph per place, with absolute altitude distinct from ground clearance.
-      const signals = components['model.signals'];
-      const snapshot = {
-        ...components,
-        aircraftState: { ...components.aircraftState, airspeed: 62.25, altitudeAGL: 7.62 },
-        transform: { pos: [0, 661.42, 0] },
-      };
-      createModelSignalVisual(scene, signals).update(
-        readModelSignals(signals.sources, (k) => snapshot[k]),
-      );
-      expect(digits(scene, 'horizon-0-speed')).toBe('121');
-      expect(digits(scene, 'horizon-0-altitude')).toBe('2170');
-      expect(digits(scene, 'horizon-0-radar-feet')).toBe('25');
+      visual.dispose();
+      vi.unstubAllGlobals();
     });
   }
 });

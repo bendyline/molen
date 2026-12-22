@@ -674,12 +674,12 @@ export function createTerrainSurfaceObject(
         detailed ? { covered: opening(road) } : undefined,
       );
   }
-  const bridgeMesh = bridges.mesh('surfaces:bridges', roadMaterial);
+  const bridgeMesh = bridges.weldedMesh('surfaces:bridges', roadMaterial);
   if (bridgeMesh) {
     bridgeMesh.castShadow = true;
     group.add(bridgeMesh);
   }
-  const supportMesh = approachSupports.mesh('surfaces:approach-supports', roadMaterial);
+  const supportMesh = approachSupports.weldedMesh('surfaces:approach-supports', roadMaterial);
   if (supportMesh) {
     supportMesh.castShadow = true;
     supportMesh.receiveShadow = true;

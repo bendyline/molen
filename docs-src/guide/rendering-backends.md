@@ -201,15 +201,18 @@ in scene space before tone mapping. Distant water and terrain can look brighter 
 
 | | WebGL | WebGPU |
 | --- | --- | --- |
+| Near sun shadows (`near` in `setShadowFocus`) | A finer shadow map in front of a camera close to the ground: 1 to 2 cm texels | None: the focused map's texels, 8 cm around a walker |
 | Far sun shadows (`setFarShadowCasters`) | A second, wider shadow map | None: scenery past the focused map stays sunlit |
 | The focused sun map from high up, and at night (`holdShadows`) | Stands between drawings while its texels are coarse or its sun is dark | Same schedule, with all casters available on redraws |
 | The driven car's or flown aircraft's sun shadow (`setShadowSubject`) | A map of its own that travels with it: the shadow holds its shape | The focused map: the shadow's outline changes as it moves; from a car's driver's seat the car casts none, and an aircraft casts none once the map's texels pass 0.15 m |
-| Sun shadow filter | PCF | Soft PCF, except at the low shadow quality |
-| Ambient occlusion | None | `setAmbientOcclusion`, off by default |
+| Sun shadow filter | A smooth tent over 3 x 3 texels | Soft PCF, except at the low shadow quality |
+| Ambient occlusion | Over the drawn frame, sky light only; the Earth view has it on at High and Ultra | A pass of its own that also dims the sun; off by default |
+| Bloom (`setBloom`) | Over the drawn frame; the Earth view has it on at High and Ultra | None |
 | Cloud deck haze | Mixed in after tone mapping | Mixed in before it, so distant clouds are brighter |
 | Earth view scene | Compact: half the plant scatter, and at High under half the building vertices | Compact on the low-memory profile, otherwise full |
 | Depth over a large view range (`reverseDepthBuffer`) | A reversed float buffer: the canvas's where it has one, else a frame target of the renderer's own ([terrain](terrain.md)) | A reversed float buffer |
 | Render groups (terrain tiles) out of view | Left out of the scene's walks and of shadow maps they cannot reach (`cullRenderGroups`) | Skipped outside the camera view between shadow redraws |
+| What stands behind buildings, and parts of large meshes out of sight | Left out of the frame, and far parts of streets drawn coarser (`cullHidden`) | Drawn, as built |
 | Settled render groups in view | Drawn from kept draw lists between walks (`listRenderGroups`) | Recorded as bundles while the camera is still, and only groups with no see-through part |
 
 In World Explorer the main-thread work of a frame is higher on WebGPU for the same scene, and the
@@ -233,8 +236,9 @@ and settings using [`?backend=webgpu`](https://molen.dev/play/world-explorer/?ba
 to WebGL, as the embedded Earth view does: WebGPU currently builds node state for every new
 instanced mesh, which can leave terrain preparation behind a fast aircraft despite low GPU draw
 times. Explicit `?backend=auto` still negotiates WebGPU with fallback; `?backend=webgpu` pins it.
-Screen-space [ambient occlusion](sky.md#ambient-occlusion) exists only on WebGPU and stays off
-unless `?ao=1` is added. The general client/viewer default remains `auto`.
+On WebGL the explorer draws [ambient occlusion](sky.md#ambient-occlusion) and [bloom](sky.md#bloom)
+at High and Ultra, and `?ao=0` or `?bloom=0` leaves one out for comparison. On WebGPU ambient
+occlusion stays off unless `?ao=1` is added. The general client/viewer default remains `auto`.
 The performance HUD displays
 the backend that actually rendered and any automatic fallback reason; its
 `#performance-status` element also exposes `data-backend` and `data-fallback-reason` for tests.

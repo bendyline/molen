@@ -118,6 +118,7 @@ export {
 } from './linear-features';
 export type { ChunkGeometry, ChunkMeshOptions } from './mesh';
 export { buildChunkGeometry, lodStepForDistance } from './mesh';
+export type { TerrainMeshSimplifier } from './mesh-levels';
 export {
   createProtomapsTerrainMvtDecoder,
   createTerrainMvtSemanticDecoder,
@@ -349,9 +350,11 @@ export {
   sampleTerrainTunnel,
   sampleTerrainTunnelFloor,
   setTerrainSurfacePassages,
+  type TerrainTunnelBranch,
   type TerrainTunnelClearance,
   type TerrainTunnelObjectOptions,
   type TerrainTunnelOptions,
+  type TerrainTunnelRouteSection,
   terrainTunnelCeiling,
   updateTerrainTunnelFittings,
   withTerrainTunnels,

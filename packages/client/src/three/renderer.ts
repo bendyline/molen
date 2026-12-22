@@ -27,10 +27,18 @@ import {
   writeSnowCover,
 } from '../weather/snow-cover';
 import { WeatherVisual } from '../weather/visual';
+import { injectAmbientShare } from './ambient-share';
 import { canvasDepthIsFloat } from './canvas-depth';
 import { FloatDepthTarget } from './depth-target';
 import { applyEnvironment, defaultEnvironment, findEnvironmentRig } from './environment';
-import { FarShadow, type FarShadowInfo, type FarShadowView, injectFarShadow } from './far-shadow';
+import { FarShadow, type FarShadowInfo, type FarShadowView } from './far-shadow';
+import {
+  type BloomSettings,
+  type FrameEffectSettings,
+  FrameEffects,
+  OCCLUSION_DEFAULTS,
+  resolveBloom,
+} from './frame-effects';
 import {
   createGpuFrameTimer,
   type GpuFrameTimer,
@@ -46,10 +54,17 @@ import {
   writeFogTop,
   writeHaze,
 } from './haze';
+import { HiddenCulling, type HiddenCullingInfo, type ListedDraws } from './hidden-culling';
 import { injectLampField, LampField } from './lamp-field';
 import { type LensFrame, LensPass, type LensSettings, lensIsNeutral, resolveLens } from './lens';
 import { injectLodFade, type LodMaskFactory, lodFadeOriginal, prepareLodMask } from './lod-fade';
 import { centroidLogDepth } from './log-depth';
+import {
+  NEAR_SHADOW_SIZE,
+  NearShadow,
+  type NearShadowInfo,
+  type NearShadowView,
+} from './near-shadow';
 import {
   createNightUniforms,
   type NightState,
@@ -78,6 +93,7 @@ import {
   type ShadowQuality,
   shadowHoldMs,
 } from './shadow-focus';
+import { installDepthOnlyShadowMaps } from './shadow-target';
 import {
   createWebGlReflectionProbeDriver,
   createWebGlSkyReflectionFilter,
@@ -93,6 +109,7 @@ import {
   type SubjectShadowInfo,
   type SubjectShadowView,
 } from './subject-shadow';
+import { injectSunShadow } from './sun-shadow';
 import { armUploadRelease, releaseUploaded } from './upload-release';
 import type { AmbientOcclusionOptions, WebGpuAmbientOcclusion } from './webgpu-ambient-occlusion';
 import { createWebGpuFrameTimer } from './webgpu-frame-timer';
@@ -160,6 +177,9 @@ const HELD_SHADOW_SHRINK = 0.7;
 /** And once the sun has moved this far, radians (0.2 degrees), as the far map is. */
 const HELD_SHADOW_SUN_TURN = 0.0035;
 
+/** The near map is drawn only where its texels are at most this share of the focused map's. */
+const NEAR_SHADOW_GAIN = 0.8;
+
 /** A focused sun map standing between drawings, as it was last drawn. */
 interface HeldShadow {
   /** `performance.now()` of the drawing. */
@@ -178,9 +198,23 @@ interface HeldShadow {
 }
 const cullMatrix = new THREE.Matrix4();
 const cullBox = new THREE.Box3();
+const drawingBuffer = new THREE.Vector2();
 /** Frames (render groups' parents) whose world matrix a culling pass has brought up to date. */
 const cullFrames = new WeakMap<THREE.Object3D, number>();
 let cullPass = 0;
+
+/** Whether anything at or under `object` would be drawn: a host's empty group of pins has not. */
+function drawsAnything(object: THREE.Object3D): boolean {
+  if (!object.visible) return false;
+  const drawn = object as THREE.Object3D & {
+    isMesh?: boolean;
+    isSprite?: boolean;
+    isLine?: boolean;
+    isPoints?: boolean;
+  };
+  if (drawn.isMesh || drawn.isSprite || drawn.isLine || drawn.isPoints) return true;
+  return object.children.some(drawsAnything);
+}
 
 /** Whether `group` is under `scene`: a group its owner has detached keeps its parent. */
 function groupInScene(group: THREE.Object3D, scene: THREE.Object3D): boolean {
@@ -248,6 +282,13 @@ export interface RendererOptions {
    */
   listRenderGroups?: boolean;
   /**
+   * WebGL, with `cullRenderGroups`: leave out what stands wholly behind the solids that render
+   * groups state (`RENDER_SOLIDS`, such as buildings' outlines), and draw only the parts in sight
+   * of meshes that say which triangles stand where (`RENDER_PARTS`). Shadow maps still get every
+   * caster (hidden-culling.ts). Default true; false draws all of it, for comparison.
+   */
+  cullHidden?: boolean;
+  /**
    * Let the sun's focused shadow map stand between drawings while its texels are coarse
    * (a high view; see `shadowHoldMs`) or its sun gives no light (night), instead of drawing it
    * every frame. Default true; false draws it every frame, for comparison.
@@ -271,6 +312,15 @@ export interface RendererOptions {
    * only a context that can build neither draws with logarithmic depth.
    */
   reverseDepthBuffer?: boolean;
+  /**
+   * WebGL with `reverseDepthBuffer`: draw every frame into the renderer's own target
+   * (depth-target.ts), and ask for a canvas without samples, which only receives the finished
+   * picture. For a host whose frames nearly all have screen effects or the lens, which need that
+   * target: a canvas that keeps the samples it was asked for holds them unused beside it (some
+   * 90 MB at 2560 x 1440). Default false: a canvas with float depth is drawn to directly until an
+   * effect needs otherwise.
+   */
+  offscreenFrame?: boolean;
   /** Compatibility fallback for large view ranges; costs early-fragment performance. */
   logarithmicDepthBuffer?: boolean;
   cameraNear?: number;
@@ -437,6 +487,7 @@ export class Renderer {
   private readonly groupRemoved = (event: { target: THREE.Object3D }): void => {
     this.renderGroups.delete(event.target);
     this.drawLists?.forget(event.target);
+    this.hiddenCulling?.forget(event.target);
   };
   /**
    * Kept draw lists for render groups in view (WebGL; see `listRenderGroups`), from the first
@@ -444,6 +495,13 @@ export class Renderer {
    */
   private drawLists: GroupDrawLists | undefined;
   private listGroups = false;
+  /** What leaves out the draws hidden behind solids (WebGL; see `cullHidden`). */
+  private hiddenCulling: HiddenCulling | undefined;
+  /** The frame's own draw list is the next one three hands its shadow pass. */
+  private hiddenArmed = false;
+  /** The render groups in view this frame, and their bounds in the world. */
+  private readonly groupsInView: THREE.Object3D[] = [];
+  private readonly boundsInView: THREE.Box3[] = [];
   /** Groups left out of the scene walk under way, to show again when it ends. */
   private readonly culledGroups: THREE.Object3D[] = [];
   private cullGroups = false;
@@ -579,10 +637,14 @@ export class Renderer {
   private lensSettings: Required<LensSettings> | undefined;
   private readonly lensFrame: LensFrame = { camera: new THREE.Camera(), focus: 1_000, amount: 0 };
   private lensPass: LensPass | undefined;
-  /** A float depth target made for the lens on a canvas that needs none for its depth. */
-  private lensTarget: FloatDepthTarget | undefined;
   private lensFailed = false;
-  /** Objects drawn after the lens, sharp over it (story pins); hidden from the world's pass. */
+  /** Screen effects (frame-effects.ts): the bloom set, and the passes. */
+  private bloomSettings: Required<BloomSettings> | undefined;
+  private frameEffects: FrameEffects | undefined;
+  /** A float depth target made for the lens or effects where the canvas needs none for its depth. */
+  private finishTarget: FloatDepthTarget | undefined;
+  private finishTargetFailed = false;
+  /** Objects drawn after effects and lens, as they are (story pins); hidden from the world's pass. */
   private readonly afterLens = new Set<THREE.Object3D>();
   private readonly antialias: boolean;
   /**
@@ -615,6 +677,10 @@ export class Renderer {
   private readonly heldShadows = new WeakMap<THREE.DirectionalLight, HeldShadow>();
   private heldShadowDraws = 0;
   private heldShadowFrames = 0;
+  /** The sun's near shadow map (WebGL); see `ShadowFocus.near`. */
+  private nearShadow: NearShadow | undefined;
+  private readonly nearShadowCenter = new THREE.Vector3();
+  private readonly nearShadowDirection = new THREE.Vector3();
   /** The sun's far shadow map (WebGL); see setFarShadowCasters. */
   private farShadow: FarShadow | undefined;
   private readonly farShadowCenter = new THREE.Vector3();
@@ -655,6 +721,9 @@ export class Renderer {
   setShadowFocus(focus: ShadowFocus | undefined): void {
     if (focus !== undefined && (!(focus.radius > 0) || !Number.isFinite(focus.radius)))
       throw new RangeError('Shadow focus radius must be a positive number of meters');
+    const near = focus?.near;
+    if (near !== undefined && (!(near.radius > 0) || !Number.isFinite(near.radius)))
+      throw new RangeError('Near shadow radius must be a positive number of meters');
     const far = focus?.far;
     if (far !== undefined && (!(far.radius > 0) || !Number.isFinite(far.radius)))
       throw new RangeError('Far shadow radius must be a positive number of meters');
@@ -666,6 +735,9 @@ export class Renderer {
         : {
             center: [...focus.center],
             radius: focus.radius,
+            ...(near !== undefined
+              ? { near: { center: [...near.center], radius: near.radius } }
+              : {}),
             ...(far !== undefined
               ? {
                   far: {
@@ -689,6 +761,11 @@ export class Renderer {
    */
   setFarShadowCasters(root: THREE.Object3D | undefined): void {
     this.farShadow?.setCasters(this.scene, root);
+  }
+
+  /** The near shadow map (`ShadowFocus.near`) as last drawn, or `undefined` while there is none. */
+  get nearShadowInfo(): NearShadowInfo | undefined {
+    return this.nearShadow?.info;
   }
 
   /** The far shadow map as last drawn, or `undefined` while there is none. */
@@ -866,6 +943,7 @@ export class Renderer {
 
   private applyShadowFocus(): void {
     const focus = this.shadowFocus;
+    let near: NearShadowView | undefined;
     let far: FarShadowView | undefined;
     let subject: SubjectShadowView | undefined;
     if (this.three.shadowMap.enabled) {
@@ -903,7 +981,7 @@ export class Renderer {
           // The box as drawn: its radius is rounded up to a stable step.
           if (held !== undefined) held.radius = light.shadow.camera.right;
         }
-        // The far and subject maps follow the first sun that is casting: not a parked map's,
+        // The near, far and subject maps follow the first sun that is casting: not a parked map's,
         // nor a sun below the horizon.
         if (
           (!light.shadow.autoUpdate && !this.heldShadows.has(light)) ||
@@ -917,6 +995,26 @@ export class Renderer {
           biasAddsTowardLight: reversedPcf,
           mapSize: Math.min(2048, light.shadow.mapSize.x),
         };
+        const mapSize = light.shadow.mapSize.x;
+        // Only where it is worth its drawing: a map no finer than the focused one adds nothing.
+        const nearSize = mapSize * NEAR_SHADOW_SIZE;
+        if (
+          near === undefined &&
+          focus?.near !== undefined &&
+          focus.near.radius / nearSize < (focus.radius / mapSize) * NEAR_SHADOW_GAIN
+        )
+          near = {
+            direction: this.nearShadowDirection.copy(direction).normalize(),
+            center: this.nearShadowCenter.set(
+              focus.near.center[0] - this.worldOrigin[0],
+              focus.near.center[1] - this.worldOrigin[1],
+              focus.near.center[2] - this.worldOrigin[2],
+            ),
+            radius: focus.near.radius,
+            mapSize: nearSize,
+            biasAddsTowardLight: reversedPcf,
+            worldOrigin: this.worldOrigin,
+          };
         if (far === undefined && focus?.far !== undefined)
           far = {
             direction: this.farShadowDirection.copy(direction).normalize(),
@@ -931,13 +1029,14 @@ export class Renderer {
             mapSize:
               focus.far.mapSize !== undefined
                 ? Math.min(focus.far.mapSize, this.maxTextureSize())
-                : Math.min(2048, light.shadow.mapSize.x),
+                : Math.min(2048, mapSize),
             biasAddsTowardLight: reversedPcf,
             worldOrigin: this.worldOrigin,
             now: performance.now(),
           };
       }
     }
+    this.nearShadow?.update(this.scene, near);
     this.farShadow?.update(far);
     this.subjectShadow?.update(subject);
   }
@@ -1071,11 +1170,9 @@ export class Renderer {
   setLens(settings: LensSettings | undefined): void {
     this.lensSettings = resolveLens(settings);
     if (this.lensSettings === undefined) {
-      // Off: give back what only the lens needed.
-      this.lensTarget?.dispose();
-      this.lensTarget = undefined;
       this.lensPass?.dispose();
       this.lensPass = undefined;
+      this.releaseFinish();
     }
   }
 
@@ -1089,7 +1186,42 @@ export class Renderer {
     return (
       this.backend === 'webgl' &&
       !this.lensFailed &&
+      !this.finishTargetFailed &&
       (this.three as THREE.WebGLRenderer).capabilities.reversedDepthBuffer === true
+    );
+  }
+
+  /**
+   * Bloom (WebGL with reversed depth): what is much brighter than the rest of the picture, the sun
+   * on water or a lit window at night, glows a little into what is round it (see
+   * three/frame-effects.ts). `{}` takes `BLOOM_DEFAULTS`; `undefined` turns it off. The threshold
+   * may change from frame to frame, as night falls. Like the lens, it draws the frame through a
+   * float depth target, and where it cannot run (`frameEffectsAvailable` false) frames are drawn
+   * without it.
+   */
+  setBloom(settings: BloomSettings | undefined): void {
+    this.bloomSettings = resolveBloom(settings);
+    if (this.bloomSettings === undefined) this.releaseFinish();
+  }
+
+  /** The bloom `setBloom` set, with its defaults; undefined when off. */
+  get bloom(): Required<BloomSettings> | undefined {
+    return this.bloomSettings === undefined ? undefined : { ...this.bloomSettings };
+  }
+
+  /**
+   * Whether this renderer can draw screen effects on WebGL (bloom, and ambient occlusion there): it
+   * needs reversed depth, float textures to draw into, sRGB output, and a tone mapping whose curve
+   * can be undone (none, ACES, AgX or neutral).
+   */
+  get frameEffectsAvailable(): boolean {
+    if (this.backend !== 'webgl' || this.finishTargetFailed) return false;
+    const three = this.three as THREE.WebGLRenderer;
+    return (
+      three.capabilities.reversedDepthBuffer === true &&
+      three.extensions.has('EXT_color_buffer_float') &&
+      (this.frameEffects?.available ?? true) &&
+      FrameEffects.knowsCurve(three)
     );
   }
 
@@ -1104,10 +1236,10 @@ export class Renderer {
   }
 
   /**
-   * Draw `object` (part of the scene) after the camera lens, so the lens leaves it sharp: pins,
-   * labels, markers. It is still hidden behind what the world drew in front of it, through the
-   * depth test, and drawn in the world's pass as usual while no lens shows. Returns a function
-   * that drops it from the list.
+   * Draw `object` (part of the scene) after screen effects and the camera lens, so they leave it as
+   * it is: pins, labels, markers. It is still hidden behind what the world drew in front of it,
+   * through the depth test, and drawn in the world's pass as usual while neither shows. Returns a
+   * function that drops it from the list.
    */
   drawAfterLens(object: THREE.Object3D): () => void {
     this.afterLens.add(object);
@@ -1324,14 +1456,17 @@ export class Renderer {
     this.materialHooks = initialized?.materialHooks;
     if (initialized?.three !== undefined) this.three = initialized.three;
     else {
-      const webgl = createWebGlRenderer({
-        canvas: opts.canvas as HTMLCanvasElement | undefined,
-        antialias: opts.antialias ?? false,
-        preserveDrawingBuffer: opts.preserveDrawingBuffer ?? true,
-        powerPreference: opts.powerPreference ?? 'default',
-        reversedDepthBuffer: opts.reverseDepthBuffer ?? false,
-        logarithmicDepthBuffer: opts.logarithmicDepthBuffer ?? false,
-      });
+      const webgl = createWebGlRenderer(
+        {
+          canvas: opts.canvas as HTMLCanvasElement | undefined,
+          antialias: opts.antialias ?? false,
+          preserveDrawingBuffer: opts.preserveDrawingBuffer ?? true,
+          powerPreference: opts.powerPreference ?? 'default',
+          reversedDepthBuffer: opts.reverseDepthBuffer ?? false,
+          logarithmicDepthBuffer: opts.logarithmicDepthBuffer ?? false,
+        },
+        opts.offscreenFrame === true && opts.reverseDepthBuffer === true,
+      );
       this.three = webgl.renderer;
       this.depthTarget = webgl.depthTarget;
     }
@@ -1342,23 +1477,33 @@ export class Renderer {
     // arrives (setWeather), and until then pay for a uniform test.
     this.cullGroups = opts.cullRenderGroups !== false;
     this.holdShadows = opts.holdShadows !== false;
+    // Three's render lists are its own to fill: only a renderer that has them as r184–r186 do.
+    const lists =
+      this.backend === 'webgl' &&
+      this.cullGroups &&
+      typeof (this.three as { renderLists?: { get?: unknown } }).renderLists?.get === 'function';
+    this.listGroups = lists && opts.listRenderGroups !== false;
+    // Before the shadow pass is wrapped below: the wrapper takes hidden draws out of the lists.
+    if (lists && opts.cullHidden !== false) this.hiddenCulling = new HiddenCulling();
     if (this.materialHooks) {
       this.materialHooks.installCloudShadows(this.cloudShadows);
       this.materialHooks.installSnowCover(this.snowCover);
     } else {
       const gl = this.three as THREE.WebGLRenderer;
       const subject = new SubjectShadow();
+      const near = new NearShadow();
       const far = new FarShadow();
       this.subjectShadow = subject;
+      this.nearShadow = near;
       this.farShadow = far;
-      this.wrapShadowPass(gl, subject, far);
+      this.wrapShadowPass(gl, subject, near, far);
       let wrapped = gl.shadowMap;
       const restore = (): void => {
         // Three makes a new shadow pass on restoration: wrap it as at startup. Cached render
         // targets no longer hold the sky or the shadow depths.
         if (wrapped !== gl.shadowMap) {
           wrapped = gl.shadowMap;
-          this.wrapShadowPass(gl, subject, far);
+          this.wrapShadowPass(gl, subject, near, far);
         }
         for (const light of this.sunLights()) if (light.castShadow) light.shadow.needsUpdate = true;
         this.reflections?.invalidate();
@@ -1372,11 +1517,12 @@ export class Renderer {
         this.cloudShadows,
         (shader, material) => {
           injectSubjectShadow(shader, subject.uniforms);
-          injectFarShadow(shader, far.uniforms);
+          injectSunShadow(shader, near.uniforms, far.uniforms);
           injectSnowCover(shader, this.snowCover, material);
           injectLampField(shader, this.lampField.uniforms);
           injectHaze(shader, this.hazeUniforms);
           injectLodFade(shader);
+          injectAmbientShare(shader);
         },
       );
     }
@@ -1436,12 +1582,6 @@ export class Renderer {
     // static world pays for a full matrix pass per frame. It moves only when the origin rebases.
     this.worldRoot.matrixAutoUpdate = false;
     this.scene.add(this.worldRoot);
-    // Three's render lists are its own to fill: only a renderer that has them as r184–r186 do.
-    this.listGroups =
-      this.backend === 'webgl' &&
-      this.cullGroups &&
-      opts.listRenderGroups !== false &&
-      typeof (this.three as { renderLists?: { get?: unknown } }).renderLists?.get === 'function';
     this.aspect = width / height;
     this.camera = new THREE.PerspectiveCamera(60, this.aspect, cameraNear, cameraFar);
     this.camera.position.set(0, 0, 10);
@@ -2455,12 +2595,13 @@ export class Renderer {
     this.updateWebGpuHaze?.();
     const occlusion = this.currentOcclusion();
     // A WebGL canvas without a float depth buffer: the frame is drawn into a target that has one.
-    // So is every frame the lens shows on, which runs inside that target.
+    // So is every frame with effects or the lens on it, which run inside that target.
+    const effects = this.effectsNow();
     const lens = this.frameLens();
-    const depthTarget =
-      lens !== undefined ? (this.depthTarget ?? this.lensTarget) : this.depthTarget;
+    const finished = effects !== undefined || lens !== undefined;
+    const depthTarget = finished ? this.finishingTarget() : this.depthTarget;
     const offscreen = depthTarget?.begin() === true;
-    const hidden = lens !== undefined && offscreen ? this.hideAfterLens() : undefined;
+    const hidden = finished && offscreen ? this.hideAfterLens() : undefined;
     try {
       if (occlusion) {
         if (sky) {
@@ -2496,13 +2637,14 @@ export class Renderer {
         this.applyShadowFocus();
         this.renderScene();
       }
+      let shown = false;
       if (hidden !== undefined) {
         for (const [object, visible] of hidden) object.visible = visible;
         hidden.clear();
-        this.drawLensed(depthTarget as FloatDepthTarget, lens as Required<LensSettings>);
+        shown = this.finishFrame(depthTarget as FloatDepthTarget, effects, lens);
       }
       // The copy to the canvas writes it opaque; a frame drawn there directly is made so.
-      if (this.backend === 'webgl' && !(offscreen && depthTarget?.present() === true))
+      if (this.backend === 'webgl' && !shown && !(offscreen && depthTarget?.present() === true))
         opaqueDrawingBuffer(this.three as THREE.WebGLRenderer);
       // Upload warm-ups and reflection filtering also render offscreen. Only a completed
       // visible frame may replace the stats exposed to hosts and adaptive quality policies.
@@ -2661,27 +2803,62 @@ export class Renderer {
     return true;
   }
 
-  /**
-   * The lens this frame shows, or undefined: none set, nothing it would change, or no way to run
-   * it. Makes the float depth target a canvas with float depth of its own lacks, on first need.
-   */
+  /** The lens this frame shows, or undefined: none set, nothing it would change, or no way to. */
   private frameLens(): Required<LensSettings> | undefined {
     const lens = this.lensSettings;
     if (lens === undefined || !this.lensAvailable || lensIsNeutral(lens, this.lensFrame.amount))
       return undefined;
-    if (this.depthTarget === undefined && this.lensTarget === undefined) {
-      this.lensTarget = FloatDepthTarget.create(this.three as THREE.WebGLRenderer, this.antialias);
-      if (this.lensTarget === undefined) {
-        this.lensFailed = true;
-        return undefined;
-      }
-    }
     return lens;
   }
 
+  /** The screen effects this frame shows on WebGL, or undefined: none on, or no way to draw them. */
+  private effectsNow(): FrameEffectSettings | undefined {
+    const bloom = this.bloomSettings;
+    const options = this.occlusionSuspended ? undefined : this.occlusionOptions;
+    if ((bloom === undefined && options === undefined) || !this.frameEffectsAvailable)
+      return undefined;
+    return {
+      bloom,
+      occlusion: options && {
+        ...OCCLUSION_DEFAULTS,
+        radius: options.radius ?? OCCLUSION_DEFAULTS.radius,
+        strength: options.strength ?? OCCLUSION_DEFAULTS.strength,
+        reach: options.reach ?? OCCLUSION_DEFAULTS.reach,
+      },
+    };
+  }
+
+  /**
+   * The target a frame with effects or a lens is drawn into: the one the canvas needs anyway, or
+   * one made for them on first need.
+   */
+  private finishingTarget(): FloatDepthTarget | undefined {
+    if (this.depthTarget !== undefined) return this.depthTarget;
+    this.finishTarget ??= FloatDepthTarget.create(
+      this.three as THREE.WebGLRenderer,
+      this.antialias,
+    );
+    if (this.finishTarget === undefined) this.finishTargetFailed = true;
+    return this.finishTarget;
+  }
+
+  /** Give back what only effects and the lens needed, once neither is on. */
+  private releaseFinish(): void {
+    if (
+      this.bloomSettings === undefined &&
+      (this.occlusionOptions === undefined || this.backend !== 'webgl')
+    ) {
+      this.frameEffects?.dispose();
+      this.frameEffects = undefined;
+      if (this.lensSettings === undefined) {
+        this.finishTarget?.dispose();
+        this.finishTarget = undefined;
+      }
+    }
+  }
+
   /** Hide the after-lens objects from the world's pass; returns what each was. */
-  private hideAfterLens(): Map<THREE.Object3D, boolean> | undefined {
-    if (this.afterLens.size === 0) return new Map();
+  private hideAfterLens(): Map<THREE.Object3D, boolean> {
     const hidden = new Map<THREE.Object3D, boolean>();
     for (const object of this.afterLens) {
       hidden.set(object, object.visible);
@@ -2690,24 +2867,38 @@ export class Renderer {
     return hidden;
   }
 
-  /** The lens over the world drawn so far, then the after-lens objects over it, into `target`. */
-  private drawLensed(target: FloatDepthTarget, lens: Required<LensSettings>): void {
+  /**
+   * Effects over the world drawn so far, then the lens, then the after-lens objects over both, into
+   * `target`. True when the frame is on the canvas already, with nothing left to present.
+   */
+  private finishFrame(
+    target: FloatDepthTarget,
+    effects: FrameEffectSettings | undefined,
+    lens: Required<LensSettings> | undefined,
+  ): boolean {
     const three = this.three as THREE.WebGLRenderer;
-    this.lensPass ??= new LensPass(three);
-    this.lensFrame.camera = this.camera;
-    if (!target.applyLens(this.lensPass, lens, this.lensFrame)) {
-      this.lensFailed = true;
-      return;
+    const after = [...this.afterLens].filter(
+      (object) => groupInScene(object, this.scene) && drawsAnything(object),
+    );
+    if (effects !== undefined) {
+      this.frameEffects ??= new FrameEffects(three);
+      const last = lens === undefined && after.length === 0;
+      if (target.applyEffects(this.frameEffects, effects, this.camera, last) && last) return true;
     }
-    if (this.afterLens.size === 0) return;
+    if (lens !== undefined) {
+      this.lensPass ??= new LensPass(three);
+      this.lensFrame.camera = this.camera;
+      if (!target.applyLens(this.lensPass, lens, this.lensFrame)) this.lensFailed = true;
+    }
+    if (after.length === 0) return false;
     const autoClear = three.autoClear;
     three.autoClear = false;
     try {
-      for (const object of this.afterLens)
-        if (object.visible && object.parent !== null) three.render(object, this.camera);
+      for (const object of after) three.render(object, this.camera);
     } finally {
       three.autoClear = autoClear;
     }
+    return false;
   }
 
   /**
@@ -2770,8 +2961,10 @@ export class Renderer {
       this.cullOutOfView();
       if (this.backend === 'webgl') advanceSkinningFrame(this.three as THREE.WebGLRenderer);
       this.optimized(() => this.three.render(this.scene, this.camera));
-      this.drawLists?.finish();
+      this.drawLists?.finish(this.hiddenCulling?.leftOut);
     } finally {
+      this.hiddenArmed = false;
+      this.hiddenCulling?.release();
       for (const group of this.culledGroups) group.visible = true;
       this.culledGroups.length = 0;
       if (warmup !== undefined) {
@@ -2807,8 +3000,11 @@ export class Renderer {
     // As three's render will: the camera's world matrix and its inverse, current for this frame.
     if (camera.parent === null && camera.matrixWorldAutoUpdate) camera.updateMatrixWorld();
     viewProjection(camera, cullMatrix);
+    const now = performance.now();
     const lists = this.drawLists;
-    lists?.begin(camera, performance.now());
+    lists?.begin(camera, now);
+    const inView = this.groupsInView;
+    inView.length = 0;
     for (const group of this.renderGroups) {
       // Let go of without being removed (its parent was set by hand).
       const parent = group.parent;
@@ -2825,17 +3021,83 @@ export class Renderer {
         parent.updateWorldMatrix(true, false);
       }
       cullBox.copy(bounds).applyMatrix4(parent.matrixWorld);
-      // In view: walked by three, unless its kept draw list stands in for it this frame, when
-      // it is hidden from the view's walks like a group out of view (see group-draw-lists.ts).
-      if (
-        !boxOutsideView(cullMatrix, cullBox.min, cullBox.max) &&
-        lists?.take(group, cullBox) !== true
-      )
+      if (boxOutsideView(cullMatrix, cullBox.min, cullBox.max)) {
+        group.visible = false;
+        this.culledGroups.push(group);
         continue;
+      }
+      const at = inView.push(group) - 1;
+      let box = this.boundsInView[at];
+      if (box === undefined) {
+        box = new THREE.Box3();
+        this.boundsInView[at] = box;
+      }
+      box.copy(cullBox);
+    }
+    cullPass++;
+    // The solids standing in the groups in view, before any of them is taken to be seen.
+    const hidden = this.hiddenCulling;
+    if (hidden !== undefined) {
+      hidden.begin(camera, inView, now, this.three.getDrawingBufferSize(drawingBuffer).y);
+      this.hiddenArmed = true;
+    }
+    for (let i = 0; i < inView.length; i++) {
+      const group = inView[i] as THREE.Object3D;
+      const box = this.boundsInView[i] as THREE.Box3;
+      // In view: walked by three, unless it stands behind something, or its kept draw list stands
+      // in for it this frame, when it is hidden from the view's walks like a group out of view
+      // (see hidden-culling.ts and group-draw-lists.ts).
+      if (hidden?.hides(box) !== true && lists?.take(group, box) !== true) continue;
       group.visible = false;
       this.culledGroups.push(group);
     }
-    cullPass++;
+    inView.length = 0;
+  }
+
+  /**
+   * Wrap a WebGL shadow pass none of these has wrapped yet (the renderer's first, or the one three
+   * makes when a context is restored), innermost first: maps of depth alone for whatever is
+   * drawn; the subject's map, drawn from its own root, which the pruning of render groups has no
+   * part in; then the pruning; then the near map, drawn with the scene's own, and the far one, so
+   * that their drawing comes through the pruning.
+   */
+  private wrapShadowPass(
+    gl: THREE.WebGLRenderer,
+    subject: SubjectShadow,
+    near: NearShadow,
+    far: FarShadow,
+  ): void {
+    installDepthOnlyShadowMaps(gl);
+    subject.install(gl);
+    if (this.cullGroups) {
+      this.releaseShadowCulling?.();
+      this.installShadowCulling(gl);
+    }
+    near.install(gl);
+    far.install(gl);
+    if (this.hiddenCulling !== undefined) this.installHiddenCulling(gl, this.hiddenCulling);
+  }
+
+  /**
+   * Take what is hidden out of the frame's draw list. Three has listed and sorted the frame's
+   * draws when it runs its shadow pass, and reads the list after it. The maps are drawn first:
+   * they take the scene's meshes as built, not as this cuts them down.
+   */
+  private installHiddenCulling(gl: THREE.WebGLRenderer, culling: HiddenCulling): void {
+    const shadowMap = gl.shadowMap as unknown as {
+      render(lights: THREE.Light[], scene: THREE.Object3D, camera: THREE.Camera): void;
+    };
+    const render = shadowMap.render;
+    if (typeof render !== 'function') return;
+    const lists = (
+      gl as unknown as { renderLists: { get(scene: THREE.Object3D, depth: number): ListedDraws } }
+    ).renderLists;
+    shadowMap.render = (lights, scene, camera): void => {
+      const own = this.hiddenArmed && scene === this.scene && camera === this.camera;
+      if (own) this.hiddenArmed = false;
+      render.call(shadowMap, lights, scene, camera);
+      if (own) culling.leaveOut(lists.get(scene, 0));
+    };
   }
 
   /**
@@ -2847,21 +3109,6 @@ export class Renderer {
    * view tens of kilometers deep, and three walked every object of that view for it. Lights
    * other than directional ones keep every group, as before.
    */
-  /**
-   * Wrap a WebGL shadow pass none of these has wrapped yet (the renderer's first, or the one three
-   * makes when a context is restored), innermost first: the subject's map, drawn from its own
-   * root, which the pruning of render groups has no part in; then the pruning; then the far map,
-   * so that its own drawing comes through the pruning.
-   */
-  private wrapShadowPass(gl: THREE.WebGLRenderer, subject: SubjectShadow, far: FarShadow): void {
-    subject.install(gl);
-    if (this.cullGroups) {
-      this.releaseShadowCulling?.();
-      this.installShadowCulling(gl);
-    }
-    far.install(gl);
-  }
-
   private installShadowCulling(renderer: THREE.WebGLRenderer): void {
     const shadowMap = renderer.shadowMap as unknown as {
       render(lights: THREE.Light[], scene: THREE.Object3D, camera: THREE.Camera): void;
@@ -3036,13 +3283,15 @@ export class Renderer {
   }
 
   /**
-   * Screen-space ambient occlusion on the WebGPU backend (a no-op on WebGL): creases, corners and
-   * the ground around buildings and trees darken a little, as indirect light cannot reach them.
-   * The frame then renders through a node pipeline; frames draw directly while it compiles.
+   * Screen-space ambient occlusion: creases, corners and the ground around buildings and trees
+   * darken a little, as light from all round cannot reach them. On WebGL it takes away light from
+   * the sky only, never the sun's, and runs over the drawn frame (three/frame-effects.ts), where
+   * `frameEffectsAvailable`. On WebGPU the frame renders through a node pipeline, and frames draw
+   * directly while that compiles.
    */
   setAmbientOcclusion(enabled: boolean, options: AmbientOcclusionOptions = {}): void {
     if (this.disposed) throw new Error('Renderer has been disposed');
-    const next = enabled && this.backend === 'webgpu' ? { ...options } : undefined;
+    const next = enabled ? { ...options } : undefined;
     const current = this.occlusionOptions;
     if (
       next !== undefined &&
@@ -3055,15 +3304,17 @@ export class Renderer {
     this.occlusion?.pass.dispose();
     this.occlusion = undefined;
     this.occlusionOptions = next;
+    if (next === undefined) this.releaseFinish();
     // Load the pass now, so objects prepared from here on build their shaders for its target.
     this.currentOcclusion();
   }
 
   /**
-   * Skip the occlusion computation while keeping ambient occlusion set up: the frame still draws
-   * into its target, and the image is copied out unshaded. Each object's shaders are built for
-   * one draw target, so turning occlusion off and on again (`setAmbientOcclusion`) built every
-   * object in view again, mid-frame, when the target changed; suspending changes nothing there.
+   * Skip the occlusion computation while keeping ambient occlusion set up. On WebGPU the frame
+   * still draws into its target, and the image is copied out unshaded: each object's shaders are
+   * built for one draw target, so turning occlusion off and on again (`setAmbientOcclusion`) built
+   * every object in view again, mid-frame, when the target changed; suspending changes nothing
+   * there. On WebGL it keeps the passes and their buffers.
    */
   suspendAmbientOcclusion(suspended: boolean): void {
     if (this.disposed) throw new Error('Renderer has been disposed');
@@ -3073,7 +3324,7 @@ export class Renderer {
   /** The occlusion pass for the current camera, building one in the background when needed. */
   private currentOcclusion(): WebGpuAmbientOcclusion | undefined {
     const options = this.occlusionOptions;
-    if (options === undefined) return undefined;
+    if (options === undefined || this.backend !== 'webgpu') return undefined;
     if (this.occlusion !== undefined && this.occlusion.camera !== this.camera) {
       this.occlusion.pass.dispose();
       this.occlusion = undefined;
@@ -3121,6 +3372,14 @@ export class Renderer {
     return this.drawLists?.info;
   }
 
+  /**
+   * What the last frame left out because it stood behind something, and the time that took (see
+   * `cullHidden`). Undefined where nothing is (WebGPU, or switched off).
+   */
+  get hiddenCullingInfo(): HiddenCullingInfo | undefined {
+    return this.hiddenCulling?.info;
+  }
+
   /** Last completed visible frame, excluding offscreen resource preparation. */
   stats(): { drawCalls: number; triangles: number } {
     return { ...this.lastRenderStats };
@@ -3157,12 +3416,15 @@ export class Renderer {
     this.releaseContextRestore?.();
     this.releaseCloudShadows?.();
     this.farShadow?.dispose();
+    this.nearShadow?.dispose();
     this.releaseShadowCulling?.();
     this.subjectShadow?.dispose();
     this.depthTarget?.dispose();
     this.depthTarget = undefined;
-    this.lensTarget?.dispose();
-    this.lensTarget = undefined;
+    this.finishTarget?.dispose();
+    this.finishTarget = undefined;
+    this.frameEffects?.dispose();
+    this.frameEffects = undefined;
     this.lensPass?.dispose();
     this.lensPass = undefined;
     this.drawLists?.dispose();
@@ -3385,12 +3647,15 @@ function releaseOnDispose(mesh: THREE.Mesh, interest: WarmupInterest): void {
  * three's default, which the replacement assumes. A kept renderer then needs its reversed depth
  * and depth clear value back.
  */
-function createWebGlRenderer(options: THREE.WebGLRendererParameters): {
+function createWebGlRenderer(
+  options: THREE.WebGLRendererParameters,
+  offscreen: boolean,
+): {
   renderer: THREE.WebGLRenderer;
   depthTarget?: FloatDepthTarget;
 } {
   if (options.logarithmicDepthBuffer) centroidLogDepth();
-  const renderer = new THREE.WebGLRenderer(options);
+  const renderer = new THREE.WebGLRenderer(offscreen ? { ...options, antialias: false } : options);
   installRendererListenerRelease(renderer);
   if (!options.reversedDepthBuffer) return { renderer };
   const context = renderer.getContext();
@@ -3403,9 +3668,10 @@ function createWebGlRenderer(options: THREE.WebGLRendererParameters): {
     const depth = renderer.state.buffers.depth;
     depth.setReversed(true);
     depth.setClear(1);
-    if (floatCanvas) return { renderer };
+    if (floatCanvas && !offscreen) return { renderer };
     const depthTarget = FloatDepthTarget.create(renderer, options.antialias === true);
     if (depthTarget !== undefined) return { renderer, depthTarget };
+    if (floatCanvas) return { renderer };
     // No float depth anywhere: back to three's default clip control for the replacement.
     renderer.resetState();
   }

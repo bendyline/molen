@@ -57,8 +57,9 @@ it('Beech18 live instruments and independently hinged controls follow simulation
   expect(v.trueHeading).toBeCloseTo(Math.PI / 2, 8);
   expect(v.verticalFpm).toBeCloseTo(1000, 8);
   // A 3°/s left turn (yawRate is positive left) leans the needle left of centre.
-  expect(v.turnDegrees).toBeCloseTo(-3, 8);
+  expect(v.rightYawRate).toBeCloseTo(-Math.PI / 60, 8);
   visual.update(sample, 0);
+  expect(node('turn-turn').rotation.z).toBeCloseTo(-0.36, 6);
   root.updateMatrixWorld(true);
   for (const [name, source, sign] of [
     ['flap-1', 'flapPosition', -1],
@@ -80,8 +81,9 @@ it('Beech18 live instruments and independently hinged controls follow simulation
   expect(node('rpm-right').visible).toBe(true);
   expect(v.rpm1).toBeCloseTo(raw.engine1 * 2300, 7);
   visual.update({ ...sample, rollInput: 1 }, 40);
-  expect(node('aileron-1').rotation.x).toBeCloseTo((37.5 * Math.PI) / 180, 7);
-  expect(node('aileron--1').rotation.x).toBeCloseTo((-20 * Math.PI) / 180, 7);
+  // Bank right: left trailing edge down, right trailing edge up (a positive angle lifts it).
+  expect(node('aileron-1').rotation.x).toBeCloseTo((-20 * Math.PI) / 180, 7);
+  expect(node('aileron--1').rotation.x).toBeCloseTo((37.5 * Math.PI) / 180, 7);
   visual.update({ ...sample, gearPosition: 0 }, 50);
   // The mains fold aft into the nacelles, tyres partly exposed (Smithsonian D18S photos); the
   // old forward fold ended under the engine cowl.

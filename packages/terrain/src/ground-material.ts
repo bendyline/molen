@@ -14,6 +14,7 @@ import {
 import type { SnowCoverData } from '@bendyline/molen-schema';
 import * as THREE from 'three';
 import type { MeshStandardNodeMaterial, Node } from 'three/webgpu';
+import { SURFACE_DETAIL_GLSL, SURFACE_DETAIL_PACKING } from './compact-attributes';
 import { BLADE_MAP_METRES, BLADE_MAP_SIZE, bladeMap } from './ground-blades';
 import {
   TERRAIN_GROUND_CROWN_FULL,
@@ -1718,6 +1719,7 @@ export function createTerrainPavementMaterial(
     });
     shader.vertexShader = `
       attribute vec4 surfaceDetail;
+      ${SURFACE_DETAIL_GLSL}
       varying vec4 vSurfaceDetail;
       varying vec2 vTerrainGround;
       varying vec2 vTerrainSnow;
@@ -1727,7 +1729,7 @@ export function createTerrainPavementMaterial(
       `#include <begin_vertex>
        vTerrainGround = (modelMatrix * vec4(transformed, 1.0)).xz + terrainGroundOrigin;
        vTerrainSnow = vec2((modelMatrix * vec4(transformed, 1.0)).y, 1.0);
-       vSurfaceDetail = surfaceDetail;`,
+       vSurfaceDetail = terrainReadSurfaceDetail(surfaceDetail);`,
     );
     shader.fragmentShader = `${GLSL}
       ${PAVEMENT_GLSL}
@@ -1829,7 +1831,22 @@ export async function createTerrainPavementMaterialAsync(
   const amount = uniform(strength(options)).setName('terrainGroundStrength');
   const snow = uniform(noSnow()).setName('terrainGroundSnow');
   const railFootprint = uniform(RAIL_FOOTPRINT).setName('terrainRailFootprint');
-  const detail = varying(attribute('surfaceDetail', 'vec4')).toVar() as unknown as Node<'vec4'>;
+  // The twin of SURFACE_DETAIL_GLSL (compact-attributes.ts), read back at each vertex.
+  const written = attribute('surfaceDetail', 'vec4') as unknown as Node<'vec4'>;
+  const packing = SURFACE_DETAIL_PACKING;
+  const whole = floor(written.mul(packing.half).add(0.5));
+  const code = whole.z.negate().sub(1);
+  const packedKind = floor(code.div(packing.widthSteps + 1));
+  const share = code.sub(packedKind.mul(packing.widthSteps + 1)).div(packing.widthSteps);
+  const unpacked = vec4(
+    whole.x.add(packing.half).div(packing.along),
+    whole.y.add(packing.half).div(packing.across),
+    packedKind.mul(128).add(share.mul(share).mul(packing.widest)),
+    whole.w.add(packing.half).div(packing.other),
+  );
+  const detail = varying(
+    mix(unpacked, written, step(0, written.z)),
+  ).toVar() as unknown as Node<'vec4'>;
   const p = positionWorld.xz.add(origin).toVar() as unknown as V2;
   const base = vertexColor().rgb;
   // rgb: the detail factor; a: the frayed edge's coverage in pixels (below -0.5 is ground).

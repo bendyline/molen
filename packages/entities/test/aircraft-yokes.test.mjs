@@ -47,7 +47,6 @@ it.each(slugs)('%s keeps its yoke columns short and inside the panel', async (sl
       { ...c.aircraftState, gearPosition: 1, flapPosition: 0, elevator: pitch },
       command,
       0,
-      0,
       { flapPosition: 0 },
       0,
     );

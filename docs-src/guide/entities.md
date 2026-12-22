@@ -227,4 +227,5 @@ model and both demo scenes; `--ids=sports-coupe,tugboat` narrows the review to s
 Those captures stay local. `node packages/entities/scripts/preview-fleet.mjs` then composes the
 tracked summary artifacts from them: a `preview.png` beside each source bundle (exterior and
 operator view, linked from its README) and the per-collection contact sheets under
-`content/entities/`, such as `us-vehicles-preview.png`.
+`content/entities/`, such as `us-vehicles-preview.png`. `--sheets=aircraft` rewrites one
+collection's sheets when only its models have captures.

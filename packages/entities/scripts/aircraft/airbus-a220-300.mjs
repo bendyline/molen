@@ -20,9 +20,10 @@ import {
   roundedBox,
   stickGeometry,
   switchGeometry,
+  tube,
 } from './cockpit-parts.mjs';
 import { T } from './mesh-kit.mjs';
-import { stamp } from './transport-deck.mjs';
+import { roofAt, stamp } from './transport-deck.mjs';
 import { buildTransport, canoe, transportFrame } from './transport-kit.mjs';
 
 /** A220 thrust lever: a flat arm raked aft to a cream paddle grip, the A/T disconnect button on
@@ -64,16 +65,24 @@ const rot = (axis, scale, offset) => ({ property: 'rotation', axis, scale, offse
  * autobrake in the centre strip, the fifth display on the pedestal ahead of the thrust levers,
  * speed brake left and flap lever right of them, side-sticks and the captain's tiller outboard. */
 const a220Deck = {
+  style: 'collins',
   colors: {
-    // The A220's light grey flight deck (Commons JetBlue A220 cockpit photographs).
-    panel: '#b3b9bc',
-    console: '#a9afb1',
-    glare: '#2a2f32',
-    lining: '#c3c7c6',
-    floor: '#3b4043',
-    seat: '#6f767b',
-    bezel: '#555c60',
+    // The A220's light grey flight deck under a dark grey overhead (JetBlue N3008J, Commons).
+    panel: '#9da2a2',
+    console: '#868d90',
+    glare: '#2a2e31',
+    lining: '#b9bcb9',
+    ceiling: '#cdcdc7',
+    overhead: '#4b5359',
+    partition: '#b2b6b5',
+    door: '#a5abac',
+    floor: '#33383b',
+    bezel: '#3b4145',
   },
+  look: { face: '#50585d', ink: '#e8eae4', edge: '#3c4347' },
+  seat: { palette: { cushion: '#565d62', trim: '#474d52', shell: '#7b8388', pad: '#3a3f43' } },
+  overhead: { length: 0.66, width: 0.72 },
+  partition: { behind: 1.3, door: { half: 0.3, height: 1.85 } },
   pedals: { style: 'airliner', scale: 1 },
   leverSpacing: 0.09,
   // Side-sticks on the outboard consoles, well outboard of the seat.
@@ -103,23 +112,48 @@ const a220Deck = {
   },
   powerLever: (k, ctx) => thrustLever(k, ctx),
   build(c) {
-    const { d, m, P, sy, sz, floor, overhead: o } = c,
+    const { d, m, P, sy, floor, overhead: o, fascia } = c,
       [ex, ey, ez] = c.eye,
-      z = sz;
-    // Four displays across; the inboard pair are EICAS (left) and the first officer's MFD.
-    const W = 0.33,
-      H = 0.25,
-      Y = sy + 0.03;
-    c.screen(d, 0.607, Y, z, W, H, 'pfd', { horizon: 'horizon-0' });
-    c.screen(d, 0.242, Y, z, W, H, 'eicas');
-    c.screen(d, -0.242, Y, z, W, H, 'map');
-    c.screen(d, -0.607, Y, z, W, H, 'pfd', { horizon: 'horizon-4' });
+      z = c.boardZ,
+      face = z - 0.005;
+    // Four landscape displays, the inner pair split into two windows each; the captain's own map
+    // comes first, as it carries the live moving map.
+    const W = 0.325,
+      H = 0.243,
+      Y = sy + 0.035,
+      pane = W / 2,
+      window = (name, x, side, page) =>
+        c.screen(name, {
+          at: [x + (side * pane) / 2, Y, face],
+          size: [pane - 0.001, H],
+          page,
+          engine: 'turbofan',
+          bezel: {
+            around: {
+              left: side > 0 ? 0.011 : 0.0005,
+              right: side > 0 ? 0.0005 : 0.011,
+              top: 0.011,
+              bottom: 0.011,
+            },
+          },
+        });
+    window('a220-map-0', 0.25, 1, 'nd');
+    window('a220-engine', 0.25, -1, 'engine');
+    window('a220-systems', -0.25, 1, 'systems');
+    window('a220-map-1', -0.25, -1, 'nd');
+    for (const [i, x] of [0.612, -0.612].entries())
+      c.screen(`a220-pfd-${i}`, { at: [x, Y, face], size: [W, H], page: 'pfd' });
     // Centre strip: standby, the gear lever on its own plate, autobrake.
-    c.standby(d, 0, sy + 0.12, z, 0.08);
-    d.box([0.1, 0.13, 0.006], [0, sy - 0.035, z - 0.003], m.bezel);
-    for (const x of [-0.025, 0, 0.025])
-      d.box([0.012, 0.01, 0.004], [x, sy + 0.012, z - 0.007], m.green);
-    c.text(d, 'LDG GEAR', [0, sy - 0.092, z - 0.007], 0.007);
+    c.screen('a220-standby', { at: [0, sy + 0.115, face], size: [0.078, 0.078], page: 'standby' });
+    c.gearPlate('a220-gear-plate', {
+      at: [0, sy - 0.035, z],
+      size: [0.11, 0.15],
+      rows: [
+        { row: 'c:NOSE/green c:LEFT/green c:RIGHT/green', h: 0.5, live: 'lit' },
+        { row: 'x', h: 2 },
+        { row: 'x:LDG_GEAR', h: 0.4 },
+      ],
+    });
     const gear = c.control('cockpit-gear', [0, sy - 0.035, z - 0.006], [0, 0, 0], {
       action: 'gear',
       motion: rot('x', -0.7, 0.35),
@@ -127,22 +161,29 @@ const a220Deck = {
     stamp(gear, [0, 0, 0], [0, 0, 0], (t) =>
       gearHandleGeometry(t, { style: 'jet', scale: 0.85, palette: P }),
     );
-    c.tools.knob(0, sy - 0.14, z - 0.004, 0.012);
-    c.text(d, 'AUTOBRAKE', [0, sy - 0.165, z - 0.004], 0.006);
-    // Glareshield: flight control panel in the middle, EFIS and radio heads either side.
-    const fcp = Math.min(1.56, c.panelWidth - 0.2);
-    d.box([fcp, 0.075, 0.034], [0, sy + 0.205, z - 0.035], m.bezel);
-    for (let i = 0; i < 4; i++) {
-      const x = (1.5 - i) * 0.085;
-      d.box([0.05, 0.016, 0.002], [x, sy + 0.222, z - 0.053], m.amber);
-      c.tools.knob(x, sy + 0.19, z - 0.058, 0.011);
-    }
+    c.plate('a220-autobrake', {
+      at: [0, sy - 0.155, z],
+      size: [0.11, 0.075],
+      title: 'AUTOBRAKE',
+      rows: ['K'],
+    });
+    // Glareshield: the flight control panel, then a tuning panel with its small screen, the
+    // display controls and the warning lights toward each end.
+    const strip = (name, x, wide, rows) =>
+      c.plate(name, { at: [x, fascia.y, fascia.z], size: [wide, fascia.h], rows });
+    strip('a220-fcp-left', 0.125, 0.246, ['w:250 w:090 b:HDG b:NAV', 'k:SPD k:HDG b:FLC b:APPR']);
+    strip('a220-fcp-right', -0.125, 0.246, ['b:AP b:YD w:10000 w:+00', 'b:FD b:EDM k:ALT k:VS']);
     for (const side of [-1, 1]) {
-      for (let i = 0; i < 3; i++)
-        c.tools.knob(side * (0.42 + i * 0.07), sy + 0.195, z - 0.058, 0.009);
-      d.box([0.09, 0.024, 0.002], [side * 0.65, sy + 0.215, z - 0.053], m.green);
-      for (let i = 0; i < 4; i++)
-        d.box([0.016, 0.01, 0.004], [side * (0.27 + i * 0.024), sy + 0.222, z - 0.054], d.dark);
+      strip(`a220-tune-${side}`, side * 0.345, 0.186, ['b x x b', 'b x x b']);
+      c.screen(`a220-tune-screen-${side}`, {
+        at: [side * 0.345, fascia.y, fascia.z - 0.005],
+        size: [0.084, 0.056],
+        page: 'text',
+        lines: ['COM1 118.300', 'COM2 121.500', 'NAV1 110.30', 'XPDR 2000'],
+        bezel: { width: 0.004, depth: 0.004 },
+      });
+      strip(`a220-efis-${side}`, side * 0.525, 0.168, ['b:MAP b:CHKL b:SYN', 'k:RNG k:BARO b:STD']);
+      strip(`a220-warn-${side}`, side * 0.655, 0.088, ['c:WARN c:CAUT', 'b k']);
     }
     // Pedestal: the fifth display ahead of the quadrant, the thrust levers in their slots, speed
     // brake and flap levers either side, run switches and keypads aft.
@@ -166,15 +207,36 @@ const a220Deck = {
       [0, top + 0.035, (quad + fore) / 2 - 0.01],
       [Math.PI / 2 - 0.35, 0, 0],
     );
-    c.screen(display, 0, 0, 0, 0.3, 0.15, 'synoptic');
-    display.box([0.32, 0.17, 0.05], [0, 0, 0.04], m.console);
+    c.screen(
+      'a220-pedestal-screen',
+      {
+        at: [0, 0, 0],
+        size: [0.3, 0.17],
+        page: 'text',
+        lines: [
+          'ACT FPLN',
+          'KJFK  RWY 31L',
+          'BETTE  FL180',
+          'ACK    FL350',
+          'EBONY  FL350',
+          'DIST 184 NM',
+        ],
+      },
+      display.root.parent,
+    );
+    display.box([0.33, 0.2, 0.05], [0, 0, 0.03], m.console);
+    c.plate('a220-quadrant-plate', {
+      at: [0, top, ez + 0.365],
+      rotation: [Math.PI / 2, 0, 0],
+      size: [0.38, 0.21],
+      thick: 0.0015,
+      rows: [{ row: 'x', h: 5 }, 'x:SPD_BRK x:ENG_1 x:ENG_2 x:FLAP'],
+      legend: 5,
+    });
     const deck = c.face('a220-quadrant', [0, top + 0.001, 0], [Math.PI / 2, 0, 0]);
     for (const x of [-0.045, 0.045]) deck.box([0.014, 0.19, 0.004], [x, ez + 0.375, 0], P.black);
     for (const x of [-0.15, 0.15]) deck.box([0.012, 0.12, 0.004], [x, ez + 0.36, 0], P.black);
-    c.text(deck, 'SPD BRK', [0.15, ez + 0.28, -0.003], 0.008);
-    c.text(deck, 'FLAP', [-0.15, ez + 0.28, -0.003], 0.008);
     for (const [i, x] of [0.045, -0.045].entries()) {
-      c.text(deck, `ENG ${i + 1}`, [x, ez + 0.2, -0.003], 0.008);
       const run = c.control(
         `cockpit-engine-${i}`,
         [x, top + 0.003, ez + 0.24],
@@ -189,15 +251,20 @@ const a220Deck = {
         switchGeometry(t, { style: 'toggle', scale: 1.6, palette: P }),
       );
     }
-    for (const x of [-0.12, 0.12]) {
-      deck.box([0.13, 0.2, 0.012], [x, ez + 0.02, -0.006], m.bezel);
-      for (let r = 0; r < 5; r++)
-        for (let q = 0; q < 3; q++)
-          deck.box(
-            [0.03, 0.016, 0.006],
-            [x + (q - 1) * 0.038, ez - 0.05 + r * 0.03, -0.014],
-            d.dark,
-          );
+    // Keyboards and cursor controls beside the run switches, audio and tuning heads aft.
+    for (const x of [-0.1, 0.1]) {
+      c.plate(`a220-keyboard-${x}`, {
+        at: [x, top + 0.001, ez + 0.07],
+        rotation: [Math.PI / 2, 0, 0],
+        size: [0.18, 0.16],
+        rows: ['b*7', 'b*7', 'b*7', 'b*7', 'b*7'],
+      });
+      c.plate(`a220-audio-${x}`, {
+        at: [x, top + 0.001, ez - 0.12],
+        rotation: [Math.PI / 2, 0, 0],
+        size: [0.18, 0.2],
+        rows: ['b:VHF1 b:VHF2 b:VHF3 b:HF', 'k*4', 'b:INT b:PA b:CAB b:SAT', 'k t t k'],
+      });
     }
     const brake = c.control('cockpit-speedbrake', [0.15, top, ez + 0.33], [0, 0, 0], {
       action: 'speedBrake',
@@ -265,26 +332,62 @@ const a220Deck = {
       ),
       P.grip,
     );
-    // Overhead: APU and system panels in rows of lit pushbuttons.
-    // The face is turned so its lettering reads from the seat: local +Y runs forward, -X is left.
-    const roof = c.face('a220-overhead', [0, o.y - 0.028, o.z], [-Math.PI / 2, 0, Math.PI]);
-    for (let r = 0; r < 6; r++)
-      for (let q = 0; q < 9; q++)
-        if ((r + q) % 3)
-          roof.box(
-            [0.022, 0.022, 0.008],
-            [(q - 4) * (o.w / 10), -0.2 + r * 0.08, -0.004],
-            (r * 9 + q) % 7 ? d.dark : m.bezel,
-          );
-    c.text(roof, 'APU', [-0.06, -0.21, -0.002], 0.009);
+    // Overhead: three columns of system panels, toggles and guarded switches between push-buttons.
+    const columns = [
+      ['ELEC', 'b:GEN1 b:BUS b:GEN2', 'g:DISC1 t:EXT g:DISC2'],
+      ['FUEL', 'b:PUMP1 K:XFEED b:PUMP2', 't:GRAV t:AUTO t:MAN'],
+      ['HYD', 'b:PMP1 b:PMP2 b:PMP3', 't:PTU g:SOV1 g:SOV2'],
+      ['ENGINE', 't:IGN1 K:START t:IGN2', 'b:RUN b:CRANK b:RUN'],
+      ['APU', 'x K:START b:BLEED', 'b:GEN x b:FIRE/red'],
+      ['FIRE', 'g:ENG1 b:TEST g:ENG2', 'b:BTL1 b:CARGO b:BTL2'],
+      ['AIR', 'b:PACK1 K:XBLEED b:PACK2', 'k:FLT_DECK k:FWD k:AFT'],
+      ['ANTI ICE', 't:WING t:L_COWL t:R_COWL', 't:PROBE t:L_WSHLD t:R_WSHLD'],
+      ['PRESSN', 'b:AUTO g:DITCH g:DUMP', 'k:LDG_ELEV w:1000 t:MAN'],
+      ['EXT LTS', 't:NAV t:BCN t:STRB', 't:LOGO t:WING t:TAXI'],
+      ['LANDING', 't:LEFT t:NOSE t:RIGHT', 'k:DOME k:PANEL k:FLOOD'],
+      ['SIGNS', 't:BELTS t:NO_PED t:EMER', 'b:CALL b:EVAC/amber k:WIPER'],
+    ];
+    const cw = (o.w - 0.05) / 3,
+      cl = (o.l - 0.06) / 4;
+    for (const [i, [title, ...rows]] of columns.entries())
+      c.plate(
+        `a220-overhead-${i}`,
+        {
+          at: [(1 - (i % 3)) * cw, o.l / 2 - 0.03 - (Math.floor(i / 3) + 0.5) * cl, 0],
+          size: [cw - 0.004, cl - 0.004],
+          title,
+          rows,
+          legend: 5,
+          density: 0.3,
+        },
+        o.face,
+      );
+    // Grab handles in the headliner either side of the overhead.
+    for (const side of [-1, 1]) {
+      const x = side * (o.w / 2 + 0.12),
+        y = (z1) => roofAt(c.shell, z1, x);
+      const [fore1, aft1] = [o.front - 0.06, o.front - 0.3];
+      d.add(
+        tube(
+          [
+            [x, y(fore1), fore1],
+            [x, y(fore1 - 0.03) - 0.04, fore1 - 0.03],
+            [x, y(aft1 + 0.03) - 0.04, aft1 + 0.03],
+            [x, y(aft1), aft1],
+          ],
+          0.011,
+          8,
+        ),
+        m.trim,
+      );
+    }
+    // The APU master, at the left of its own panel (middle column, second row from the back).
     const apu = c.control(
       'cockpit-engine-common',
-      [0.06, o.y - 0.032, o.z - 0.24],
-      [-Math.PI / 2, 0, 0],
-      {
-        action: 'engine',
-        motion: { property: 'position', axis: 'z', scale: 0.003 },
-      },
+      [cw / 3, o.l / 2 - 0.03 - 1.3 * cl, -0.004],
+      [0, 0, 0],
+      { action: 'engine', motion: { property: 'position', axis: 'z', scale: 0.003 } },
+      o.face,
     );
     stamp(apu, [0, 0, 0], [0, 0, 0], (t) =>
       switchGeometry(t, { style: 'korry', scale: 1.4, lit: P.lamp, palette: P }),
@@ -369,14 +472,19 @@ export const a220 = {
   // degrees down, 25 up.
   eye: { u: 2.6, x: 0.5, h: 2.5, floor: 1.45, bulkhead: 5.2 },
   cabinWidth: 1.9,
+  // Counted off the photograph above, scaled on its three door centres: 16 ahead of the overwing
+  // exit, one in it, one alone behind it, then 22 to the aft door, all a frame (0.54 m) apart. The
+  // wing hides four of the last run, but both its visible ends fall on the same spacing.
   windows: {
-    y: 2.47,
+    y: 2.48,
     w: 0.28,
-    h: 0.45,
-    pitch: 0.87,
+    h: 0.41,
+    pitch: 0.542,
     runs: [
-      { from: 6.9, count: 10 },
-      { from: 16.75, count: 14 },
+      { from: 6.71, count: 16 },
+      { from: 15.785, count: 1 },
+      { from: 16.73, count: 1 },
+      { from: 17.67, count: 22 },
     ],
   },
   doors: [

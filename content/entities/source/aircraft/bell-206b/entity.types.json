@@ -496,132 +496,501 @@
                 ],
                 "bindings": [
                   {
-                    "node": "206-ENG-OIL-pointer",
+                    "node": "206-engine-oil-pressure",
                     "source": "rpm",
                     "property": "rotation",
                     "axis": "z",
-                    "scale": 3.8,
-                    "offset": -1.8
+                    "keys": [
+                      [
+                        0,
+                        -2.36
+                      ],
+                      [
+                        0.4,
+                        0.7552000000000003
+                      ],
+                      [
+                        1,
+                        1.1013333333333328
+                      ]
+                    ],
+                    "responseSeconds": 0.8,
+                    "missing": "hold"
                   },
                   {
-                    "node": "206-TORQUE-pointer",
+                    "node": "206-engine-oil-pressure",
+                    "source": "206.engine-oil-pressure.available",
+                    "property": "visible",
+                    "scale": 1,
+                    "missing": "hide"
+                  },
+                  {
+                    "node": "206-engine-oil-temperature",
+                    "source": "rpm",
+                    "property": "rotation",
+                    "axis": "z",
+                    "keys": [
+                      [
+                        0,
+                        -1.7306666666666666
+                      ],
+                      [
+                        1,
+                        0.15733333333333333
+                      ]
+                    ],
+                    "responseSeconds": 0,
+                    "missing": "hold"
+                  },
+                  {
+                    "node": "206-engine-oil-temperature",
+                    "source": "206.engine-oil-temperature.available",
+                    "property": "visible",
+                    "scale": 1,
+                    "missing": "hide"
+                  },
+                  {
+                    "node": "206-torque",
                     "source": "power",
                     "property": "rotation",
                     "axis": "z",
-                    "scale": 3.8,
-                    "offset": -1.8
+                    "keys": [
+                      [
+                        0,
+                        -2.36
+                      ],
+                      [
+                        0.08,
+                        -1.8093333333333332
+                      ],
+                      [
+                        1,
+                        1.258666666666667
+                      ]
+                    ],
+                    "responseSeconds": 0.4,
+                    "missing": "hold"
                   },
                   {
-                    "node": "206-KNOTS-pointer",
-                    "source": "airspeed",
+                    "node": "206-torque",
+                    "source": "206.torque.available",
+                    "property": "visible",
+                    "scale": 1,
+                    "missing": "hide"
+                  },
+                  {
+                    "node": "206-airspeed",
+                    "source": "206.knots",
                     "property": "rotation",
                     "axis": "z",
-                    "scale": 0.044,
-                    "offset": -1.8
+                    "keys": [
+                      [
+                        0,
+                        0
+                      ],
+                      [
+                        20,
+                        0.42
+                      ],
+                      [
+                        150,
+                        5.7
+                      ]
+                    ],
+                    "responseSeconds": 0.25,
+                    "missing": "hold"
                   },
                   {
-                    "node": "206-ATT-pointer",
+                    "node": "206-airspeed",
+                    "source": "206.airspeed.available",
+                    "property": "visible",
+                    "scale": 1,
+                    "missing": "hide"
+                  },
+                  {
+                    "node": "206-attitude-bank",
                     "source": "roll",
                     "property": "rotation",
                     "axis": "z",
                     "scale": -1,
-                    "offset": 0
+                    "period": 6.283185307179586,
+                    "responseSeconds": 0.08
                   },
                   {
-                    "node": "206-ALT-pointer",
-                    "source": "altitude",
+                    "node": "206-attitude-pitch",
+                    "source": "pitch",
+                    "property": "rotation",
+                    "axis": "x",
+                    "scale": -1,
+                    "period": 6.283185307179586,
+                    "responseSeconds": 0.08
+                  },
+                  {
+                    "node": "206-attitude-bank",
+                    "source": "206.attitude-bank.available",
+                    "property": "visible",
+                    "scale": 1,
+                    "missing": "hide"
+                  },
+                  {
+                    "node": "206-attitude-pitch",
+                    "source": "206.attitude-pitch.available",
+                    "property": "visible",
+                    "scale": 1,
+                    "missing": "hide"
+                  },
+                  {
+                    "node": "206-altimeter-2",
+                    "source": "206.altimeter-2.available",
+                    "property": "visible",
+                    "scale": 1,
+                    "missing": "hide"
+                  },
+                  {
+                    "node": "206-altimeter-1",
+                    "source": "206.altimeter-1.available",
+                    "property": "visible",
+                    "scale": 1,
+                    "missing": "hide"
+                  },
+                  {
+                    "node": "206-altimeter-0",
+                    "source": "206.altimeter-0.available",
+                    "property": "visible",
+                    "scale": 1,
+                    "missing": "hide"
+                  },
+                  {
+                    "node": "206-altimeter-0",
+                    "source": "206.feet",
                     "property": "rotation",
                     "axis": "z",
-                    "scale": 0.0206,
-                    "offset": -1.8
+                    "scale": 0.006283185307179587,
+                    "period": 6.283185307179586,
+                    "responseSeconds": 0.15
                   },
                   {
-                    "node": "206-XMSN-pointer",
+                    "node": "206-altimeter-1",
+                    "source": "206.feet",
+                    "property": "rotation",
+                    "axis": "z",
+                    "scale": 0.0006283185307179586,
+                    "period": 6.283185307179586,
+                    "responseSeconds": 0.15
+                  },
+                  {
+                    "node": "206-altimeter-2",
+                    "source": "206.feet",
+                    "property": "rotation",
+                    "axis": "z",
+                    "scale": 0.00006283185307179586,
+                    "period": 6.283185307179586,
+                    "responseSeconds": 0.15
+                  },
+                  {
+                    "node": "206-transmission-oil-pressure",
                     "source": "rpm",
                     "property": "rotation",
                     "axis": "z",
-                    "scale": 3.8,
-                    "offset": -1.8
+                    "keys": [
+                      [
+                        0,
+                        -2.36
+                      ],
+                      [
+                        0.4,
+                        -0.8023999999999998
+                      ],
+                      [
+                        1,
+                        -0.6293333333333335
+                      ]
+                    ],
+                    "responseSeconds": 0.8,
+                    "missing": "hold"
                   },
                   {
-                    "node": "206-TEMP-pointer",
-                    "source": "power",
-                    "property": "rotation",
-                    "axis": "z",
-                    "scale": 3.8,
-                    "offset": -1.8
+                    "node": "206-transmission-oil-pressure",
+                    "source": "206.transmission-oil-pressure.available",
+                    "property": "visible",
+                    "scale": 1,
+                    "missing": "hide"
                   },
                   {
-                    "node": "206-RPM-pointer",
+                    "node": "206-transmission-oil-temperature",
                     "source": "rpm",
                     "property": "rotation",
                     "axis": "z",
-                    "scale": 3.8,
-                    "offset": -1.8
+                    "keys": [
+                      [
+                        0,
+                        -1.7306666666666666
+                      ],
+                      [
+                        1,
+                        -0.15733333333333333
+                      ]
+                    ],
+                    "responseSeconds": 0,
+                    "missing": "hold"
                   },
                   {
-                    "node": "206-HDG-pointer",
-                    "source": "heading",
-                    "property": "rotation",
-                    "axis": "z",
-                    "scale": -1,
-                    "offset": -1.8
+                    "node": "206-transmission-oil-temperature",
+                    "source": "206.transmission-oil-temperature.available",
+                    "property": "visible",
+                    "scale": 1,
+                    "missing": "hide"
                   },
                   {
-                    "node": "206-CLIMB-pointer",
-                    "source": "verticalSpeed",
-                    "property": "rotation",
-                    "axis": "z",
-                    "scale": 3.8,
-                    "offset": -1.8
-                  },
-                  {
-                    "node": "206-FUEL-pointer",
-                    "source": "power",
-                    "property": "rotation",
-                    "axis": "z",
-                    "scale": 3.8,
-                    "offset": -1.8
-                  },
-                  {
-                    "node": "206-N1-pointer",
+                    "node": "206-turbine-temperature",
                     "source": "rpm",
                     "property": "rotation",
                     "axis": "z",
-                    "scale": 3.8,
-                    "offset": -1.8
+                    "keys": [
+                      [
+                        0,
+                        -2.2656
+                      ],
+                      [
+                        0.12,
+                        0.8968000000000003
+                      ],
+                      [
+                        0.5,
+                        0.09440000000000026
+                      ],
+                      [
+                        1,
+                        0.6135999999999999
+                      ]
+                    ],
+                    "responseSeconds": 1,
+                    "missing": "hold"
                   },
                   {
-                    "node": "206-VOR-pointer",
-                    "source": "heading",
+                    "node": "206-turbine-temperature",
+                    "source": "206.turbine-temperature.available",
+                    "property": "visible",
+                    "scale": 1,
+                    "missing": "hide"
+                  },
+                  {
+                    "node": "206-tachometer-rotor",
+                    "source": "rpm",
+                    "property": "rotation",
+                    "axis": "z",
+                    "keys": [
+                      [
+                        0,
+                        -2.5
+                      ],
+                      [
+                        1,
+                        1.666666666666667
+                      ]
+                    ],
+                    "responseSeconds": 0,
+                    "missing": "hold"
+                  },
+                  {
+                    "node": "206-tachometer-rotor",
+                    "source": "206.tachometer-rotor.available",
+                    "property": "visible",
+                    "scale": 1,
+                    "missing": "hide"
+                  },
+                  {
+                    "node": "206-tachometer-turbine",
+                    "source": "rpm",
+                    "property": "rotation",
+                    "axis": "z",
+                    "keys": [
+                      [
+                        0,
+                        -2.5
+                      ],
+                      [
+                        0.2,
+                        0
+                      ],
+                      [
+                        1,
+                        1.666666666666667
+                      ]
+                    ],
+                    "responseSeconds": 0,
+                    "missing": "hold"
+                  },
+                  {
+                    "node": "206-tachometer-turbine",
+                    "source": "206.tachometer-turbine.available",
+                    "property": "visible",
+                    "scale": 1,
+                    "missing": "hide"
+                  },
+                  {
+                    "node": "206-heading-card",
+                    "source": "206.trueHeading",
                     "property": "rotation",
                     "axis": "z",
                     "scale": -1,
-                    "offset": -1.8
+                    "period": 6.283185307179586,
+                    "responseSeconds": 0.15
                   },
                   {
-                    "node": "206-ADF-pointer",
-                    "source": "heading",
+                    "node": "206-heading-card",
+                    "source": "206.heading.available",
+                    "property": "visible",
+                    "scale": 1,
+                    "missing": "hide"
+                  },
+                  {
+                    "node": "206-climb",
+                    "source": "206.climb",
                     "property": "rotation",
                     "axis": "z",
+                    "keys": [
+                      [
+                        -3,
+                        -4.370796326794896
+                      ],
+                      [
+                        0,
+                        -1.5707963267948966
+                      ],
+                      [
+                        3,
+                        1.2292036732051033
+                      ]
+                    ],
+                    "responseSeconds": 0.6,
+                    "missing": "hold"
+                  },
+                  {
+                    "node": "206-climb",
+                    "source": "206.climb.available",
+                    "property": "visible",
+                    "scale": 1,
+                    "missing": "hide"
+                  },
+                  {
+                    "node": "206-fuel-quantity",
+                    "source": "206.fuelGallons",
+                    "property": "rotation",
+                    "axis": "z",
+                    "keys": [
+                      [
+                        0,
+                        -2.36
+                      ],
+                      [
+                        100,
+                        2.36
+                      ]
+                    ],
+                    "responseSeconds": 0.8,
+                    "missing": "hold"
+                  },
+                  {
+                    "node": "206-fuel-quantity",
+                    "source": "206.fuel-quantity.available",
+                    "property": "visible",
+                    "scale": 1,
+                    "missing": "hide"
+                  },
+                  {
+                    "node": "206-gas-producer",
+                    "source": "rpm",
+                    "property": "rotation",
+                    "axis": "z",
+                    "keys": [
+                      [
+                        0,
+                        -2.36
+                      ],
+                      [
+                        0.25,
+                        0.21454545454545437
+                      ],
+                      [
+                        1,
+                        1.5447272727272727
+                      ]
+                    ],
+                    "responseSeconds": 0.6,
+                    "missing": "hold"
+                  },
+                  {
+                    "node": "206-gas-producer",
+                    "source": "206.gas-producer.available",
+                    "property": "visible",
+                    "scale": 1,
+                    "missing": "hide"
+                  },
+                  {
+                    "node": "206-turn-turn",
+                    "source": "206.rightYawRate",
+                    "property": "rotation",
+                    "axis": "z",
+                    "scale": 6.875493541569879,
+                    "min": -0.9,
+                    "max": 0.9,
+                    "responseSeconds": 0.25
+                  },
+                  {
+                    "node": "206-turn-turn",
+                    "source": "206.turn-turn.available",
+                    "property": "visible",
+                    "scale": 1,
+                    "missing": "hide"
+                  },
+                  {
+                    "node": "206-turn-ball",
+                    "source": "sideslip",
+                    "property": "position",
+                    "axis": "x",
+                    "scale": 0.0432,
+                    "min": -0.0081,
+                    "max": 0.0081,
+                    "responseSeconds": 0.3
+                  },
+                  {
+                    "node": "206-fuel-pressure",
+                    "source": "rpm",
+                    "property": "rotation",
+                    "axis": "z",
+                    "keys": [
+                      [
+                        0,
+                        -2.36
+                      ],
+                      [
+                        0.6,
+                        -0.15733333333333333
+                      ],
+                      [
+                        1,
+                        -0.15733333333333333
+                      ]
+                    ],
+                    "responseSeconds": 0.8,
+                    "missing": "hold"
+                  },
+                  {
+                    "node": "206-fuel-pressure",
+                    "source": "206.fuel-pressure.available",
+                    "property": "visible",
+                    "scale": 1,
+                    "missing": "hide"
+                  },
+                  {
+                    "node": "206-compass-drum",
+                    "source": "206.trueHeading",
+                    "property": "rotation",
+                    "axis": "y",
                     "scale": -1,
-                    "offset": -1.8
-                  },
-                  {
-                    "node": "206-TURN-pointer",
-                    "source": "yaw",
-                    "property": "rotation",
-                    "axis": "z",
-                    "scale": 3.8,
-                    "offset": -1.8
-                  },
-                  {
-                    "node": "206-FUEL-PSI-pointer",
-                    "source": "power",
-                    "property": "rotation",
-                    "axis": "z",
-                    "scale": 3.8,
-                    "offset": -1.8
+                    "period": 6.283185307179586,
+                    "responseSeconds": 0.15
                   },
                   {
                     "node": "206-cyclic--1",
@@ -693,8 +1062,491 @@
                     "axis": "z",
                     "scale": -0.04
                   }
-                ]
-              }
+                ],
+                "derived": {
+                  "206.knots": {
+                    "op": "divide",
+                    "args": [
+                      "airspeed",
+                      0.514444
+                    ]
+                  },
+                  "206.feet": {
+                    "op": "divide",
+                    "args": [
+                      "altitude",
+                      0.3048
+                    ]
+                  },
+                  "206.northYaw": {
+                    "op": "subtract",
+                    "args": [
+                      3.141592653589793,
+                      "heading"
+                    ]
+                  },
+                  "206.trueHeading": {
+                    "op": "modulo",
+                    "args": [
+                      "206.northYaw",
+                      6.283185307179586
+                    ]
+                  },
+                  "206.climb": {
+                    "op": "multiply",
+                    "args": [
+                      "verticalSpeed",
+                      0.19685039370078738
+                    ]
+                  },
+                  "206.rightYawRate": {
+                    "op": "multiply",
+                    "args": [
+                      "yawRate",
+                      -1
+                    ]
+                  },
+                  "206.engine-oil-pressure.availableValue": {
+                    "op": "coalesce",
+                    "args": [
+                      "rpm",
+                      -100000000000000000000
+                    ]
+                  },
+                  "206.engine-oil-pressure.available": {
+                    "op": "greater",
+                    "args": [
+                      "206.engine-oil-pressure.availableValue",
+                      -100000000000000000000
+                    ]
+                  },
+                  "206.engine-oil-temperature.availableValue": {
+                    "op": "coalesce",
+                    "args": [
+                      "rpm",
+                      -100000000000000000000
+                    ]
+                  },
+                  "206.engine-oil-temperature.available": {
+                    "op": "greater",
+                    "args": [
+                      "206.engine-oil-temperature.availableValue",
+                      -100000000000000000000
+                    ]
+                  },
+                  "206.torque.availableValue": {
+                    "op": "coalesce",
+                    "args": [
+                      "power",
+                      -100000000000000000000
+                    ]
+                  },
+                  "206.torque.available": {
+                    "op": "greater",
+                    "args": [
+                      "206.torque.availableValue",
+                      -100000000000000000000
+                    ]
+                  },
+                  "206.airspeed.availableValue": {
+                    "op": "coalesce",
+                    "args": [
+                      "206.knots",
+                      -100000000000000000000
+                    ]
+                  },
+                  "206.airspeed.available": {
+                    "op": "greater",
+                    "args": [
+                      "206.airspeed.availableValue",
+                      -100000000000000000000
+                    ]
+                  },
+                  "206.attitude-bank.availableValue": {
+                    "op": "coalesce",
+                    "args": [
+                      "roll",
+                      -100000000000000000000
+                    ]
+                  },
+                  "206.attitude-bank.available": {
+                    "op": "greater",
+                    "args": [
+                      "206.attitude-bank.availableValue",
+                      -100000000000000000000
+                    ]
+                  },
+                  "206.attitude-pitch.availableValue": {
+                    "op": "coalesce",
+                    "args": [
+                      "pitch",
+                      -100000000000000000000
+                    ]
+                  },
+                  "206.attitude-pitch.available": {
+                    "op": "greater",
+                    "args": [
+                      "206.attitude-pitch.availableValue",
+                      -100000000000000000000
+                    ]
+                  },
+                  "206.altimeter-2.availableValue": {
+                    "op": "coalesce",
+                    "args": [
+                      "206.feet",
+                      -100000000000000000000
+                    ]
+                  },
+                  "206.altimeter-2.available": {
+                    "op": "greater",
+                    "args": [
+                      "206.altimeter-2.availableValue",
+                      -100000000000000000000
+                    ]
+                  },
+                  "206.altimeter-1.availableValue": {
+                    "op": "coalesce",
+                    "args": [
+                      "206.feet",
+                      -100000000000000000000
+                    ]
+                  },
+                  "206.altimeter-1.available": {
+                    "op": "greater",
+                    "args": [
+                      "206.altimeter-1.availableValue",
+                      -100000000000000000000
+                    ]
+                  },
+                  "206.altimeter-0.availableValue": {
+                    "op": "coalesce",
+                    "args": [
+                      "206.feet",
+                      -100000000000000000000
+                    ]
+                  },
+                  "206.altimeter-0.available": {
+                    "op": "greater",
+                    "args": [
+                      "206.altimeter-0.availableValue",
+                      -100000000000000000000
+                    ]
+                  },
+                  "206.transmission-oil-pressure.availableValue": {
+                    "op": "coalesce",
+                    "args": [
+                      "rpm",
+                      -100000000000000000000
+                    ]
+                  },
+                  "206.transmission-oil-pressure.available": {
+                    "op": "greater",
+                    "args": [
+                      "206.transmission-oil-pressure.availableValue",
+                      -100000000000000000000
+                    ]
+                  },
+                  "206.transmission-oil-temperature.availableValue": {
+                    "op": "coalesce",
+                    "args": [
+                      "rpm",
+                      -100000000000000000000
+                    ]
+                  },
+                  "206.transmission-oil-temperature.available": {
+                    "op": "greater",
+                    "args": [
+                      "206.transmission-oil-temperature.availableValue",
+                      -100000000000000000000
+                    ]
+                  },
+                  "206.turbine-temperature.availableValue": {
+                    "op": "coalesce",
+                    "args": [
+                      "rpm",
+                      -100000000000000000000
+                    ]
+                  },
+                  "206.turbine-temperature.available": {
+                    "op": "greater",
+                    "args": [
+                      "206.turbine-temperature.availableValue",
+                      -100000000000000000000
+                    ]
+                  },
+                  "206.tachometer-rotor.availableValue": {
+                    "op": "coalesce",
+                    "args": [
+                      "rpm",
+                      -100000000000000000000
+                    ]
+                  },
+                  "206.tachometer-rotor.available": {
+                    "op": "greater",
+                    "args": [
+                      "206.tachometer-rotor.availableValue",
+                      -100000000000000000000
+                    ]
+                  },
+                  "206.tachometer-turbine.availableValue": {
+                    "op": "coalesce",
+                    "args": [
+                      "rpm",
+                      -100000000000000000000
+                    ]
+                  },
+                  "206.tachometer-turbine.available": {
+                    "op": "greater",
+                    "args": [
+                      "206.tachometer-turbine.availableValue",
+                      -100000000000000000000
+                    ]
+                  },
+                  "206.heading.availableValue": {
+                    "op": "coalesce",
+                    "args": [
+                      "206.trueHeading",
+                      -100000000000000000000
+                    ]
+                  },
+                  "206.heading.available": {
+                    "op": "greater",
+                    "args": [
+                      "206.heading.availableValue",
+                      -100000000000000000000
+                    ]
+                  },
+                  "206.climb.availableValue": {
+                    "op": "coalesce",
+                    "args": [
+                      "206.climb",
+                      -100000000000000000000
+                    ]
+                  },
+                  "206.climb.available": {
+                    "op": "greater",
+                    "args": [
+                      "206.climb.availableValue",
+                      -100000000000000000000
+                    ]
+                  },
+                  "206.fuelOnBoard": {
+                    "op": "coalesce",
+                    "args": [
+                      "206.fuelKg",
+                      "206.fuelCapacity"
+                    ]
+                  },
+                  "206.fuelGallons": {
+                    "op": "multiply",
+                    "args": [
+                      "206.fuelOnBoard",
+                      0.32894736842105265
+                    ]
+                  },
+                  "206.fuel-quantity.availableValue": {
+                    "op": "coalesce",
+                    "args": [
+                      "206.fuelGallons",
+                      -100000000000000000000
+                    ]
+                  },
+                  "206.fuel-quantity.available": {
+                    "op": "greater",
+                    "args": [
+                      "206.fuel-quantity.availableValue",
+                      -100000000000000000000
+                    ]
+                  },
+                  "206.gas-producer.availableValue": {
+                    "op": "coalesce",
+                    "args": [
+                      "rpm",
+                      -100000000000000000000
+                    ]
+                  },
+                  "206.gas-producer.available": {
+                    "op": "greater",
+                    "args": [
+                      "206.gas-producer.availableValue",
+                      -100000000000000000000
+                    ]
+                  },
+                  "206.turn-turn.availableValue": {
+                    "op": "coalesce",
+                    "args": [
+                      "206.rightYawRate",
+                      -100000000000000000000
+                    ]
+                  },
+                  "206.turn-turn.available": {
+                    "op": "greater",
+                    "args": [
+                      "206.turn-turn.availableValue",
+                      -100000000000000000000
+                    ]
+                  },
+                  "206.fuel-pressure.availableValue": {
+                    "op": "coalesce",
+                    "args": [
+                      "rpm",
+                      -100000000000000000000
+                    ]
+                  },
+                  "206.fuel-pressure.available": {
+                    "op": "greater",
+                    "args": [
+                      "206.fuel-pressure.availableValue",
+                      -100000000000000000000
+                    ]
+                  }
+                },
+                "sources": {
+                  "206.fuelKg": {
+                    "component": "aircraftState",
+                    "path": [
+                      "fuel"
+                    ]
+                  },
+                  "206.fuelCapacity": {
+                    "component": "aircraft",
+                    "path": [
+                      "spec",
+                      "fuel",
+                      "capacity"
+                    ]
+                  }
+                }
+              },
+              "displays": [
+                {
+                  "page": "text",
+                  "style": "mono",
+                  "size": [
+                    0.034,
+                    0.013
+                  ],
+                  "lines": [
+                    "10:24"
+                  ],
+                  "center": [
+                    0.0395,
+                    0.97,
+                    1.7215
+                  ],
+                  "normal": [
+                    0,
+                    0,
+                    -1
+                  ],
+                  "up": [
+                    0,
+                    1,
+                    0
+                  ]
+                },
+                {
+                  "page": "nd",
+                  "style": "garmin",
+                  "size": [
+                    0.082,
+                    0.043
+                  ],
+                  "center": [
+                    0.014,
+                    0.83196,
+                    1.64772
+                  ],
+                  "normal": [
+                    0,
+                    0.6,
+                    -0.8
+                  ],
+                  "up": [
+                    0,
+                    0.8,
+                    0.6
+                  ]
+                },
+                {
+                  "page": "text",
+                  "style": "mono",
+                  "size": [
+                    0.122,
+                    0.021
+                  ],
+                  "lines": [
+                    "118.30 121.90  110.50 113.90"
+                  ],
+                  "center": [
+                    0.018,
+                    0.78421,
+                    1.61191
+                  ],
+                  "normal": [
+                    0,
+                    0.6,
+                    -0.8
+                  ],
+                  "up": [
+                    0,
+                    0.8,
+                    0.6
+                  ]
+                },
+                {
+                  "page": "text",
+                  "style": "mono",
+                  "size": [
+                    0.074,
+                    0.017
+                  ],
+                  "lines": [
+                    "ADF 362  STBY 245"
+                  ],
+                  "center": [
+                    0.04,
+                    0.74338,
+                    1.58128
+                  ],
+                  "normal": [
+                    0,
+                    0.6,
+                    -0.8
+                  ],
+                  "up": [
+                    0,
+                    0.8,
+                    0.6
+                  ]
+                },
+                {
+                  "page": "text",
+                  "style": "mono",
+                  "size": [
+                    0.084,
+                    0.018
+                  ],
+                  "lines": [
+                    "1200  ALT  FL045"
+                  ],
+                  "center": [
+                    0.03,
+                    0.7141,
+                    1.55932
+                  ],
+                  "normal": [
+                    0,
+                    0.6,
+                    -0.8
+                  ],
+                  "up": [
+                    0,
+                    0.8,
+                    0.6
+                  ]
+                }
+              ]
             },
             "engine": {
               "position": [

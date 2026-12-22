@@ -68,17 +68,31 @@ it('keeps A400M propeller handedness, individual gauges and swept hinges physica
   expect([readings.engine1, readings.engine2, readings.engine3, readings.engine4]).toEqual([
     0.9, 1, 0.85, 0,
   ]);
-  for (const [i, rpm] of [0.9, 1, 0.85, 0].entries())
-    expect(values[`propRpm${i + 1}`]).toBeCloseTo(rpm * 860, 8);
   const update = (change, t) => {
     visual.update({ ...raw, ...change }, t);
     scene.updateMatrixWorld(true);
   };
   update({}, 0);
-  for (const [i, rpm] of [0.9, 1, 0.85, 0].entries())
-    expect(node(`rpm-${i + 1}`).rotation.z).toBeCloseTo(-2.2 + rpm * 4, 7);
-  for (const side of ['pilot', 'copilot'])
-    expect(node(`${side}-horizon-bank`).rotation.z).toBeCloseTo(2 * Math.PI - 0.3, 7);
+  // Every reading is on a live page: each pilot's flight and navigation displays face aft, the
+  // engine page shows turboprops, and the standby display has its own.
+  const pages = spec.visual.displays,
+    of = (page) => pages.filter((entry) => entry.page === page);
+  expect(pages.length).toBeLessThanOrEqual(16);
+  expect(
+    of('pfd')
+      .map((page) => Math.sign(page.center[0]))
+      .sort(),
+  ).toEqual([-1, 1]);
+  expect(
+    of('nd')
+      .map((page) => Math.sign(page.center[0]))
+      .sort(),
+  ).toEqual([-1, 1]);
+  expect(of('engine')).toHaveLength(1);
+  expect(of('engine')[0].engine).toBe('turboprop');
+  expect(of('standby')).toHaveLength(1);
+  for (const page of [...of('pfd'), ...of('nd'), ...of('engine')])
+    expect(page.normal[2]).toBeCloseTo(-1, 6);
   const hinges = [
     'flap-1-0',
     'flap-1-1',
@@ -131,15 +145,6 @@ it('keeps A400M propeller handedness, individual gauges and swept hinges physica
   expect(node('nose-gear').visible).toBe(false);
   expect(node('main-gear-1').visible).toBe(false);
   expect(node('gear-down').visible).toBe(false);
-  update({ engine1: undefined }, 60);
-  expect(node('rpm-1').visible).toBe(false);
-  expect(node('rpm-2').visible).toBe(true);
-  update({ altitude: -30.48 }, 70);
-  for (const side of ['pilot', 'copilot'])
-    expect(node(`${side}-altitude-minus`).visible).toBe(true);
-  visual.update({}, 80);
-  for (const side of ['pilot', 'copilot']) expect(node(`${side}-horizon-bank`).visible).toBe(false);
-  expect(node('standby-bank').visible).toBe(false);
   const aircraft = createAircraftVisual(scene, spec),
     angles = [0.2, 0.4, 0.6, 0.8],
     state = {

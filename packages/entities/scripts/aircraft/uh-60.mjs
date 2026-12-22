@@ -2,9 +2,9 @@
  * A/L drawings constrain common dimensions, never M avionics or blade geometry.
  */
 
-import { aircraftPanelTools as panelTools } from '../vehicle-interiors.mjs';
+import { avionicsUnit } from './avionics-units.mjs';
+import { cockpitBulkhead, skinSection } from './cockpit-fit.mjs';
 import {
-  bar,
   contour,
   lathe,
   loftUp,
@@ -14,8 +14,11 @@ import {
   roundedBox,
   tube,
 } from './cockpit-parts.mjs';
-import { glassDisplay } from './glass-display.mjs';
-import { batToggle, partBatch, skinBacking } from './huey.mjs';
+import { crewSeat, cushion } from './cockpit-seats.mjs';
+import { glassScreen } from './glass-screens.mjs';
+import { breakers, cabinFrames, slingSeat, switchPanel } from './heli-cockpit.mjs';
+import { partBatch } from './huey.mjs';
+import { instrumentGeometry } from './instrument-geometry.mjs';
 import {
   beveledBox,
   cleanGeometry,
@@ -135,12 +138,31 @@ export function buildUH60(s) {
     return q[SIDE_TOP][0];
   };
   noseDome(d, rings[0].points, 4.6, 4.68, 0.91, paint, 0.3);
+  const chin = [SIDE_TOP + 1, SIDE_TOP + 2, n - SIDE_TOP - 3, n - SIDE_TOP - 2];
   loft(d, rings, paint, {
     skip: (i, j) =>
       (i === 3 && roof(j)) ||
       ([3, 4, 5, 6].includes(i) && [SIDE_TOP, n - SIDE_TOP - 1].includes(j)) ||
-      (i === 4 && [0, n - 1].includes(j)),
+      (i === 4 && [0, n - 1].includes(j)) ||
+      (i === 2 && chin.includes(j)),
   });
+  // Chin windows below the nose sides, through which the crew sees the ground past the pedals.
+  for (const side of [-1, 1]) {
+    const j0 = side > 0 ? SIDE_TOP + 1 : n - SIDE_TOP - 3,
+      corners = [0, 1, 2];
+    for (const c of [0, 1])
+      quad(d, p(2, j0 + c), p(3, j0 + c), p(3, j0 + c + 1), p(2, j0 + c + 1), glass, [
+        side,
+        -0.8,
+        0.3,
+      ]);
+    outline(
+      d,
+      [...corners.map((c) => p(2, j0 + c)), ...corners.reverse().map((c) => p(3, j0 + c))],
+      0.016,
+      paint,
+    );
+  }
   // Three frontal panes wrapping into the roof shoulders, plus roof glazing and pilot doors;
   // all are shell apertures.
   const upper = Array.from({ length: 2 * SIDE_TOP + 1 }, (_, k) => k - SIDE_TOP),
@@ -871,35 +893,30 @@ function cockpit(root, m) {
   const cabin = group(root, 'cockpit'),
     d = detailKit(cabin, 'UH60-cockpit'),
     bindings = [],
-    derived = {},
-    face = mat('UH60-instrument-face', '#343c3e'),
-    seat = mat('UH60-upholstery', '#434949'),
+    face = mat('UH60-instrument-face', '#30373a'),
+    shell = mat('UH60-console', '#373e41', { roughness: 0.85 }),
+    deck = mat('UH60-cabin-floor', '#565c5e', { roughness: 0.94 }),
+    quilt = mat('UH60-soundproofing', '#6b7274', { roughness: 0.96 }),
+    seat = mat('UH60-upholstery', '#33383a', { roughness: 0.94 }),
+    canvas = mat('UH60-troop-seat', '#54584a', { roughness: 0.96 }),
     // Olive webbing: pale straps read through every cabin window as bright diagonal stripes.
-    belt = mat('UH60-harness', '#5c5b4b'),
+    belt = mat('UH60-harness', '#504f41'),
     z = 3.4,
     // The photograph has no absolute size. Its displays are the UH-60M's 6 by 8 in MFDs, which makes
     // the face 1.25 m wide; the 1.63 m cabin-fit width used before drew them 1.3 times too large.
-    k = 1.25 / 1660,
-    fit = k / (1.63 / 1660);
+    k = 1.25 / 1660;
+  // One gray for posts, roof and walls: separate shades showed the skin's triangles as rays.
+  root.userData.cabinLining = {
+    frame: '#666d6f',
+    ceiling: '#696f71',
+    wall: '#686f71',
+    floor: '#5f6668',
+    sill: '#5a6265',
+  };
   // The scallop's rear lip stands 0.245 m below the eye and clears the windscreen sill forward of it.
   const px = (u) => (912 - u) * k,
     py = (v) => 1.58 - (v - 230) * k,
-    at = (u, v, dz = 0) => [px(u), py(v), z + dz],
-    pt = panelTools(d);
-  // Line the olive skin round the cockpit in the flat dark gray of Army cockpits: the doors below
-  // and round their windows, the posts, the roof and the footwells under the panel, where the
-  // painted skin's back faces showed.
-  {
-    const lining = mat('UH60-cockpit-lining', '#33393a', { roughness: 0.93 }),
-      ld = detailKit(cabin, 'UH60-lining');
-    skinBacking(ld, root, {
-      materials: [m.paint],
-      inside: ([x, y, ww]) => ww > 1.9 && ww < 4.7 && y > 0.45 && y < 2.25 && Math.abs(x) < 1.2,
-      lining: () => lining,
-      toward: ([, , ww]) => [0, 1.35, Math.min(ww, 3.3)],
-    });
-    ld.finish();
-  }
+    at = (u, v, dz = 0) => [px(u), py(v), z + dz];
   const contour = [
     [80, 290],
     [110, 247],
@@ -946,167 +963,217 @@ function cockpit(root, m) {
     quad(d, a, b, [b[0], b[1] - 0.25, z + 0.3], [a[0], a[1] - 0.25, z + 0.3], m.trim, [0, 1, 0]);
   }
   outline(d, brow, 0.024, m.trim, false);
-  const displays = [
-    [249, 387, 'attitude'],
-    [589, 375, 'map'],
-    [1248, 390, 'map'],
-    [1575, 420, 'attitude'],
-  ];
-  for (const [u, v, kind] of displays) {
-    const x = px(u),
-      y = py(v),
-      w = 0.203,
-      h = 0.155;
-    glassDisplay(
-      d,
-      x,
-      y,
-      z - 0.023,
-      w,
-      h,
-      kind,
-      kind === 'attitude' ? { parent: cabin, name: `UH60-pfd-${u}`, bindings, derived } : undefined,
-    );
-    for (const side of [-1, 1]) {
-      for (let i = 0; i < 9; i++)
-        d.box(
-          [0.011, 0.012, 0.01],
-          [x + side * (w / 2 + 0.014), y + h * (0.44 - i * 0.11), z - 0.042],
-          face,
-        );
-      for (let i = 0; i < 6; i++)
-        d.box(
-          [0.014, 0.01, 0.008],
-          [x + w * (0.43 - i * 0.172), y + side * (h / 2 + 0.014), z - 0.043],
-          face,
-        );
-    }
-    pt.knob(x - w * 0.48, y - h * 0.58, z - 0.047, 0.011);
-  }
-  glassDisplay(d, px(917), py(349), z - 0.025, 0.068 * fit, 0.064 * fit, 'attitude', {
-    parent: cabin,
-    name: 'UH60-standby',
-    bindings,
-    derived,
+  // Four 6 by 8 in displays: flight pages outboard, the map beside the pilot's and the engine
+  // page beside the copilot's.
+  for (const [name, u, v, page, title] of [
+    ['UH60-pilot-map', 1248, 390, 'nd'],
+    ['UH60-pilot-pfd', 1575, 420, 'pfd'],
+    ['UH60-copilot-engine', 589, 375, 'engine', 'ENGINE'],
+    ['UH60-copilot-pfd', 249, 387, 'pfd'],
+  ])
+    glassScreen(cabin, name, {
+      at: at(u, v, -0.014),
+      size: [0.203, 0.152],
+      page,
+      title,
+      style: 'collins',
+      engine: 'turboshaft',
+      engines: 2,
+      bezel: {
+        width: [0.019, 0.021],
+        depth: 0.022,
+        colour: '#202528',
+        keyColour: '#454c50',
+        keys: { top: 6, bottom: 5, left: 9, right: 9 },
+        knobs: [[-0.106, -0.087, 0.0085]],
+      },
+    });
+  glassScreen(cabin, 'UH60-standby', {
+    at: at(917, 349, -0.012),
+    size: [0.06, 0.058],
+    page: 'standby',
+    style: 'collins',
+    bezel: { width: [0.01, 0.012], depth: 0.018, knobs: [[0.031, -0.035, 0.005]] },
   });
-  pt.gauge(px(917), py(442), z - 0.015, 0.035 * fit, undefined, false);
-  for (const u of [590, 1228]) {
-    d.box([0.37 * fit, 0.08 * fit, 0.018], at(u, 558, -0.012), m.trim);
-    for (let i = 0; i < 3; i++)
-      d.box([0.084 * fit, 0.02 * fit, 0.005], at(u - 102 + i * 100, 535, -0.024), d.dark);
-    for (let i = 0; i < 5; i++) {
-      pt.knob(px(u - 56 + i * 37), py(579), z - 0.04, 0.01);
-      d.text(
-        ['HDG', 'ALT', 'VS', 'NAV', 'FD'][i],
-        at(u - 56 + i * 37, 560, -0.035),
-        0.006,
-        Math.PI,
-        d.ivory,
-      );
-    }
-    for (const v of [540, 580])
-      for (const off of [-166, -135]) pt.knob(px(u + off), py(v), z - 0.037, 0.01);
-  }
-  for (const u of [245, 1580])
-    for (let i = 0; i < 5; i++)
-      d.box([0.018 * fit, 0.022 * fit, 0.013], at(u + (i - 2) * 30, 563, -0.02), m.trim);
-  for (const u of [225, 1608]) {
-    d.box([0.16 * fit, 0.04 * fit, 0.06], at(u, 205, -0.05), m.trim);
-    for (let i = 0; i < 3; i++)
-      d.box([0.043 * fit, 0.022 * fit, 0.005], at(u + (i - 1) * 49, 206, -0.083), d.dark);
-  }
-  pt.knob(px(919), py(567), z - 0.032, 0.015);
-  d.text('UH-60M', at(918, 258, -0.013), 0.009, Math.PI, d.ivory);
-  for (const u of [120, 360, 765, 1050, 1430, 1700])
-    d.add(new T.CircleGeometry(0.003, 8).rotateY(Math.PI), m.metal, at(u, 600, -0.006));
-  const pg = group(cabin, 'UH60-center-console', [0, 0.9, 2.9]);
-  pg.rotation.x = 1.1;
-  const pd = detailKit(pg, 'console'),
-    ppt = panelTools(pd);
-  pd.box([0.81, 1.12, 0.17], [0, 0, 0.07], face);
-  d.box([0.78, 0.32, 0.56], [0, 0.7, 3.1], face);
-  d.box([0.77, 0.1, 0.2], [0, 1.15, 3.37], face);
-  for (const x of [-0.26, 0.26]) {
-    pd.box([0.23, 0.35, 0.03], [x, 0.24, -0.035], m.trim);
-    pd.box([0.15, 0.11, 0.004], [x, 0.33, -0.054], pd.dark);
-    pd.text('FMS', [x, 0.33, -0.058], 0.015, Math.PI, pd.green);
-    for (let r = 0; r < 5; r++)
-      for (let c = 0; c < 6; c++) {
-        pd.box([0.024, 0.02, 0.008], [x + (c - 2.5) * 0.031, 0.23 - r * 0.029, -0.054], face);
-        pd.text(
-          String((c + r) % 10),
-          [x + (c - 2.5) * 0.031, 0.23 - r * 0.029, -0.06],
-          0.006,
-          Math.PI,
-          pd.ivory,
-        );
-      }
-    for (const side of [-1, 1])
-      for (let i = 0; i < 4; i++)
-        pd.box([0.016, 0.016, 0.01], [x + side * 0.102, 0.38 - i * 0.03, -0.055], face);
-  }
-  const consoleSwitches = partBatch();
-  for (let r = 0; r < 7; r++)
-    for (const x of [-0.07, 0.07]) {
-      batToggle(consoleSwitches, parts, [x, 0.4 - r * 0.11, -0.02], 0.017);
-      pd.text(
-        ['ENG', 'FUEL', 'GEN', 'SAS', 'BOOST', 'TRIM', 'TEST'][r],
-        [x, 0.44 - r * 0.11, -0.066],
-        0.006,
-        Math.PI,
-        pd.ivory,
-      );
-    }
-  for (const x of [-0.29, 0.29]) {
-    pd.box([0.19, 0.18, 0.012], [x, -0.16, -0.035], m.trim);
-    for (let i = 0; i < 4; i++)
-      ppt.knob(x + ((i % 2) - 0.5) * 0.09, -0.11 - Math.floor(i / 2) * 0.1, -0.055, 0.013);
-    beveledBox(pd, [0.22, 0.12, 0.1], [x, -0.38, -0.055], m.trim, 0.025);
-  }
-  // Parking-brake T-handle on its shaft.
-  consoleSwitches.add(parts.alloy, bar([0, -0.39, -0.02], [0, -0.39, -0.07], 0.006, 12));
-  consoleSwitches.add(
-    parts.red,
-    place(roundedBox([0.07, 0.018, 0.02], 0.006, 1), [0, -0.39, -0.078]),
+  const ins = instrumentGeometry(cabin, 'UH60', { style: 'military', flange: true });
+  ins.clock('clock', at(917, 442, -0.004), 0.025, 9.4);
+  for (const [i, u] of [590, 1228].entries())
+    switchPanel(cabin, `UH60-display-control-${i}`, {
+      at: at(u, 562, -0.013),
+      size: [0.27, 0.056],
+      rows: [['K BARO', 'B HDG', 'B NAV', 'B ALT', 'B VS', 'B FD', 'k CRS', 'k DSPL']],
+      detail: 0.55,
+      depth: 0.015,
+    });
+  for (const [i, u] of [245, 1580].entries())
+    switchPanel(cabin, `UH60-tail-wheel-${i}`, {
+      at: at(u, 569, -0.01),
+      size: [0.15, 0.04],
+      rows: [['B TAIL', 'B GO ARND', 'B TRIM', 'B ICS', 'B CARGO']],
+      detail: 0.45,
+      depth: 0.012,
+      screws: false,
+    });
+  // Master warning panels under the scallops, dark with nothing wrong.
+  for (const [i, u] of [225, 1608].entries())
+    switchPanel(cabin, `UH60-master-warning-${i}`, {
+      at: at(u, 205, -0.05),
+      size: [0.15, 0.034],
+      rows: [['A !#1 ENG OUT', 'A !FIRE', 'A MSTR CAUTION', 'A !#2 ENG OUT', 'A !LOW ROTOR']],
+      detail: 0.5,
+      depth: 0.05,
+      screws: false,
+    });
+  switchPanel(cabin, 'UH60-lower-panel', {
+    at: at(917, 566, -0.005),
+    size: [0.12, 0.066],
+    rows: [['K STAB POS', 'T FUEL IND', 'k LIGHTS']],
+    detail: 0.5,
+  });
+  for (const u of [120, 360, 765, 1070, 1430, 1700])
+    d.add(new T.CircleGeometry(0.003, 8).rotateY(Math.PI), m.metal, at(u, 612, -0.006));
+
+  // Lower console: one slope from the foot of the panel down between the seats, its face covered
+  // with rail-mounted panels. `across` runs to the crew's left, `along` up the slope.
+  const top = [1.258, 3.405],
+    foot = [0.83, 2.36],
+    half = 0.243;
+  const slope = Math.hypot(top[0] - foot[0], top[1] - foot[1]);
+  for (const s of [-1, 1])
+    sheet(
+      d,
+      [
+        [s * half, ...top],
+        [s * half, ...foot],
+        [s * half, 0.583, foot[1]],
+        [s * half, 0.583, 3.17],
+        [s * half, 0.66, 3.6],
+        [s * half, 1.1, 3.6],
+      ],
+      shell,
+      [s, 0, 0],
+    );
+  quad(d, [-half, ...top], [half, ...top], [half, ...foot], [-half, ...foot], shell, [0, 1, -0.4]);
+  quad(
+    d,
+    [-half, ...foot],
+    [half, ...foot],
+    [half, 0.583, foot[1]],
+    [-half, 0.583, foot[1]],
+    shell,
+    [0, 0, -1],
   );
-  consoleSwitches.emit(pd);
-  pd.text('PARK BRK', [0, -0.355, -0.021], 0.008, Math.PI, pd.ivory);
+  for (const s of [-1, 1]) d.rod([s * half, ...top], [s * half, ...foot], 0.006, m.trim);
+  const pg = group(cabin, 'UH60-center-console', [
+    0,
+    (top[0] + foot[0]) / 2,
+    (top[1] + foot[1]) / 2,
+  ]);
+  pg.rotation.x = Math.atan2(top[1] - foot[1], top[0] - foot[0]);
+  const pd = detailKit(pg, 'console'),
+    head = slope / 2;
+  for (const s of [-1, 1]) {
+    const x = s * 0.162;
+    avionicsUnit(pg, `UH60-cdu-${s}`, 'cdu', {
+      at: [x, head - 0.145, -0.006],
+      style: 'collins',
+      lines: [
+        '   FPN 01/12',
+        'WPT  BRG  DIST',
+        '03  047   8.4',
+        '04  051  12.6',
+        'GS   ETE',
+        '118  06:24',
+      ],
+      colour: '#24292c',
+      keyColour: '#4a5155',
+    });
+    avionicsUnit(pg, `UH60-uhf-${s}`, 'tuner', {
+      at: [x, head - 0.303, -0.006],
+      style: 'collins',
+      lines: ['UHF 251.00 243.00'],
+      colour: '#24292c',
+    });
+    avionicsUnit(pg, `UH60-vhf-${s}`, 'tuner', {
+      at: [x, head - 0.383, -0.006],
+      style: 'collins',
+      lines: ['VHF 126.20 121.50'],
+      colour: '#24292c',
+    });
+    switchPanel(pg, `UH60-ics-${s}`, {
+      at: [x, head - 0.488, -0.004],
+      size: [0.146, 0.122],
+      title: s > 0 ? 'CPLT ICS' : 'PLT ICS',
+      rows: [
+        ['T 1', 'T 2', 'T 3', 'D 4', 'D 5'],
+        ['K VOL', 'T AUX', 'T NAV', 'K MODE'],
+      ],
+      detail: 0.42,
+    });
+    // Padded wrist rests at the aft end.
+    pd.add(
+      place(
+        cushion([0.15, 0.045, 0.24], { radius: 0.02, across: 4, along: 5 }),
+        [x, -head + 0.21, -0.012],
+        [-Math.PI / 2, 0, 0],
+      ),
+      seat,
+    );
+  }
+  switchPanel(pg, 'UH60-fuel-panel', {
+    at: [0, head - 0.105, -0.004],
+    size: [0.142, 0.15],
+    title: 'FUEL BOOST PUMP',
+    rows: [
+      ['A *NO 1', 'A *NO 2'],
+      ['T ON', 'T ON'],
+      ['T MODE', 'G GUST LOCK'],
+    ],
+    weights: [0.7, 1, 1],
+    detail: 0.42,
+  });
+  switchPanel(pg, 'UH60-flight-control-panel', {
+    at: [0, head - 0.285, -0.004],
+    size: [0.142, 0.2],
+    title: 'AUTO FLIGHT CONTROL',
+    rows: [
+      ['A *SAS 1', 'A *SAS 2', 'A *TRIM'],
+      ['A *FPS', 'A *BOOST', 'A RESET'],
+      ['T MAN SLEW', 'B TEST', 'A *STAB AUTO'],
+    ],
+    weights: [0.75, 0.75, 1],
+    detail: 0.42,
+  });
+  switchPanel(pg, 'UH60-parking-brake', {
+    at: [0, head - 0.473, -0.004],
+    size: [0.142, 0.152],
+    rows: [['P PARKING BRAKE'], ['H'], ['T EMER REL', 'D HOOK ARM', 'k CMWS']],
+    weights: [0.35, 0.8, 1],
+    detail: 0.42,
+  });
+  switchPanel(pg, 'UH60-dispenser-panel', {
+    at: [0, head - 0.66, -0.004],
+    size: [0.142, 0.2],
+    title: 'MISC SWITCHES',
+    rows: [
+      ['T TAIL WHEEL', 'T HEATER'],
+      ['T GYRO', 'G TAIL SERVO'],
+      ['K FLOOD', 'K VENT'],
+    ],
+    detail: 0.42,
+  });
   pd.finish();
+
   // Cabin floor, stopping short of the nose where the belly narrows (it showed through at z 3.3).
-  d.box([1.94, 0.045, 5.15], [0, 0.56, 0.595], m.trim);
-  const addSeat = (parent, x, y, z, armored = false) => {
-    const sd = detailKit(parent, 'UH60-seat');
-    beveledBox(sd, [0.48, 0.12, 0.49], [x, y, z], seat);
-    beveledBox(sd, [0.48, 0.65, 0.13], [x, y + 0.34, z - 0.23], seat);
-    beveledBox(sd, [0.26, 0.18, 0.14], [x, y + 0.72, z - 0.24], seat);
-    for (const side of [-1, 1]) {
-      sd.rod(
-        [x + side * 0.19, 0.579, z - 0.13],
-        [x + side * 0.19, y - 0.07, z - 0.13],
-        0.019,
-        m.metal,
-      );
-      sheet(
-        sd,
-        [
-          [x + side * 0.17, y + 0.59, z - 0.15],
-          [x + side * 0.12, y + 0.59, z - 0.15],
-          [x - side * 0.02, y + 0.08, z + 0.18],
-          [x + side * 0.02, y + 0.08, z + 0.18],
-        ],
-        belt,
-        [0, 0, 1],
-      );
-      if (armored)
-        beveledBox(sd, [0.025, 0.66, 0.5], [x + side * 0.255, y + 0.24, z - 0.06], m.paint, 0.009);
-    }
-    sd.box([0.065, 0.035, 0.02], [x, y + 0.09, z + 0.19], m.metal);
-    sd.finish();
-  };
+  d.box([1.94, 0.045, 5.15], [0, 0.56, 0.595], deck);
   for (const side of [-1, 1]) {
     const x = side * 0.56;
-    // Armored crew seats ride high: the cushion sits 0.8 m under the eye.
-    addSeat(cabin, x, 1.05, 2.61, true);
+    // Armoured crew seats ride high: the eye is 0.78 m above the seat reference point.
+    crewSeat(d, 'armoured', {
+      at: [x, 1.13, 2.6],
+      floor: 0.5475,
+      palette: { cushion: seat, trim: seat, shell, strap: belt },
+    });
     // Floor-mounted cyclic, jogged aft, with the Black Hawk grip (Army UH-60M cockpit photos).
     const cg = group(cabin, `UH60-cyclic-${side}`, [x, 0.58, 2.96]),
       cd = detailKit(cg, 'cyclic');
@@ -1127,7 +1194,7 @@ function cockpit(root, m) {
       { node: cg.name, source: 'pitchInput', property: 'rotation', axis: 'x', scale: -0.15 },
       { node: cg.name, source: 'rollInput', property: 'rotation', axis: 'z', scale: 0.15 },
     );
-    const lg = group(cabin, `UH60-collective-${side}`, [x + 0.27, 0.87, 2.39]),
+    const lg = group(cabin, `UH60-collective-${side}`, [x + 0.283, 0.87, 2.39]),
       ld = detailKit(lg, 'collective');
     sikorskyCollective(ld, { end: [0, 0.23, 0.43], tubeMaterial: m.trim, palette: parts });
     ld.finish();
@@ -1163,50 +1230,149 @@ function cockpit(root, m) {
       [x0 + 0.27, 0.583, 3.17],
       [x0 + 0.24, 0.655, 3.78],
       [x0 - 0.24, 0.655, 3.78],
-      m.trim,
+      deck,
       [0, 1, -0.1],
     );
   }
-  for (const side of [-1, 1]) {
-    const cg = group(cabin, `UH60-crew-seat-${side}`, [side * 0.86, 0, 1.6]);
-    cg.rotation.y = (side * Math.PI) / 2;
-    addSeat(cg, 0, 0.88, 0);
-  }
-  for (const z of [0.2, -0.75, -1.7]) for (const x of [-0.7, 0, 0.7]) addSeat(cabin, x, 0.86, z);
-  // Broad center overhead console and structural bow; switches remain diagrammatic. It ends
+  // Gunners' seats at their windows, facing out, and the troop seats' rows.
+  const sling = { canvas, tube: m.metal, belt };
+  for (const side of [-1, 1])
+    slingSeat(d, {
+      at: [side * 0.62, 1.0, 1.55],
+      rotation: [0, (side * Math.PI) / 2, 0],
+      floor: 0.4175,
+      ...sling,
+    });
+  for (const [zz, turned] of [
+    [0.45, Math.PI],
+    [-0.65, 0],
+    [-1.95, 0],
+  ])
+    for (const x of [-0.7, -0.24, 0.24, 0.7])
+      slingSeat(d, { at: [x, 1.0, zz], rotation: [0, turned, 0], floor: 0.4175, ...sling });
+  // The cabin's aft wall, quilted, and padded frames over the roof and down the side posts.
+  cockpitBulkhead(d, root, {
+    z: -2.2,
+    yFrom: 0.585,
+    yTo: 2.05,
+    material: quilt,
+    normal: [0, 0, 1],
+  });
+  for (const x of [-0.6, 0, 0.6]) d.box([0.03, 1.4, 0.03], [x, 1.3, -2.185], shell);
+  cabinFrames(d, (zz) => skinSection(root, zz), shell, {
+    at: [2.38, 1.12, -0.7, -1.7],
+    centre: [0, 1.4],
+    width: 0.075,
+    deep: 0.035,
+    down: 2.1,
+  });
+
+  // Upper console: switch and breaker panels aft, the engine quadrant at its forward end. It ends
   // at the windscreen header rather than poking through the glazing.
   const og = group(cabin, 'UH60-overhead', [0, 2.1, 2.33]),
     od = detailKit(og, 'overhead');
-  od.box([0.51, 0.055, 1.13], [0, 0, 0], m.trim);
-  // Switch panels aft; forward, the engine control quadrant (end of this function).
-  for (let r = 0; r < 8; r++)
-    for (const x of [-0.17, -0.06, 0.06, 0.17]) {
-      od.box([0.075, 0.007, 0.07], [x, -0.032, -0.46 + r * 0.1], face);
-      od.add(new T.CylinderGeometry(0.004, 0.004, 0.006, 8), m.metal, [x, -0.038, -0.46 + r * 0.1]);
-      const bat = od.add(
-        new T.CylinderGeometry(0.0024, 0.0015, 0.017, 8),
-        r === 2 ? od.red : m.metal,
-        [x, -0.048, -0.457 + r * 0.1],
-      );
-      bat.rotation.x = 0.35;
-    }
-  // Quadrant plate with the two power control lever slots and their detents.
-  od.box([0.3, 0.012, 0.22], [0, -0.034, 0.42], face);
-  for (const x of [-0.06, 0.06]) {
-    od.box([0.012, 0.004, 0.16], [x, -0.041, 0.42], od.dark);
-    // Facing down, read with the nose up the page.
-    for (const [zz, label] of [
-      [0.36, 'OFF'],
-      [0.42, 'IDLE'],
-      [0.48, 'FLY'],
-    ])
-      od.text(label, [x + 0.028, -0.0415, zz], 0.0065, 0, od.ivory).rotation.set(Math.PI / 2, 0, 0);
-  }
-  for (const x of [-0.13, 0.13]) {
-    // ENG EMER OFF T-handles at the quadrant's outer corners.
-    od.add(new T.CylinderGeometry(0.005, 0.005, 0.03, 10), m.metal, [x, -0.055, 0.5]);
-    od.box([0.05, 0.014, 0.018], [x, -0.074, 0.5], od.red);
-  }
+  od.add(roundedBox([0.55, 0.075, 1.13], 0.02, 1), shell, [0, 0.0, 0]);
+  // Down-facing: the page's top is aft, as it reads with the head tipped back.
+  const up = group(og, 'UH60-overhead-panels', [0, -0.0385, 0]);
+  up.rotation.x = -Math.PI / 2;
+  const names = ['AC ESNTL', 'DC BUS', 'STAB', 'CHIP', 'LTS', 'ICS', 'FUEL', 'IFF', 'SAS', 'HYD'];
+  for (const s of [-1, 1])
+    switchPanel(up, `UH60-breakers-${s}`, {
+      at: [s * 0.178, 0.42, 0],
+      size: [0.17, 0.26],
+      title: s > 0 ? 'NO 1 DC PRI BUS' : 'NO 2 DC PRI BUS',
+      rows: breakers(['BUS', 'BUS', 'BUS', 'BUS', 'BUS'], 5, names),
+      detail: 0.4,
+    });
+  const overhead = [
+    [
+      'EXTERIOR LTS',
+      0.178,
+      0.19,
+      [
+        ['K FORM', 'T POSN', 'T ANTI COLL'],
+        ['T NAV LTS', 'T CARGO HK', 'k LDG LT'],
+      ],
+    ],
+    [
+      'ELECTRICAL',
+      0,
+      0.42,
+      [
+        ['T EXT PWR', 'T APU GEN', 'T BATT'],
+        ['T NO 1 GEN', 'T NO 2 GEN', 'T BUS TIE'],
+        ['T AIR SRCE', 'T HTR', 'K VENT'],
+      ],
+      0.26,
+    ],
+    [
+      'APU',
+      0,
+      0.19,
+      [
+        ['T CONTR', 'G FIRE EXT', 'T FUEL PMP'],
+        ['T HYD LK', 'T BACKUP', 'T BLR'],
+      ],
+    ],
+    [
+      'ANTI-ICE',
+      -0.178,
+      0.19,
+      [
+        ['T PITOT', 'T NO 1 ENG', 'T NO 2 ENG'],
+        ['T W/S PLT', 'T W/S CTR', 'T W/S CPLT'],
+      ],
+    ],
+    [
+      'CPLT LTS',
+      0.178,
+      0.0,
+      [
+        ['K FLT', 'K NON FLT'],
+        ['K CONSOLE', 'K UTIL'],
+      ],
+    ],
+    [
+      'BLADE DEICE',
+      0,
+      0.0,
+      [
+        ['T POWER', 'K MODE', 'T TEST'],
+        ['K WIPER', 'T GYRO', 'T CMPTR'],
+      ],
+    ],
+    [
+      'PLT LTS',
+      -0.178,
+      0.0,
+      [
+        ['K FLT', 'K NON FLT'],
+        ['K CONSOLE', 'K UTIL'],
+      ],
+    ],
+  ];
+  for (const [title, x, y, rows, h = 0.175] of overhead)
+    switchPanel(up, `UH60-overhead-${title.toLowerCase().replaceAll(' ', '-')}`, {
+      at: [x, y, 0],
+      size: [0.17, h],
+      title,
+      rows,
+      detail: 0.4,
+    });
+  // The quadrant: fuel selectors, the two power control levers in their slots, and the ENG EMER
+  // OFF T-handles at its forward corners.
+  switchPanel(up, 'UH60-engine-quadrant', {
+    at: [0, -0.27, 0],
+    size: [0.44, 0.33],
+    title: 'ENG POWER CONT',
+    rows: [
+      ['L 1 FUEL SYS', 'P OFF', 'L 2 FUEL SYS'],
+      ['G 1 OVSP', 'P IDLE', 'G 2 OVSP'],
+      ['H 1 ENG EMER OFF', 'P FLY', 'H 2 ENG EMER OFF'],
+    ],
+    detail: 0.4,
+  });
+  for (const x of [-0.06, 0.06]) od.box([0.012, 0.004, 0.2], [x, -0.0395, 0.29], od.dark);
   od.finish();
   // ENG 1 and ENG 2 POWER CONT levers (OFF / IDLE / FLY), moving together as the engine master:
   // forward is FLY. The levers hang from the quadrant, so their rest pose turns them upside down.
@@ -1214,7 +1380,7 @@ function cockpit(root, m) {
     [0.06, 'ENG 1'],
     [-0.06, 'ENG 2'],
   ]) {
-    const lever = group(og, `UH60-power-lever-${label.at(-1)}`, [x, -0.04, 0.42]);
+    const lever = group(og, `UH60-power-lever-${label.at(-1)}`, [x, -0.036, 0.29]);
     lever.rotation.x = Math.PI;
     const lk = detailKit(lever, lever.name);
     powerControlLever(lk, parts, 0.085);
@@ -1227,7 +1393,11 @@ function cockpit(root, m) {
     };
   }
   d.finish();
-  return { nodes: ['cockpit'], bindings, derived };
+  return {
+    nodes: ['cockpit'],
+    bindings: [...bindings, ...ins.bindings],
+    derived: ins.derived,
+  };
 }
 
 /** Index of the +X side's upper corner in `section` rings (its mirror is ring length - 5). */

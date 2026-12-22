@@ -2,9 +2,9 @@
  * +Z forward, +X pilot left; ground datum. References and limits are in reference-review.json.
  */
 
+import { windscreenHood } from './cockpit-fit.mjs';
 import { cockpitText } from './cockpit-lettering.mjs';
 import {
-  bar,
   contour,
   lathe,
   loftUp,
@@ -14,10 +14,17 @@ import {
   roundedBox,
   tube,
 } from './cockpit-parts.mjs';
-import { hudSpec } from './hud-combiner.mjs';
-import { instrumentGeometry } from './instrument-geometry.mjs';
+import { crewSeat } from './cockpit-seats.mjs';
 import {
-  beveledBox,
+  artBox,
+  artDisc,
+  artLine,
+  artText,
+  consolePanels,
+  controlPanel,
+} from './console-panels.mjs';
+import { hudSpec } from './hud-combiner.mjs';
+import {
   cleanGeometry,
   detailKit,
   group,
@@ -29,7 +36,17 @@ import {
   T,
   wing,
 } from './mesh-kit.mjs';
-import { mfdPage } from './mfd-page.mjs';
+import { ruledSkin } from './ruled-skin.mjs';
+import {
+  breakers,
+  CONSOLE,
+  fighterCell,
+  keyArt,
+  keyedScreen,
+  sillLug,
+  throttleSlots,
+  wallPanel,
+} from './us-fighter-kit.mjs';
 
 export const f22Frame = () => ({
   heli: false,
@@ -65,6 +82,64 @@ function sectionAt(sections, z) {
     }
   }
   throw Error(`F-22 section out of range: ${z}`);
+}
+/** Points a third and two thirds of the way along a cubic from p to q, leaving p along m and
+ * reaching q along n. */
+const between = (p, q, m, n) =>
+  [1 / 3, 2 / 3].map((u) =>
+    [0, 1].map(
+      (k) =>
+        p[k] * (1 - u) * (1 - u) * (1 + 2 * u) +
+        q[k] * u * u * (3 - 2 * u) +
+        m[k] * u * (1 - u) * (1 - u) -
+        n[k] * u * u * (1 - u),
+    ),
+  );
+const FORE_SILL = 3,
+  FORE_CHINE = 7;
+/** Forebody section at a [z, half-breadth, keel, crown, chine height] row, clockwise from the
+ * crown: a crown and flank rounded into each other down to the chine, then a full lower lobe up
+ * from the keel to meet it (photographs show one hard line along the nose, the chine). Points
+ * FORE_SILL and FORE_CHINE carry the canopy sill and the chine; the points between them follow
+ * the curve, where three flat facets a side used to make the nose a cut stone. */
+function forebodyRing([z, w, b, t, c]) {
+  // Offsets shrink with the section so the radome closes to a point instead of ending in a
+  // 0.26 m vertical blade.
+  const k = Math.min(1, w / 0.6),
+    // The crown flattens to a straight deck where the canopy glass starts.
+    round = Math.max(0, Math.min(1, (z - 9.45) / 0.85)),
+    crown = [0, t],
+    sill = [w * 0.7, t - 0.08 * k],
+    flank = [w * 0.96, c + 0.19 * k],
+    chine = [w, c],
+    lobe = [w * 0.7, b + 0.08 * k],
+    keel = [0, b],
+    along = (from, to, scale) => [(to[0] - from[0]) * scale, (to[1] - from[1]) * scale],
+    half = [
+      crown,
+      ...between(crown, sill, [sill[0], 0], along(crown, flank, 0.4)).map(([x, y], i) => {
+        const flat = crown[1] + ((sill[1] - crown[1]) * (i + 1)) / 3;
+        return [x, flat + (y - flat) * round];
+      }),
+      sill,
+      // Leaves the sill steeply, so the whole flank stays past 45 degrees along the nose. A livery's
+      // camouflage is laid on from above or from the side by each triangle's facing, and a strip
+      // that wavered about 45 degrees tore the pattern into a sawtooth.
+      ...between(sill, flank, along(crown, flank, 0.4), along(sill, chine, 0.7)),
+      flank,
+      chine,
+      ...between(chine, lobe, along(chine, lobe, 1), along(chine, keel, 0.6)),
+      lobe,
+      ...between(lobe, keel, along(chine, keel, 0.4), [-lobe[0], 0]),
+      keel,
+    ];
+  return [
+    ...half,
+    ...half
+      .slice(1, -1)
+      .reverse()
+      .map(([x, y]) => [-x, y]),
+  ];
 }
 /** Symmetric thin-airfoil slab in a fin's local frame: stations [y, leadingZ, trailingZ, half]. */
 function finSlab(kit, stations, material, blunt = false) {
@@ -137,11 +212,14 @@ export function buildF22A(s) {
     mount.add(node);
     node.position.set(0, 0, 0);
   };
-  // Chine-edged forebody: separate upper and lower facets rather than a round tube.
+  // Chine-edged forebody rather than a round tube.
   const fore = [
     [11.85, 0.007, 1.65, 1.67, 1.66],
+    [11.55, 0.15, 1.545, 1.795, 1.655],
     [11.2, 0.28, 1.45, 1.91, 1.65],
+    [10.75, 0.396, 1.367, 2.044, 1.672],
     [10.3, 0.49, 1.3, 2.17, 1.7],
+    [9.85, 0.565, 1.236, 2.304, 1.71],
     [9.4, 0.63, 1.18, 2.44, 1.72],
     [9.0, 0.68, 1.16, 2.53, 1.73],
     [8.1, 0.72, 1.14, 2.6, 1.75],
@@ -150,30 +228,25 @@ export function buildF22A(s) {
     [5.5, 0.85, 1.08, 2.79, 1.9],
   ];
   const stations = [...new Set([...fore, ...canopySections].map(([z]) => z))].sort((a, b) => b - a);
-  const rings = stations
-    .map((z) => sectionAt(fore, z))
-    .map(([z, w, b, t, c]) => {
-      // Facet offsets shrink with the section so the radome closes to a point instead of
-      // ending in a 0.26 m vertical blade.
-      const k = Math.min(1, w / 0.6);
-      return {
-        z,
-        points: [
-          [0, t],
-          [w * 0.7, t - 0.08 * k],
-          [w * 0.96, c + 0.19 * k],
-          [w, c],
-          [w * 0.7, b + 0.08 * k],
-          [0, b],
-          [-w * 0.7, b + 0.08 * k],
-          [-w, c],
-          [-w * 0.96, c + 0.19 * k],
-          [-w * 0.7, t - 0.08 * k],
-        ],
-      };
-    });
-  const opening = (i) => rings[i].z <= 9.45 && rings[i + 1].z >= 5.95;
-  loft(d, rings, paint, { skip: (i, j) => opening(i) && (j === 0 || j === 9) });
+  const rings = stations.map((z) => ({ z, points: forebodyRing(sectionAt(fore, z)) })),
+    around = rings[0].points.length,
+    skinRings = rings.map(({ z, points }) => points.map((p) => [...p, z])),
+    opening = (i) => rings[i].z <= 9.45 && rings[i + 1].z >= 5.95,
+    fromCrown = (j) => Math.min(j, around - 1 - j);
+  // The skins above and below the chine are smoothed apart, which keeps the chine crisp; neither
+  // has a hard edge of its own.
+  for (const upperSide of [true, false])
+    ruledSkin(
+      d,
+      skinRings,
+      (i, j) =>
+        fromCrown(j) < FORE_CHINE === upperSide && !(opening(i) && fromCrown(j) < FORE_SILL)
+          ? paint
+          : null,
+      { crease: 90 },
+    );
+  sheet(d, skinRings[0], paint, [0, 0, 1]);
+  sheet(d, skinRings.at(-1), paint, [0, 0, -1]);
   const canopy = canopySections;
   // Slightly superelliptic section: the bubble keeps full shoulders, as seen head-on.
   const cr = canopy.map(([z, w, b, t]) => ({
@@ -218,7 +291,7 @@ export function buildF22A(s) {
       if (!opening(i)) continue;
       const a = rings[i],
         b = rings[i + 1],
-        q = side === 1 ? 1 : 9;
+        q = side === 1 ? FORE_SILL : around - FORE_SILL;
       const start = sectionAt(canopy, a.z),
         end = sectionAt(canopy, b.z);
       quad(
@@ -254,27 +327,34 @@ export function buildF22A(s) {
     [0, 2.48, 1.07, 2.58, 1.8, 1.3],
     [-2.4, 2.33, 1.16, 2.53, 1.75, 1.3],
     [-4.45, 1.72, 1.45, 2.48, 1.64, 1.26],
-  ].map(([z, w, b, t, wu, wl]) => ({
-    z,
-    points: [
-      [0, t - 0.09],
-      [0.7, t - 0.01],
-      [1.17, t],
-      [1.58, t - 0.12],
-      [w, 2.11],
-      [wu, 2.0],
-      [wl, b + 0.1],
-      [1.12, b],
-      [0, b],
-      [-1.12, b],
-      [-wl, b + 0.1],
-      [-wu, 2.0],
-      [-w, 2.11],
-      [-1.58, t - 0.12],
-      [-1.17, t],
-      [-0.7, t - 0.01],
-    ],
-  }));
+  ].map(([z, w, b, t, wu, wl], i) => {
+    // The first section stands at the intake lips and takes in their outer corners, above and
+    // below, so the skin runs aft from the lip itself. The corners stood up to 0.15 m proud of
+    // the shoulder and the duct behind them broke through it.
+    const lip = i === 0,
+      half = [
+        [0, t - 0.09],
+        [0.7, t - 0.01],
+        [1.17, t],
+        [1.58, t - 0.12],
+        lip ? [1.92, 2.29] : [1.58 + (w - 1.58) * 0.57, t - 0.12 + (2.23 - t) * 0.57],
+        [w, 2.11],
+        [wu, 2.0],
+        [wl, b + (lip ? 0.02 : 0.1)],
+        [1.12, b],
+        [0, b],
+      ];
+    return {
+      z,
+      points: [
+        ...half,
+        ...half
+          .slice(1, -1)
+          .reverse()
+          .map(([x, y]) => [-x, y]),
+      ],
+    };
+  });
   loft(d, aft, paint, { caps: false });
   // Painted aft face around the two close-set 2-D nozzle boxes (USAF top view: nozzle pair
   // spans about +/-1.2 m, centre divider only); the booms continue aft under the fins.
@@ -339,10 +419,11 @@ export function buildF22A(s) {
       [side * 1.3, 1.1, 6.16],
       [side * 0.6, 1.1, 6.72],
     ];
-    // The duct turns outboard away from the forebody so no painted skin shows inside it.
+    // The duct turns outboard away from the forebody so no painted skin shows inside it, and its
+    // outer wall turns in under the shoulder and the lower corner of the body, inside the skin.
     const rear = mouth.map(([x, y, z], j) => [
-      j === 0 || j === 3 ? x + side * 0.25 : x * 0.98,
-      y + 0.04,
+      [x + side * 0.25, x - side * 0.22, x - side * 0.15, x + side * 0.25][j],
+      y + [0.04, -0.24, 0.1, 0.04][j],
       z - 1.2,
     ]);
     for (let j = 0; j < 4; j++)
@@ -379,7 +460,6 @@ export function buildF22A(s) {
       0,
       0,
     ]);
-    sheet(d, [back[3], back[4], [side * 1.91, 2.11, 6.12]], paint, [0, 0, 1]);
     // Close the lip to the canted body side and under the duct floor.
     sheet(
       d,
@@ -387,18 +467,21 @@ export function buildF22A(s) {
         mouth[1],
         [side * 1.91, 2.11, 6.12],
         [side * 1.8, 2.0, 6.12],
-        [side * 1.3, 1.18, 6.12],
+        [side * 1.3, 1.1, 6.12],
         mouth[2],
       ],
       paint,
       [0, 0, 1],
     );
-    quad(
+    sheet(
       d,
-      [side * 0.45, 1.06, 6.72],
-      [side * 1.3, 1.06, 6.16],
-      [side * 1.12, 1.06, 6.12],
-      [side * 0.45, 1.06, 6.12],
+      [
+        [side * 0.45, 1.06, 6.72],
+        [side * 0.6, 1.06, 6.72],
+        [side * 1.3, 1.06, 6.16],
+        [side * 1.12, 1.06, 6.12],
+        [side * 0.45, 1.06, 6.12],
+      ],
       paint,
       [0, -1, 0],
     );
@@ -754,9 +837,9 @@ export function buildF22A(s) {
       b = aft[i + 1],
       t = Math.max(0, Math.min(1, (a.z - z) / (a.z - b.z)));
     const height = (r) => {
-      const pts = r.points.slice(0, 5);
-      let j = pts.findIndex((p, k) => k < 4 && Math.abs(x) >= p[0] && Math.abs(x) <= pts[k + 1][0]);
-      if (j < 0) j = 3;
+      const pts = r.points.slice(0, 6);
+      let j = pts.findIndex((p, k) => k < 5 && Math.abs(x) >= p[0] && Math.abs(x) <= pts[k + 1][0]);
+      if (j < 0) j = 4;
       const p = pts[j],
         q = pts[j + 1];
       return p[1] + ((q[1] - p[1]) * (Math.abs(x) - p[0])) / (q[0] - p[0]);
@@ -852,9 +935,13 @@ export function buildF22A(s) {
       false,
     );
     const skinX = (y, z) => {
-      const [, width, , top, chine] = sectionAt(fore, z);
-      const t = (top - 0.08 - y) / (top - 0.08 - chine - 0.19);
-      return width * (0.7 + 0.26 * t);
+      const flank = forebodyRing(sectionAt(fore, z)).slice(FORE_SILL, FORE_CHINE + 1),
+        i = Math.max(
+          1,
+          flank.findIndex((p) => p[1] <= y),
+        ),
+        [[x0, y0], [x1, y1]] = [flank[i - 1], flank[i]];
+      return x0 + ((x1 - x0) * (y0 - y)) / (y0 - y1);
     };
     const label = cockpitText(root, `F22-rescue-label-${side}`, 'RESCUE', [0, 0, 0], 0.055, dark);
     const position = label.geometry.getAttribute('position');
@@ -872,11 +959,7 @@ export function buildF22A(s) {
       ]);
   }
   d.finish();
-  const {
-    stations: controlStations,
-    hud,
-    ...interior
-  } = f22Cockpit(root, { paint, metal, glass }, fore);
+  const { stations: controlStations, hud, ...interior } = f22Cockpit(root, { metal, glass });
   Object.assign(interior.derived, {
     pitchDeflection: { op: 'multiply', args: ['pitchInput', 0.32] },
     rollDeflection: { op: 'multiply', args: ['rollInput', 0.13] },
@@ -908,36 +991,33 @@ export function buildF22A(s) {
   };
 }
 
-function f22Cockpit(root, m, fore) {
+function f22Cockpit(root, m) {
   const cabin = group(root, 'cockpit'),
-    dashboard = group(cabin, 'F22-instrument-panel', [0, -0.11, -0.18]),
-    d = detailKit(dashboard, 'F22-panel-detail'),
-    ins = instrumentGeometry(dashboard, 'F22'),
-    { bindings, derived, ink, black, amber } = ins;
-  // Keep the instruments square and their animated children together. The wider,
-  // nearer fascia fills the pilot's lower view while remaining inside the canopy.
-  dashboard.scale.set(1.1, 1.1, 1);
-  const panel = mat('F22-panel', '#434c50', { side: T.DoubleSide }),
-    button = mat('F22-key', '#788385'),
-    green = mat('F22-display', '#79d792', { emissive: '#265b36', emissiveIntensity: 0.65 }),
-    seat = mat('F22-seat', '#5d6659'),
-    belt = mat('F22-harness', '#939985');
-  const sources = Object.fromEntries(
-    [
-      'airspeed',
-      'pitch',
-      'roll',
-      'yaw',
-      'verticalSpeed',
-      'gearPosition',
-      'flapPosition',
-      'loadFactor',
-    ].map((k) => [
-      { airspeed: 'trueAirspeed', gearPosition: 'gear' }[k] ?? k,
-      { component: 'aircraftState', path: [k] },
-    ]),
-  );
-  sources.altitude = { component: 'transform', path: ['pos', 1] };
+    d = detailKit(cabin, 'F22-cabin'),
+    bindings = [],
+    derived = {
+      gearDown: { op: 'greater', args: ['gear', 0.999] },
+      gearExposed: { op: 'greater', args: ['gear', 0.02] },
+    };
+  // Black from the coaming to the consoles, over a grey footwell (NMUSAF cockpit photograph).
+  const face = mat('F22-panel', '#2a2e31', { roughness: 0.8, side: T.DoubleSide }),
+    wall = mat('F22-wall', '#353b3f', { roughness: 0.85, side: T.DoubleSide }),
+    sill = mat('F22-sill', '#262a2d', { roughness: 0.7, side: T.DoubleSide }),
+    deckBlack = mat('F22-console', '#202427', { roughness: 0.85, side: T.DoubleSide }),
+    well = mat('F22-footwell', '#575f63', { roughness: 0.85, side: T.DoubleSide }),
+    cowl = mat('F22-cowl', '#1f2224', { roughness: 0.95, side: T.DoubleSide }),
+    hoodEdge = mat('F22-hood-edge', '#4a5359', { roughness: 0.9 }),
+    black = mat('F22-case', '#181b1d', { roughness: 0.7 });
+  root.userData.cabinLining = {
+    frame: '#262a2d',
+    ceiling: '#30363a',
+    wall: '#353b3f',
+    floor: '#33393d',
+  };
+  const sources = {
+    gear: { component: 'aircraftState', path: ['gearPosition'] },
+    flapPosition: { component: 'aircraftState', path: ['flapPosition'] },
+  };
   for (const [k, v] of [
     ['pitchInput', 'pitch'],
     ['rollInput', 'roll'],
@@ -945,165 +1025,60 @@ function f22Cockpit(root, m, fore) {
     ['power', 'power'],
   ])
     sources[k] = { component: 'aircraftInput', path: [v] };
-  Object.assign(derived, {
-    knots: { op: 'multiply', args: ['trueAirspeed', 1.9438444924406] },
-    feet: { op: 'multiply', args: ['altitude', 3.2808398950131] },
-    verticalFpm: { op: 'multiply', args: ['verticalSpeed', 196.85039370079] },
-    headingRaw: { op: 'subtract', args: [Math.PI, 'yaw'] },
-    trueHeading: { op: 'modulo', args: ['headingRaw', Math.PI * 2] },
-    gearDown: { op: 'greater', args: ['gear', 0.999] },
-    gearExposed: { op: 'greater', args: ['gear', 0.02] },
-  });
-  const z = 8.12,
-    rect = (x, y, w, h, dz = 0) =>
-      [
-        [-0.5, -0.5],
-        [0.5, -0.5],
-        [0.5, 0.5],
-        [-0.5, 0.5],
-      ].map(([u, v]) => [x + u * w, y + v * h, z + dz]);
-  const txt = (t, x, y, h = 0.009, color = ink, dz = -0.028, role = 'panel') =>
-    d.text(t, [x, y, z + dz], h, Math.PI, color, role);
-  const edge = [
-    [-0.41, 2.2],
-    [-0.41, 2.43],
-    [-0.32, 2.79],
-    [0.32, 2.79],
-    [0.41, 2.43],
-    [0.41, 2.2],
-    [0.15, 2.2],
-    [0.15, 1.94],
-    [-0.15, 1.94],
-    [-0.15, 2.2],
+  const z = 7.94;
+  // The panel's outline from the pilot's left over the top: its sides close in toward the hood.
+  const brow = [
+    [0.451, 2.563],
+    [0.425, 2.66],
+    [0.38, 2.83],
+    [0.345, 2.925],
+    [0.29, 2.945],
+    [0, 2.95],
+    [-0.29, 2.945],
+    [-0.345, 2.925],
+    [-0.38, 2.83],
+    [-0.425, 2.66],
+    [-0.451, 2.563],
   ];
-  // Six display housings: 8in center, three 6in neighbors, two upper auxiliary displays.
+  const upright = (points, dz = 0) => points.map(([x, y]) => [x, y, z + dz]);
   sheet(
     d,
-    edge.map(([x, y]) => [x, y, z]),
-    panel,
+    upright([...brow, [-0.451, 2.3], [-0.115, 2.3], [0.115, 2.3], [0.451, 2.3]]),
+    face,
     [0, 0, -1],
-    [rect(0.225, 2.49, 0.107, 0.077)],
   );
-  outline(
+  // The coaming fills the front of the bubble from sill to sill and falls away to its tip. Its
+  // crest hides the tip from the eye.
+  windscreenHood(
     d,
-    edge.map(([x, y]) => [x, y, z - 0.004]),
-    0.008,
-    black,
+    canopySections,
+    [
+      [z, 2.955],
+      [8.1, 2.95],
+      [8.3, 2.905],
+      [8.55, 2.81],
+      [8.8, 2.71],
+      [9.05, 2.61],
+      [9.3, 2.5],
+    ],
+    cowl,
+    { brow: upright(brow.slice(1, -1)), deck: 2.47 },
   );
-  for (let j = 0; j < 5; j++) {
-    const a = edge[j],
-      b = edge[j + 1];
-    quad(
-      d,
-      [...a, z],
-      [...b, z],
-      [b[0] * 0.82, b[1] - 0.03, z + 0.3],
-      [a[0] * 0.82, a[1] - 0.03, z + 0.3],
-      black,
-      [0, 1, 0],
-    );
-  }
-  const display = (name, x, y, w, h, live = false) => {
-    sheet(
-      d,
-      rect(x, y, w + 0.045, h + 0.045, -0.009),
-      black,
-      [0, 0, -1],
-      live ? [rect(x, y + 0.02, 0.107, 0.077, -0.009)] : [],
-    );
-    for (const side of [-1, 1])
-      for (let j = 0; j < 6; j++) {
-        d.box(
-          [0.009, 0.012, 0.006],
-          [x + side * (w / 2 + 0.012), y - h * 0.38 + j * h * 0.152, z - 0.018],
-          button,
-        );
-        d.box(
-          [0.012, 0.009, 0.006],
-          [x - w * 0.38 + j * w * 0.152, y + side * (h / 2 + 0.012), z - 0.018],
-          button,
-        );
-      }
-    for (const side of [-1, 1])
-      d.add(new T.CylinderGeometry(0.006, 0.007, 0.012, 12).rotateX(Math.PI / 2), button, [
-        x + side * (w / 2 + 0.013),
-        y + h * 0.37,
-        z - 0.023,
-      ]);
-    txt(name, x, y + h * 0.4, 0.007, green);
-  };
-  display('FLIGHT / SIM', 0.225, 2.47, 0.1524, 0.1524, true);
-  ins.horizon('attitude', [0.225, 2.49, z + 0.01], 0.105, 0.075, { blankBackdrop: true });
-  txt('TAS', 0.265, 2.417, 0.006, green, undefined, 'display');
-  ins.readout('speed', [0.265, 2.405, z - 0.03], 'knots', 3, 0.009, green);
-  txt('GEO FT', 0.185, 2.417, 0.006, green, undefined, 'display');
-  ins.readout('altitude', [0.185, 2.405, z - 0.03], 'feet', 5, 0.008, green, true, true);
-  display('PMFD', 0, 2.44, 0.2032, 0.2032);
-  // Blank tactical and sensor formats: neither picture is simulated.
-  mfdPage(d, [0, 2.44, z - 0.011], 0.2032 * 0.82, 0.2032 * 0.82, 'tactical');
-  display('SMFD', -0.225, 2.47, 0.1524, 0.1524);
-  mfdPage(d, [-0.225, 2.47, z - 0.011], 0.1524 * 0.82, 0.1524 * 0.82, 'radar');
-  display('NAV / SIM', 0, 2.165, 0.1524, 0.1524);
-  const hg = group(dashboard, 'F22-heading', [0, 2.165, z - 0.03]),
-    hd = detailKit(hg, hg.name);
-  for (let j = 0; j < 72; j++) {
-    const a = (j * Math.PI) / 36,
-      p = (r) => [-Math.sin(a) * r, Math.cos(a) * r, 0];
-    hd.rod(p(j % 6 ? 0.047 : 0.043), p(0.05), 0.0006, green);
-    if (j % 6 === 0) hd.text(String(j / 2), p(0.032), 0.006, Math.PI, green);
-  }
-  hd.finish();
-  bindings.push({
-    node: hg.name,
-    source: 'trueHeading',
-    property: 'rotation',
-    axis: 'z',
-    scale: -1,
-    period: Math.PI * 2,
-  });
-  ins.available('heading', 'trueHeading', hg.name);
-  txt('TRUE', 0, 2.108, 0.006, green, undefined, 'display');
-  d.rod([0, 2.223, z - 0.032], [0, 2.215, z - 0.032], 0.001, ink);
-  for (const side of [-1, 1]) {
-    display('AUX', side * 0.225, 2.674, 0.1016, 0.0762);
-    if (side === 1) {
-      txt('FPM', side * 0.225, 2.686, 0.006, green, undefined, 'display');
-      ins.readout(
-        'vertical-speed',
-        [side * 0.225, 2.663, z - 0.03],
-        'verticalFpm',
-        5,
-        0.009,
-        green,
-        true,
-        true,
-      );
-    } else {
-      txt('ENGINE', side * 0.225, 2.684, 0.007);
-      txt('--  --', side * 0.225, 2.662, 0.01, amber);
-    }
-  }
-  // Deep glare-shield hood: the photograph's black visor overhangs the panel top by about 12 cm
-  // and wraps down both sides to the side displays' middle. Its top stays level with the panel
-  // edge, so seen from the eye it sits under the existing over-nose cut line and hides only the
-  // panel's top strip, never the HUD or the view ahead. Root on the panel face, 12 mm thick.
+  // The visor over the displays: about 12 cm deep at the top, wrapping down both sides like
+  // blinkers to the side displays' middle, with a padded grey-blue edge on the side wings.
   const hoodT = 0.012,
-    sideAt = (y) => 0.41 - (0.09 * (y - 2.43)) / 0.36,
-    sideOut = [0.36 / Math.hypot(0.09, 0.36), 0.09 / Math.hypot(0.09, 0.36)],
-    hoodPath = [
-      [2.44, 0.05],
-      [2.5, 0.085],
-      [2.58, 0.108],
-      [2.68, 0.122],
-    ].map(([y, depth]) => ({ at: [-sideAt(y), y], out: [-sideOut[0], sideOut[1]], depth }));
-  hoodPath.push(
-    { at: [-0.32, 2.79], out: [-0.5, 0.87], depth: 0.128 },
-    { at: [0, 2.79], out: [0, 1], depth: 0.13 },
-  );
-  for (const p of hoodPath.slice(0, -1).reverse())
-    hoodPath.push({ at: [-p.at[0], p.at[1]], out: [-p.out[0], p.out[1]], depth: p.depth });
-  const hoodRing = hoodPath.map(({ at: [x, y], out: [ox, oy], depth }) => {
-    const flare = 0.016 * Math.min(1, depth / 0.1),
+    visor = [
+      { at: [-0.451, 2.563], out: [-0.97, 0.24], depth: 0.045 },
+      { at: [-0.425, 2.66], out: [-0.97, 0.24], depth: 0.085 },
+      { at: [-0.38, 2.83], out: [-0.96, 0.28], depth: 0.118 },
+      { at: [-0.345, 2.925], out: [-0.8, 0.6], depth: 0.126 },
+      { at: [-0.29, 2.945], out: [-0.2, 0.98], depth: 0.13 },
+      { at: [0, 2.95], out: [0, 1], depth: 0.13 },
+    ];
+  for (const p of visor.slice(0, -1).reverse())
+    visor.push({ at: [-p.at[0], p.at[1]], out: [-p.out[0], p.out[1]], depth: p.depth });
+  const ring = visor.map(({ at: [x, y], out: [ox, oy], depth }) => {
+    const flare = 0.015 * Math.min(1, depth / 0.1),
       at = (s, dz) => [x + ox * s, y + oy * s, z + dz];
     return {
       out: [ox, oy, 0],
@@ -1113,25 +1088,25 @@ function f22Cockpit(root, m, fore) {
       tipIn: at(flare - hoodT, -depth),
     };
   });
-  for (let j = 0; j < hoodRing.length - 1; j++) {
-    const a = hoodRing[j],
-      b = hoodRing[j + 1],
+  for (let j = 0; j < ring.length - 1; j++) {
+    const a = ring[j],
+      b = ring[j + 1],
       out = a.out.map((v, k) => v + b.out[k]);
-    quad(d, a.root, b.root, b.tip, a.tip, black, out);
+    quad(d, a.root, b.root, b.tip, a.tip, cowl, out);
     quad(
       d,
       a.rootIn,
       b.rootIn,
       b.tipIn,
       a.tipIn,
-      black,
+      cowl,
       out.map((v) => -v),
     );
-    quad(d, a.tip, b.tip, b.tipIn, a.tipIn, black, [0, 0, -1]);
+    quad(d, a.tip, b.tip, b.tipIn, a.tipIn, cowl, [0, 0, -1]);
   }
   for (const [end, next] of [
-    [hoodRing[0], hoodRing[1]],
-    [hoodRing.at(-1), hoodRing.at(-2)],
+    [ring[0], ring[1]],
+    [ring.at(-1), ring.at(-2)],
   ])
     quad(
       d,
@@ -1139,62 +1114,282 @@ function f22Cockpit(root, m, fore) {
       end.tip,
       end.tipIn,
       end.rootIn,
-      black,
+      cowl,
       end.root.map((v, k) => v - next.root[k]),
     );
-  // Blue padded edging along the two side wings' lips, as on the photographed hood; the centre
-  // lip is hidden behind the HUD and ICP there.
-  const hoodEdge = mat('F22-hood-edge', '#23315c');
-  for (const wing of [hoodRing.slice(0, 5), hoodRing.slice(-5)])
+  for (const wing of [ring.slice(0, 5), ring.slice(-5)])
     outline(
       d,
       wing.map(({ tip, tipIn }) => tip.map((v, k) => (v + tipIn[k]) / 2)),
-      0.0065,
+      0.006,
       hoodEdge,
       false,
     );
-  // Integrated control panel hangs from the hood straight under the HUD, its face at the
-  // visor lip, on a black hanger back to the panel (photograph: protruding toward the pilot).
-  d.box([0.19, 0.11, 0.076], [0, 2.72, z - 0.037], black);
-  const icp = group(dashboard, 'F22-ICP', [0, 2.7, z - 0.1]),
-    cd = detailKit(icp, icp.name);
-  beveledBox(cd, [0.235, 0.155, 0.055], [0, 0, 0], black, 0.008);
-  for (let j = 0; j < 9; j++)
-    cd.box([0.017, 0.013, 0.006], [-0.096 + j * 0.024, 0.058, -0.031], button);
-  for (let row = 0; row < 4; row++)
-    for (let col = 0; col < 3; col++) {
-      const x = 0.077 - col * 0.024,
-        y = 0.025 - row * 0.025;
-      cd.box([0.019, 0.019, 0.006], [x, y, -0.031], button);
-      cd.text(String((row * 3 + col + 1) % 10), [x, y, -0.036], 0.009, Math.PI, ink);
-    }
-  for (let j = 0; j < 5; j++) {
-    cd.box([0.078, 0.011, 0.004], [-0.047, 0.034 - j * 0.021, -0.031], panel);
-    cd.text('----', [-0.047, 0.034 - j * 0.021, -0.035], 0.007, Math.PI, green);
-    cd.add(new T.CylinderGeometry(0.005, 0.005, 0.006, 8).rotateX(Math.PI / 2), button, [
-      0.005,
-      0.034 - j * 0.021,
-      -0.034,
-    ]);
-  }
-  cd.finish();
-  // Warning and caution light boxes hang from the hood underside beside the ICP.
+
+  // The tub: leaning walls under a broad flat sill rail, consoles running up to the panel.
+  const rails = canopySections
+    .filter(([at]) => at <= 9.05 && at >= 6.55)
+    .map(([at, w, y]) => [at, w - 0.012, y])
+    .reverse();
+  const cell = fighterCell(cabin, d, {
+    rails,
+    floor: 1.88,
+    deck: 2.2,
+    outer: 0.495,
+    foot: 0.48,
+    inner: 0.29,
+    z: { aft: 6.56, seat: 6.86, console: 7.93, front: 8.5 },
+    ledge: {
+      wide: (at) => 0.068 - 0.03 * Math.max(0, Math.min(1, (at - 7.5) / 0.5)),
+      drop: 0.026,
+      lip: 0.075,
+    },
+    paint: { wall, sill, deck: deckBlack, floor: well, bulkhead: well },
+  });
   for (const side of [-1, 1]) {
-    d.box([0.061, 0.032, 0.1], [side * 0.18, 2.7615, z - 0.05], black);
-    txt(side === 1 ? 'WARN' : 'CAUT', side * 0.18, 2.7615, 0.007, amber, -0.1015);
+    for (const zz of [6.85, 7.3])
+      sillLug(cell.trim, cell.ledgeAt(side, zz, 0.03), m.metal, black, 0.8);
+    // The panel's returns to the walls, and its foot down to the console.
+    sheet(
+      d,
+      [
+        [side * 0.3, 2.2],
+        [side * 0.494, 2.2],
+        [side * 0.494, 2.55],
+        [side * 0.526, 2.625],
+        [side * 0.53, 2.65],
+        [side * 0.42, 2.65],
+        [side * 0.44, 2.563],
+        [side * 0.44, 2.31],
+        [side * 0.3, 2.31],
+      ].map(([x, y]) => [x, y, z + 0.004]),
+      face,
+      [0, 0, -1],
+    );
   }
-  // HUD optical combiner: geometry only; the client draws the flight symbology (visual.hud).
-  // The mount sits 0.097 m lower (0.088 in the 1.1-scaled dashboard), so the view over the nose
-  // stays clear down to the panel; the taller combiner still crosses the horizon line, its top
-  // under the canopy.
-  const hud = group(dashboard, 'F22-HUD', [0, 2.739, 8.16]);
-  beveledBox(d, [0.27, 0.04, 0.22], [0, 2.722, 8.2], black, 0.008);
+  cell.trim.finish();
+  // The deck behind the seat, under the bubble's tail.
+  const tail = [6.56, 6.2, 6].map((zz) => sectionAt(canopySections, zz));
+  sheet(
+    d,
+    [
+      ...tail.map(([zz, w, y]) => [w - 0.014, y - 0.02, zz]),
+      ...tail.map(([zz, w, y]) => [0.014 - w, y - 0.02, zz]).reverse(),
+    ],
+    deckBlack,
+    [0, 1, 0],
+  );
+  d.box([0.4, 0.1, 0.16], [0, 2.79, 6.42], black);
+
+  // Six colour displays. The middle one is the pilot's moving map, so it is declared first; the
+  // standby flight group is on the upper right, communication on the upper left.
+  const KEYS = '#c3c8c4',
+    screen = (name, at, size, lit, keys, options, { rotation, knob = 0.007 } = {}) => {
+      if (!rotation) d.box([size[0], size[1], 0.024], [at[0], at[1], z + 0.002], black);
+      return keyedScreen(cabin, `F22-${name}`, {
+        at,
+        rotation,
+        size,
+        lit,
+        keys: { top: keys[0], bottom: keys[0], left: keys[1], right: keys[1] },
+        knobs: [-1, 1].map((s) => [
+          (s * (size[0] + lit[0])) / 4,
+          (size[1] + lit[1]) / 4 - 0.001,
+          knob,
+        ]),
+        keyColour: KEYS,
+        options: { style: 'fighter', ...options },
+      });
+    };
+  const front = z - 0.014;
+  screen('PMFD', [0, 2.572, front], [0.258, 0.258], [0.2032, 0.2032], [5, 6], { page: 'hsd' });
+  const square = [0.21, 0.21],
+    six = [0.1588, 0.1588];
+  screen('SMFD-left', [0.238, 2.598, front], square, six, [5, 5], { page: 'pfd' });
+  screen('SMFD-right', [-0.238, 2.598, front], square, six, [5, 5], { page: 'radar' });
+  screen(
+    'UFD-left',
+    [0.217, 2.776, front],
+    [0.142, 0.116],
+    [0.1016, 0.0762],
+    [4, 0],
+    {
+      page: 'text',
+      lines: ['COMM 1  251.600', 'COMM 2  131.200', 'NAV  TCN  57X', 'IFF  MODE 4', 'DL  ON'],
+    },
+    { knob: 0.0055 },
+  );
+  screen(
+    'UFD-right',
+    [-0.217, 2.776, front],
+    [0.142, 0.116],
+    [0.1016, 0.0762],
+    [4, 0],
+    { page: 'standby' },
+    { knob: 0.0055 },
+  );
+  // The lower display lies back on the pedestal between the knees.
+  const lay = 0.36,
+    lower = [0, 2.325, 7.885];
+  d.add(
+    place(
+      new T.BoxGeometry(0.226, 0.226, 0.05),
+      [lower[0], lower[1], lower[2]],
+      [lay, 0, 0],
+      [1, 1, 1],
+    ).translate(0, -0.03 * Math.sin(lay), 0.03 * Math.cos(lay)),
+    black,
+  );
+  screen(
+    'SMFD-lower',
+    lower,
+    [0.222, 0.222],
+    six,
+    [5, 5],
+    { page: 'engine', engine: 'fighter' },
+    {
+      rotation: [lay, 0, 0],
+    },
+  );
+  d.box([0.222, 0.36, 0.13], [0, 2.06, 7.94], face);
+  controlPanel(cabin, 'F22-pedestal', {
+    at: [0, 2.16, 7.8748],
+    rotation: [0, 0, 0],
+    size: [0.2, 0.1],
+    look: CONSOLE,
+    rows: ['k:FLOOD k:DISPLAY k:HUD', 't:DAY o:AIR t:DEFOG'],
+  });
+
+  // The integrated control panel under the head-up display, at the visor's lip: function keys
+  // across the top, the keypad to the left, five option windows with their keys to the right.
+  const lean = 0.12;
+  d.box([0.24, 0.155, 0.09], [0, 2.829, 7.898], black);
+  controlPanel(cabin, 'F22-ICP', {
+    at: [0, 2.829, 7.85],
+    rotation: [lean, 0, 0],
+    size: [0.25, 0.17],
+    thick: 0.014,
+    density: 0.95,
+    look: { ...CONSOLE, face: '#191c1e' },
+    draw: () => {
+      let art = '';
+      ['COM1', 'COM2', 'NAV', 'STPT', 'ALT', 'HUD', 'A/P', 'IFF', 'OTHR'].forEach((label, i) => {
+        art += keyArt(-100 + i * 25, -67, 18, 14, label);
+      });
+      ['1', '2', '3', '4', '5', '6', '7', '8', '9', 'CLR', '0', 'ENT'].forEach((label, i) => {
+        art += keyArt(-97 + (i % 3) * 25, -36 + Math.floor(i / 3) * 28, 19, 19, label, {
+          size: label.length > 1 ? 7 : 11,
+        });
+      });
+      ['251.600', '131.200', 'TCN  57X', 'STPT  03', 'AP  OFF'].forEach((label, i) => {
+        const y = -38 + i * 22.5;
+        art += artDisc(7.4, '#07090a', -17, y) + artDisc(6.2, '#cfd3ce', -17, y);
+        art += artBox(40, y, 88, 16, '#2c3234') + artBox(40, y, 84, 12.5, '#0c2013');
+        art += artText(label, 40, y, 8.4, { fill: '#7fe08e' });
+        art += keyArt(102, y, 14, 13);
+      });
+      return art + artLine([-30, 76], [82, 76], 1, '#3a4144');
+    },
+  });
+  // Warning and caution lights, unlit, hang under the visor on both sides of it.
+  for (const [side, label] of [
+    [1, 'c:MASTER_WARN/#7a2a24'],
+    [-1, 'c:MASTER_CAUT/#7d5a22'],
+  ]) {
+    d.box([0.066, 0.03, 0.06], [side * 0.178, 2.893, 7.905], black);
+    controlPanel(cabin, `F22-master-${side}`, {
+      at: [side * 0.178, 2.893, 7.875],
+      rotation: [lean, 0, 0],
+      size: [0.064, 0.03],
+      look: { ...CONSOLE, face: '#4a5154' },
+      rows: [label],
+      screws: false,
+    });
+  }
+  // Under the side displays: gear and stores on the left, brakes and lighting on the right.
+  const unit = (name, x, w, options) =>
+    controlPanel(cabin, `F22-${name}`, {
+      at: [x, 2.396, z - 0.001],
+      rotation: [0, 0, 0],
+      size: [w, 0.164],
+      look: CONSOLE,
+      ...options,
+    });
+  unit('gear-panel', 0.366, 0.15, {
+    rows: [],
+    draw: () =>
+      artText('GEAR', 48, 50, 5, { fill: CONSOLE.ink }) +
+      artBox(48, 62, 14, 14, '#0b0d0e') +
+      artLine([-30, 50], [18, 50], 0.8, CONSOLE.ink),
+  });
+  unit('stores-panel', 0.208, 0.156, {
+    rows: ['h:EMERG_JETT x', { row: 'x', h: 0.12 }, 't:MASTER_ARM t:BAY_DOOR'],
+  });
+  unit('light-panel', -0.208, 0.156, {
+    rows: ['k:CONSOLE k:PANEL k:FORM', 't:POS K:STROBE t:AAR'],
+  });
+  unit('brake-panel', -0.366, 0.15, { rows: [{ row: 'x', h: 1.5 }, 't:HOOK b:TEST'] });
+
+  // Consoles, forward to aft. The three starting switches, in reach ahead of the throttles, and
+  // everything the simulation works are stations (end of this function).
+  const bank = (side, list) =>
+    consolePanels(
+      cabin,
+      `F22-console-${side > 0 ? 'left' : 'right'}`,
+      { x: side * 0.392, y: 2.2, front: 7.925, width: 0.196, look: CONSOLE },
+      list,
+    );
+  bank(1, [
+    [
+      0.21,
+      {
+        title: 'ENGINE START',
+        rows: [
+          { row: 'x', h: 2 },
+          { row: 'k:FUEL_XFER c:APU_ON/green k:AAR', h: 1.2 },
+        ],
+      },
+    ],
+    [0.33, { rows: [], draw: throttleSlots([-26, 38], 200) }],
+    [0.15, { title: 'COMM', rows: ['k:COM_1 k:COM_2 k:ICS', 't:XMT K:CRYPTO t:GUARD'] }],
+    [0.14, { title: 'FLT CTRL', rows: ['b:RESET k:TRIM g:GAIN'] }],
+    [0.12, { title: 'ANTI-G', rows: ['b:TEST o:HOSE t:FLOW'] }],
+    [0.11, { rows: [] }],
+  ]);
+  bank(-1, [
+    [0.19, { title: 'ENVIRONMENT', rows: ['K:CABIN k:TEMP K:AIR', 't:DEFOG t:BLEED g:RAM'] }],
+    [0.33, { rows: [] }],
+    [0.27, { rows: [] }],
+    [0.15, { title: 'OXYGEN', rows: ['K:SUPPLY d:PRESS t:FLOW'] }],
+    [0.12, { title: 'ELEC', rows: ['t:BATT t:GEN_1 t:GEN_2'] }],
+  ]);
+  // The arm rest behind the side stick.
+  d.add(place(roundedBox([0.1, 0.045, 0.25], 0.016), [-0.392, 2.228, 7.27]), deckBlack);
+  // On the walls: breakers, an air outlet each side, and plain access covers.
+  for (const side of [-1, 1]) {
+    const on = (name, zz, y, options) =>
+      wallPanel(cabin, `F22-wall-${name}-${side}`, side, cell.wallAt(side, zz, y), {
+        look: { ...CONSOLE, face: '#2b3033', edge: '#23282b' },
+        ...options,
+      });
+    on('vent', 7.76, 2.38, { size: [0.13, 0.13], rows: ['o:AIR'] });
+    on('forward', 7.54, 2.38, { size: [0.26, 0.2], rows: [] });
+    on(
+      'breakers',
+      7.19,
+      2.38,
+      side > 0
+        ? { size: [0.36, 0.2], draw: breakers(12, 6) }
+        : { size: [0.36, 0.2], title: 'STOWAGE', rows: [] },
+    );
+  }
+
+  // The head-up display: one tombstone-shaped glass in a heavy black frame (USAF and DVIDS
+  // head-on and side views; no seat photo found, so its size is a judgement). Its foot is sunk
+  // in the coaming between the warning lights.
+  const hud = group(cabin, 'F22-HUD', [0, 2.9029, 7.98]);
   hud.rotation.x = -0.12;
   const ud = detailKit(hud, hud.name);
-  // One glass in a heavy black frame, its top arched like a tombstone over near-vertical sides
-  // (USAF and DVIDS head-on and side views; no seat photo found, so its size is a judgement).
-  // Bring the assembly aft on the hood for a 27° opening under the canopy. Keep the foot
-  // inside the WARN and CAUT boxes either side.
   const hc = [
     [-0.1242, 0, 0],
     [-0.144, 0.19, 0],
@@ -1209,204 +1404,38 @@ function f22Cockpit(root, m, fore) {
     [0.1152, 0.217, 0],
     [0.144, 0.19, 0],
     [0.1242, 0, 0],
-  ];
+  ].map(([x, y, dz]) => [x * 1.1, y * 1.1, dz]);
   sheet(ud, hc, m.glass, [0, 0, -1]);
-  outline(ud, hc, 0.005, black);
+  outline(ud, hc, 0.0055, black);
   const hudOutline = [hud, hc];
-  ud.box([0.27, 0.03, 0.18], [0, -0.015, 0.05], black);
+  ud.box([0.3, 0.05, 0.18], [0, 0.012, 0.05], black);
   ud.finish();
-  // Floor, side ledges and ACES-II inspired seat preserve actual depth around the panel.
-  const tub = detailKit(cabin, 'F22-cockpit-tub');
-  tub.box([1.04, 0.05, 2.15], [0, 1.855, 7.475], panel);
-  const wallSections = [6.4, 6.55, 7.2, 7.9, 8.55, 9.05].map((z) => sectionAt(canopySections, z));
-  for (const side of [-1, 1]) {
-    const wall = wallSections.map(([z, width, base]) => {
-      const [, bodyWidth, , top] = sectionAt(fore, z);
-      return [
-        [side * (width - 0.025), base - 0.012, z],
-        [side * (bodyWidth * 0.7 - 0.025), top - 0.1, z],
-        [side * Math.min(0.52, width + 0.15), 2.37, z],
-        [side * 0.51, 1.88, z],
-      ];
-    });
-    for (let i = 0; i < wall.length - 1; i++) {
-      for (let j = 0; j < wall[i].length - 1; j++)
-        quad(tub, wall[i][j], wall[i + 1][j], wall[i + 1][j + 1], wall[i][j + 1], panel, [
-          -side,
-          0,
-          0,
-        ]);
-      const [za, wa, ya] = wallSections[i],
-        [zb, wb, yb] = wallSections[i + 1];
-      quad(
-        tub,
-        wall[i][0],
-        wall[i + 1][0],
-        // The strip ends just inside the glazing's base edge, under the painted rail; reaching
-        // the base itself it showed from outside as a dark dashed line along the sill.
-        [side * (wb - 0.008), yb + 0.002, zb],
-        [side * (wa - 0.008), ya + 0.002, za],
-        black,
-        [0, 1, 0],
-      );
-    }
-    // Thin inner sill rail: a 25 mm tube here broke out through the painted canopy-base bridge
-    // and read from outside as a dark dashed line under the glazing.
-    outline(
-      tub,
-      wall.map(([[x, y, z]]) => [x - side * 0.006, y - 0.006, z]),
-      0.01,
-      black,
-      false,
-    );
-    for (const row of wall.slice(1, -1)) {
-      outline(tub, row, 0.01, panel, false);
-      tub.add(new T.SphereGeometry(0.004, 8, 4), m.metal, [
-        row[0][0] - side * 0.008,
-        row[0][1] - 0.035,
-        row[0][2],
-      ]);
-    }
-  }
-  for (const [z, top, halfWidth, normal] of [
-    [6.4, 2.738, 0.3275, 1],
-    [8.55, 2.558, 0.445, -1],
-  ])
-    sheet(
-      tub,
-      [
-        [-0.51, 1.88, z],
-        [0.51, 1.88, z],
-        [0.52, 2.37, z],
-        [halfWidth, top, z],
-        [0, top, z],
-        [-halfWidth, top, z],
-        [-0.52, 2.37, z],
-      ],
-      panel,
-      [0, 0, normal],
-    );
-  // Wrapped glare shield reaches the forward canopy sill, covering the exterior
-  // forebody from the pilot's view. Its narrow nose stays below the sightline.
-  const cowl = [
-    {
-      z: 8.23,
-      points: [
-        [-0.295, 2.926],
-        [0, 2.926],
-        [0.295, 2.926],
-      ],
+
+  // ACES II: grey-green cushions in a black seat, the yellow handles beside the thighs.
+  const seatAt = [0, 2.26, 7.22],
+    sg = group(cabin, 'F22-ACES-II', seatAt),
+    sd = detailKit(sg, sg.name);
+  crewSeat(sd, 'aces', {
+    floor: seatAt[1] - 1.88,
+    palette: {
+      cushion: mat('F22-seat', '#4a5047', { roughness: 0.94 }),
+      shell: mat('F22-seat-shell', '#2a2e31', { roughness: 0.75 }),
+      strap: mat('F22-harness', '#757a68', { roughness: 0.95 }),
     },
-    {
-      z: 8.55,
-      points: [
-        [-0.445, 2.56],
-        [0, 2.79],
-        [0.445, 2.56],
-      ],
-    },
-    {
-      z: 9.05,
-      points: [
-        [-0.295, 2.51],
-        [0, 2.57],
-        [0.295, 2.51],
-      ],
-    },
-    {
-      z: 9.45,
-      points: [
-        [0, 2.425],
-        [0, 2.425],
-        [0, 2.425],
-      ],
-    },
-  ];
-  for (let i = 0; i < cowl.length - 1; i++)
-    for (let j = 0; j < 2; j++)
-      quad(
-        tub,
-        [...cowl[i].points[j], cowl[i].z],
-        [...cowl[i + 1].points[j], cowl[i + 1].z],
-        [...cowl[i + 1].points[j + 1], cowl[i + 1].z],
-        [...cowl[i].points[j + 1], cowl[i].z],
-        black,
-        [0, 1, 0],
-      );
-  for (const side of [-1, 1]) {
-    const cheek = [
-      [side * 0.352, 2.959, 7.936],
-      [side * 0.451, 2.563, 7.936],
-      [side * 0.535, 2.618, 7.9],
-      [side * 0.445, 2.56, 8.55],
-      [side * 0.295, 2.926, 8.23],
-    ];
-    sheet(tub, cheek, black, [-side, 1, -1]);
-    outline(tub, cheek.slice(0, 3), 0.018, panel, false);
-  }
-  for (const side of [-1, 1]) {
-    tub.box([0.2, 0.14, 1.2], [side * 0.415, 2.13, 7.18], panel);
-    const g = group(cabin, `F22-console-${side}`, [side * 0.4, 2.205, 7.18]);
-    g.rotation.x = Math.PI / 2;
-    const gd = detailKit(g, g.name);
-    for (const [j, label] of (side === 1
-      ? ['FUEL', 'START', 'ENGINE', 'COMM']
-      : ['ECS', 'LIGHT', 'OXY', 'CANOPY']
-    ).entries()) {
-      const v = 0.45 - j * 0.27;
-      gd.box([0.145, 0.23, 0.008], [0, v, 0], black);
-      gd.text(label, [0, v + 0.085, -0.008], 0.009, Math.PI, ink);
-      // The engine panel and the canopy panel carry stations (end of this function).
-      const station = (side === 1 && j === 2) || (side === -1 && j === 3);
-      for (const x of [-0.04, 0.04]) {
-        gd.add(new T.CylinderGeometry(0.0085, 0.0095, 0.01, 16).rotateX(Math.PI / 2), button, [
-          station ? x * 1.4 : x,
-          v - 0.06,
-          -0.009,
-        ]);
-        if (!station)
-          gd.add(bar([x, v + 0.015, -0.004], [x, v + 0.021, -0.02], 0.0016, 10, 0.0024), m.metal);
-      }
-    }
-    gd.finish();
-  }
-  tub.box([0.42, 0.26, 0.44], [0, 2, 7.34], black);
-  const sg = group(cabin, 'F22-ACES-II', [0, 2.16, 7.18]);
-  sg.rotation.x = -0.25;
-  const sd = detailKit(sg, sg.name);
-  beveledBox(sd, [0.47, 0.12, 0.49], [0, 0, 0.18], seat);
-  beveledBox(sd, [0.43, 0.68, 0.13], [0, 0.37, -0.08], seat);
-  beveledBox(sd, [0.33, 0.24, 0.19], [0, 0.88, -0.08], black);
-  for (const side of [-1, 1]) {
-    sd.rod([side * 0.25, -0.12, -0.18], [side * 0.25, 1.03, -0.18], 0.024, m.metal);
-    sheet(
-      sd,
-      [
-        [side * 0.08, 0.7, 0.01],
-        [side * 0.14, 0.7, 0.01],
-        [side * 0.12, 0.099, 0.1],
-        [side * 0.06, 0.099, 0.1],
-      ],
-      belt,
-      [0, 0, 1],
-    );
-    sd.box([0.12, 0.04, 0.2], [side * 0.16, 0.079, 0.16], belt);
-  }
-  sd.box([0.06, 0.04, 0.025], [0, 0.1, 0.18], m.metal);
-  sd.ring(0.043, 0.009, [0, 0.13, 0.41], amber);
+  });
   sd.finish();
-  const stick = group(cabin, 'F22-stick', [-0.35, 2.23, 7.48]),
+  const stick = group(cabin, 'F22-stick', [-0.392, 2.23, 7.52]),
     st = detailKit(stick, stick.name);
   f22StickGeometry(st);
   st.finish();
-  // The side-stick's raised block on the right console.
-  tub.add(place(roundedBox([0.09, 0.03, 0.12], 0.008), [-0.355, 2.215, 7.485]), black);
+  // The side stick's raised block on the right console.
+  d.add(place(roundedBox([0.1, 0.03, 0.13], 0.008), [-0.392, 2.215, 7.525]), black);
   bindings.push(
     { node: stick.name, source: 'pitchInput', property: 'rotation', axis: 'x', scale: -0.08 },
     { node: stick.name, source: 'rollInput', property: 'rotation', axis: 'z', scale: 0.08 },
   );
   for (let j = 0; j < 2; j++) {
-    const g = group(cabin, `F22-throttle-${j}`, [0.3 + j * 0.065, 2.22, 7.48]),
+    const g = group(cabin, `F22-throttle-${j}`, [0.354 + j * 0.064, 2.2, 7.53]),
       gd = detailKit(g, g.name);
     // Twin throttles side by side: the outboard (left engine) grip carries the switches.
     f22ThrottleGeometry(gd, j === 1);
@@ -1421,7 +1450,7 @@ function f22Cockpit(root, m, fore) {
     });
   }
   for (const side of [-1, 1]) {
-    const g = group(cabin, `F22-pedal-${side}`, [side * 0.14, 2, 7.95]),
+    const g = group(cabin, `F22-pedal-${side}`, [side * 0.198, 2, 7.98]),
       gd = detailKit(g, g.name);
     pedalGeometry(gd, { style: 'fighter', side, drop: 0.07 });
     gd.finish();
@@ -1433,9 +1462,9 @@ function f22Cockpit(root, m, fore) {
       scale: -side * 0.06,
     });
   }
-  const lamp = group(dashboard, 'F22-gear-lamp', [0.37, 2.3, z - 0.03]),
+  const lamp = group(cabin, 'F22-gear-lamp', [0.318, 2.334, z - 0.008]),
     ld = detailKit(lamp, lamp.name);
-  ld.box([0.012, 0.012, 0.004], [0, 0, 0], green);
+  ld.box([0.011, 0.011, 0.004], [0, 0, 0], d.green);
   ld.finish();
   bindings.push({
     node: lamp.name,
@@ -1444,91 +1473,79 @@ function f22Cockpit(root, m, fore) {
     scale: 1,
     missing: 'hide',
   });
-  txt('GEAR', 0.37, 2.28, 0.006);
-  // The throttle quadrant: a raised block on the console's inboard edge, a slot per lever.
-  tub.add(place(roundedBox([0.125, 0.03, 0.22], 0.008), [0.332, 2.203, 7.48]), black);
-  for (let j = 0; j < 2; j++) tub.box([0.01, 0.003, 0.17], [0.3 + j * 0.065, 2.2185, 7.48], panel);
   d.finish();
-  tub.finish();
   // Where the real controls are (NMUSAF cockpit photograph, USAF YF-22/F-22 cockpit releases):
-  // the gear handle on the left lower panel beside the gear lamp, the flap override beside it,
-  // the parking brake handle on the right lower panel, the speed brake on the outboard throttle
-  // grip, the APU and engine switches on the left console, the canopy switch aft on the right.
-  // The dashboard is scaled 1.1 about its own origin and offset; `panelAt` converts its frame.
-  const panelAt = (x, y) => [x * 1.1, y * 1.1 - 0.11, z - 0.18 - 0.002],
-    top = [Math.PI / 2, 0, 0],
-    plate = (side, j, dx = 0) => [side * 0.4 + dx, 2.209, 7.18 + 0.45 - j * 0.27 + 0.02];
-  const stations = [
-    {
-      action: 'gear',
-      style: 'jet',
-      scale: 0.8,
-      at: panelAt(0.285, 2.3),
-      label: 'LDG GEAR',
-      labelAt: [0, 0.036, -0.002],
-      labelHeight: 0.0065,
-    },
-    {
-      action: 'flaps',
-      style: 'toggle',
-      scale: 1.2,
-      at: panelAt(0.19, 2.31),
-      label: 'FLAPS',
-      labelAt: [0, -0.034, -0.002],
-      labelHeight: 0.0065,
-    },
-    {
-      action: 'brake',
-      style: 'loop',
-      scale: 0.85,
-      at: panelAt(-0.27, 2.3),
-      label: 'PARK BRK',
-      labelAt: [0, 0.032, -0.002],
-      labelHeight: 0.0065,
-    },
-    {
-      action: 'speedBrake',
-      style: 'slider',
-      parent: 'F22-throttle-1',
-      at: [0.372, 2.3625, 7.464],
-      rotation: [Math.PI / 2, 0, 0],
-    },
-    {
-      action: 'engine',
-      engine: 0,
-      style: 'guarded',
-      at: plate(1, 2, 0.045),
-      rotation: top,
-      label: 'L ENG',
-      labelAt: [0, 0.03, -0.002],
-    },
-    {
-      action: 'engine',
-      engine: 1,
-      style: 'guarded',
-      at: plate(1, 2),
-      rotation: top,
-      label: 'R ENG',
-      labelAt: [0, 0.03, -0.002],
-    },
-    {
-      action: 'engine',
-      style: 'guarded',
-      at: plate(1, 2, -0.045),
-      rotation: top,
-      label: 'APU',
-      labelAt: [0, 0.03, -0.002],
-    },
-    {
-      action: 'canopy',
-      style: 'paddle',
-      scale: 1.3,
-      at: plate(-1, 3),
-      rotation: top,
-      label: 'CANOPY',
-      labelAt: [0, 0.035, -0.002],
-    },
-  ];
+  // the gear handle at the lower left beside its lamp, the flap override next to it, the parking
+  // brake handle at the lower right, the speed brake on the outboard throttle grip, the APU and
+  // engine switches on the left console, the canopy switch on the right sill rail.
+  const top = [Math.PI / 2, 0, 0],
+    start = (x) => [x, 2.1945 + 0.01, 7.84],
+    [cx, cy, cz] = cell.ledgeAt(-1, 7.6, 0),
+    stations = [
+      {
+        action: 'gear',
+        style: 'jet',
+        at: [0.378, 2.392, z - 0.006],
+        label: 'LDG GEAR',
+        labelAt: [0, 0.05, -0.002],
+      },
+      {
+        action: 'flaps',
+        style: 'toggle',
+        scale: 1.2,
+        at: [0.17, 2.432, z - 0.006],
+        label: 'FLAPS',
+        labelAt: [0, 0.024, -0.002],
+      },
+      {
+        action: 'brake',
+        style: 'loop',
+        at: [-0.366, 2.432, z - 0.006],
+        label: 'PARK BRK',
+        labelAt: [0, 0.034, -0.002],
+      },
+      {
+        action: 'speedBrake',
+        style: 'slider',
+        parent: 'F22-throttle-1',
+        at: [0.425, 2.3425, 7.514],
+        rotation: [Math.PI / 2, 0, 0],
+      },
+      {
+        action: 'engine',
+        style: 'guarded',
+        at: start(0.335),
+        rotation: top,
+        label: 'APU',
+        labelAt: [0, 0.04, -0.002],
+      },
+      {
+        action: 'engine',
+        engine: 1,
+        style: 'guarded',
+        at: start(0.392),
+        rotation: top,
+        label: 'R ENG',
+        labelAt: [0, 0.04, -0.002],
+      },
+      {
+        action: 'engine',
+        engine: 0,
+        style: 'guarded',
+        at: start(0.449),
+        rotation: top,
+        label: 'L ENG',
+        labelAt: [0, 0.04, -0.002],
+      },
+      {
+        action: 'canopy',
+        style: 'paddle',
+        at: [cx, cy - 0.04, cz],
+        rotation: [0, -Math.PI / 2, 0],
+        label: 'CANOPY',
+        labelAt: [0.045, 0, -0.002],
+      },
+    ];
   return {
     nodes: ['cockpit'],
     sources,

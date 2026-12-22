@@ -757,9 +757,13 @@ export {
   type EarthVehiclesOptions,
 } from './client/vehicles';
 export {
+  type EarthEffectsRenderer,
+  type EarthScreenEffects,
   EarthViewEffects,
   type EarthViewEffectsOptions,
   type EarthWakeTarget,
+  earthBloom,
+  earthDrawsOffscreen,
 } from './client/view-effects';
 export {
   type EarthViewInsets,

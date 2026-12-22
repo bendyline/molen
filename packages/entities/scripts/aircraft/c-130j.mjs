@@ -4,7 +4,6 @@
  * flight deck 1.5 m too far aft.
  * Meter geometry, +Y up, +Z nose, +X pilot left. Reference stations remain approximate.
  */
-import { aircraftPanelTools as panelTools } from '../vehicle-interiors.mjs';
 import { cockpitLiner } from './cockpit-fit.mjs';
 import {
   bar,
@@ -17,6 +16,28 @@ import {
   contour as superEllipse,
   tube,
 } from './cockpit-parts.mjs';
+import { crewSeat } from './cockpit-seats.mjs';
+import { artBox, artText, consolePanels, controlPanel, hazardArt } from './console-panels.mjs';
+import { glassScreen } from './glass-screens.mjs';
+import {
+  breakerRows,
+  bulkhead,
+  coaming,
+  deckFloor,
+  deckSkin,
+  fittings,
+  grille,
+  keyboardDisplay,
+  lid,
+  roofSkirt,
+  rubberTray,
+  seatColours,
+  sideConsole,
+  sideWall,
+  stowageLid,
+  surface,
+  wallFrame,
+} from './heavy-deck.mjs';
 import { instrumentGeometry } from './instrument-geometry.mjs';
 import {
   beveledBox,
@@ -233,6 +254,7 @@ export function buildC130J(s) {
       base = t - 0.28 * (t - b);
     return Math.acos(Math.pow((y - base) / (0.28 * (t - b)), 2.7 / 2));
   });
+  const crownChords = 6;
   const upperColumns = (z, zone) => {
     if (zone === 'plain') {
       const stops = [0, ...cornerAngles, Math.PI / 2];
@@ -247,7 +269,9 @@ export function buildC130J(s) {
       sill = Math.max(divider, upperAngle(z, sillY)),
       stops = [0, crown, divider, sill, Math.PI / 2],
       out = [];
-    [2, 2, 3, 5].forEach((count, part) => {
+    // The roof between the windows takes as many chords as the shell behind it: with two it sagged
+    // below that shell, leaving a dark step across the cabin and the overhead's corners outside.
+    [crownChords, 2, 3, 5].forEach((count, part) => {
       for (let k = 0; k < count; k++)
         out.push(stops[part] + ((stops[part + 1] - stops[part]) * k) / count);
     });
@@ -318,7 +342,11 @@ export function buildC130J(s) {
     const pa = new T.Vector3(...a),
       n = new T.Vector3(...b).sub(pa).cross(new T.Vector3(...c).sub(pa));
     if (n.lengthSq() < 1e-14) return;
-    const out = (a[0] + b[0] + c[0]) * n.x + (a[1] + b[1] + c[1] - 3 * centre) * n.y;
+    // A sliver within one station has no inside or outside: it faces forward, where it is seen.
+    const out =
+      a[2] === b[2] && b[2] === c[2]
+        ? n.z
+        : (a[0] + b[0] + c[0]) * n.x + (a[1] + b[1] + c[1] - 3 * centre) * n.y;
     const list = shell.get(material) ?? [];
     list.push(...(out >= 0 ? [...a, ...b, ...c] : [...a, ...c, ...b]));
     shell.set(material, list);
@@ -346,7 +374,7 @@ export function buildC130J(s) {
         lit = fore.zone !== 'plain' && aft.zone !== 'plain';
       for (let k = 0; k < fore.points.length - 1; k++) {
         const at = (ring, c) => [sign * ring.points[c][0], ring.points[c][1], ring.z],
-          material = lit && k >= 2 && k < 7 ? glass : paint,
+          material = lit && k >= crownChords && k < crownChords + 5 ? glass : paint,
           a = at(fore, k),
           b = at(aft, k),
           c = at(aft, k + 1),
@@ -532,19 +560,11 @@ export function buildC130J(s) {
   for (const side of [-1, 1]) {
     wing(
       d,
-      [0.8, 9.6, 20.205].map((x) => {
+      [0, 9.6, 20.205].map((x) => {
         const [xx, y, le, te, h] = station(x);
         return [side * xx, y, le, split(le, te, 0.73), h];
       }),
       paint,
-    );
-    wing(
-      d,
-      [0.8, 9.6, 20.205].map((x) => {
-        const [xx, y, le, , h] = station(x);
-        return [side * xx, y + 0.006, le, le - 0.19, h * 0.36];
-      }),
-      dark,
     );
     const trailing = (x) => {
       const [xx, y, le, te, h] = station(x);
@@ -552,7 +572,7 @@ export function buildC130J(s) {
     };
     // The fixed trailing edge between the wing root and the flap, a finger short of the flap's
     // end rib. Nothing was built there, so sky showed between the body's shoulder and the flap.
-    wing(d, [0.8, 1.91].map(trailing), paint);
+    wing(d, [0, 1.91].map(trailing), paint);
     for (const [label, x0, x1, source, scale] of [
       ['flap', 1.92, 13, 'flapPosition', -0.62 * side],
       ['aileron', 13.06, 19.9, 'rollInput', -0.3],
@@ -616,6 +636,62 @@ export function buildC130J(s) {
       side * 0.35,
     );
   }
+  // The wing crosses the top of the body under one fairing, which stands a finger proud of its
+  // upper skin, runs down over the shoulders into the root and fades onto the crown ahead of the
+  // leading edge and behind the flaps. Rows: station, the fairing's top there, and how far it has
+  // risen from the body's own skin toward that flat-topped section.
+  const fairing = [
+      [4.58, 4.9, 0],
+      [4.35, 4.92, 0.2],
+      [4.05, 4.95, 0.52],
+      [3.75, 4.99, 0.82],
+      [3.45, 5.04, 0.97],
+      [3.1, 5.11, 1],
+      [2.577, 5.185, 1],
+      [1.9, 5.18, 1],
+      [1.1, 5.15, 1],
+      [0.3, 5.1, 1],
+      [-0.5, 5.045, 1],
+      [-1.2, 4.99, 0.97],
+      [-1.8, 4.95, 0.82],
+      [-2.4, 4.92, 0.52],
+      [-3, 4.9, 0.2],
+      [-3.5, 4.89, 0],
+    ],
+    fairingHalf = 1.9,
+    shellY = (x, z) => {
+      const r = halfRing(z),
+        j = Math.max(
+          1,
+          r.findIndex((p) => p[0] >= x),
+        );
+      return r[j - 1][1] + ((r[j][1] - r[j - 1][1]) * (x - r[j - 1][0])) / (r[j][0] - r[j - 1][0]);
+    },
+    fairingY = ([z, top, rise], x) => {
+      const skin = shellY(Math.abs(x), z) - 0.02,
+        foot = shellY(fairingHalf, z) - 0.02,
+        drop = Math.pow(1 - Math.pow(Math.abs(x) / fairingHalf, 4.5), 1 / 4.5);
+      return skin + (foot + (top - foot) * drop - skin) * rise;
+    },
+    // Its centreline top, for what stands on it.
+    fairingTop = (z) => {
+      const i = fairing.findIndex(([q]) => q <= z),
+        [a, b] = [fairing[i - 1], fairing[i]];
+      return split(fairingY(a, 0), fairingY(b, 0), (a[0] - z) / (a[0] - b[0]));
+    };
+  loft(
+    d,
+    fairing.map((row) => ({
+      z: row[0],
+      points: Array.from({ length: 19 }, (_, j) => {
+        const a = (Math.PI * (j - 9)) / 18,
+          x = Math.sign(a) * fairingHalf * Math.pow(Math.abs(Math.sin(a)), 2 / 4.5);
+        return [x, fairingY(row, x)];
+      }),
+    })),
+    paint,
+    { caps: false, skip: (_, j) => j === 18 },
+  );
   const fin = [
     [0, 4.86, -2.8],
     [0, 5.85, -7.85],
@@ -818,7 +894,7 @@ export function buildC130J(s) {
   d.rod([-1.62, 1.72, -5.2], [1.62, 1.72, -5.2], 0.02, metal);
   for (const [z, y] of [
     [7.5, 4.86],
-    [0.3, 4.86],
+    [0.3, fairingTop(-0.1)],
     [-6.1, 4.97],
   ])
     sheet(
@@ -831,23 +907,9 @@ export function buildC130J(s) {
       dark,
       [-1, 0, 0],
     );
-  ellipsoid(d, [0, 4.92, 3.9], [0.11, 0.08, 0.14], d.red, 10);
+  ellipsoid(d, [0, fairingTop(3.9) + 0.05, 3.9], [0.11, 0.08, 0.14], d.red, 10);
   ellipsoid(d, [0, 0.72, 3.9], [0.1, 0.06, 0.12], d.red, 10);
   d.finish();
-  // The flight-station rear bulkhead follows the crown at its station instead of a square sheet.
-  const bz = 8.6,
-    bi = rings.findIndex((r) => r.z < bz),
-    bt = (rings[bi - 1].z - bz) / (rings[bi - 1].z - rings[bi].z),
-    bring = rings[bi - 1].points.map((q, j) =>
-      q.map((v, k) => v + (rings[bi].points[j][k] - v) * bt),
-    ),
-    bmid = (bring[0][1] + bring[7][1]) / 2,
-    bulkhead = [10, 11, 12, 13, 0, 1, 2, 3, 4].map((j) => [
-      bring[j][0] * 0.95,
-      bmid + (bring[j][1] - bmid) * 0.96,
-      bz,
-    ]);
-  bulkhead.push([1.7, 1.1, bz], [-1.7, 1.1, bz]);
   const { stations: controlStations, ...interior } = cockpit(root, {
     paint,
     dark,
@@ -856,7 +918,6 @@ export function buildC130J(s) {
     skinX,
     skinY,
     section,
-    bulkhead,
   });
   cleanGeometry(root);
   smoothNormals(root.getObjectByName('C130J-forebody-C130J-airframe'));
@@ -874,24 +935,21 @@ export function buildC130J(s) {
 }
 
 function cockpit(root, m) {
+  // Everything is in the model's frame. The panel stands at z 12.92; the flight-deck floor is at
+  // 2.745 and each pilot's eye at (0.55, 3.97, 12.05).
   const cabin = group(root, 'cockpit'),
-    deck = group(cabin, 'C130J-flight-deck', [0, 0, deckShift]);
-  // Panel scale: the guide's CMDU bezel is 100 px by 138 px against 717 px of panel, and the
-  // CMDU is 8 x 11 in, which makes the panel 1.456 m rather than the 2.12 m first estimated. The
-  // standby attitude bezel then comes out at 85 mm against a real 3 in indicator.
-  const scale = 0.687,
-    panel = group(deck, 'C130J-main-panel', [0, 3.72 - scale * 4.025, 11.42 * (1 - scale)]);
-  panel.scale.setScalar(scale);
-  const d = detailKit(panel, 'C130J-panel-face'),
-    cd = detailKit(deck, 'C130J-cabin'),
-    hold = detailKit(cabin, 'C130J-hold'),
-    pt = panelTools(d),
-    ins = instrumentGeometry(panel, 'C130J'),
-    { bindings, derived, ink, black, amber } = ins;
-  const face = mat('C130J-panel', '#394344', { side: T.DoubleSide }),
-    liner = mat('C130J-liner', '#7e8781', { side: T.DoubleSide }),
-    seat = mat('C130J-seat', '#505b5a'),
-    belt = mat('C130J-harness', '#aab3a2'),
+    d = detailKit(cabin, 'C130J-cabin'),
+    ins = instrumentGeometry(cabin, 'C130J', { style: 'military' }),
+    { bindings, derived, black } = ins,
+    exclude = ['cockpit'],
+    skin = deckSkin(root, exclude),
+    floor = 2.745,
+    eye = { y: 3.97, z: deckShift + 10.55 };
+  const face = mat('C130J-panel', '#444745', { side: T.DoubleSide }),
+    liner = mat('C130J-liner', '#828881'),
+    ledge = mat('C130J-ledge', '#5b605a'),
+    hood = mat('C130J-coaming', '#2c2b28', { roughness: 0.96 }),
+    carpet = mat('C130J-carpet', '#46433b', { roughness: 0.96 }),
     green = mat('C130J-display-green', '#70e894', { emissive: '#247747', emissiveIntensity: 0.6 }),
     combiner = mat('C130J-combiner', '#a8e8c8', {
       transparent: true,
@@ -900,8 +958,31 @@ function cockpit(root, m) {
       side: T.DoubleSide,
       roughness: 0.1,
     });
+  root.userData.cabinLining = {
+    frame: '#828881',
+    ceiling: '#828881',
+    wall: '#828881',
+    floor: '#46433b',
+  };
   // Control parts share the library's rubber/alloy finishes, on this deck's own panel gray.
-  const P = partPalette({ panel: face });
+  const P = partPalette({ panel: face }),
+    // Brown leather over dark shells, with tan webbing, as in the 40th Airlift Squadron photograph.
+    seat = seatColours('C130J', {
+      cushion: '#574a3f',
+      trim: '#4a4b46',
+      shell: '#45443f',
+      pad: '#4d4339',
+      strap: '#8b7a58',
+    });
+  const plate = {
+      face: '#2f3331',
+      line: '#7c817a',
+      ink: '#e4e8dc',
+      knob: '#181a1a',
+      key: '#565c57',
+    },
+    // Lying flat they are lit by the sky alone, which turns a neutral black navy.
+    flat = { face: '#37342d', line: '#85837a', ink: '#ece9de', key: '#5a574d', knob: '#1b1a18' };
   const sources = Object.fromEntries(
     ['airspeed', 'pitch', 'roll', 'yaw', 'verticalSpeed', 'gearPosition', 'flapPosition'].map(
       (k) => [
@@ -910,6 +991,8 @@ function cockpit(root, m) {
       ],
     ),
   );
+  for (const i of [1, 2, 3, 4])
+    sources[`prop${i}`] = { component: 'aircraftState', path: ['engines', `engine-${i}`, 'rpm'] };
   sources.altitude = { component: 'transform', path: ['pos', 1] };
   for (const [k, v] of [
     ['pitchInput', 'pitch'],
@@ -927,196 +1010,117 @@ function cockpit(root, m) {
     gearDown: { op: 'greater', args: ['gear', 0.999] },
     gearExposed: { op: 'greater', args: ['gear', 0.02] },
   });
-  // Panel pixels sampled from manufacturer's p22 drawing; total 2.12m width is estimated.
-  const px = (u) => ((270 - u) * 2.12) / 450,
-    py = (v) => 3.62 + ((280 - v) * 2.12) / 450,
-    z = 11.42,
-    at = (u, v, dz = 0) => [px(u), py(v), z + dz];
-  const contour = [
-    [47, 360],
-    [47, 206],
-    [145, 206],
-    [145, 194],
-    [395, 194],
-    [395, 206],
-    [495, 206],
-    [495, 360],
-  ].map(([u, v]) => at(u, v));
-  const screens = [
-      { u: 107, kind: 'PFD' },
-      { u: 237, kind: 'ENG' },
-      { u: 303, kind: 'NAV' },
-      { u: 433, kind: 'PFD' },
-    ],
-    holes = screens.map(({ u }) => rectangle(px(u), py(277), 0.252, 0.321, z));
-  holes.push(
-    Array.from({ length: 40 }, (_, i) => [
-      px(158) + Math.cos((i * Math.PI) / 20) * 0.056,
-      py(254) + Math.sin((i * Math.PI) / 20) * 0.056,
-      z,
-    ]),
+  // Panel pixels sampled from manufacturer's p22 drawing. Its CMDU bezel is 100 by 138 px of a
+  // 717 px panel and the CMDU is 8 x 11 in, which makes the panel 1.456 m wide.
+  const z = deckShift + 11.42,
+    px = (u) => (270 - u) * 0.0032367,
+    py = (v) => 3.4418 + (280 - v) * 0.0032367,
+    at = (u, v, dz = 0) => [px(u), py(v), z + dz],
+    onPanel = (name, u, v, w, h, options) =>
+      controlPanel(cabin, `C130J-${name}`, {
+        at: at(u, v, -0.001),
+        rotation: [0, 0, 0],
+        size: [w, h],
+        look: plate,
+        density: 0.42,
+        ...options,
+      });
+  sheet(
+    d,
+    [
+      [47, 360],
+      [47, 206],
+      [138.6, 206],
+      [145, 194],
+      [395, 194],
+      [401.4, 206],
+      [495, 206],
+      [495, 360],
+    ].map(([u, v]) => at(u, v)),
+    face,
+    [0, 0, -1],
   );
-  sheet(d, contour, face, [0, 0, -1], holes);
-  outline(d, contour, 0.014, m.dark);
-  for (const { u, kind } of screens) {
-    const x = px(u),
-      y = py(277),
-      w = 0.252,
-      h = 0.321;
-    sheet(
-      d,
-      rectangle(x, y, w + 0.045, h + 0.045, z - 0.008),
-      m.dark,
-      [0, 0, -1],
-      [rectangle(x, y, w, h, z - 0.008)],
-    );
-    for (const side of [-1, 1])
-      for (let row = 0; row < 7; row++)
-        d.box(
-          [0.009, 0.013, 0.009],
-          [x + side * (w / 2 + 0.011), y + 0.13 - row * 0.043, z - 0.018],
-          m.dark,
-        );
-    for (const side of [-1, 1]) pt.knob(x + side * 0.112, y - 0.175, z - 0.02, 0.012);
-    if (kind === 'PFD') {
-      const label = u === 107 ? 'pilot' : 'copilot',
-        g = group(panel, `C130J-${label}-display`, [x, y, z + 0.018]),
-        dd = detailKit(g, g.name),
-        ii = instrumentGeometry(g, `C130J-${label}`);
-      ii.horizon('horizon', [0, 0.058, 0], 0.15, 0.135, { blankBackdrop: true });
-      sheet(
-        dd,
-        rectangle(0, 0, w, h, -0.012),
-        black,
-        [0, 0, -1],
-        [rectangle(0, 0.058, 0.15, 0.135, -0.012)],
-      );
-      ii.readout('speed', [0.096, 0.06, -0.018], 'knots', 3, 0.009, ink, false, true);
-      ii.readout('altitude', [-0.096, 0.06, -0.018], 'feet', 5, 0.007, ink, true, true);
-      dd.text('TAS', [0.096, 0.105, -0.019], 0.006, Math.PI, ink, 'display');
-      dd.text('GEO FT', [-0.096, 0.105, -0.019], 0.006, Math.PI, ink, 'display');
-      const rose = group(g, `C130J-${label}-heading`, [0, -0.075, -0.018]),
-        rr = detailKit(rose, rose.name);
-      for (let deg = 0; deg < 360; deg += 10) {
-        const a = (deg * Math.PI) / 180,
-          p = (r) => [-Math.sin(a) * r, Math.cos(a) * r, 0];
-        rr.rod(p(deg % 30 ? 0.045 : 0.041), p(0.05), 0.0007, green);
-        if (deg % 30 === 0)
-          rr.text(
-            deg % 90 ? String(deg / 10) : ['N', 'E', 'S', 'W'][deg / 90],
-            p(0.032),
-            0.006,
-            Math.PI,
-            green,
-          );
-      }
-      rr.finish();
-      ii.bindings.push({
-        node: rose.name,
-        source: 'trueHeading',
-        property: 'rotation',
-        axis: 'z',
-        scale: -1,
-        period: 2 * Math.PI,
-        responseSeconds: 0.15,
-      });
-      ii.available('heading', 'trueHeading', rose.name);
-      dd.rod([0, -0.014, -0.02], [0, -0.027, -0.02], 0.001, amber);
-      dd.text('TRUE', [0, -0.004, -0.02], 0.006, Math.PI, ink, 'display');
-      ii.readout('vertical', [-0.091, -0.075, -0.018], 'verticalFpm', 4, 0.007, ink, true, true);
-      dd.text('FPM', [-0.091, -0.11, -0.02], 0.006, Math.PI, ink);
-      dd.text('NAV --', [0.09, -0.095, -0.02], 0.006, Math.PI, green, 'display');
-      dd.text('SIM FLIGHT', [0, 0.148, -0.019], 0.006, Math.PI, green, 'display');
-      dd.finish();
-      bindings.push(...ii.bindings);
-      Object.assign(derived, ii.derived);
-    } else if (kind === 'ENG') {
-      sheet(d, rectangle(x, y, w, h, z + 0.008), black, [0, 0, -1]);
-      d.text('ENGINES', [x, y + 0.145, z], 0.011, Math.PI, green);
-      for (let i = 0; i < 4; i++) {
-        const source = `prop${i + 1}`,
-          value = `propPercent${i + 1}`;
-        sources[source] = {
-          component: 'aircraftState',
-          path: ['engines', `engine-${i + 1}`, 'rpm'],
-        };
-        derived[value] = { op: 'multiply', args: [source, 100] };
-        const xx = x + 0.09 - i * 0.06;
-        d.text(String(i + 1), [xx, y + 0.12, z], 0.008, Math.PI, green);
-        ins.dial(
-          `prop-${i + 1}`,
-          [xx, y + 0.072, z],
-          0.022,
-          value,
-          [
-            [0, -2.2],
-            [110, 2.2],
-          ],
-          [0, 100],
-          'NP',
-          { responseSeconds: 0.12, material: green },
-        );
-        ins.readout(
-          `prop-number-${i + 1}`,
-          [xx, y + 0.025, z - 0.016],
-          value,
-          3,
-          0.008,
-          green,
-          false,
-          true,
-        );
-        for (let row = 0; row < 3; row++) {
-          d.add(new T.RingGeometry(0.015, 0.016, 20).rotateY(Math.PI), green, [
-            xx,
-            y - 0.035 - row * 0.039,
-            z,
-          ]);
-          d.text('--', [xx, y - 0.035 - row * 0.039, z - 0.002], 0.007, Math.PI, green);
+  // Four multifunction displays: each pilot's flight display, the engines and the map.
+  for (const [name, u, page] of [
+    ['pilot-display', 107, 'pfd'],
+    ['map', 303, 'nd'],
+    ['engine-display', 237, 'engine'],
+    ['copilot-display', 433, 'pfd'],
+  ])
+    glassScreen(cabin, `C130J-${name}`, {
+      at: at(u, 275, -0.003),
+      size: [0.166, 0.212],
+      page,
+      style: 'efis',
+      engine: 'turboprop',
+      bezel: {
+        width: [0.017, 0.016],
+        depth: 0.013,
+        colour: '#1a1d1c',
+        keyColour: '#565c57',
+        keys: { left: 7, right: 7 },
+      },
+    });
+  // The coaming row: green radio and reference pages round a keypad.
+  for (const [i, [u, title, lines]] of [
+    [163, 'COMM', ['V1 124.850', 'V2 121.500', 'U1 311.000']],
+    [199, 'REF', ['TOLD 1', 'VREF  118', 'VAPP  124']],
+    [235, 'NAV', ['TCN 41Y', 'VOR 113.90', 'ILS 110.30']],
+    [307, 'ACAWS', ['ADVISORY', 'APU ON', 'SEAT BELTS']],
+    [343, 'COMM', ['V1 124.850', 'V2 121.500', 'U1 311.000']],
+  ].entries())
+    glassScreen(cabin, `C130J-coaming-display-${i + 1}`, {
+      at: at(u, 216, -0.003),
+      size: [0.086, 0.054],
+      page: 'text',
+      style: 'mono',
+      title,
+      lines,
+      bezel: {
+        width: [0.012, 0.012],
+        depth: 0.012,
+        colour: '#1a1d1c',
+        keyColour: '#565c57',
+        keys: { left: 4, right: 4 },
+      },
+    });
+  onPanel('keypad', 271, 216, 0.084, 0.076, {
+    screws: false,
+    draw: (w, h) => {
+      let art = '';
+      for (const [r, line] of ['123', '456', '789', '.0C'].entries())
+        for (const [c, key] of [...line].entries()) {
+          const x = (c - 1) * w * 0.29,
+            y = h * (-0.36 + r * 0.24);
+          art += artBox(x, y, w * 0.23, h * 0.18, plate.key) + artText(key, x, y, 6);
         }
-      }
-      d.text('TRQ ITT NG OIL --', [x, y - 0.145, z], 0.007, Math.PI, green, 'display');
-    } else {
-      sheet(d, rectangle(x, y, w, h, z + 0.008), black, [0, 0, -1]);
-      const g = group(panel, 'C130J-navigation-heading', [x, y + 0.02, z]),
-        rr = detailKit(g, g.name);
-      for (let deg = 0; deg < 360; deg += 10) {
-        const a = (deg * Math.PI) / 180,
-          p = (r) => [-Math.sin(a) * r, Math.cos(a) * r, 0];
-        rr.rod(p(0.073), p(0.08), 0.001, green);
-        if (deg % 30 === 0)
-          rr.text(
-            deg % 90 ? String(deg / 10) : ['N', 'E', 'S', 'W'][deg / 90],
-            p(0.059),
-            0.009,
-            Math.PI,
-            green,
-          );
-      }
-      rr.finish();
-      bindings.push({
-        node: g.name,
-        source: 'trueHeading',
-        property: 'rotation',
-        axis: 'z',
-        scale: -1,
-        period: 2 * Math.PI,
-        responseSeconds: 0.15,
-      });
-      ins.available('nav-heading', 'trueHeading', g.name);
-      d.text('TRUE HEADING', [x, y + 0.145, z - 0.01], 0.009, Math.PI, green, 'display');
-      d.text('MAP / RADIO INOP', [x, y - 0.12, z - 0.01], 0.008, Math.PI, green);
-      d.rod([x, y + 0.113, z - 0.01], [x, y + 0.1, z - 0.01], 0.0015, amber);
-    }
-  }
-  ins.horizon('standby-attitude', at(158, 254, 0.018), 0.112, 0.112, {
-    round: true,
-    blankBackdrop: true,
+      return art;
+    },
   });
+  onPanel('display-select', 378, 216, 0.084, 0.076, {
+    rows: ['k:BRT k:DIM', 'b:REF b:SEL b:TEST'],
+  });
+  // Outboard of each pilot's display: interphone and warnings.
+  for (const [side, u, inner] of [
+    ['L', 61, 107],
+    ['R', 481, 433],
+  ]) {
+    onPanel(`interphone-${side}`, u, 280, 0.078, 0.42, {
+      title: 'ICS',
+      rows: ['k:VOL', 'k:UHF', 'k:VHF', 'k:HF', 't:MIC', { row: 'c:CALL/green', h: 0.5 }],
+      density: 0.34,
+    });
+    onPanel(`warnings-${side}`, inner, 219, 0.19, 0.03, {
+      rows: ['c:MASTER_WARNING c:MASTER_CAUTION c:ACAWS'],
+      screws: false,
+    });
+  }
+  // Standby flight instruments beside the pilot's display, the radio selectors below them.
+  ins.attitude('standby-attitude', at(156, 252, -0.006), 0.04, { roll: 'roll', pitch: 'pitch' });
   ins.dial(
     'standby-speed',
-    at(187, 254, -0.008),
-    0.05,
+    at(187, 252, -0.006),
+    0.04,
     'knots',
     [
       [0, -2.4],
@@ -1125,109 +1129,373 @@ function cockpit(root, m) {
       [350, 2.4],
     ],
     [0, 100, 200, 300],
-    'TAS',
+    'KNOTS',
+    { square: false, minorStep: 20 },
   );
-  ins.altimeter('standby-altitude', at(237, 348, -0.008), 0.041, 'feet');
+  ins.altimeter('standby-altitude', at(156, 284, -0.006), 0.04, 'feet');
+  onPanel('standby-set', 187, 284, 0.088, 0.09, { rows: ['k:BARO k:SET', 't:PULL c:CAGE'] });
+  onPanel('radio-select', 172, 317, 0.19, 0.085, {
+    title: 'NAV SELECT',
+    rows: [{ row: 'w:113.90 w:110.30', h: 0.8 }, 'k:PILOT t:FD t:ILS k:CPLT'],
+  });
+  // Three hydraulic pressures over the flap gauge.
+  for (const [i, [u, source, label]] of [
+    [220, 'prop1', 'BOOST'],
+    [237, 'prop2', 'UTIL'],
+    [254, 'prop4', 'AUX'],
+  ].entries())
+    ins.dial(
+      `hydraulic-${i + 1}`,
+      at(u, 329, -0.005),
+      0.022,
+      source,
+      [
+        [0, -2.2],
+        [4, 2.2],
+      ],
+      [0, 2, 4],
+      label,
+      {
+        square: false,
+        minorStep: 1,
+        reads: [
+          [0, 0.1],
+          [0.2, 3],
+          [1, 3],
+        ],
+      },
+    );
   ins.dial(
     'flap-position',
-    at(221, 328, -0.008),
-    0.027,
+    at(237, 347, -0.005),
+    0.024,
     'flapPosition',
     [
-      [0, -2],
-      [1, 2],
+      [0, -2.2],
+      [1, 2.2],
     ],
     [0, 0.5, 1],
-    'FLAP',
+    'FLAPS',
+    { square: false, minorStep: 0.25, tickLabels: ['0', '50', '100'] },
   );
-  for (const [u, w] of [
-    [172, 0.132],
-    [216, 0.137],
-    [260, 0.132],
-    [370, 0.137],
-  ]) {
-    d.box([w, 0.105, 0.02], at(u, 210, -0.018), black);
-    d.text('CNI --', at(u, 210, -0.03), 0.01, Math.PI, green, 'display');
-    pt.knob(px(u) - w * 0.44, py(222), z - 0.03, 0.009);
-  }
-  for (const u of [63, 479])
-    for (let j = 0; j < 9; j++) d.box([0.045, 0.007, 0.008], at(u, 245 + j * 7, -0.018), black);
-  for (const [u, v] of [
-    [84, 215],
-    [435, 215],
-    [292, 330],
-    [304, 341],
-    [321, 330],
-    [335, 341],
-    [366, 340],
-    [389, 340],
-  ])
-    pt.knob(px(u), py(v), z - 0.025, 0.011);
-  for (let col = 0; col < 5; col++)
-    for (let row = 0; row < 3; row++)
-      d.box([0.014, 0.014, 0.01], at(282 + col * 5, 199 + row * 5, -0.025), black);
-  d.text('C-130J', at(270, 355, -0.025), 0.019, Math.PI, ink);
-  // Individual removable lower panels and the blank optional-system bay.
-  sheet(d, rectangle(px(368), py(276), 0.285, 0.343, z - 0.012), m.dark, [0, 0, -1]);
-  for (const u of [340, 396]) for (const v of [241, 312]) pt.knob(px(u), py(v), z - 0.027, 0.006);
-  for (const [u, v, w, h, label] of [
-    [174, 340, 0.27, 0.15, 'HYD'],
-    [307, 340, 0.24, 0.16, 'GEAR'],
-    [370, 340, 0.28, 0.16, 'HYD'],
-  ]) {
-    sheet(d, rectangle(px(u), py(v), w, h, z - 0.014), face, [0, 0, -1]);
-    // The gear panel carries the landing-gear lever (a control station) beside its down lamps.
-    if (label === 'GEAR') continue;
-    d.text(label, at(u, v - 10, -0.027), 0.008, Math.PI, ink);
-    for (let row = 0; row < 2; row++)
-      for (let col = 0; col < 4; col++) {
-        const xx = px(u) + (col - 1.5) * w * 0.19,
-          yy = py(v) + 0.012 - row * 0.04;
-        d.rod([xx, yy, z - 0.026], [xx, yy + 0.012, z - 0.045], 0.003, m.metal);
-      }
-  }
-  const gearLamp = group(panel, 'C130J-gear-down', at(318, 352, -0.025)),
-    gd = detailKit(gearLamp, gearLamp.name);
-  for (const x of [-0.025, 0, 0.025]) gd.box([0.014, 0.014, 0.003], [x, 0, 0], green);
-  gd.finish();
+  // The gear lever is a control station; its panel, three lamps and the light switches.
+  onPanel('gear-panel', 300, 341, 0.125, 0.115, { title: 'LANDING GEAR' });
+  onPanel('landing-lights', 340, 341, 0.115, 0.115, {
+    title: 'LANDING LIGHTS',
+    rows: ['t:LEFT t:RIGHT', 't:TAXI t:WING'],
+  });
+  onPanel('defense', 368, 257, 0.185, 0.1, {
+    title: 'DEFENSIVE SYSTEMS',
+    rows: [{ row: 'c:READY/green c:MWS c:RWR c:CMDS', h: 0.6 }, 'K:MODE t:ARM g:JETT/yellow k:VOL'],
+  });
+  onPanel('radar', 368, 293, 0.185, 0.1, {
+    title: 'RADAR',
+    rows: ['k:GAIN K:MODE k:TILT', { row: 'b:WX b:MAP b:TA b:STBY', h: 0.7 }],
+  });
+  onPanel('copilot-lower', 425, 341, 0.24, 0.1, {
+    title: 'ANTI-SKID    HYDRAULICS',
+    rows: ['t:SKID t:SUCT1 t:SUCT2 t:SUCT3 t:SUCT4 g:EMER'],
+  });
+  const lamps = group(cabin, 'C130J-gear-down', at(310, 353, -0.008)),
+    ld = detailKit(lamps, lamps.name);
+  for (const x of [-0.016, 0, 0.016]) ld.box([0.01, 0.01, 0.003], [x, 0, 0], green);
+  ld.finish();
   bindings.push({
-    node: gearLamp.name,
+    node: lamps.name,
     source: 'gearDown',
     property: 'visible',
     scale: 1,
     missing: 'hide',
   });
-  // The console and overhead were authored about 1.2 times oversize; the guide's Dzus rails, 146 mm
-  // apart, make the overhead 0.82 x 1.09 m.
-  const ped = group(deck, 'C130J-center-console', [0, 3.06, 10.53]);
+
+  // ---- coaming, quarter panels and foot wells
+  const wall = (zz, yy) => m.skinX(zz, yy) * 0.95,
+    turn = 0.42, // how fast the ends of the panel come back toward the crew
+    end = 1.42,
+    back = (a) => Math.max(0, a - 0.725) * turn,
+    top = (a) => (a < 0.415 ? 3.75 : a < 0.73 ? 3.703 : 3.703 - (a - 0.725) * 0.275);
+  const across = [0, 0.2, 0.405, 0.425, 0.6, 0.725, 0.9, 1.1, 1.3, end];
+  coaming(d, hood, {
+    thick: 0.035,
+    xs: [
+      ...across
+        .slice(1)
+        .reverse()
+        .map((x) => -x),
+      ...across,
+    ],
+    at: (x) => {
+      const a = Math.abs(x),
+        y = top(a),
+        z0 = z + 0.05 - back(a),
+        fall = (zz) => y - 0.9 * (zz - z0);
+      // Forward and down until it meets the skin under the windscreen's sill.
+      let fore = z0 + 0.03;
+      while (fore < 13.4 && wall(fore + 0.01, fall(fore + 0.01)) > a) fore += 0.01;
+      return {
+        under: [y - 0.04, z - 0.002 - back(a)],
+        lip: [y, z - 0.035 - back(a)],
+        crest: [y + 0.008, z0],
+        fore: [fall(fore) - 0.035, fore - 0.015],
+      };
+    },
+  });
+  // Under this name the console and wall fittings stand in for the generic ones of cabin-sides.mjs.
+  const inside = group(cabin, 'cockpit-side-trim', [0, 0, 0]),
+    lower = 3.17,
+    toe = 13.2;
+  quad(
+    d,
+    [-wall(z, lower), lower, z],
+    [wall(z, lower), lower, z],
+    [wall(toe, lower), lower, toe],
+    [-wall(toe, lower), lower, toe],
+    ledge,
+    [0, -1, 0],
+  );
+  sheet(
+    d,
+    [
+      [-wall(toe, floor), floor, toe],
+      [wall(toe, floor), floor, toe],
+      [wall(toe, lower), lower, toe],
+      [-wall(toe, lower), lower, toe],
+    ],
+    ledge,
+    [0, 0, -1],
+  );
+  for (const side of [-1, 1]) {
+    const L = side > 0 ? 'L' : 'R',
+      x = side * 0.55,
+      // A point on the quarter panel, `a` metres out from the centreline.
+      quarter = (a, y) => [side * a, y, z - back(a)];
+    for (const [from, to, material] of [
+      [0.718, 1.08, face],
+      [1.08, end, liner],
+    ])
+      surface(
+        d,
+        [from, to].map((a) => [quarter(a, lower), quarter(a, 3.38), quarter(a, top(a) - 0.03)]),
+        material,
+        () => [0, 0, -1],
+      );
+    const spin = Math.atan(turn);
+    controlPanel(inside, `C130J-oxygen-${L}`, {
+      at: [side * 0.905, 3.4, z - back(0.905) - 0.002],
+      rotation: [0, side * spin, 0],
+      size: [0.24, 0.3],
+      title: 'OXYGEN',
+      rows: ['d:PSI d:FLOW', 'g:EMER/red t:100', 't:ON k:MASK'],
+      look: plate,
+      density: 0.32,
+    });
+    grille(inside, {
+      at: [side * 1.27, 3.36, z - back(1.27) - 0.002],
+      rotation: [0, side * spin, 0],
+      size: [0.2, 0.16],
+      slats: 5,
+      colour: '#5b605a',
+    });
+
+    // ---- side console, breaker panels and walls
+    sideConsole(d, skin, {
+      side,
+      inner: 1.08,
+      top: 3.27,
+      floor,
+      aft: 11.35,
+      fore: 12.62,
+      material: liner,
+      edge: ledge,
+      count: 5,
+    });
+    consolePanels(
+      inside,
+      `C130J-console-${L}`,
+      { x: side * 1.23, y: 3.271, front: side > 0 ? 12.32 : 12.56, width: 0.22, look: flat },
+      [
+        [0.24, { title: 'INTERPHONE', rows: ['k:UHF k:VHF', 'k:HF k:SAT'] }],
+        [0.24, { title: 'LIGHTS', rows: ['k:PANEL k:MAP', 't:FLOOD t:STORM'] }],
+        [0.3, { screws: false, draw: rubberTray() }],
+      ],
+    );
+    for (const [zz, long, far] of [
+      [11.9, 0.36, 1.68],
+      [11.56, 0.3, 1.78],
+    ])
+      stowageLid(d, inside, {
+        at: [side * ((1.36 + far) / 2), 3.27, zz],
+        size: [far - 1.36, long - 0.02],
+        material: ledge,
+      });
+    // Two tall breaker panels low on the wall behind each pilot.
+    for (const [i, zz] of [11.05, 10.5].entries())
+      controlPanel(
+        wallFrame(inside, `C130J-breakers-${L}-${i + 1}`, skin, {
+          side,
+          y: 3.2,
+          z: zz,
+          inset: 0.05,
+        }),
+        `C130J-breaker-panel-${L}-${i + 1}`,
+        {
+          rotation: [0, 0, 0],
+          size: [0.42, 0.68],
+          thick: 0.05,
+          draw: breakerRows(10, 6),
+          look: { face: '#3b3f3c', line: '#7c817a' },
+          density: 0.24,
+        },
+      );
+    sideWall(d, skin, {
+      side,
+      material: liner,
+      rail: ledge,
+      railTo: 12.5,
+      kick: carpet,
+      floor,
+      inset: 0.035,
+      from: 8.62,
+      to: 13.18,
+      top: 3.46,
+      count: 10,
+      rows: 3,
+    });
+
+    // ---- head-up display
+    // A small projector in the roof beside the overhead, and a hinged arm dropping a framed
+    // combiner in front of the pilot's eye, 0.33 m ahead of it. Static, deployed glass.
+    const c = { y: eye.y + 0.04, z: eye.z + 0.33 },
+      tilt = 0.25,
+      w = 0.1,
+      h = 0.08,
+      corner = (dx, dy) => [x + dx, c.y + dy * Math.cos(tilt), c.z + dy * Math.sin(tilt)],
+      rim = [corner(-w, -h), corner(w, -h), corner(w, h), corner(-w, h)],
+      outboard = x + side * (w + 0.012);
+    sheet(d, rim, combiner, [0, Math.sin(tilt), -Math.cos(tilt)]);
+    // A hinged C-frame carries the glass on its top and outboard edges only.
+    const [low, high, far] = side > 0 ? [rim[1], rim[2], rim[3]] : [rim[0], rim[3], rim[2]];
+    outline(d, [low, high, far], 0.005, black, false);
+    outline(d, [rim[0], rim[1]], 0.002, hood, false);
+    outline(d, [far, side > 0 ? rim[0] : rim[1]], 0.002, hood, false);
+    beveledBox(d, [0.14, 0.12, 0.34], [x, 4.375, eye.z + 0.06], hood, 0.02);
+    d.box([0.05, 0.05, 0.05], [outboard, 4.3, eye.z + 0.22], hood);
+    outline(
+      d,
+      [
+        [outboard, 4.29, eye.z + 0.22],
+        [outboard + side * 0.008, 4.23, eye.z + 0.37],
+        [outboard + side * 0.008, 4.14, eye.z + 0.37],
+        corner(side * (w + 0.012), h * 0.4),
+      ],
+      0.011,
+      hood,
+      false,
+    );
+
+    // ---- seat, yoke and pedals
+    crewSeat(d, 'airline', {
+      at: [x, eye.y - 0.78, eye.z - 0.25],
+      floor: eye.y - 0.78 - floor,
+      width: 0.5,
+      palette: seat,
+    });
+    const yg = group(cabin, `C130J-yoke-${side}`, [x, 3.4, deckShift + 10.97]),
+      yd = detailKit(yg, yg.name);
+    herculesYoke(yd, P, side);
+    yd.finish();
+    bindings.push(
+      { node: yg.name, source: 'rollInput', property: 'rotation', axis: 'z', scale: 0.72 },
+      { node: yg.name, source: 'pitchInput', property: 'position', axis: 'z', scale: -0.09 },
+    );
+    for (const dx of [-0.16, 0.16]) {
+      // Broad hanging pedals with toe brakes, their arms rising to the pedal box under the panel.
+      const g = group(cabin, `C130J-pedal-${side}-${Math.sign(dx)}`, [
+          x + dx,
+          2.9,
+          deckShift + 11.46,
+        ]),
+        dd = detailKit(g, g.name);
+      herculesPedal(dd, P, Math.sign(dx));
+      dd.finish();
+      bindings.push({
+        node: g.name,
+        source: 'yawInput',
+        property: 'position',
+        axis: 'z',
+        // Right rudder pushes the right pedal (-X) forward.
+        scale: -Math.sign(dx) * 0.045,
+      });
+      d.box([0.07, 0.045, 0.26], [x + dx, 2.768, deckShift + 11.47], hood);
+    }
+  }
+  // The augmented crew member's seat, behind the console.
+  crewSeat(d, 'airline', {
+    at: [0, 3.22, 10.45],
+    floor: 3.22 - floor,
+    width: 0.48,
+    harness: false,
+    armrests: 'none',
+    palette: seat,
+  });
+  // The nose wheel's small hand wheel (about 17 cm across, Lockheed flight-station photographs) at
+  // the front of the pilot's console: a rim on a hub with a spinner knob.
+  const tiller = [1.23, 3.4, 12.46];
+  d.ring(0.075, 0.009, tiller, black, 'y');
+  d.rod([tiller[0], 3.265, tiller[2]], [tiller[0], 3.405, tiller[2]], 0.016, hood);
+  d.rod([tiller[0] - 0.075, 3.4, tiller[2]], [tiller[0] + 0.075, 3.4, tiller[2]], 0.006, black);
+  d.rod([tiller[0], 3.4, tiller[2] + 0.075], [tiller[0], 3.45, tiller[2] + 0.075], 0.009, black);
+
+  // ---- centre console, laid on its back: local +Y runs forward, local -Z is up
+  const ped = group(cabin, 'C130J-center-console', [0, 3.1, deckShift + 10.53]);
   ped.rotation.x = Math.PI / 2;
-  ped.scale.setScalar(0.8);
-  cd.box([0.46, 0.3, 1.7], [0, 2.87, 10.53], face);
   const td = detailKit(ped, ped.name),
-    tp = panelTools(td);
-  beveledBox(td, [0.62, 2.18, 0.2], [0, 0, 0.05], face);
-  for (const y of [-0.49, 0.07, 0.76]) {
-    td.box([0.59, 0.26, 0.025], [0, y, -0.063], m.dark);
-    for (let row = 0; row < 3; row++)
-      for (let col = 0; col < 8; col++)
-        tp.knob(-0.25 + col * 0.071, y - 0.07 + row * 0.07, -0.087, 0.009);
-  }
-  for (const x of [-0.205, 0.205]) {
-    td.box([0.18, 0.39, 0.025], [x, 0.34, -0.073], black);
-    td.box([0.15, 0.11, 0.008], [x, 0.43, -0.09], m.dark);
-    td.text('CNI --', [x, 0.43, -0.096], 0.011, Math.PI, green, 'display');
-    for (let row = 0; row < 5; row++)
-      for (let col = 0; col < 5; col++)
-        td.box([0.022, 0.023, 0.009], [x - 0.06 + col * 0.03, 0.34 - row * 0.031, -0.093], m.dark);
-  }
+    onConsole = (name, x, y, w, h, options) =>
+      controlPanel(ped, `C130J-console-${name}`, {
+        at: [x, y, 0],
+        rotation: [0, 0, 0],
+        size: [w, h],
+        look: flat,
+        density: 0.36,
+        ...options,
+      });
+  beveledBox(td, [0.5, 1.74, 0.36], [0, 0, 0.18], face);
+  // Three keyboard units: one each side of the levers and one at the back of the console.
+  const route = ['KSDF', '118  62NM', 'BWG', '204  41NM', 'KBNA'];
+  for (const [name, x, y] of [
+    ['pilot', 0.168, 0.27],
+    ['copilot', -0.168, 0.27],
+    ['aft', 0, -0.68],
+  ])
+    keyboardDisplay(ped, `C130J-CNI-${name}`, {
+      at: [x, y, -0.002],
+      size: [0.15, 0.32],
+      title: 'ACT ROUTE 1/2',
+      lines: route,
+    });
+  for (const [name, x, y, w, h, rows] of [
+    ['AUTOPILOT', 0.123, 0.76, 0.238, 0.19, ['t:AP t:AT k:HDG', 'b:ALT b:NAV b:APP b:VS']],
+    ['FLIGHT DIRECTOR', -0.123, 0.76, 0.238, 0.19, ['t:FD t:HUD k:CRS', 'b:ALT b:NAV b:APP b:GA']],
+    ['COMMUNICATIONS', 0.123, 0.545, 0.238, 0.19, ['k:VOL K:NET k:SQL', 't:SEC t:PWR t:TONE']],
+    ['IFF', -0.123, 0.545, 0.238, 0.19, [{ row: 'w:1200 w:2541', h: 0.7 }, 'K:MASTER t:M4 t:ID']],
+    ['TRIM', 0.123, -0.035, 0.238, 0.19, ['k:RUDDER k:AILERON', 't:NORM t:EMER']],
+    ['ENGINE', -0.123, -0.035, 0.238, 0.19, ['g:1/red g:2/red g:3/red g:4/red', 't:LSGI t:ATCS']],
+    ['AERIAL DELIVERY', 0.123, -0.28, 0.238, 0.27, ['g:RED/red g:GREEN', 't:RAMP t:DOOR', 'k:CDS']],
+    ['ICS', 0.163, -0.68, 0.16, 0.34, ['k:UHF k:VHF', 'k:HF k:SAT', 'k:INT k:PA']],
+    ['LIGHTING', -0.163, -0.68, 0.16, 0.34, ['k:PANEL', 'k:DISP k:NVG', 't:DOME t:TEST']],
+  ])
+    onConsole(name.replaceAll(' ', '-'), x, y, w, h, { title: name, rows });
+  onConsole('prop', -0.063, -0.28, 0.115, 0.27, {
+    title: 'PROP',
+    rows: ['k:SYNC', 't:DE-ICE', 't:AUTO'],
+  });
   for (let i = 0; i < 4; i++) {
-    const x = 0.09 - i * 0.06;
-    td.box([0.02, 0.39, 0.008], [x, 0.34, -0.074], black);
-    const g = group(ped, `C130J-throttle-${i + 1}`, [x, 0.16, -0.09]),
-      // The console is laid on its back and scaled 0.8: stand the lever upright at true size.
+    const x = 0.072 - i * 0.048;
+    td.box([0.016, 0.31, 0.004], [x, 0.272, -0.002], black);
+    const g = group(ped, `C130J-throttle-${i + 1}`, [x, 0.128, -0.006]),
       upright = group(g, `${g.name}-lever`);
+    // The console is laid on its back: stand the lever upright.
     upright.rotation.x = -Math.PI / 2;
-    upright.scale.setScalar(1 / 0.8);
     const dd = detailKit(upright, g.name);
     herculesPowerLever(dd, P, String(i + 1), black);
     dd.finish();
@@ -1240,24 +1508,23 @@ function cockpit(root, m) {
       offset: -0.2,
     });
   }
-  td.box([0.21, 0.35, 0.025], [0, -0.83, -0.073], black);
-  td.box([0.18, 0.1, 0.008], [0, -0.72, -0.09], m.dark);
-  td.text('CNI --', [0, -0.72, -0.096], 0.011, Math.PI, green, 'display');
-  for (let row = 0; row < 5; row++)
-    for (let col = 0; col < 5; col++)
-      td.box([0.025, 0.022, 0.009], [-0.07 + col * 0.035, -0.8 - row * 0.031, -0.093], m.dark);
   // Flap lever at the right of the quadrant: an airfoil-section handle on a flat lever, in a
-  // gated slot with UP / DN marks.
-  td.box([0.02, 0.34, 0.008], [-0.23, -0.35, -0.074], black);
-  for (const [yy, label] of [
-    [-0.2, 'UP'],
-    [-0.5, 'DN'],
-  ])
-    td.text(label, [-0.29, yy, -0.08], 0.014, Math.PI, ink);
-  const fg = group(ped, 'C130J-flap-lever', [-0.23, -0.35, -0.09]),
+  // gated slot with its settings beside it.
+  onConsole('flap-gate', -0.184, -0.28, 0.116, 0.27, {
+    title: 'FLAPS',
+    draw: (_w, h) =>
+      artBox(6, 6, 13, h * 0.8, '#0c0d0d') +
+      [
+        ['0', -0.36],
+        ['50', 0.02],
+        ['100', 0.4],
+      ]
+        .map(([label, v]) => artText(label, -30, v * h + 6, 8, { fill: flat.ink }))
+        .join(''),
+  });
+  const fg = group(ped, 'C130J-flap-lever', [-0.19, -0.286, -0.006]),
     fu = group(fg, `${fg.name}-upright`);
   fu.rotation.x = -Math.PI / 2;
-  fu.scale.setScalar(1 / 0.8);
   const fd = detailKit(fu, fg.name);
   flapSelectorGeometry(fd, { style: 'lever', height: 0.085, palette: P });
   fd.finish();
@@ -1268,289 +1535,180 @@ function cockpit(root, m) {
     axis: 'x',
     scale: -0.65,
   });
-  td.text('POWER', [0, 0.6, -0.08], 0.014, Math.PI, ink);
   td.finish();
-  const overhead = group(deck, 'C130J-overhead', [0, 4.46, 10.46]);
-  overhead.rotation.x = -Math.PI / 2 + 0.44;
+
+  // ---- overhead
+  // The guide's Dzus rails, 146 mm apart, make it 0.82 x 1.09 m; it was authored a little larger.
+  const overhead = group(cabin, 'C130J-overhead', [0, 4.46, deckShift + 10.46]),
+    tilt = -Math.PI / 2 + 0.44;
+  overhead.rotation.x = tilt;
   overhead.scale.setScalar(0.85);
-  const od = detailKit(overhead, overhead.name),
-    op = panelTools(od);
+  const od = detailKit(overhead, overhead.name);
   beveledBox(od, [0.93, 1.4, 0.065], [0, 0, 0], face);
-  for (const [x, y, w, h, label] of [
-    [0, 0.42, 0.31, 0.22, 'START'],
-    [0, 0.15, 0.38, 0.22, 'ELECTRICAL'],
-    [0, -0.13, 0.38, 0.22, 'FUEL'],
-    [0, -0.42, 0.38, 0.2, 'PROP'],
-    [0.34, 0.18, 0.2, 0.39, 'BLEED'],
-    [-0.34, 0.18, 0.2, 0.39, 'PRESS'],
-    [0.34, -0.36, 0.2, 0.43, 'ICE'],
-    [-0.34, -0.36, 0.2, 0.43, 'LIGHTS'],
-  ]) {
-    od.box([w, h, 0.014], [x, y, -0.043], m.dark);
-    // The start panel: four fire T-handles in their striped wells over the engine start switches
-    // (control stations below). The APU switch replaces one electrical toggle.
-    od.text(
-      label === 'START' ? 'ENGINE START' : label,
-      [x, label === 'START' ? y - h * 0.43 : y + h * 0.36, -0.055],
-      0.011,
-      Math.PI,
-      ink,
-    );
-    if (label === 'START') continue;
-    for (let row = 0; row < 2; row++)
-      for (let col = 0; col < 3; col++) {
-        const xx = x + (col - 1) * w * 0.27,
-          yy = y + (0.1 - row * 0.36) * h;
-        op.knob(xx, yy, -0.057, 0.009);
-        if (label === 'ELECTRICAL' && row === 1 && col === 2) continue;
-        od.rod([xx, yy, -0.067], [xx, yy + 0.017, -0.085], 0.003, m.metal);
-      }
-  }
-  for (let i = 0; i < 4; i++) {
-    const xx = 0.1 - i * 0.067;
-    od.box([0.056, 0.06, 0.006], [xx, 0.47, -0.053], black);
-    for (let j = 0; j < 3; j++)
-      od.box([0.008, 0.045, 0.002], [xx - 0.017 + j * 0.017, 0.47, -0.0565], amber).rotation.z =
-        0.6;
-    od.add(place(roundedBox([0.046, 0.016, 0.018], 0.005), [xx, 0.48, -0.072]), od.red);
-    od.add(bar([xx, 0.48, -0.058], [xx, 0.48, -0.064], 0.004, 10), m.metal);
-  }
+  // It hangs under the roof from a skirt in the lining's colour. `s` runs aft along the panel.
+  const edge = (x, s) => [x, 4.46 + s * Math.cos(tilt), deckShift + 10.46 + s * Math.sin(tilt)],
+    along = [-0.585, -0.3, 0, 0.3, 0.585];
+  roofSkirt(d, root, {
+    material: liner,
+    outline: [
+      ...along.map((s) => edge(0.385, s)),
+      edge(0, 0.585),
+      ...[...along].reverse().map((s) => edge(-0.385, s)),
+      edge(0, -0.585),
+    ],
+  });
+  // The start panel: four fire T-handles in their striped wells over the engine start switches
+  // (control stations below). The APU switch takes the first place of the second electrical row.
+  for (const [name, x, y, w, h, rows, draw] of [
+    [
+      'FIRE EMERGENCY',
+      0,
+      0.42,
+      0.4,
+      0.27,
+      [],
+      () => [0, 1, 2, 3].map((i) => hazardArt(-100 + i * 67, -50, 54, 56, 11)).join(''),
+    ],
+    ['ELECTRICAL', 0, 0.15, 0.4, 0.25, ['t:GEN1 t:GEN2 t:GEN3 t:GEN4', 'x k:BATT k:EXT t:BUS']],
+    [
+      'FUEL',
+      0,
+      -0.13,
+      0.4,
+      0.29,
+      [
+        't:PUMP1 t:PUMP2 t:PUMP3 t:PUMP4',
+        'k:XFEED t:SPR K:XSHIP t:SPR k:XFEED',
+        'g:DUMP c:PRESS c:QTY g:DUMP',
+      ],
+    ],
+    [
+      'PROPELLER',
+      0,
+      -0.48,
+      0.4,
+      0.38,
+      ['t:ICE1 t:ICE2 t:ICE3 t:ICE4', 'c:SYNC/green c:NTS c:FTHR c:TEST', 'g:1 g:2 g:3 g:4'],
+    ],
+    [
+      'BLEED AIR',
+      0.33,
+      0.35,
+      0.24,
+      0.4,
+      ['t:ENG1 t:ENG2 c:OVHT', 't:ENG3 t:ENG4 t:APU', 'k:ISOL k:TEMP t:WING'],
+    ],
+    [
+      'PRESSURIZATION',
+      -0.33,
+      0.35,
+      0.24,
+      0.4,
+      ['d:CABIN d:DIFF', 'k:RATE t:MAN t:AUTO', 'g:DUMP/red c:CABIN_ALT'],
+    ],
+    [
+      'ICE PROTECTION',
+      0.33,
+      -0.06,
+      0.24,
+      0.4,
+      ['t:WING t:TAIL t:ENG', 't:PITOT t:NESA t:PROP', 'K:MODE k:RATE'],
+    ],
+    [
+      'EXTERIOR LIGHTS',
+      -0.33,
+      -0.06,
+      0.24,
+      0.4,
+      ['t:NAV t:STROBE t:BCN', 't:FORM t:LEAD t:TAXI', 'k:BRT k:FLASH'],
+    ],
+    [
+      'AIR CONDITIONING',
+      0.33,
+      -0.47,
+      0.24,
+      0.4,
+      ['k:DECK k:CARGO', 't:PACK1 t:PACK2 t:RECIRC', 't:FLOOR c:OVHT'],
+    ],
+    [
+      'INTERIOR LIGHTS',
+      -0.33,
+      -0.47,
+      0.24,
+      0.4,
+      ['k:PANEL k:FLOOD k:MAP', 't:DOME t:NVIS t:TEST', 'k:CARGO t:JUMP'],
+    ],
+  ])
+    controlPanel(overhead, `C130J-overhead-${name.replaceAll(' ', '-')}`, {
+      at: [x, y, -0.0325],
+      rotation: [0, 0, 0],
+      size: [w - 0.008, h - 0.008],
+      title: name,
+      rows,
+      draw,
+      look: plate,
+      legend: 7,
+      density: 0.27,
+    });
+  fittings(
+    overhead,
+    [0, 1, 2, 3].flatMap((i) => {
+      const x = 0.1 - i * 0.067;
+      return [
+        [lid(0.046, 0.017, 0.014).translate(x, 0.477, -0.05), '#a32a22'],
+        [lid(0.01, 0.01, 0.02).translate(x, 0.477, -0.034), '#9aa09c'],
+      ];
+    }),
+  );
   od.finish();
-  // Head-up displays: a small projector in the roof beside the overhead, and a hinged arm dropping
-  // a framed combiner in front of each pilot's eye, 0.33 m ahead of it. Static, deployed glass.
-  const eye = { y: 3.97, z: 10.55 };
-  for (const side of [-1, 1]) {
-    const x = side * 0.55,
-      c = { y: eye.y + 0.04, z: eye.z + 0.33 },
-      tilt = 0.25,
-      w = 0.1,
-      h = 0.08,
-      corner = (dx, dy) => [x + dx, c.y + dy * Math.cos(tilt), c.z + dy * Math.sin(tilt)],
-      rim = [corner(-w, -h), corner(w, -h), corner(w, h), corner(-w, h)],
-      outboard = x + side * (w + 0.012);
-    sheet(cd, rim, combiner, [0, Math.sin(tilt), -Math.cos(tilt)]);
-    // A hinged C-frame carries the glass on its top and outboard edges only.
-    const [low, high, far] = side > 0 ? [rim[1], rim[2], rim[3]] : [rim[0], rim[3], rim[2]];
-    outline(cd, [low, high, far], 0.005, black, false);
-    outline(cd, [rim[0], rim[1]], 0.002, m.dark, false);
-    outline(cd, [far, side > 0 ? rim[0] : rim[1]], 0.002, m.dark, false);
-    cd.box([0.115, 0.192, 0.095], [x, 4.49, eye.z - 0.04], m.dark);
-    beveledBox(cd, [0.14, 0.09, 0.3], [x, 4.36, eye.z + 0.08], m.dark, 0.015);
-    cd.box([0.05, 0.05, 0.05], [outboard, 4.3, eye.z + 0.22], m.dark);
-    outline(
-      cd,
-      [
-        [outboard, 4.29, eye.z + 0.22],
-        [outboard + side * 0.008, 4.23, eye.z + 0.37],
-        [outboard + side * 0.008, 4.14, eye.z + 0.37],
-        corner(side * (w + 0.012), h * 0.4),
-      ],
-      0.011,
-      m.dark,
-      false,
-    );
-    const yg = group(deck, `C130J-yoke-${side}`, [x, 3.4, 10.97]),
-      yd = detailKit(yg, yg.name);
-    herculesYoke(yd, P, side);
-    yd.finish();
-    bindings.push(
-      { node: yg.name, source: 'rollInput', property: 'rotation', axis: 'z', scale: 0.72 },
-      { node: yg.name, source: 'pitchInput', property: 'position', axis: 'z', scale: -0.09 },
-    );
-    for (const dx of [-0.16, 0.16]) {
-      // Broad hanging pedals with toe brakes, their arms rising to the pedal box under the panel.
-      const g = group(deck, `C130J-pedal-${side}-${Math.sign(dx)}`, [x + dx, 2.9, 11.46]),
-        dd = detailKit(g, g.name);
-      herculesPedal(dd, P, Math.sign(dx));
-      dd.finish();
-      bindings.push({
-        node: g.name,
-        source: 'yawInput',
-        property: 'position',
-        axis: 'z',
-        // Right rudder pushes the right pedal (-X) forward.
-        scale: -Math.sign(dx) * 0.045,
-      });
-    }
-    cd.box([0.47, 0.055, 0.5], [x, 3.02, 10.5], m.dark);
-    for (const dx of [-0.16, 0.16]) cd.box([0.07, 0.065, 0.26], [x + dx, 2.768, 11.47], m.dark);
-    cd.box([0.43, 0.24, 0.48], [x, 2.88, 10.5], m.metal);
-    beveledBox(cd, [0.5, 0.14, 0.56], [x, 3.11, 10.5], seat, 0.04);
-    const sg = group(deck, `C130J-seat-back-${side}`, [x, 3.57, 10.23]);
-    sg.rotation.x = -0.1;
-    const sd = detailKit(sg, sg.name);
-    beveledBox(sd, [0.5, 0.81, 0.17], [0, 0, 0], seat, 0.05);
-    beveledBox(sd, [0.4, 0.23, 0.17], [0, 0.5, 0], seat, 0.035);
-    for (const dx of [-0.16, 0.16]) {
-      sd.rod([dx, 0.49, 0.095], [dx * 0.45, -0.35, 0.11], 0.024, belt);
-      sd.rod([dx, 0.22, -0.1], [dx, -0.32, -0.1], 0.025, m.metal);
-    }
-    sd.finish();
-    cd.rod([x - 0.23, 3.22, 10.35], [x + 0.2, 3.22, 10.67], 0.025, belt);
-    cd.box([0.075, 0.025, 0.055], [x + 0.02, 3.24, 10.53], m.metal);
-    for (const dx of [-0.28, 0.28])
-      beveledBox(cd, [0.07, 0.08, 0.37], [x + dx, 3.38, 10.42], seat, 0.016);
-    // Side consoles, wall stowage and the nose wheel tiller at the pilot's left hand.
-    cd.box([0.13, 0.5, 1.5], [side * 1.28, 3.1, 10.1], face);
-    cd.box([0.105, 0.116, 1.42], [side * 1.28, 2.799, 10.1], m.dark);
-    cd.box([0.105, 0.165, 0.36], [side * 1.25, 3.422, 10.095], face);
-    cd.box([0.055, 0.13, 0.29], [side * 1.26, 3.56, 10.236], m.dark);
-    cd.box([0.1, 0.21, 0.22], [side * 1.23, 3.6, 10.02], black);
-    cd.rod([side * 1.25, 3.65, 10.17], [side * 1.22, 3.38, 10.28], 0.014, m.dark);
-    if (side > 0) {
-      cd.box([0.24, 0.089, 0.28], [1.135, 3.305, 10.918], face);
-      // A small hand wheel (about 17 cm across, Lockheed flight-station photographs), not a car
-      // steering wheel: a rim on a hub with a spinner knob.
-      cd.ring(0.075, 0.009, [1.02, 3.47, 10.95], black, 'y');
-      cd.rod([1.02, 3.37, 10.95], [1.02, 3.475, 10.95], 0.016, m.dark);
-      cd.rod([0.945, 3.47, 10.95], [1.095, 3.47, 10.95], 0.006, black);
-      cd.rod([1.02, 3.47, 11.03], [1.02, 3.515, 11.03], 0.008, black);
-      cd.box([0.2, 0.05, 0.3], [1.03, 3.35, 10.95], face);
-    }
-  }
-  // Hood: a flat plane from the panel top falling to the skin ahead, which it reaches below the
-  // glass. Blanking panels then close the nose bay beside the panel and above the foot wells.
-  const panelZ = deckShift + 11.42,
-    top = 3.72,
-    wall = (zz, yy) => m.skinX(zz, yy) * 0.95,
-    edge = wall(panelZ, 3.64),
-    fall = (top - 3.64) / edge,
-    drop = 0.9,
-    hood = (x, zz) => top - fall * x - drop * (zz - panelZ),
-    meet = (zz) => {
-      let x = 0.5;
-      for (let i = 0; i < 12; i++) x = wall(zz, hood(x, zz));
-      return x;
-    };
-  let hoodTip = panelZ;
-  while (hoodTip < 13.4 && meet(hoodTip + 0.01) > 0.08) hoodTip += 0.01;
-  const hoodOutline = [[0, top, panelZ]];
-  for (let i = 0; i <= 12; i++) {
-    const zz = panelZ + ((hoodTip - panelZ) * i) / 12,
-      x = i === 12 ? 0 : meet(zz);
-    hoodOutline.push([x, hood(x, zz), zz]);
-  }
-  const shift = ([x, y, zz]) => [x, y, zz - deckShift];
-  for (const side of [-1, 1]) {
-    const flip = ([x, y, zz]) => shift([side * x, y, zz]);
-    sheet(cd, hoodOutline.map(flip), black, [side * fall, 1, drop]);
-    const lower = 3.17,
-      toe = 13.2;
-    sheet(
-      cd,
-      [
-        [0.725, lower, panelZ + 0.01],
-        [wall(panelZ, lower), lower, panelZ + 0.01],
-        [edge, hood(edge, panelZ), panelZ + 0.01],
-        [0.725, 3.68, panelZ + 0.01],
-      ].map(flip),
-      // Black like the hood above: in the photographs the panel ends just outboard of each pilot
-      // display, and this blanking only closes the nose bay behind the side console.
-      black,
-      [0, 0, -1],
-    );
-    quad(
-      cd,
-      flip([0, lower, panelZ]),
-      flip([wall(panelZ, lower), lower, panelZ]),
-      flip([wall(toe, lower), lower, toe]),
-      flip([0, lower, toe]),
-      m.dark,
-      [0, -1, 0],
-    );
-    sheet(
-      cd,
-      [
-        [0, 2.75, toe],
-        [wall(toe, 2.75), 2.75, toe],
-        [wall(toe, lower), lower, toe],
-        [0, lower, toe],
-      ].map(flip),
-      m.dark,
-      [0, 0, -1],
-    );
-    // Flight deck floor, fitted to the walls forward of the barrel.
-    sheet(
-      hold,
-      [
-        [0, 2.745, 8.8],
-        [side * 2.03, 2.745, 8.8],
-        [side * (m.section(10.65, 1) - 0.04), 2.745, 10.65],
-        [side * (m.section(11.6, 1) - 0.03), 2.745, 11.6],
-        [side * (m.section(12.3, 1) - 0.03), 2.745, 12.3],
-        [side * wall(toe, 2.75), 2.745, toe],
-        [0, 2.745, toe],
-      ],
-      m.dark,
-      [0, 1, 0],
-    );
-  }
-  sheet(hold, m.bulkhead, liner, [0, 0, 1], [rectangle(0, 2.13, 0.68, 1.9, 8.6)]);
+
+  // ---- floor, crown, bulkhead and the hold beyond
+  deckFloor(d, skin, { y: floor, from: 8.62, to: toe, material: carpet });
+  for (const [zTo, yFrom, yTo, ySteps] of [
+    [11.93, 3.45, 4.33, 4],
+    [12.74, 4.33, 4.8, 4],
+  ])
+    cockpitLiner(d, root, {
+      zFrom: 8.62,
+      zTo,
+      yFrom,
+      yTo,
+      material: liner,
+      zSteps: 10,
+      ySteps,
+      inset: 0.035,
+    });
+  bulkhead(d, skin, {
+    z: 8.6,
+    floor: 1.1,
+    crown: 4.9,
+    material: liner,
+    facing: 1,
+    openings: [rectangle(0, 2.13, 0.68, 1.9, 0)],
+  });
+  // The crew bunk across the rear bulkhead, over the ladder's hatch.
+  beveledBox(d, [2.3, 0.13, 0.62], [0, 3.32, 8.93], seat.cushion, 0.03);
+  d.box([2.36, 0.07, 0.66], [0, 3.22, 8.93], ledge);
+  for (const side of [-1, 1]) d.box([0.05, 0.45, 0.6], [side * 1.12, 2.965, 8.93], ledge);
   for (let i = 0; i < 4; i++)
-    hold.box([0.64, 0.08, 0.28], [0, 2.5 - i * 0.35, 8.55 - i * 0.28], m.dark);
-  for (const side of [-1, 1]) {
-    hold.rod([side * 0.297, 1.1, 7.43], [side * 0.297, 2.75, 8.81], 0.038, m.metal);
-    hold.box([0.055, 0.16, 0.18], [side * 0.28, 4.522, 11.955], m.dark);
-  }
-  hold.box([2.95, 0.04, 10.75], [0, 1.1, 2.775], liner);
-  // Sidewall liners from the flight-deck floor to the side-window sill, so the painted skin does
-  // not show beside the seats, consoles and foot wells.
-  const fit = detailKit(cabin, 'C130J-fit');
-  cockpitLiner(fit, root, {
-    zFrom: 10.2,
-    zTo: 13.15,
-    yFrom: 2.75,
-    yTo: 3.47,
-    material: liner,
-    zSteps: 14,
-    ySteps: 6,
-    inset: 0.035,
-  });
-  // Above and aft of the side windows, up the crown to the overhead's edge.
-  cockpitLiner(fit, root, {
-    zFrom: 10.2,
-    zTo: 11.93,
-    yFrom: 3.47,
-    yTo: 4.33,
-    material: liner,
-    zSteps: 8,
-    ySteps: 4,
-    inset: 0.035,
-  });
-  cockpitLiner(fit, root, {
-    zFrom: 10.2,
-    zTo: 12.74,
-    yFrom: 4.33,
-    yTo: 4.8,
-    material: liner,
-    zSteps: 10,
-    ySteps: 4,
-    inset: 0.035,
-  });
-  fit.finish();
+    d.box([0.64, 0.08, 0.28], [0, 2.5 - i * 0.35, 8.55 - i * 0.28], m.dark);
+  for (const side of [-1, 1])
+    d.rod([side * 0.297, 1.1, 7.43], [side * 0.297, 2.75, 8.81], 0.038, m.metal);
+  d.box([2.95, 0.04, 10.75], [0, 1.1, 2.775], liner);
   d.finish();
-  cd.finish();
-  hold.finish();
   // Where the real controls are (Lockheed flight-station layout): the landing-gear lever on the
   // centre panel beside its down lamps, the parking-brake T-handle low on the pilot's panel, the
   // four engine start switches under the fire handles on the overhead, the APU switch beside them.
-  const scale0 = 0.687,
-    onPanel = (u, v, dz = 0) => [
-      scale0 * px(u),
-      3.72 + scale0 * (py(v) - 4.025),
-      12.92 + scale0 * dz,
-    ],
-    tilt = -Math.PI / 2 + 0.44,
-    onOverhead = (x, y, zz) => [
-      0.85 * x,
-      4.46 + 0.85 * (y * Math.cos(tilt) - zz * Math.sin(tilt)),
-      deckShift + 10.46 + 0.85 * (y * Math.sin(tilt) + zz * Math.cos(tilt)),
-    ];
+  const onOverhead = (x, y, zz) => [
+    0.85 * x,
+    4.46 + 0.85 * (y * Math.cos(tilt) - zz * Math.sin(tilt)),
+    deckShift + 10.46 + 0.85 * (y * Math.sin(tilt) + zz * Math.cos(tilt)),
+  ];
   const stations = [
     {
       action: 'gear',
       style: 'jet',
-      at: onPanel(294, 338, -0.015),
+      at: at(293, 340, -0.008),
       scale: 1.15,
       label: 'LDG GEAR',
       labelAt: [0, 0.048, -0.002],
@@ -1558,7 +1716,7 @@ function cockpit(root, m) {
     {
       action: 'brake',
       style: 'tee',
-      at: onPanel(82, 343, -0.001),
+      at: at(98, 343, -0.002),
       scale: 1.2,
       label: 'PARK BRAKE',
       labelAt: [0, 0.03, -0.002],
@@ -1582,11 +1740,6 @@ function cockpit(root, m) {
       labelAt: [0, -0.022, -0.002],
     },
   ];
-  // The two display faces use one telemetry graph, including digit decoding and validity.
-  // There is no second simulated AHRS or air-data computer behind the copilot screen.
-  for (const binding of bindings)
-    binding.source = binding.source.replace('C130J-copilot.', 'C130J-pilot.');
-  for (const key of Object.keys(derived)) if (key.startsWith('C130J-copilot.')) delete derived[key];
   return { nodes: ['cockpit'], sources, derived, bindings, stations };
 }
 

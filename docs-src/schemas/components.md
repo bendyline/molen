@@ -7381,6 +7381,131 @@ Required: `kind`, `spec`
                 "additionalProperties": false
               }
             },
+            "displays": {
+              "description": "Screens of a glass cockpit the client paints live while someone is in the seat.",
+              "maxItems": 16,
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "page": {
+                    "type": "string",
+                    "enum": [
+                      "pfd",
+                      "nd",
+                      "mfd",
+                      "engine",
+                      "systems",
+                      "standby",
+                      "text",
+                      "hsd",
+                      "radar",
+                      "status"
+                    ],
+                    "description": "What it shows: flight, navigation, engine-and-map, engine, systems or standby instruments, printed lines, or a fighter format."
+                  },
+                  "style": {
+                    "type": "string",
+                    "enum": [
+                      "garmin",
+                      "airbus",
+                      "boeing",
+                      "epic",
+                      "collins",
+                      "efis",
+                      "fighter",
+                      "mono"
+                    ],
+                    "description": "The display family whose layout and colours it is drawn in."
+                  },
+                  "center": {
+                    "minItems": 3,
+                    "maxItems": 3,
+                    "type": "array",
+                    "items": {
+                      "type": "number"
+                    },
+                    "description": "Middle of the glass, model coordinates (m)."
+                  },
+                  "normal": {
+                    "minItems": 3,
+                    "maxItems": 3,
+                    "type": "array",
+                    "items": {
+                      "type": "number"
+                    },
+                    "description": "Out of the glass toward its reader."
+                  },
+                  "up": {
+                    "description": "Up the glass; default model up.",
+                    "minItems": 3,
+                    "maxItems": 3,
+                    "type": "array",
+                    "items": {
+                      "type": "number"
+                    }
+                  },
+                  "size": {
+                    "type": "array",
+                    "prefixItems": [
+                      {
+                        "type": "number",
+                        "exclusiveMinimum": 0,
+                        "maximum": 1.5
+                      },
+                      {
+                        "type": "number",
+                        "exclusiveMinimum": 0,
+                        "maximum": 1.5
+                      }
+                    ],
+                    "items": false,
+                    "minItems": 2,
+                    "maxItems": 2,
+                    "description": "Width and height of the lit area (m)."
+                  },
+                  "engine": {
+                    "description": "Kind of engine whose readings an engine or mfd page shows.",
+                    "type": "string",
+                    "enum": [
+                      "piston",
+                      "turboprop",
+                      "turbofan",
+                      "turboshaft",
+                      "fighter"
+                    ]
+                  },
+                  "engines": {
+                    "description": "Engines shown there when the flight model joins them in one, as on a twin helicopter; default those declared.",
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 4
+                  },
+                  "title": {
+                    "description": "Heading of a systems, mfd or status page.",
+                    "type": "string",
+                    "maxLength": 40
+                  },
+                  "lines": {
+                    "description": "Lines of a text page.",
+                    "maxItems": 14,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "maxLength": 32
+                    }
+                  }
+                },
+                "required": [
+                  "page",
+                  "style",
+                  "center",
+                  "normal",
+                  "size"
+                ],
+                "additionalProperties": false
+              }
+            },
             "hud": {
               "description": "Collimated head-up display the client draws for the pilot: flight symbology at optical infinity, seen through the combiner glass or on a helmet visor.",
               "type": "object",

@@ -8,10 +8,11 @@ boarding point. The `aircraft` component supplies two engines, pitch/roll/yaw, t
 gear and flaps. The existing assisted airplane model approximates thrust; it is not a
 turbofan systems simulator. `ambientRole` retains its overhead and airport traffic roles.
 
-- Model generator: `models/generate.mjs` (deterministic, no textures; preserves hand edits of
+- Model generator: `models/generate.mjs` (deterministic; preserves hand edits of
   `models/source.glb`; `--out <path>` writes a review candidate). It composes
   `packages/entities/scripts/aircraft/transport-kit.mjs` with Bendy's own station tables, drops the
-  kit's shared cockpit and fits its own flight deck to the same surface.
+  kit's shared cockpit and fits the flight deck of `airliner-cockpit.mjs` (built on the shared
+  `flight-deck-kit.mjs`) to the same surface.
 - Editable model: `models/source.glb`
 - Entity definition: `entity.types.json`
 - Imported output: `assets/molen/entities/aircraft/airliner/asset.json`
@@ -27,16 +28,16 @@ turbofan systems simulator. `ambientRole` retains its overhead and airport traff
   and the nose faces +Z.
 - Animated nodes: `fan-left`, `fan-right` (spin about Z); `gear-nose`, `gear-left`, `gear-right`
   (animated by gear selection); `flap-left`, `flap-right` and their `-inner` pairs;
-  `control-yoke`, `control-column` and their `-right` pairs, `pedal-*`, `power-lever-*` and
-  `horizon-*`.
+  `Bendy-yoke-*`, `Bendy-yoke-column-*`, `Bendy-pedal-*`, `Bendy-thrust-lever-*`, `Bendy-gear-lever`
+  and `Bendy-flap-lever-1`.
 - Paint: `airliner-livery` (fin and cheatline) takes the agent colour. Titles are livery markings
   (the Bendy house scheme carries the BENDY title), so other operators' schemes show none.
 - Close detail: individual passenger windows, glazed windscreen and side windows with outer
   frames and boxed inner pillars, door outlines, intake lips and fan blades, navigation lamps,
   wipers, pitot masts and flush fuselage fasteners.
-- Flight deck: two seats, glareshield rising from the windscreen sill, 6 by 8 in displays, 3 1/8 in
-  standby dials, mode control panel, control columns, centre pedestal, side consoles and overhead
-  panel. Screens are diagrammatic, except a live horizon cue; flight readings are in the HUD.
+- Flight deck: two seats, glareshield rising from the windscreen sill, eleven screens the client
+  paints live, mode control panel, control columns, centre pedestal, side consoles and overhead
+  panel. Radio and route figures on the keypad screens are printed examples.
   The seated eye is 0.75 m from the panel face, with the glareshield about 14 degrees below it.
 - Budget: 59,282 rendered triangles, no textures. Generic fastener rows suggest structural frame
   stations; they do not reproduce a particular manufacturer's engineering drawing.

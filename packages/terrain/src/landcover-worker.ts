@@ -1,14 +1,20 @@
 /** Off-thread terrain-grid draping and vertex welding. No WebGL context is created in workers. */
-import { markRecoverable } from '@bendyline/molen-client/instancing';
+import { markRecoverable, type RenderParts } from '@bendyline/molen-client/instancing';
 import * as THREE from 'three';
 import { terrainAirfieldPaving } from './airfield-ground';
 import { terrainUrbanGroundCoverage } from './building-coverage';
-import { compactAttribute, packSnorm8x4, packUnorm8x4 } from './compact-attributes';
+import { compactAttribute, packSnorm8x4, packUnit8x4, packUnorm8x4 } from './compact-attributes';
 import { markTerrainGroundSurface } from './ground-cutout';
 import { createTerrainGroundMaterial } from './ground-material';
 import { Heightfield } from './heightfield';
 import type { TerrainLandcoverRasterData } from './landcover-raster';
 import { landcoverRasterSize } from './landcover-raster';
+import {
+  levelTerrainMesh,
+  setTerrainMeshParts,
+  type TerrainMeshSimplifier,
+  withTerrainMeshSimplifier,
+} from './mesh-levels';
 import type { TerrainPyramidTileLayerContext } from './pyramid-stream';
 import {
   createLandcoverMesh,
@@ -84,12 +90,15 @@ interface Result {
     /** Unit and [0, 1] attributes packed into normalized bytes (compact-attributes.ts). */
     normals: Int8Array;
     colors: Uint8Array;
-    agricultureRows: Float32Array;
+    /** Bytes too where the tile has no field: rows are measured in meters. */
+    agricultureRows: Float32Array | Uint8Array;
     agricultureSoil: Uint8Array;
     landcoverBlend: Uint8Array;
-    landcoverDetail: Float32Array;
+    landcoverDetail: Uint8Array;
     indices: Uint16Array | Uint32Array;
   };
+  /** The mesh's parts and their coarser versions (mesh-levels.ts). */
+  parts?: RenderParts;
   /** The mesh's box and sphere, worked out here rather than on the rendering thread. */
   box?: [number, number, number, number, number, number];
   sphere?: [number, number, number, number];
@@ -97,13 +106,17 @@ interface Result {
   error?: string;
 }
 
-/** Pure message handler, usable with a worker scope or a test port. */
+/**
+ * Pure message handler, usable with a worker scope or a test port. With a `simplifier`
+ * (meshoptimizer's `MeshoptSimplifier`), land cover takes only the triangles its shape needs, and
+ * fewer far off (see mesh-levels.ts).
+ */
 export function installTerrainLandcoverWorker(
   scope: Pick<TerrainLandcoverWorker, 'postMessage' | 'addEventListener'>,
   readPacket: typeof terrainSemanticTileFromPacket = terrainSemanticTileFromPacket,
+  simplifier?: TerrainMeshSimplifier,
 ): void {
-  scope.addEventListener('message', (event) => {
-    const request = event.data as Request;
+  const handle = (request: Request, simplify: TerrainMeshSimplifier | undefined): void => {
     try {
       const ground = request.ground;
       const heightfield = new Heightfield(ground.samples, ground.cols, ground.rows, {
@@ -173,6 +186,10 @@ export function installTerrainLandcoverWorker(
       );
       const result: Result = { id: request.id };
       if (mesh) {
+        if (simplify !== undefined) {
+          const parts = levelTerrainMesh(mesh.geometry, simplify, { lossless: true });
+          if (parts !== undefined) result.parts = parts;
+        }
         const read = (name: string) => mesh.geometry.getAttribute(name);
         const packed = (name: string, pack: typeof packUnorm8x4 | typeof packSnorm8x4) =>
           pack(read(name).array, read(name).itemSize);
@@ -181,10 +198,12 @@ export function installTerrainLandcoverWorker(
           // Unit normals, linear colors and blend weights fit normalized bytes.
           normals: packed('normal', packSnorm8x4) as Int8Array,
           colors: packed('color', packUnorm8x4) as Uint8Array,
-          agricultureRows: read('agricultureRows').array as Float32Array,
+          agricultureRows:
+            packUnit8x4(read('agricultureRows').array, 4) ??
+            (read('agricultureRows').array as Float32Array),
           agricultureSoil: packed('agricultureSoil', packUnorm8x4) as Uint8Array,
           landcoverBlend: packed('landcoverBlend', packUnorm8x4) as Uint8Array,
-          landcoverDetail: read('landcoverDetail').array as Float32Array,
+          landcoverDetail: packed('landcoverDetail', packUnorm8x4) as Uint8Array,
           indices: mesh.geometry.index?.array as Uint16Array | Uint32Array,
         };
         mesh.geometry.computeBoundingBox();
@@ -204,6 +223,9 @@ export function installTerrainLandcoverWorker(
     } catch (error) {
       scope.postMessage({ id: request.id, error: (error as Error).message } satisfies Result);
     }
+  };
+  scope.addEventListener('message', (event) => {
+    withTerrainMeshSimplifier(simplifier, (ready) => handle(event.data as Request, ready));
   });
 }
 
@@ -278,11 +300,17 @@ export function createTerrainLandcoverWorkerBridge(
       geometry.setAttribute('position', new THREE.BufferAttribute(data.positions, 3));
       geometry.setAttribute('normal', compactAttribute(data.normals));
       geometry.setAttribute('color', compactAttribute(data.colors));
-      geometry.setAttribute('agricultureRows', new THREE.BufferAttribute(data.agricultureRows, 4));
+      geometry.setAttribute(
+        'agricultureRows',
+        data.agricultureRows instanceof Uint8Array
+          ? compactAttribute(data.agricultureRows)
+          : new THREE.BufferAttribute(data.agricultureRows, 4),
+      );
       geometry.setAttribute('agricultureSoil', compactAttribute(data.agricultureSoil));
       geometry.setAttribute('landcoverBlend', compactAttribute(data.landcoverBlend));
-      geometry.setAttribute('landcoverDetail', new THREE.BufferAttribute(data.landcoverDetail, 2));
+      geometry.setAttribute('landcoverDetail', compactAttribute(data.landcoverDetail));
       geometry.setIndex(new THREE.BufferAttribute(data.indices, 1));
+      if (result.parts) setTerrainMeshParts(geometry, result.parts);
       const { box, sphere } = result;
       if (box && sphere) {
         geometry.boundingBox = new THREE.Box3(

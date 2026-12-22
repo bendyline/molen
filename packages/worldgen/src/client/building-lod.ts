@@ -16,7 +16,7 @@ import {
   QUANTIZED_MAX,
 } from '../kernel/building-cells';
 import type { MeshBuffers } from '../kernel/types';
-import { paddedVec3Attribute } from './color-attribute';
+import { paddedVec3Attribute, textureCoordinateAttribute } from './color-attribute';
 import { bindMaterialGroups } from './material-groups';
 import { ScreenSpaceLod, type ScreenSpaceLodPolicy } from './screen-space-lod';
 import type { WorldgenMaterialSet } from './upload';
@@ -82,7 +82,7 @@ export function createBuildingCellLod(
   const attributes = {
     position: paddedVec3Attribute(cell.positions),
     normal: paddedVec3Attribute(cell.normals),
-    uv: new THREE.BufferAttribute(cell.uvs, 2),
+    uv: textureCoordinateAttribute(cell.uvs),
     color: paddedVec3Attribute(cell.colors),
   };
   const fullIndex = new THREE.BufferAttribute(cell.indices, 1);

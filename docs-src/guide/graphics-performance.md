@@ -194,6 +194,41 @@ from 4.6 to 3.8 ms and from 10.9 to 8.8 ms, and circling at 250 m/s from 5.0 to 
 to the last pixel. `renderer.drawListInfo` counts both kinds for the last frame, and
 `listRenderGroups: false` turns it off (`?drawLists=0` in World Explorer).
 
+What stands behind a building need not be drawn either. In a street nearly everything in the view
+volume is behind the first row of houses: at eye height in central Osaka at High, 93% of the
+opaque draws left nothing on screen. On WebGL the renderer works that out on the main thread
+before it draws (the GPU's own answer comes frames late, and asking for it can lock up WebKit).
+Content states the upright solids standing in it as `userData.renderSolids` (`RENDER_SOLIDS`, with
+the layout of `RenderSolids`: an outline, a foot and a top); each frame the few hundred that cover
+most of the view are drawn into a small picture of depths, and a render group, a draw or a part of
+a large mesh whose bounds lie wholly behind that picture is left out. It errs one way only: a gap
+between two houses keeps what shows through it. Shadow maps and reflection captures are drawn
+whole. State no more than is solid from every side (the eaves of a pitched roof, not its ridge),
+`roofed` as 0 for a building round a courtyard, and `seeThrough(solid)` for one that opens up, such
+as a shop with its rooms shown. On a slope begin at the lowest ground round the outline: a gap under
+the platform, at eye height, let half a hillside street through. Generated buildings come with
+theirs. A solid hides nothing until it has stood for 0.6 s, since tiles
+dissolve in. Where the picture hides less than it costs, as in a flight over the roofs, it is made
+for one frame in 15 until that changes.
+
+A large mesh is one draw, seen or not, near or far. Its geometry can say which triangles stand
+where (`geometry.userData.renderParts`, `RENDER_PARTS`; `partitionIndex` puts an index in that
+order), and the renderer then draws only the parts in sight. The same parts can come in coarser
+versions made of the same vertices, as further runs of the index past the geometry's draw range:
+each part is drawn at the coarsest version that strays from the mesh as built by less than 0.6 of a
+pixel, so 10 cm from about 200 m on in a view 1,460 pixels high. The draw range is opened for the
+frame's own draws alone, so collision, shadow maps and WebGPU see the mesh as built. Terrain's
+street and land-cover workers make both (see
+[surface rendering](surface-rendering.md#shared-rendering-api)).
+
+In that Osaka street a frame went from 1,470 draws and 9.7 million triangles to 390 and 2.1
+million, its GPU time from 9.6 to 3.6 ms and its main thread's from 6.6 to 5.8 ms, 1.4 ms of it
+spent finding what to leave out; 107 of 3.7 million pixels differed by more than two levels of
+255, from the coarser parts. Over the same city from 260 m the triangles went from 9.9 to 6.7
+million and the GPU time from 9.1 to 7.8 ms, for half a millisecond more of the main thread
+(2026-12-22, Apple M5 Max, 2528x1463). `renderer.hiddenCullingInfo` counts both for the last frame,
+and `cullHidden: false` turns both off (`?hidden=0` in World Explorer).
+
 The sun's focused shadow map is a second walk and a second set of draws, and from high up or at
 night it need not be made every frame: see [sky](sky.md) for when it stands instead
 (`holdShadows`, `?shadowHold=0` in World Explorer). Held over Osaka from 1,400 m at High, a
@@ -668,6 +703,19 @@ models drawn only at near detail) is never solid, and the tree splits at each le
 median rather than sorting, so a rebuild of that size takes milliseconds rather than most of a second.
 
 ## Measurement
+
+`pnpm views`, in the engine repository, draws a fixed set of World Explorer views on your own GPU:
+street, suburb and flight, day and night, at High and Balanced. Each leaves a picture and its
+numbers (draws, triangles, GPU and main-thread time, GPU buffers and textures, JavaScript memory)
+in `.artifacts/test-views/`, and is held to the limits recorded beside it. `--label=after
+--compare=before` sets a run beside an earlier one, `--views=osaka-street` runs some of them, and
+`--extra=hidden:0` adds World Explorer switches to every view. Times are held to their limits only on
+the GPU those were recorded on, and loosely: one frame's GPU time differs by a third from run to run.
+On a Mac, Chrome splits a frame after sixteen render passes or 400 MB of buffers and textures, and
+`EXT_disjoint_timer_query` adds up the parts, counting twice where they overlap. Another program
+that keeps the GPU busy can double the reading that way without a frame coming later. If you add
+passes of your own, keep the frame well under sixteen, shadow maps and Molen's screen effects (six)
+included: automatic quality goes by the same timer.
 
 World Explorer enables elevation workers, shared admission and shader warmup by default.
 For controlled comparisons, query flags `elevationWorker=0`, `materialWorker=0`, `admission=0` and `warmup=0`

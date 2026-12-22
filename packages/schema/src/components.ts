@@ -3562,6 +3562,75 @@ const aircraftSpecSchema = z
             .describe(
               'Jet nozzle exits the client draws the afterburner flame and tailpipe glow at.',
             ),
+          displays: z
+            .array(
+              z.strictObject(
+                describedFields({
+                  page: z
+                    .enum([
+                      'pfd',
+                      'nd',
+                      'mfd',
+                      'engine',
+                      'systems',
+                      'standby',
+                      'text',
+                      'hsd',
+                      'radar',
+                      'status',
+                    ])
+                    .describe(
+                      'What it shows: flight, navigation, engine-and-map, engine, systems or standby instruments, printed lines, or a fighter format.',
+                    ),
+                  style: z
+                    .enum([
+                      'garmin',
+                      'airbus',
+                      'boeing',
+                      'epic',
+                      'collins',
+                      'efis',
+                      'fighter',
+                      'mono',
+                    ])
+                    .describe('The display family whose layout and colours it is drawn in.'),
+                  center: vec3.describe('Middle of the glass, model coordinates (m).'),
+                  normal: vec3.describe('Out of the glass toward its reader.'),
+                  up: vec3.optional().describe('Up the glass; default model up.'),
+                  size: z
+                    .tuple([num.positive().max(1.5), num.positive().max(1.5)])
+                    .describe('Width and height of the lit area (m).'),
+                  engine: z
+                    .enum(['piston', 'turboprop', 'turbofan', 'turboshaft', 'fighter'])
+                    .optional()
+                    .describe('Kind of engine whose readings an engine or mfd page shows.'),
+                  engines: z
+                    .number()
+                    .int()
+                    .min(1)
+                    .max(4)
+                    .optional()
+                    .describe(
+                      'Engines shown there when the flight model joins them in one, as on a twin helicopter; default those declared.',
+                    ),
+                  title: z
+                    .string()
+                    .max(40)
+                    .optional()
+                    .describe('Heading of a systems, mfd or status page.'),
+                  lines: z
+                    .array(z.string().max(32))
+                    .max(14)
+                    .optional()
+                    .describe('Lines of a text page.'),
+                }),
+              ),
+            )
+            .max(16)
+            .optional()
+            .describe(
+              'Screens of a glass cockpit the client paints live while someone is in the seat.',
+            ),
           hud: z
             .strictObject(
               describedFields({

@@ -330,6 +330,63 @@ describe('pavement surface detail', () => {
     mesh.geometry.dispose();
   });
 
+  it('keeps band coordinates on the band where a bend is tighter than the band is wide', () => {
+    // Corners half a meter apart under a band of 2 or 4 m: such a piece folds over itself, and
+    // where the ground's grid cut the fold the coordinates ran off the band, by 10 to 22 m here
+    // and by up to a million kilometers on mapped streets.
+    const bends: { path: [number, number][]; width: number; offset: number }[] = [
+      {
+        path: [
+          [0.13438, 0.12454],
+          [0.13499, 0.12044],
+          [0.13145, 0.11587],
+        ],
+        width: 4,
+        offset: 0,
+      },
+      {
+        path: [
+          [0.1161, 0.13428],
+          [0.11482, 0.13432],
+          [0.11216, 0.13341],
+          [0.119, 0.11953],
+          [0.12039, 0.11963],
+        ],
+        width: 2,
+        offset: 0.5,
+      },
+      {
+        path: [
+          [0.12437, 0.13409],
+          [0.12827, 0.11448],
+          [0.1333, 0.11655],
+          [0.13002, 0.12102],
+          [0.1266, 0.12771],
+        ],
+        width: 4,
+        offset: 1,
+      },
+    ];
+    for (const { path: points, width, offset } of bends) {
+      const path = terrainLinePath(points, 100);
+      const builder = new TerrainSurfaceMeshBuilder(context());
+      appendTerrainLineBand(builder, path, {
+        width,
+        offset,
+        color: '#c6c4b9',
+        surface: TERRAIN_SURFACE_KIND.sidewalk,
+      });
+      const detail = builder.mesh('sidewalk')?.geometry.getAttribute('surfaceDetail');
+      if (!detail) throw new Error('expected a sidewalk mesh');
+      const along = Array.from({ length: detail.count }, (_, i) => detail.getX(i));
+      const across = Array.from({ length: detail.count }, (_, i) => detail.getY(i));
+      expect(Math.min(...along)).toBeGreaterThanOrEqual(-1e-3);
+      expect(Math.max(...along)).toBeLessThanOrEqual((path.distances.at(-1) as number) + 1e-3);
+      expect(Math.min(...across)).toBeGreaterThanOrEqual(-1e-3);
+      expect(Math.max(...across)).toBeLessThanOrEqual(width + 1e-3);
+    }
+  });
+
   it('pads untagged geometry with plain zeros', () => {
     const builder = new TerrainSurfaceMeshBuilder(context());
     builder.ensureAttribute('surfaceDetail', 4);

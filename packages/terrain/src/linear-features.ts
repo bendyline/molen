@@ -919,6 +919,12 @@ function insideAt(lines: Float64Array, at: number, x: number, z: number): number
   );
 }
 
+/** How far a point lies from one line toward another, 0 to 1, by its distances from the two. */
+function shareOf(from: number, to: number): number {
+  const sum = from + to;
+  return sum > 1e-6 ? Math.max(0, Math.min(1, from / sum)) : 0.5;
+}
+
 /**
  * Append one profile band, preserving source bends and arc-length dash spacing. Returns the
  * number of quads drawn: dash gaps and spans the filter or clip removes cost nothing.
@@ -1000,9 +1006,11 @@ export function appendTerrainLineBand(
       b = insideAt(lines, FROM_PLUS, x, z),
       s = insideAt(lines, FROM_START, x, z),
       e = insideAt(lines, FROM_END, x, z);
-    // One pair for the band, refilled for each vertex: surfaceSince reads it at once.
-    at[0] = quadStart + ((quadEnd - quadStart) * s) / Math.max(1e-9, s + e);
-    at[1] = (band.width * a) / Math.max(1e-9, a + b);
+    // One pair for the band, refilled for each vertex: surfaceSince reads it at once. A share is
+    // of the way through the quad: where a tight bend crosses its rungs or its sides, their
+    // distances cancel, and the coordinates ran to hundreds of thousands of kilometers.
+    at[0] = quadStart + (quadEnd - quadStart) * shareOf(s, e);
+    at[1] = band.width * shareOf(a, b);
     return at;
   };
   let vertex = 1;

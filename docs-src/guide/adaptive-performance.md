@@ -82,7 +82,8 @@ of a large screen and builds every town tile again at the high preset, so it is 
 (`earthUpgradeCost`): the main thread's work and the GPU's, each times what High is expected to cost
 on this screen, must fit 15 ms for `EARTH_UPGRADE_DELAY_MS` (5 s). Probed the way smaller steps are,
 an integrated graphics chip using 14 of its 16.7 ms would climb, fail and rebuild the town twice in
-front of the viewer. Without GPU timing (WebKit, Firefox) there is nothing to predict from and Auto
+front of the viewer. High's [screen effects](earth-view.md#screen-effects), which Balanced does not
+draw, count toward it. Without GPU timing (WebKit, Firefox) there is nothing to predict from and Auto
 stays at Balanced, as it does where High's ground would not fit the memory budget. Auto never
 chooses Ultra.
 
@@ -151,7 +152,8 @@ with no room for hidden tiles loses everything the moment it leaves the view.
 Each tier also names its sun shadow quality (`EarthPerformanceTier.shadows`): off at Minimum and
 Low, medium at Medium, and high from Balanced up. From Balanced up the vehicle in hand also
 reflects its own surroundings (`EarthPerformanceTier.reflections`: `'surroundings'`, else `'sky'`;
-see the [sky guide](sky.md)). On WebGPU the main pass keeps its render bundles
+see the [sky guide](sky.md)). High and Ultra also draw ambient occlusion and bloom on WebGL
+(`EarthPerformanceTier.screenEffects`). On WebGPU the main pass keeps its render bundles
 while shadows are on. In a replayed bundle that has not changed since it was recorded, only the
 first object of each material refreshes in a render: that refresh redraws the shadow map and
 updates the material's shared uniforms, and the snapshot of transforms and material properties
@@ -205,8 +207,11 @@ and the far broadleaf crown is 20. Building cells use authored materials nearby,
 vertex-color material farther away (where window glass keeps the tone a pane shows up close, its
 sky reflection included, and buildings still cast shadows), then remove door, trim and detail faces while retaining
 walls, roof shapes, foundations and windows, so a distant facade keeps its rows of windows. Cells
-store positions as 16-bit offsets with one uniform scale per cell and normals as 8-bit values,
-20 bytes a vertex instead of 35. Cell bounds let frustum culling reject offscreen batches.
+store positions as 16-bit offsets with one uniform scale per cell, normals as 8-bit values and
+texture coordinates as half floats (32-bit floats in a browser without `Float16Array`), 20 bytes a
+vertex instead of 35. Each piece of wall, roof or trim has its texture coordinates moved by whole
+repeats toward 0, where a half float is precise, so a material for cells needs textures that
+repeat. Windows keep theirs. Cell bounds let frustum culling reject offscreen batches.
 These are conservative authored detail tolerances, not measured mesh-simplification error bounds.
 
 Terrain selection also culls by horizontal view direction. Mesh frustum culling and the GPU

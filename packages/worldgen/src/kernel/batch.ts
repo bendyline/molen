@@ -10,6 +10,7 @@ import type { ArchStyleDoc } from './archstyle-types';
 import { buildBoardMesh } from './boards';
 import { normalizeBudgets } from './budgets';
 import { type BoxPlacement, type BuildingResult, generateBuilding } from './building';
+import { type BuildingSolids, BuildingSolidsBuilder, boxSolid } from './building-solids';
 import { analyzeFootprint, DEFAULT_FOOTPRINT_OPTIONS, type FootprintAnalysis } from './footprint';
 import { distancePointToRing, pointInRing, ringBounds, ringCentroid } from './geometry2d';
 import { GroundFootprintIndex } from './ground-footprints';
@@ -119,6 +120,8 @@ export interface WorldgenBatchOutput {
   /** Free-standing signs as one mesh of their own, drawn the same way. */
   boards?: SignMeshBuffers;
   records: BuildingRecord[];
+  /** The buildings' solid parts, for a renderer to leave out what they hide. */
+  solids?: BuildingSolids;
   stats: WorldgenStats;
   /** sha256 over every output array; equal hashes mean byte-identical output. Empty when the
    * input set `hashOutput: false`. */
@@ -537,6 +540,7 @@ export function* generateWorldgenBatchSteps(
   const out = new MeshBufferBuilder();
   const boxes: BoxPlacement[] = [];
   const records: BuildingRecord[] = [];
+  const solids = new BuildingSolidsBuilder();
   const props = new Map<string, PropPlacement[]>();
   // Reserve inexpensive architecture for the whole admitted batch before allowing large
   // footprints to spend the remaining budget on facade bands, openings and roof furniture:
@@ -901,6 +905,11 @@ export function* generateWorldgenBatchSteps(
       }
     }
     out.append(mesh);
+    if (result.skipped === undefined) {
+      const record = result.record === undefined ? -1 : records.length;
+      for (const solid of result.solids ?? []) solids.add(solid, record);
+      if (result.box !== undefined) solids.add(boxSolid(result.box), -1);
+    }
     // Release baseline geometry as each building is consumed; only the final merged mesh survives.
     baselines[index] = undefined;
     if (collapsed) stats.materialsCollapsed++;
@@ -949,7 +958,10 @@ export function* generateWorldgenBatchSteps(
     }
   }
   if (input.standIns !== undefined) {
-    for (const box of input.standIns) boxes.push(box);
+    for (const box of input.standIns) {
+      boxes.push(box);
+      solids.add(boxSolid(box), -1);
+    }
     stats.buildingsBoxed += input.standIns.length;
   }
   // Free-standing signs come out of the instance budget after the storefronts' names.
@@ -1109,8 +1121,10 @@ export function* generateWorldgenBatchSteps(
       turf.rowStart.byteLength + turf.runSward.byteLength + turf.runEnd.byteLength;
     stats.turfArea = turfCoverArea(turf);
   }
+  const packedSolids = solids.finalize();
   return {
     ...(buildings !== undefined ? { buildings } : {}),
+    ...(packedSolids !== undefined ? { solids: packedSolids } : {}),
     placements,
     ...(near !== undefined ? { near } : {}),
     ...(turf !== undefined ? { turf } : {}),
@@ -1150,6 +1164,9 @@ export function worldgenTransferables(output: WorldgenBatchOutput): ArrayBuffer[
       if (array.buffer instanceof ArrayBuffer) buffers.push(array.buffer);
     }
   }
+  if (output.solids !== undefined)
+    for (const array of [output.solids.data, output.solids.starts, output.solids.records])
+      if (array.buffer instanceof ArrayBuffer) buffers.push(array.buffer);
   for (const set of output.placements) {
     if (set.data.buffer instanceof ArrayBuffer) buffers.push(set.data.buffer);
     if (set.finer?.buffer instanceof ArrayBuffer) buffers.push(set.finer.buffer);

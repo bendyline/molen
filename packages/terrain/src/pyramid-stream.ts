@@ -1713,9 +1713,11 @@ function objectGeometryStats(
         }
     }
     const baseTriangles =
-      mesh.geometry.index !== null
-        ? mesh.geometry.index.count / 3
-        : (mesh.geometry.getAttribute('position')?.count ?? 0) / 3;
+      Math.min(
+        // Past the draw range lie coarser versions of the same triangles (mesh-levels.ts).
+        mesh.geometry.drawRange.count,
+        mesh.geometry.index?.count ?? mesh.geometry.getAttribute('position')?.count ?? 0,
+      ) / 3;
     triangles += baseTriangles * count;
     if (!countBytes || seen.has(mesh.geometry)) return;
     seen.add(mesh.geometry);

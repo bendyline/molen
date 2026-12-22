@@ -80,7 +80,7 @@ export const b737 = {
   cockpit: {
     // Drawing 2.7.1 and the photographs carry three panes aft to u 3.4; the small general
     // arrangement stops the outline at 2.94.
-    uStart: 1.37,
+    uStart: 1.2,
     uEnd: 3.4,
     centerPost: 1.75,
     // Drawing 2.2.6 puts the front pane's lower corner at h 2.36, well under the crown: the sill
@@ -102,7 +102,7 @@ export const b737 = {
       [3.4, 2.9],
       [3.8, 2.88],
     ],
-    arcs: [[1.37, 2.38]],
+    arcs: [[1.2, 2.36]],
     posts: [
       [1.84, 2.02],
       [2.3, 2.42],

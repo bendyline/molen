@@ -169,13 +169,21 @@ parts taller than `EARTH_SHADOW_CASTER_HEIGHT` (3.5 m) cast: shrubs, brambles an
 out of the shadow pass, where their shadows would mostly fall inside the canopy's.
 
 In flight the shadow footprint widens with height above the local ground: its half-width is
-four times that height, capped at 5 km. Below 8 m the half-width is 24 m plus the height,
-preserving aircraft and contact-shadow detail on the runway. The renderer rounds coverage up
+four times that height, capped at 5 km. The renderer rounds coverage up
 to a stable size (and holds it through small changes). This pushes
 the shadow boundary farther into the distance in aerial views, trading some shadow sharpness
-for coverage at the same map resolution. Walking and driving keep their tighter footprints.
+for coverage at the same map resolution. Walking and driving keep their tighter footprints,
+160 and 280 m to each side.
 
-On WebGL a second, wider shadow map covers what lies past that footprint: around the camera
+Close to the ground WebGL nests a finer map in front of the camera (`near`; see the
+[sky guide](sky.md)): 20 m to each side on foot, 32 m at the wheel, and for a free or flying camera
+below about 30 m, 24 m plus its height or the distance to its aircraft. The footprint around it is
+then never narrower than a walker's. A custom host gets both from `earthShadowFocus` by passing
+`true` for its last argument, `nested`, where `renderer.backend` is `'webgl'`. Without it (WebGPU)
+a camera below 8 m has one map, 24 m plus its height to each side: sharp on the runway, and past it
+only what the far map below gives.
+
+On WebGL a wider shadow map covers what lies past that footprint: around the camera
 itself, four times the focused map's half-width and between 2 and 6 km. It is drawn from the
 terrain stream's scenery only, about once a second, and surfaces beyond the focused map read
 it, so buildings no longer gain their shadows in a ring around a low aircraft. Trees past
@@ -186,7 +194,7 @@ so from the air the ground carries tree shadows only around the aircraft: the LO
 host gets the far map from `earthShadowFocus` (its `far` square) and
 `renderer.setFarShadowCasters(stream.object)`.
 
-Also on WebGL, the car being driven and the aircraft being flown cast from a third, small map
+Also on WebGL, the car being driven and the aircraft being flown cast from a small map of their own
 that travels with them (`renderer.setShadowSubject(vehicles.shadowSubject)`, and
 `aircraft.shadowSubject` in flight), so a shadow on the ground and in its own cabin holds still
 at any speed; see the [sky guide](sky.md). The viewer's body casts into it with the vehicle where
@@ -203,8 +211,8 @@ everything, and `reflections: false` turns both off.
 
 Earth viewers reserve a 4096-pixel sun map before preparing materials. WebGPU retains that
 allocation across quality changes, so High really uses 4096 pixels even after starting at a
-lower tier; WebGL can resize it with the tier. A chase camera 10 m above ground covers an
-80 m square, giving roughly 2 cm shadow texels on High for wings, propellers and landing gear.
+lower tier; WebGL can resize it with the tier. A chase camera 10 m above ground has an 80 m square of
+roughly 2 cm shadow texels on High for wings, propellers and landing gear (the near map's on WebGL).
 Chase views also reserve at least the camera-to-aircraft distance as their half-width, keeping
 large airliners and their shadows inside the tighter runway footprint.
 
@@ -1348,6 +1356,21 @@ walls, vehicles, the ground); points outside that neighbourhood read as clear. `
 undefined where the ground has not streamed. [Directed scenes](./earth-staging.md#directed-scenes)
 use both.
 
+## Screen effects
+
+At the High and Ultra levels, and never with `lowMemory`, the view draws two effects over the
+finished frame (WebGL):
+
+- **Ambient occlusion**: corners, ledges, window recesses and the feet of walls lose the sky's
+  light. The sun's is left alone.
+- **Bloom**: the low sun, glints, and at night street lamps, signs and lit windows glow a little.
+  It follows the sky clock: faint by day, stronger after dark.
+
+Both are on by default. `screenEffects: { bloom: false }` or `{ occlusion: false }` at mount leaves
+one out, and `screenEffects: false` both. Markers are drawn after them, as they are. A custom host
+has the same effects through `EarthViewEffects`, or through
+[`Renderer.setAmbientOcclusion`](sky.md#ambient-occlusion) and [`Renderer.setBloom`](sky.md#bloom).
+
 ## Camera lens
 
 `cameraLens` at mount, and `view.setCameraLens(settings | false)` afterwards, put a lens on the
@@ -1379,9 +1402,9 @@ view.setCameraLens(false); // off
 
 `view.cameraLens` reads the lens asked for, with the defaults filled in. A value out of range
 throws a RangeError and leaves the lens as it was. The lens runs after the world inside the
-frame's float depth target, so on a canvas whose own depth buffer is float (Apple GPUs,
-SwiftShader) it draws the frame's buffers a second time while it shows. A custom host has the
-same lens through `Renderer.setLens`, `Renderer.setLensFocus` and `Renderer.drawAfterLens`.
+frame's float depth target, as screen effects do, so on a canvas whose own depth buffer is float
+(Apple GPUs, SwiftShader) it draws the frame's buffers a second time while it shows. A custom host
+has the same lens through `Renderer.setLens`, `Renderer.setLensFocus` and `Renderer.drawAfterLens`.
 
 ## Frames and long trips
 

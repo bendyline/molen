@@ -5,6 +5,7 @@ import {
 } from '../src/semantic-types';
 import {
   findTerrainTunnelPortals,
+  linkTerrainTunnelCuttings,
   type TerrainTunnelPortalSeed,
   terrainTunnelBoreProfile,
   terrainTunnelCutStart,
@@ -392,6 +393,158 @@ describe('tunnel portals', () => {
     ]);
     // Handed on again, nothing changes.
     expect(withTerrainTunnelApproaches(fine, [0, 0], SIZE, cuttings, 8)).toBe(fine);
+  });
+
+  /** The troughs a tile's ways are handed over as, as spans of world X. */
+  const troughSpans = (
+    transportation: TerrainTransportationFeature[],
+    cuttings: Parameters<typeof withTerrainTunnelApproaches>[3],
+    dx = 0,
+    spacing = 14,
+  ): [number, number][] =>
+    withTerrainTunnelApproaches(
+      { ...createEmptyTerrainSemanticTile(), transportation },
+      [dx * SIZE, 0],
+      SIZE,
+      cuttings,
+      spacing,
+    )
+      .transportation.filter((feature) => feature.tunnelOpen)
+      .flatMap((feature) => feature.lines)
+      .map((line) => line.map(([u]) => (u + dx) * SIZE).sort((p, q) => p - q))
+      .map((xs): [number, number] => [xs[0] as number, xs.at(-1) as number]);
+
+  it('hands over a trough that ends short of a tile edge or a side street, from every tile', () => {
+    // The approach runs west from a portal 30 m inside the tile, over its edge: the line this
+    // tile has goes on past the edge, and the next tile's own begins there.
+    const here = [
+      road([
+        [-0.05, 0.5],
+        [0.03, 0.5],
+      ]),
+      tunnel([
+        [0.03, 0.5],
+        [0.2, 0.5],
+      ]),
+    ];
+    const west = [
+      road([
+        [0.5, 0.5],
+        [1.05, 0.5],
+      ]),
+    ];
+    const seed = portals([
+      { dx: 0, dz: 0, transportation: here },
+      { dx: -1, dz: 0, transportation: west },
+    ]).find((s) => Math.abs(s.x - 30) < 1e-6);
+    if (!seed) throw new Error('no portal');
+    const cutting = terrainTunnelCutting(seed, flat);
+    const trough = terrainTunnelTrough(cutting, 14);
+    expect(trough).toBeGreaterThan(30);
+    expect(trough).toBeLessThan(80);
+    expect(troughSpans(here, [cutting])[0]?.[0]).toBeCloseTo(30 - trough);
+    expect(troughSpans(here, [cutting])[0]?.[1]).toBeCloseTo(30);
+    expect(troughSpans(west, [cutting], -1)[0]?.[0]).toBeCloseTo(30 - trough);
+
+    // And where a side street joins the approach partway along one of its line's segments, with
+    // the cutting followed no farther than that.
+    const joined = underpass(
+      road([
+        [0.47, 0.5],
+        [0.47, 0.3],
+      ]),
+    );
+    const cut = portals([{ dx: 0, dz: 0, transportation: joined }]).map((s) =>
+      terrainTunnelCutting(s, flat),
+    );
+    const spans = troughSpans(joined, cut);
+    const portal = cut.find((c) => Math.abs(c.x - 500) < 1e-6);
+    if (!portal) throw new Error('no western portal');
+    const reach = terrainTunnelTrough(portal, 14);
+    expect(spans.some(([from, to]) => Math.abs(to - 500) < 0.01 && to - from > 5)).toBe(true);
+    expect(Math.min(...spans.map(([from]) => from))).toBeCloseTo(500 - reach);
+  });
+
+  it('keeps the two ends of a short tunnel within what its grade can climb between them', () => {
+    // Six meters of tunnel, its eastern road on the ground at a bridge 4 m on.
+    const seeds = portals([
+      {
+        dx: 0,
+        dz: 0,
+        transportation: [
+          road([
+            [0.2, 0.5],
+            [0.5, 0.5],
+          ]),
+          tunnel([
+            [0.5, 0.5],
+            [0.506, 0.5],
+          ]),
+          road([
+            [0.506, 0.5],
+            [0.51, 0.5],
+          ]),
+          road(
+            [
+              [0.51, 0.5],
+              [0.6, 0.5],
+            ],
+            { bridge: true },
+          ),
+        ],
+      },
+    ]);
+    const cuttings = seeds.map((seed) => terrainTunnelCutting(seed, flat));
+    const step = (cuts: typeof cuttings): number =>
+      Math.abs((cuts[0]?.ground as number) - (cuts[1]?.ground as number));
+    expect(cuttings).toHaveLength(2);
+    expect(step(cuttings)).toBeGreaterThan(3);
+    const linked = linkTerrainTunnelCuttings(seeds, cuttings);
+    expect(step(linked)).toBeLessThanOrEqual((cuttings[0]?.grade as number) * 6 + 1e-6);
+    linked.forEach((cutting, i) => {
+      const before = cuttings[i] as (typeof cuttings)[number];
+      // Raised only, and never over the ground: floor and depth still add up to it.
+      expect(cutting.ground).toBeGreaterThanOrEqual(before.ground);
+      expect(cutting.ground + cutting.depth).toBeCloseTo(before.ground + before.depth);
+    });
+    // Portals a long tunnel lies between keep the cuttings they had.
+    const apart = portals([{ dx: 0, dz: 0, transportation: underpass() }]);
+    const own = apart.map((seed) => terrainTunnelCutting(seed, flat));
+    expect(linkTerrainTunnelCuttings(apart, own)).toEqual(own);
+  });
+
+  it('opens a tunnel that ends partway along a street on the ground there, and digs to no dead end', () => {
+    // A garage's ramp: from a street's middle, where the street has no vertex, to another's.
+    const street = (z: number) =>
+      road([
+        [0.2, z],
+        [0.8, z],
+      ]);
+    const ramp = tunnel([
+      [0.5, 0.5],
+      [0.5, 0.56],
+    ]);
+    const seeds = portals([{ dx: 0, dz: 0, transportation: [street(0.5), street(0.56), ramp] }]);
+    expect(seeds.map((seed) => [seed.x, Math.round(seed.z), seed.limit])).toEqual([
+      [500, 500, 0],
+      [500, 560, 0],
+    ]);
+    for (const seed of seeds) {
+      expect(Math.abs(seed.along?.[0] ?? 0)).toBeCloseTo(1);
+      expect(terrainTunnelCutting(seed, flat).depth).toBeCloseTo(0);
+    }
+    // Its approach is a road's own end, but the tunnel ends in the ground: nothing is dug.
+    const stub = [
+      road([
+        [0.2, 0.5],
+        [0.5, 0.5],
+      ]),
+      tunnel([
+        [0.5, 0.5],
+        [0.53, 0.5],
+      ]),
+    ];
+    expect(portals([{ dx: 0, dz: 0, transportation: stub }])).toEqual([]);
   });
 
   it('grades the approach to a footpath tunnel, which the ground is not graded for otherwise', () => {

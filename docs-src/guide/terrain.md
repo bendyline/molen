@@ -1014,7 +1014,8 @@ supply their coverage; coarse coverage remains warm for camera turns. The HUD re
 renderer draws/triangles and frame mean/max alongside resident allocation estimates.
 
 Land-cover draping can run off-thread with `createTerrainLandcoverWorkerBridge(worker)` and
-`installTerrainLandcoverWorker(scope)` from the terrain client. The worldgen renderer accepts the
+`installTerrainLandcoverWorker(scope)` from the terrain client (it takes the same optional
+simplifier as the [surface worker](surface-rendering.md#shared-rendering-api), third). The worldgen renderer accepts the
 bridge through `landcoverGenerator`; the caller disposes it after its tiles are disposed. It
 preserves source height samples, terrain triangle alignment, colors, holes, and material settings.
 

@@ -1,8 +1,9 @@
-// Sun shadows for large worlds: a single directional shadow map aimed at a host-chosen focus.
+// Sun shadows for large worlds: a directional shadow map aimed at a host-chosen focus.
 // A fixed shadow box only covers a small scene, so a view over a city either sees no shadows
 // or blurry ones. Hosts name a focus each frame (an orbit target, a walker, a car) and a radius
 // sized to what the camera shows; the light's shadow camera is centered there, sized to it, and
-// snapped to its own texel grid so shadows do not shimmer as the focus moves.
+// snapped to its own texel grid so shadows do not shimmer as the focus moves. On WebGL a finer map
+// can stand inside it (near-shadow.ts) and a wider one around it (far-shadow.ts).
 
 import * as THREE from 'three';
 
@@ -13,6 +14,14 @@ export interface ShadowFocus {
   center: readonly [number, number, number];
   /** Minimum half-width of the shadowed square, meters. Rounded up for a stable texel grid. */
   radius: number;
+  /**
+   * A finer map inside this one, around `center` (absolute world coordinates) and covering
+   * at least ±`radius` meters: what is right in front of a camera near the ground. Every caster
+   * near it is drawn into it each frame, at three quarters of the focused map's texel count
+   * across, so a radius a quarter of the focused one's or less is worth its drawing; one whose
+   * texels would be hardly finer than the focused map's is left out. WebGL.
+   */
+  near?: { center: readonly [number, number, number]; radius: number };
   /**
    * A second, wider map around `center` (absolute world coordinates) covering at least
    * ±`radius` meters, for the scenery named by `Renderer.setFarShadowCasters`: surfaces past the

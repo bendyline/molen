@@ -108,7 +108,8 @@ for (const category of ['vehicles', 'cycles', 'watercraft', 'transit', 'aircraft
     if (!cockpit.ok) throw new Error(JSON.stringify(cockpit));
     // A forward operator view proves sightlines but crops most center consoles. Keep a second
     // current view for dashboard/helm review; this is evidence, not a gameplay camera change.
-    const cabinX = category === 'vehicles' ? 0 : eye[0];
+    // Between the seats, so the operator's own seat back does not fill the frame.
+    const cabinX = category === 'vehicles' || category === 'aircraft' ? 0 : eye[0];
     const referenceReview = await readFile(`${directory}/reference-review.json`, 'utf8')
       .then(JSON.parse)
       .catch((error) => {
