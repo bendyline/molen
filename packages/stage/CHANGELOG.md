@@ -1,3 +1,13 @@
+## @bendyline/molen-stage [0.0.9](https://github.com/bendyline/molen/compare/@bendyline/molen-stage@0.0.8...@bendyline/molen-stage@0.0.9) (2026-12-22)
+
+
+### Dependencies
+
+* **@bendyline/molen-figures:** upgraded to 0.0.28
+* **@bendyline/molen-kernel:** upgraded to 0.0.21
+* **@bendyline/molen-schema:** upgraded to 0.0.19
+* **@bendyline/molen-client:** upgraded to 0.0.28
+
 ## @bendyline/molen-stage [0.0.8](https://github.com/bendyline/molen/compare/@bendyline/molen-stage@0.0.7...@bendyline/molen-stage@0.0.8) (2026-12-19)
 
 

@@ -1,3 +1,15 @@
+## @bendyline/molen-input-react [0.0.27](https://github.com/bendyline/molen/compare/@bendyline/molen-input-react@0.0.26...@bendyline/molen-input-react@0.0.27) (2026-12-22)
+
+### Bug Fixes
+
+* Refresh generated asset metadata ([a61009c](https://github.com/bendyline/molen/commit/a61009cd0811910bd13f95293d2a82cba5698ed9))
+
+
+### Dependencies
+
+* **@bendyline/molen-schema:** upgraded to 0.0.19
+* **@bendyline/molen-client:** upgraded to 0.0.28
+
 ## @bendyline/molen-input-react [0.0.26](https://github.com/bendyline/molen/compare/@bendyline/molen-input-react@0.0.25...@bendyline/molen-input-react@0.0.26) (2026-12-19)
 
 ### Bug Fixes

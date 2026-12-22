@@ -1,3 +1,15 @@
+## @bendyline/molen-client [0.0.28](https://github.com/bendyline/molen/compare/@bendyline/molen-client@0.0.27...@bendyline/molen-client@0.0.28) (2026-12-22)
+
+### Bug Fixes
+
+* Graphics updates ([e827b9f](https://github.com/bendyline/molen/commit/e827b9fa64005e88a05dea9395d5947aa7e485f3))
+
+
+### Dependencies
+
+* **@bendyline/molen-materials:** upgraded to 0.0.20
+* **@bendyline/molen-schema:** upgraded to 0.0.19
+
 ## @bendyline/molen-client [0.0.27](https://github.com/bendyline/molen/compare/@bendyline/molen-client@0.0.26...@bendyline/molen-client@0.0.27) (2026-12-19)
 
 ### Bug Fixes

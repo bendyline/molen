@@ -1,3 +1,23 @@
+## @bendyline/molen-worldgen [0.0.28](https://github.com/bendyline/molen/compare/@bendyline/molen-worldgen@0.0.27...@bendyline/molen-worldgen@0.0.28) (2026-12-22)
+
+### Bug Fixes
+
+* CI and perf fixes ([70223b7](https://github.com/bendyline/molen/commit/70223b7838ce378eb6a6d9925206f4560ce00d1c))
+* Faces ([e1785bf](https://github.com/bendyline/molen/commit/e1785bfd3db83c548f894eed43fa1ddfa7e972d8))
+* Graphics updates ([e827b9f](https://github.com/bendyline/molen/commit/e827b9fa64005e88a05dea9395d5947aa7e485f3))
+* Local updates ([e402837](https://github.com/bendyline/molen/commit/e40283726597289bf76327737273feeab4ccc794))
+* More faces work ([a36c9a9](https://github.com/bendyline/molen/commit/a36c9a9b9166d2e12ca1e5e4ab2afbdebd526b80))
+* Placement updates ([c930bea](https://github.com/bendyline/molen/commit/c930bea8846f2333ca8321c0b243b028dab250cd))
+* Placement updates ([f72fbb0](https://github.com/bendyline/molen/commit/f72fbb0af7ab34327257fb9f42e96190cf444f71))
+
+
+### Dependencies
+
+* **@bendyline/molen-kernel:** upgraded to 0.0.21
+* **@bendyline/molen-materials:** upgraded to 0.0.20
+* **@bendyline/molen-schema:** upgraded to 0.0.19
+* **@bendyline/molen-client:** upgraded to 0.0.28
+
 ## @bendyline/molen-worldgen [0.0.27](https://github.com/bendyline/molen/compare/@bendyline/molen-worldgen@0.0.26...@bendyline/molen-worldgen@0.0.27) (2026-12-19)
 
 ### Bug Fixes

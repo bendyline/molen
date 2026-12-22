@@ -1,3 +1,9 @@
+## @bendyline/molen-schema [0.0.19](https://github.com/bendyline/molen/compare/@bendyline/molen-schema@0.0.18...@bendyline/molen-schema@0.0.19) (2026-12-22)
+
+### Bug Fixes
+
+* CI and perf fixes ([70223b7](https://github.com/bendyline/molen/commit/70223b7838ce378eb6a6d9925206f4560ce00d1c))
+
 ## @bendyline/molen-schema [0.0.18](https://github.com/bendyline/molen/compare/@bendyline/molen-schema@0.0.17...@bendyline/molen-schema@0.0.18) (2026-12-19)
 
 ### Bug Fixes
