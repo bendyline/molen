@@ -43,8 +43,11 @@ function copyPlain(value: unknown): unknown {
   if (value === null || typeof value !== 'object') return value;
   const proto = Object.getPrototypeOf(value);
   if (proto !== Object.prototype && proto !== null) return value;
-  const out: Record<string, unknown> = proto === null ? Object.create(null) : {};
-  for (const [key, item] of Object.entries(value)) out[key] = copyPlain(item);
+  // Not begun as `Object.create(null)`, which V8 would keep as a hash table for life.
+  const out: Record<string, unknown> = { ...value };
+  if (proto === null) Object.setPrototypeOf(out, null);
+  for (const [key, item] of Object.entries(out))
+    if (typeof item === 'object' && item !== null) out[key] = copyPlain(item);
   return out;
 }
 

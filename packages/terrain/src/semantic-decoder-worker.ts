@@ -25,9 +25,9 @@ interface DecodeRequest {
 }
 interface DecodeReply {
   id: number;
-  /** The tile with its lines packed into `points` (see packTerrainSemanticTile), as JSON when
-   * it has no number JSON loses, else as an object. */
-  json?: string;
+  /** The tile with its lines packed into `points` (see packTerrainSemanticTile), as text, or as
+   * an object when it holds what text cannot. */
+  json?: Uint8Array;
   tile?: unknown;
   points?: Float64Array;
   /** A content hash of the packed tile (see terrainSemanticTileContentHash). */
@@ -35,12 +35,12 @@ interface DecodeReply {
   error?: string;
 }
 
-/** Two multiply-xor lanes over the packed tile's JSON text and point bits, plus their sizes. */
-function packedHash(json: string, points: Float64Array): string {
+/** Two multiply-xor lanes over the packed tile's text and point bits, plus their sizes. */
+function packedHash(json: Uint8Array, points: Float64Array): string {
   let a = 0xdeadbeef ^ json.length;
   let b = 0x41c6ce57 ^ points.length;
   for (let i = 0; i < json.length; i++) {
-    const code = json.charCodeAt(i);
+    const code = json[i] as number;
     a = Math.imul(a ^ code, 2654435761);
     b = Math.imul(b ^ code, 1597334677);
   }
@@ -86,7 +86,9 @@ export function installTerrainSemanticDecoderWorker(
             ...packed,
             ...(hash !== undefined ? { hash } : {}),
           } satisfies DecodeReply,
-          [packed.points.buffer],
+          packed.json !== undefined
+            ? [packed.points.buffer, packed.json.buffer]
+            : [packed.points.buffer],
         );
       } catch (error) {
         scope.postMessage({
@@ -116,7 +118,7 @@ export function createTerrainSemanticDecoderWorker(
     const waiter = pending.get(reply.id);
     if (waiter === undefined) return;
     pending.delete(reply.id);
-    const packed = reply.json !== undefined ? JSON.parse(reply.json) : reply.tile;
+    const packed = reply.json ?? reply.tile;
     if (packed !== undefined) {
       const tile =
         reply.points !== undefined
@@ -124,8 +126,7 @@ export function createTerrainSemanticDecoderWorker(
           : (packed as TerrainSemanticTile);
       markTerrainSemanticTileChecked(tile);
       if (reply.hash !== undefined) setTerrainSemanticTileContentHash(tile, reply.hash);
-      // Kept for the workers the tile goes on to (see terrainSemanticTilePacket); unpacking
-      // rebuilt the object form, leaving the JSON text and points untouched.
+      // Kept for the workers the tile goes on to (see terrainSemanticTilePacket).
       if (reply.json !== undefined && reply.points !== undefined)
         rememberTerrainSemanticTilePacket(tile, { json: reply.json, points: reply.points });
       waiter.resolve(tile);

@@ -392,6 +392,14 @@ A ground cut (ground with an opening for water or a tunnel) shares its arrays wi
 cut from, and the two are given up together. The stream uploads a cut that no frame has drawn yet,
 because until then it holds the only copy.
 
+Array buffers a Chrome page held after a collection at the end of the same flight, on a Mac, with
+and without all this (`release=0` in World Explorer):
+
+| Flight | Kept | Given up |
+| --- | --- | --- |
+| Osaka, Balanced | 1,590 MiB | 956 MiB |
+| Seattle, High | 1,946 MiB | 994 MiB |
+
 After a restored graphics context the view builds its terrain layers again, since nothing is left
 to upload. Tiles that gave up their positions draw nothing until then: over Seattle most of the city
 was back after about six seconds.
@@ -424,6 +432,14 @@ These have no cost and are not gated:
 - **A vehicle's markings are painted without garbage** (`livery.ts` in the client package).
   Boarding an aircraft used to cost a phone's page 400 to 640 MB for a second or two; see "A
   vehicle built on the page's thread" below.
+
+- **What a view remembers of each tile is packed.** Layers that keep a tile to build again, and the
+  traffic, sound and locator layers, keep its points in one typed array and its records as bytes
+  (`keepTerrainSemanticTile`, `keepTerrainFeatures`), not a hundred thousand small arrays. A
+  world's components are no longer stored as hash tables. After a collection at the end of the
+  same flight over Osaka at Balanced, in Chrome on a Mac, the page's JavaScript heap went from
+  568 to 362 MiB with no more in array buffers.
+- **A region's parked cars go to each surface worker once**, not with every tile.
 
 A Galaxy S26 measured about 60 frames a second over Seattle before the first two, and 93 and 83
 after (single runs of two later builds, on a cool phone; the same phone read 39 when hot after two

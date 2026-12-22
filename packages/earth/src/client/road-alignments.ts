@@ -4,8 +4,10 @@ import type {
   TerrainTunnelPortalResolver,
 } from '@bendyline/molen-terrain/client';
 import {
+  deriveTerrainSemanticTilePacket,
   type TerrainBridgeProfileSample,
   type TerrainPackageDescriptor,
+  type TerrainSemanticTile,
   webMercatorScaleAtLatitude,
   webMercatorTileBounds,
   wgs84ToWebMercator,
@@ -371,7 +373,10 @@ export function createEarthRoadAlignments(
           return graded;
         })
       : aligned;
-    return changed ? { ...tile, transportation } : tile;
+    if (!changed) return tile;
+    const result: TerrainSemanticTile = { ...tile, transportation };
+    deriveTerrainSemanticTilePacket(tile, result);
+    return result;
   };
 
   const adjust = (entry: StructurePlacement): StructurePlacement => {

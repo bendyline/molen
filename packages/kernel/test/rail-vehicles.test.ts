@@ -141,6 +141,65 @@ const CAR: VehicleSpec = {
   rail: { truckCenters: 13, couplerLength: 18, power: 0 },
 };
 
+describe('TrackNetwork index', () => {
+  it('finds the nearest track as reading every segment would, through adding and removing groups', () => {
+    let seed = 7;
+    const random = (): number => {
+      seed = (seed * 1103515245 + 12345) & 0x7fffffff;
+      return seed / 0x7fffffff;
+    };
+    const network = new TrackNetwork();
+    const groups = new Map<string, [number, number][][]>();
+    const nearest = (x: number, z: number): number => {
+      let best = Infinity;
+      for (const lines of groups.values())
+        for (const line of lines)
+          for (let i = 1; i < line.length; i++) {
+            const [ax, az] = line[i - 1] as [number, number],
+              [bx, bz] = line[i] as [number, number];
+            const dx = bx - ax,
+              dz = bz - az;
+            const f = Math.max(
+              0,
+              Math.min(1, ((x - ax) * dx + (z - az) * dz) / (dx * dx + dz * dz)),
+            );
+            best = Math.min(best, Math.hypot(x - ax - dx * f, z - az - dz * f));
+          }
+      return best;
+    };
+    for (let step = 0; step < 60; step++) {
+      const group = `tile-${step % 8}`;
+      if (step % 5 === 4) {
+        network.delete(group);
+        groups.delete(group);
+      } else {
+        const lines = Array.from({ length: 6 }, () => {
+          let x = (random() - 0.5) * 900,
+            z = (random() - 0.5) * 900;
+          return Array.from({ length: 30 }, (): [number, number] => {
+            x += 3 + random() * 20;
+            z += (random() - 0.5) * 30;
+            return [x, z];
+          });
+        });
+        network.set(
+          group,
+          lines.map((points) => ({ points })),
+        );
+        groups.set(group, lines);
+      }
+      for (let i = 0; i < 25; i++) {
+        const x = (random() - 0.5) * 1200,
+          z = (random() - 0.5) * 1200;
+        const expected = nearest(x, z);
+        const found = network.nearest(x, z, 60)?.distance;
+        if (expected <= 60) expect(found).toBeCloseTo(expected, 6);
+        else expect(found).toBeUndefined();
+      }
+    }
+  });
+});
+
 function train(network: TrackNetwork, cars = 2) {
   const w = new World({ tickRate: 60 });
   const env = { groundHeight: () => 0, track: network };

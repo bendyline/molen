@@ -95,7 +95,10 @@ export function createInThreadWorldgenGenerator(
   };
 }
 
-/** Serve repeat tiles from the cache; generate (and remember) the rest. */
+/**
+ * Serve repeat tiles from the cache; generate (and remember) the rest. A cache given no room is
+ * passed by: the key of a tile without a content hash is the whole tile written out as text.
+ */
 export function withWorldgenTileCache(
   generator: WorldgenGenerator,
   cache: WorldgenTileCache,
@@ -114,9 +117,11 @@ export function withWorldgenTileCache(
   };
   return {
     prepare(request): void {
-      if (cache.get(keyFor(request)) === undefined) generator.prepare?.(request);
+      if (cache.maxBytes === 0 || cache.get(keyFor(request)) === undefined)
+        generator.prepare?.(request);
     },
     async generate(request, signal): Promise<WorldgenTileOutput | undefined> {
+      if (cache.maxBytes === 0) return generator.generate(request, signal);
       const key = keyFor(request);
       const cached = cache.get(key);
       if (cached !== undefined) return cached;

@@ -138,6 +138,25 @@ function fixture() {
   return tile;
 }
 
+function curbTile() {
+  const tile = fixture();
+  // Residential land all round (without footprints, built up), so the street's curb parks.
+  tile.landcover.push({
+    class: 'residential',
+    polygons: [
+      {
+        outer: [
+          [-0.1, -0.1],
+          [1.1, -0.1],
+          [1.1, 1.1],
+          [-0.1, 1.1],
+        ],
+      },
+    ],
+  });
+  return tile;
+}
+
 function worker() {
   const listeners = new Map<string, (event: { data?: unknown; message?: string }) => void>();
   let handler: ((event: { data?: unknown }) => void) | undefined;
@@ -305,6 +324,42 @@ describe('surface worker', () => {
     }
     bridge.dispose();
   }, 30_000); // Rebuilds and compares route geometry through both paths, including cache reloads.
+  it("sends a regional fleet once, and places cars with the fleet's own specs", async () => {
+    const thread = worker(),
+      bridge = createTerrainSurfaceWorkerBridge(thread.bridge);
+    const ctx = context();
+    const other = PARKED_VEHICLES.map((vehicle) => ({ ...vehicle, spec: { ...vehicle.spec } }));
+    // More fleets than either side keeps, then the first again: it is sent again.
+    const fleets = [PARKED_VEHICLES, PARKED_VEHICLES, other, PARKED_VEHICLES];
+    for (let i = 0; i < 12; i++) fleets.push([...PARKED_VEHICLES]);
+    fleets.push(PARKED_VEHICLES, PARKED_VEHICLES);
+    const sent: boolean[] = [];
+    let cars = 0;
+    for (const parkedVehicles of fleets) {
+      const pending = bridge.generate(curbTile(), ctx, {
+        details: { parkedVehicles, curbParkingOccupancy: 1 },
+      });
+      const request = thread.requests[0] as {
+        options: { details: object };
+        fleet: { vehicles?: unknown };
+      };
+      expect(request.options.details).toEqual({ curbParkingOccupancy: 1 });
+      sent.push(request.fleet.vehicles !== undefined);
+      thread.run();
+      const built = await pending;
+      const placed = [...built.userData.vehicles, ...built.userData.curbVehicles] as {
+        kind: string;
+        spec: unknown;
+      }[];
+      cars += placed.length;
+      for (const { kind, spec } of placed)
+        expect(spec).toBe(parkedVehicles.find((vehicle) => vehicle.id === kind)?.spec);
+      disposeTerrainSurfaceObject(built);
+    }
+    expect(cars).toBeGreaterThan(0);
+    expect(sent).toEqual([true, false, true, false, ...Array(12).fill(true), true, false]);
+    bridge.dispose();
+  });
   it('spreads tiles over a pool of workers, each to the least busy', async () => {
     const threads = [worker(), worker()];
     const pool = createTerrainSurfaceWorkerPool(threads.map((thread) => thread.bridge));
@@ -409,21 +464,7 @@ describe('surface worker', () => {
     bridge.dispose();
   });
   it('brings back curbside cars and offers the near ones, as a direct build does', async () => {
-    const tile = fixture();
-    // Residential land all round (without footprints, built up), so the street's curb parks.
-    tile.landcover.push({
-      class: 'residential',
-      polygons: [
-        {
-          outer: [
-            [-0.1, -0.1],
-            [1.1, -0.1],
-            [1.1, 1.1],
-            [-0.1, 1.1],
-          ],
-        },
-      ],
-    });
+    const tile = curbTile();
     const ctx = context();
     const thread = worker();
     const bridge = createTerrainSurfaceWorkerBridge(thread.bridge);

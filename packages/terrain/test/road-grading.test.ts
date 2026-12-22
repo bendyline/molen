@@ -31,6 +31,12 @@ import { createTerrainRoadGrading, withTerrainRoadGrading } from '../src/road-gr
 import { gradeRoadSeparationRequest, RoadSeparationPacker } from '../src/road-separation';
 import type { TerrainSemanticTileSource } from '../src/semantic-client';
 import {
+  packTerrainSemanticTile,
+  rememberTerrainSemanticTilePacket,
+  terrainSemanticTileFromPacket,
+  terrainSemanticTilePacket,
+} from '../src/semantic-packet';
+import {
   createEmptyTerrainSemanticTile,
   type TerrainBridgeProfileSample,
   type TerrainSemanticPoint,
@@ -971,12 +977,17 @@ describe('road grading across tiles', () => {
     const graded = async (x: number): Promise<TerrainTransportationFeature[]> => {
       const address = { level: 3, x, z: 3 };
       const tile = tileOf(tiles[`${x}/3` as keyof typeof tiles]);
+      rememberTerrainSemanticTilePacket(tile, packTerrainSemanticTile(tile));
       const result = await grading.gradeTile(tile, {
         address,
         pyramid,
         signal: new AbortController().signal,
       });
       expect(result).not.toBe(tile);
+      // It crosses to workers, and is kept, as the packet it came as with the graded roads.
+      const packet = terrainSemanticTilePacket(result);
+      if (packet === undefined) throw new Error('graded tile has no packet');
+      expect(terrainSemanticTileFromPacket(structuredClone(packet))).toEqual(result);
       // The same decoded tile is graded once.
       expect(
         await grading.gradeTile(tile, { address, pyramid, signal: new AbortController().signal }),

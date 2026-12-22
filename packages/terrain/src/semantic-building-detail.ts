@@ -32,6 +32,15 @@
  * (`composeTerrainBuildingDetailSteps`) and lets a frame through every few milliseconds. In one
  * piece, a flight past Belém held single frames for 100 to 390 ms each time a coarser tile of the
  * city streamed in: the longest stalls of the flight.
+ *
+ * A composed tile is made on the page, so it came with no packet (semantic-packet.ts): it was cloned
+ * whole to every worker it went to, and it and every tile derived from it was kept whole by each
+ * layer that keeps tiles for rebuilds. For a 2.4 km tile of central Bogotá (36,700 footprints) a
+ * clone took 200 ms of the page's thread, three or four times over, and the tile stayed as 40 MB of
+ * objects while it showed. So it is packed as it is made, in steps too: less work than one clone
+ * of it, and it then posts in a fraction of a millisecond and is kept as a tenth of the heap. The
+ * layers that show a tile each ask for it, the ground's and the human features': they get one
+ * tile, composed once.
  */
 
 import polygonClipping, { type MultiPolygon, type Polygon } from 'polygon-clipping';
@@ -40,11 +49,7 @@ import { polygonArea, polygonBounds } from './polygon';
 import type { TerrainPyramidTileAddress } from './pyramid-types';
 import { breathe } from './road-separation';
 import { overzoomTerrainSemanticTile, type TerrainSemanticTileLoader } from './semantic-overzoom';
-import {
-  packTerrainSemanticTile,
-  rememberTerrainSemanticTilePacket,
-  terrainSemanticTilePacket,
-} from './semantic-packet';
+import { packTerrainSemanticTileSteps, rememberTerrainSemanticTilePacket } from './semantic-packet';
 import {
   createEmptyTerrainSemanticTile,
   setTerrainSemanticTileContentHash,
@@ -89,17 +94,6 @@ export interface TerrainBuildingDetailOptions {
    */
   onMissing?: (address: TerrainPyramidTileAddress, error: unknown) => void;
 }
-
-/**
- * Footprints from which a composed tile is packed once (semantic-packet.ts). A composed tile is
- * made on the page, so it had no packet: it was cloned whole to every worker it went to and kept
- * whole by every layer that keeps tiles for rebuilds. For a 2.4 km tile of central Bogotá
- * (36,700 footprints) a clone took 200 ms of the page's thread, three or four times over, and
- * the tile stayed as 40 MB of objects while it showed. Packed (100-190 ms, once), it posts in
- * 3 ms and is kept as 8 MB, most of it outside the JavaScript heap. Smaller tiles clone faster
- * than they pack.
- */
-const PACK_COMPOSED_FROM = 4000;
 
 /** How a coarse tile is composed (see composeTerrainBuildingDetail). */
 export interface ComposeTerrainBuildingDetailOptions {
@@ -401,7 +395,7 @@ export function* composeTerrainBuildingDetailSteps(
   };
 }
 
-/** Milliseconds a composition works before it lets a frame through (see the module comment). */
+/** Milliseconds composing or packing works before it lets a frame through (see above). */
 const COMPOSE_SLICE_MS = 4;
 
 const clock = (): number => (typeof performance !== 'undefined' ? performance.now() : Date.now());
@@ -410,9 +404,9 @@ const clock = (): number => (typeof performance !== 'undefined' ? performance.no
  * Run `steps` to the end, pausing for the event loop after each `COMPOSE_SLICE_MS` of work.
  * Undefined once `signal` is aborted.
  */
-async function composeInSlices<T>(
+async function runInSlices<T>(
   steps: Generator<void, T, void>,
-  signal: AbortSignal,
+  signal: Pick<AbortSignal, 'aborted'>,
 ): Promise<T | undefined> {
   let started = clock();
   for (;;) {
@@ -466,6 +460,45 @@ function withDetailFrom(
     ...(rescaled.pois !== undefined ? { pois: rescaled.pois } : {}),
     buildingsGeneralized: false,
   };
+}
+
+/** Start a composition's work, for as long as one of its callers still waits. */
+function composeFor(
+  composition: Composition,
+  make: (signal: Pick<AbortSignal, 'aborted'>) => Promise<TerrainSemanticTile | undefined>,
+): Promise<TerrainSemanticTile | undefined> {
+  const { waiters } = composition;
+  const settle = (result: TerrainSemanticTile | undefined): void => {
+    composition.work = undefined;
+    waiters.clear();
+    if (result !== undefined) composition.result = new WeakRef(result);
+  };
+  return make({
+    get aborted() {
+      for (const waiter of waiters) if (!waiter.aborted) return false;
+      return true;
+    },
+  }).then(
+    (result) => {
+      settle(result);
+      return result;
+    },
+    (error: unknown) => {
+      settle(undefined);
+      throw error;
+    },
+  );
+}
+
+/** A tile composed for whoever asks for it (`createBuildingDetailTerrainSemanticSource`). */
+interface Composition {
+  /** Its address, and which of its detail tiles were there. */
+  of: string;
+  /** While it is composed, and the callers waiting for it: it is stopped once none is left. */
+  work: Promise<TerrainSemanticTile | undefined> | undefined;
+  waiters: Set<AbortSignal>;
+  /** Once composed, for as long as someone holds it. */
+  result: WeakRef<TerrainSemanticTile> | undefined;
 }
 
 /**
@@ -540,9 +573,49 @@ export function createBuildingDetailTerrainSemanticSource(
       options.onMissing?.({ level, x, z }, error);
       return undefined;
     });
+  /** By the feature tile each was composed from, which its source answers the same every time. */
+  const compositions = new WeakMap<TerrainSemanticTile, Composition>();
+  /**
+   * The tile `make` composes from `tile`, made once for the callers that ask for it while it is
+   * made or held. `make` answers undefined once the signal it is given is aborted.
+   */
+  const composeOnce = async (
+    tile: TerrainSemanticTile | undefined,
+    of: string,
+    signal: AbortSignal,
+    make: (signal: Pick<AbortSignal, 'aborted'>) => Promise<TerrainSemanticTile | undefined>,
+  ): Promise<TerrainSemanticTile | undefined> => {
+    if (tile === undefined) return make(signal);
+    for (;;) {
+      let composition = compositions.get(tile);
+      if (composition === undefined || composition.of !== of) {
+        composition = { of, work: undefined, waiters: new Set(), result: undefined };
+        compositions.set(tile, composition);
+      }
+      const known = composition.result?.deref();
+      if (known !== undefined) return known;
+      composition.waiters.add(signal);
+      composition.work ??= composeFor(composition, make);
+      const result = await composition.work;
+      if (signal.aborted) return undefined;
+      if (result !== undefined) return result;
+      // Stopped for want of a caller just before this one joined: made again.
+    }
+  };
+  /** Compose, packed: see the module comment. */
+  const packed = async (
+    composed: TerrainSemanticTile,
+    signal: Pick<AbortSignal, 'aborted'>,
+  ): Promise<TerrainSemanticTile | undefined> => {
+    const packet = await runInSlices(packTerrainSemanticTileSteps(composed), signal);
+    if (packet === undefined) return undefined;
+    rememberTerrainSemanticTilePacket(composed, packet);
+    return composed;
+  };
   return {
     async load(address, signal) {
       const depth = level - address.level;
+      const at = `${address.level}/${address.x}/${address.z}`;
       if (depth > maxDepth) return base.load(address, signal);
       if (depth <= 0) {
         const scale = 2 ** -depth;
@@ -553,9 +626,11 @@ export function createBuildingDetailTerrainSemanticSource(
         ]);
         if (signal.aborted) return undefined;
         if (covering === undefined) return tile;
-        const detailed = withDetailFrom(tile, covering, from, address);
-        hashDerived(detailed, tile, [[`${from.level}/${from.x}/${from.z}`, covering]], address);
-        return detailed;
+        return composeOnce(tile, at, signal, (wanted) => {
+          const detailed = withDetailFrom(tile, covering, from, address);
+          hashDerived(detailed, tile, [[`${from.level}/${from.x}/${from.z}`, covering]], address);
+          return packed(detailed, wanted);
+        });
       }
       const scale = 2 ** depth;
       const requests: Array<Promise<TerrainBuildingDetailChild>> = [];
@@ -571,36 +646,27 @@ export function createBuildingDetailTerrainSemanticSource(
         Promise.all(requests),
       ]);
       if (signal.aborted) return undefined;
-      const composed = await composeInSlices(
-        composeTerrainBuildingDetailSteps(
-          tile,
-          address,
-          level,
-          children,
-          depth >= 2 && Number.isFinite(coarseLimit) ? { limitPerChild: coarseLimit } : {},
-        ),
-        signal,
-      );
-      if (signal.aborted) return undefined;
-      if (composed !== undefined && composed !== tile) {
+      const present = children.map((child) => (child.tile === undefined ? '-' : '+')).join('');
+      return composeOnce(tile, `${at}:${present}`, signal, async (wanted) => {
+        const composed = await runInSlices(
+          composeTerrainBuildingDetailSteps(
+            tile,
+            address,
+            level,
+            children,
+            depth >= 2 && Number.isFinite(coarseLimit) ? { limitPerChild: coarseLimit } : {},
+          ),
+          wanted,
+        );
+        if (composed === undefined || composed === tile) return composed;
         hashDerived(
           composed,
           tile,
           children.map((child) => [`${level}/${child.x}/${child.z}`, child.tile]),
           address,
         );
-        if (
-          composed.buildings.length >= PACK_COMPOSED_FROM &&
-          terrainSemanticTilePacket(composed) === undefined
-        ) {
-          // Packing is one step of 100 ms and more: in a task of its own, not on top of the last
-          // slice of composing.
-          await breathe();
-          if (signal.aborted) return undefined;
-          rememberTerrainSemanticTilePacket(composed, packTerrainSemanticTile(composed));
-        }
-      }
-      return composed;
+        return packed(composed, wanted);
+      });
     },
   };
 }

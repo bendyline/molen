@@ -35,11 +35,15 @@
 import type {
   TerrainPlaceFeature,
   TerrainPyramidTileLayerContext,
-  TerrainSemanticPoint,
   TerrainSemanticTile,
   TerrainTransportationFeature,
 } from '@bendyline/molen-terrain/client';
-import { roadWidth } from '@bendyline/molen-terrain/kernel';
+import {
+  keepTerrainFeatures,
+  roadWidth,
+  type TerrainKeptFeatures,
+  type TerrainPackedLines,
+} from '@bendyline/molen-terrain/kernel';
 import type * as THREE from 'three';
 import type { SemanticTileObserver } from './ambient-tiles';
 
@@ -112,7 +116,6 @@ export interface EarthLocateOptions {
   street?: boolean;
 }
 
-type Point = TerrainSemanticPoint;
 type TileAddress = TerrainPyramidTileLayerContext['address'];
 
 /** A located label in world coordinates, as the view converts it. */
@@ -136,7 +139,9 @@ interface StreetTile {
   level: number;
   origin: readonly [number, number];
   tileSize: number;
-  roads: readonly TerrainTransportationFeature[];
+  roads: TerrainKeptFeatures<TerrainTransportationFeature>;
+  /** Which of the roads are streets (`isStreet`), by index. */
+  streets: Uint32Array;
 }
 
 /** A street-source tile: its streets, null where the source holds no roads there, or loading. */
@@ -245,47 +250,40 @@ function isStreet(road: TerrainTransportationFeature): boolean {
   );
 }
 
-/** Each line's tile-normalized bounds, computed once per (immutable) decoded line. */
-const lineBounds = new WeakMap<Point[], [number, number, number, number]>();
-
-/** Distance from (u, v) to the bounds of `line`: a lower bound on the distance to the line. */
-function boundsDistance(u: number, v: number, line: Point[]): number {
-  let box = lineBounds.get(line);
-  if (box === undefined) {
-    box = [Infinity, Infinity, -Infinity, -Infinity];
-    for (const [pu, pv] of line) {
-      if (pu < box[0]) box[0] = pu;
-      if (pv < box[1]) box[1] = pv;
-      if (pu > box[2]) box[2] = pu;
-      if (pv > box[3]) box[3] = pv;
-    }
-    lineBounds.set(line, box);
-  }
-  return Math.hypot(Math.max(box[0] - u, 0, u - box[2]), Math.max(box[1] - v, 0, v - box[3]));
+/** A tile's streets as a `StreetTile` keeps them. */
+function streetsOf(
+  transportation: readonly TerrainTransportationFeature[],
+): Pick<StreetTile, 'roads' | 'streets'> {
+  const streets: number[] = [];
+  transportation.forEach((road, i) => {
+    if (isStreet(road)) streets.push(i);
+  });
+  return { roads: keepTerrainFeatures(transportation), streets: Uint32Array.from(streets) };
 }
 
 /**
- * The nearest segment of `line` to (u, v): its distance (tile units) and how square it runs to
+ * The nearest segment of line `i` of `lines` to (u, v): its distance (tile units) and how square it runs to
  * the direction (du, dv), 0 along it to 1 across it; 0 when no direction is given.
  */
 function nearestSegment(
   u: number,
   v: number,
-  line: Point[],
+  lines: TerrainPackedLines,
+  i: number,
   du: number,
   dv: number,
 ): { distance: number; across: number } {
   let distance = Infinity;
   let across = 0;
-  for (let i = 1; i < line.length; i++) {
-    const a = line[i - 1] as Point;
-    const b = line[i] as Point;
-    const sx = b[0] - a[0];
-    const sv = b[1] - a[1];
+  const { points } = lines;
+  for (let k = lines.start(i) + 1, end = lines.ends[i] as number; k < end; k++) {
+    const au = points[k * 2 - 2] as number;
+    const av = points[k * 2 - 1] as number;
+    const sx = (points[k * 2] as number) - au;
+    const sv = (points[k * 2 + 1] as number) - av;
     const length2 = sx * sx + sv * sv;
-    const t =
-      length2 > 0 ? Math.max(0, Math.min(1, ((u - a[0]) * sx + (v - a[1]) * sv) / length2)) : 0;
-    const d = Math.hypot(u - a[0] - t * sx, v - a[1] - t * sv);
+    const t = length2 > 0 ? Math.max(0, Math.min(1, ((u - au) * sx + (v - av) * sv) / length2)) : 0;
+    const d = Math.hypot(u - au - t * sx, v - av - t * sv);
     if (d < distance) {
       distance = d;
       across =
@@ -349,7 +347,7 @@ export class EarthLocator {
       level: address.level,
       origin,
       tileSize,
-      roads: tile.transportation.filter(isStreet),
+      ...streetsOf(tile.transportation),
     });
     for (const place of tile.places ?? []) {
       const x = origin[0] + place.point[0] * tileSize;
@@ -444,18 +442,21 @@ export class EarthLocator {
       this.streets !== undefined &&
       rendered[0] !== undefined &&
       rendered[0].level >= this.streets.level;
-    for (const { origin, tileSize, roads } of fineEnough
+    for (const { origin, tileSize, roads, streets } of fineEnough
       ? rendered
       : (this.sourceTiles(x, z, reach) ?? rendered)) {
       const u = (x - origin[0]) / tileSize;
       const v = (z - origin[1]) / tileSize;
-      for (const road of roads) {
+      const { records, lines, lineEnds } = roads;
+      for (const f of streets) {
+        const road = records[f] as TerrainTransportationFeature;
         const half = (road.width ?? roadWidth(road.class)) / 2;
-        for (const line of road.lines) {
+        const end = lineEnds[f] as number;
+        for (let line = f === 0 ? 0 : (lineEnds[f - 1] as number); line < end; line++) {
           // Measured only if it could come nearer than the best so far.
-          const near = boundsDistance(u, v, line) * tileSize - half;
+          const near = lines.boundsDistance(line, u, v) * tileSize - half;
           if (near > radius || near >= bestScore) continue;
-          const segment = nearestSegment(u, v, line, du, dv);
+          const segment = nearestSegment(u, v, lines, line, du, dv);
           const distance = Math.max(0, segment.distance * tileSize - half);
           if (distance > radius) continue;
           const score = distance + CROSSING_PENALTY * segment.across;
@@ -549,7 +550,7 @@ export class EarthLocator {
                 level: address.level,
                 origin,
                 tileSize,
-                roads: tile.transportation.filter(isStreet),
+                ...streetsOf(tile.transportation),
               }
             : null,
         ),

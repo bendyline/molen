@@ -2,6 +2,7 @@ import {
   bridgeDeckHeightFn,
   curbParkingLineSide,
   gradeHighwayBridges,
+  type TerrainPoiFeature,
   type TerrainSemanticLine,
   terrainLinePath,
 } from '@bendyline/molen-terrain/kernel';
@@ -12,7 +13,9 @@ import {
   sampleLaneBody,
   TRANSPORT_NETWORK_EXAMPLE,
   TransportNetwork,
+  transportPois,
 } from '../src/kernel';
+import { tilePois } from '../src/kernel/graph/drafts';
 import { gridDocument, streetFeature } from './helpers';
 
 describe('transport graph', () => {
@@ -237,6 +240,18 @@ describe('transport graph', () => {
     const stopped = build('secondary', [{ class: 'stop', stop: 'all', point: [0.5, 0.5] }]);
     expect(stopped?.control).toBe('yield');
     expect(stopped?.arms.every((a) => a.yields)).toBe(true);
+  });
+  it('reads the same places from a tile kept with only those it reads', () => {
+    const pois = [
+      { class: 'traffic_signals', point: [0.5, 0.5], name: 'A' },
+      { class: 'shop', subclass: 'bakery', point: [0.4, 0.5] },
+      { class: 'railway', subclass: 'Station', point: [0.2, 0.5], name: 'Central' },
+      { class: 'aerodrome', subclass: 'military', point: [0.9, 0.9] },
+      { class: 'tree', point: [0.1, 0.1] },
+    ] as TerrainPoiFeature[];
+    const kept = transportPois(pois);
+    expect(kept.map((poi) => poi.class)).toEqual(['traffic_signals', 'railway', 'aerodrome']);
+    expect(tilePois(kept, [100, 200], 400)).toEqual(tilePois(pois, [100, 200], 400));
   });
   it('seats each lane on a hillside road beside the centreline, not at its height', () => {
     // A street along X across a 25% hillside: the ground rises 0.25 m per metre toward +Z.

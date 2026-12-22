@@ -5,9 +5,13 @@ function cloneValue(value: JsonValue): JsonValue {
   if (Array.isArray(value)) return value.map((v) => cloneValue(v));
   // JSON records may legally contain keys such as "__proto__". A normal object would route
   // assignment through Object.prototype's setter instead of creating an own JSON property.
-  const out = Object.create(null) as JsonObject;
-  for (const [k, v] of Object.entries(value)) {
-    if (v !== undefined) out[k] = cloneValue(v);
+  // Copied whole first: V8 keeps an object begun as `Object.create(null)` as a hash table for
+  // life, three times the memory for every record of every type document.
+  const out = Object.setPrototypeOf({ ...value }, null) as JsonObject;
+  for (const k in out) {
+    const v = out[k];
+    if (v === undefined) delete out[k];
+    else if (typeof v === 'object' && v !== null) out[k] = cloneValue(v);
   }
   return out;
 }

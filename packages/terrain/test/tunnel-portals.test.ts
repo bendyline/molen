@@ -114,6 +114,9 @@ describe('tunnel portals', () => {
       expect(seed.limit).toBe(Number.POSITIVE_INFINITY);
       expect(seed.length).toBeCloseTo(60);
       const cutting = terrainTunnelCutting(seed, flat);
+      // What the ways are, and not where they run: a cutting outlives the tiles they came in.
+      expect([cutting.approach.lines, cutting.tunnel.lines]).toEqual([[], []]);
+      expect(cutting.approach).toEqual({ ...seed.approach, lines: [] });
       expect(cutting.depth).toBeCloseTo(FULL);
       expect(cutting.ground).toBeCloseTo(-FULL);
       expect(cutting.grade).toBe(0.08);

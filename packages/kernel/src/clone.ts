@@ -1,14 +1,21 @@
 import type { JsonObject, JsonValue } from '@bendyline/molen-schema';
 
-/** Structured deep clone of pure-JSON data. Used so stored components never alias caller data. */
+/**
+ * Structured deep clone of pure-JSON data. Used so stored components never alias caller data.
+ *
+ * Gotcha: copy a record whole and then take away its prototype. V8 keeps anything begun as
+ * `Object.create(null)` as a hash table for life: a vehicle's state of seventeen numbers took
+ * three times the memory and twice as long to read, and a replay keeps thousands of them.
+ */
 export function cloneJson<T extends JsonValue>(value: T): T {
   if (value === null || typeof value !== 'object') return value;
   if (Array.isArray(value)) return value.map((v) => cloneJson(v)) as T;
   // Null-prototype records preserve every legal JSON key, including "__proto__" and
   // "constructor", without invoking inherited setters.
-  const out = Object.create(null) as Record<string, JsonValue>;
-  for (const key of Object.keys(value)) {
-    out[key] = cloneJson((value as Record<string, JsonValue>)[key] as JsonValue);
+  const out = Object.setPrototypeOf({ ...value }, null) as Record<string, JsonValue>;
+  for (const key in out) {
+    const part = out[key];
+    if (typeof part === 'object' && part !== null) out[key] = cloneJson(part);
   }
   return out as T;
 }

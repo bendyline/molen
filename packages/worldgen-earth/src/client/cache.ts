@@ -24,6 +24,8 @@ export interface WorldgenTileCache {
   clear(): void;
   /** Trim immediately when the device working-set budget changes. */
   setLimits(options: WorldgenTileCacheOptions): void;
+  /** Bytes it may keep now. At 0 it is not asked, so no key is worked out for it. */
+  readonly maxBytes?: number;
   readonly size: number;
   readonly bytes: number;
   readonly hits: number;
@@ -183,6 +185,9 @@ export function createWorldgenTileCache(options: WorldgenTileCacheOptions = {}):
     clear(): void {
       entries.clear();
       bytes = 0;
+    },
+    get maxBytes() {
+      return maxBytes;
     },
     get size() {
       return entries.size;

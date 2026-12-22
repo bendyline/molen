@@ -1,26 +1,44 @@
-/** Local sound context from displayed map tiles, independent of the wildlife graphics budget. */
+/**
+ * Local sound context from displayed map tiles, independent of the wildlife graphics budget.
+ *
+ * Every displayed tile is kept and a sample reads those within 600 m, so what is kept of a tile is
+ * its features as every reader of the map's tiles keeps them (`keepTerrainFeatures`), measured
+ * where they lie rather than made into arrays of points again.
+ */
 import type {
+  TerrainLandcoverFeature,
+  TerrainPoiFeature,
   TerrainPyramidTileLayerContext,
-  TerrainSemanticPolygon,
-  TerrainSemanticTile,
   TerrainTrafficSignal,
+  TerrainTransportationFeature,
+  TerrainWaterFeature,
 } from '@bendyline/molen-terrain/client';
-import { roadWidth } from '@bendyline/molen-terrain/kernel';
+import {
+  keepTerrainFeatures,
+  roadWidth,
+  type TerrainKeptFeatures,
+  type TerrainPackedLines,
+} from '@bendyline/molen-terrain/kernel';
 import type * as THREE from 'three';
 import type { SemanticTileObserver } from './ambient-tiles';
 import { isFineTile } from './fine-tiles';
 
-type Point = [number, number];
 interface Tile {
   object: THREE.Object3D;
-  /**
-   * What a sample reads: never a features tile's buildings, and of a tile too coarse to choose
-   * the surface underfoot (see sample) only its water.
-   */
-  tile: Pick<TerrainSemanticTile, 'water' | 'landcover' | 'transportation' | 'pois'>;
   context: TerrainPyramidTileLayerContext;
-  /** Fine enough to choose the surface underfoot (fine-tiles.ts). */
-  fine: boolean;
+  /** What a sample reads: never a features tile's buildings. */
+  water: TerrainKeptFeatures<TerrainWaterFeature>;
+  /**
+   * The rest, of a tile fine enough to choose the surface underfoot (fine-tiles.ts): only its
+   * water is read of a coarser one.
+   */
+  fine:
+    | {
+        landcover: TerrainKeptFeatures<TerrainLandcoverFeature>;
+        transportation: TerrainKeptFeatures<TerrainTransportationFeature>;
+        signals: readonly TerrainPoiFeature[];
+      }
+    | undefined;
 }
 export interface EarthAudioTerrainSample {
   /** Meters to a mapped ocean shore; Infinity when unknown or out of range. */
@@ -37,70 +55,54 @@ export interface EarthAudioTerrainSample {
   habitat?: string;
 }
 
-function inRing(x: number, z: number, ring: Point[]): boolean {
-  let result = false;
-  for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
-    const a = ring[i] as Point,
-      b = ring[j] as Point;
-    if (a[1] > z !== b[1] > z && x < ((b[0] - a[0]) * (z - a[1])) / (b[1] - a[1]) + a[0])
-      result = !result;
-  }
-  return result;
+/** Where feature or polygon `i`'s run begins in a table of ends. */
+function first(ends: Uint32Array, i: number): number {
+  return i === 0 ? 0 : (ends[i - 1] as number);
 }
-function inside(x: number, z: number, p: TerrainSemanticPolygon): boolean {
-  return inRing(x, z, p.outer) && !(p.holes ?? []).some((h) => inRing(x, z, h));
+/** Whether (x, z) is in polygon `p` of `kept`: inside its outline and outside every hole. */
+function inside(x: number, z: number, kept: TerrainKeptFeatures<object>, p: number): boolean {
+  const { rings, ringEnds } = kept;
+  const outer = first(ringEnds, p);
+  if (!rings.encloses(outer, x, z)) return false;
+  for (let hole = outer + 1; hole < (ringEnds[p] as number); hole++)
+    if (rings.encloses(hole, x, z)) return false;
+  return true;
 }
 function lineDistance(
   x: number,
   z: number,
-  points: Point[],
+  lines: TerrainPackedLines,
+  line: number,
   closed = false,
   shore = false,
 ): number {
+  const { points } = lines;
+  const from = lines.start(line),
+    count = (lines.ends[line] as number) - from;
   let best = Infinity;
-  for (let i = 1; i < points.length + (closed ? 1 : 0); i++) {
-    const a = points[i - 1] as Point,
-      b = points[i % points.length] as Point;
+  for (let i = 1; i < count + (closed ? 1 : 0); i++) {
+    const a = (from + i - 1) * 2,
+      b = (from + (i % count)) * 2;
+    const ax = points[a] as number,
+      az = points[a + 1] as number,
+      bx = points[b] as number,
+      bz = points[b + 1] as number;
     // Water polygons include tile clipping edges (sometimes buffered beyond 0..1). Those
     // seams are not beaches; real shoreline beyond this tile belongs to its neighbor.
     if (
       shore &&
-      ((a[0] <= 1e-5 && b[0] <= 1e-5) ||
-        (a[0] >= 1 - 1e-5 && b[0] >= 1 - 1e-5) ||
-        (a[1] <= 1e-5 && b[1] <= 1e-5) ||
-        (a[1] >= 1 - 1e-5 && b[1] >= 1 - 1e-5))
+      ((ax <= 1e-5 && bx <= 1e-5) ||
+        (ax >= 1 - 1e-5 && bx >= 1 - 1e-5) ||
+        (az <= 1e-5 && bz <= 1e-5) ||
+        (az >= 1 - 1e-5 && bz >= 1 - 1e-5))
     )
       continue;
-    const dx = b[0] - a[0],
-      dz = b[1] - a[1];
-    const t = Math.max(
-      0,
-      Math.min(1, ((x - a[0]) * dx + (z - a[1]) * dz) / (dx * dx + dz * dz || 1)),
-    );
-    best = Math.min(best, Math.hypot(x - a[0] - t * dx, z - a[1] - t * dz));
+    const dx = bx - ax,
+      dz = bz - az;
+    const t = Math.max(0, Math.min(1, ((x - ax) * dx + (z - az) * dz) / (dx * dx + dz * dz || 1)));
+    best = Math.min(best, Math.hypot(x - ax - t * dx, z - az - t * dz));
   }
   return best;
-}
-/** Each line's or ring's tile-normalized bounds, computed once per (immutable) feature. */
-const featureBounds = new WeakMap<Point[], [number, number, number, number]>();
-/**
- * Distance from (x, z) to the bounds of `points`, a lower bound on the distance to any of them.
- * A sample skips every feature that cannot come nearer than the nearest found so far: measuring
- * every road and shore of a dense town tile, a sample once took 20 ms of a frame.
- */
-function boundsDistance(x: number, z: number, points: Point[]): number {
-  let box = featureBounds.get(points);
-  if (box === undefined) {
-    box = [Infinity, Infinity, -Infinity, -Infinity];
-    for (const [px, pz] of points) {
-      if (px < box[0]) box[0] = px;
-      if (pz < box[1]) box[1] = pz;
-      if (px > box[2]) box[2] = px;
-      if (pz > box[3]) box[3] = pz;
-    }
-    featureBounds.set(points, box);
-  }
-  return Math.hypot(Math.max(box[0] - x, 0, x - box[2]), Math.max(box[1] - z, 0, z - box[3]));
 }
 const OCEAN = new Set(['ocean', 'sea']);
 const RIVER_AREAS = new Set(['river', 'stream', 'canal']);
@@ -165,20 +167,19 @@ export class EarthAudioTerrain {
   private readonly tiles = new Map<THREE.Object3D, Tile>();
   readonly observer: SemanticTileObserver = {
     added: (object, tile, context) => {
-      const fine = isFineTile(context, FINE_TILE_SIZE);
-      const coarse = !fine;
       this.tiles.set(object, {
         object,
-        tile: {
-          water: tile.water,
-          landcover: coarse ? [] : tile.landcover,
-          transportation: coarse ? [] : tile.transportation,
-          pois: coarse
-            ? []
-            : (tile.pois ?? []).filter((p) => (p.subclass ?? p.class) === 'traffic_signals'),
-        },
         context,
-        fine,
+        water: keepTerrainFeatures(tile.water),
+        fine: isFineTile(context, FINE_TILE_SIZE)
+          ? {
+              landcover: keepTerrainFeatures(tile.landcover),
+              transportation: keepTerrainFeatures(tile.transportation),
+              signals: (tile.pois ?? []).filter(
+                (p) => (p.subclass ?? p.class) === 'traffic_signals',
+              ),
+            }
+          : undefined,
       });
     },
     removed: (object) => {
@@ -199,7 +200,7 @@ export class EarthAudioTerrain {
     let roadSurface: string | undefined;
     for (const {
       object,
-      tile,
+      water: waters,
       fine,
       context: { origin, tileSize },
     } of this.tiles.values()) {
@@ -216,7 +217,9 @@ export class EarthAudioTerrain {
         continue;
       const u = (x - origin[0]) / tileSize,
         v = (z - origin[1]) / tileSize;
-      for (const water of tile.water) {
+      const { rings, ringEnds } = waters;
+      for (let f = 0; f < waters.records.length; f++) {
+        const water = waters.records[f] as TerrainWaterFeature;
         const ocean = OCEAN.has(water.class ?? '');
         // Lakes are quiet; flowing-water beds require a mapped river/stream.
         const river = !ocean && RIVER_AREAS.has(water.class ?? '');
@@ -225,43 +228,53 @@ export class EarthAudioTerrain {
           !river &&
           !RIVER_LINES.has(water.class ?? '') &&
           !NOT_LAKES.test(water.class ?? '');
+        const lastPolygon = waters.polygonEnds[f] as number;
         if (lake)
-          for (const p of water.polygons ?? []) {
-            if (boundsDistance(u, v, p.outer) * tileSize >= (result.lakeDistance ?? Infinity))
+          for (let p = first(waters.polygonEnds, f); p < lastPolygon; p++) {
+            const outer = first(ringEnds, p);
+            if (rings.boundsDistance(outer, u, v) * tileSize >= (result.lakeDistance ?? Infinity))
               continue;
-            const d = inside(u, v, p) ? 0 : lineDistance(u, v, p.outer, true, true) * tileSize;
+            const d = inside(u, v, waters, p)
+              ? 0
+              : lineDistance(u, v, rings, outer, true, true) * tileSize;
             result.lakeDistance = Math.min(result.lakeDistance ?? Infinity, d);
           }
         if (ocean || river)
-          for (const p of water.polygons ?? []) {
-            let near = boundsDistance(u, v, p.outer);
-            for (const hole of p.holes ?? []) near = Math.min(near, boundsDistance(u, v, hole));
+          for (let p = first(waters.polygonEnds, f); p < lastPolygon; p++) {
+            const outer = first(ringEnds, p),
+              end = ringEnds[p] as number;
+            // The outline and its holes: an island's shore is a shore.
+            let near = Infinity;
+            for (let ring = outer; ring < end; ring++)
+              near = Math.min(near, rings.boundsDistance(ring, u, v));
             near *= tileSize;
             if (near >= (ocean ? result.coastDistance : result.riverDistance)) continue;
-            if (river && inside(u, v, p)) {
+            if (river && inside(u, v, waters, p)) {
               result.riverDistance = 0;
               continue;
             }
-            let d = lineDistance(u, v, p.outer, true, ocean);
-            for (const hole of p.holes ?? [])
-              d = Math.min(d, lineDistance(u, v, hole, true, ocean));
+            let d = Infinity;
+            for (let ring = outer; ring < end; ring++)
+              d = Math.min(d, lineDistance(u, v, rings, ring, true, ocean));
             if (ocean) result.coastDistance = Math.min(result.coastDistance, d * tileSize);
             else result.riverDistance = Math.min(result.riverDistance, d * tileSize);
           }
         if (RIVER_LINES.has(water.class ?? '')) {
           const half = (water.width ?? 3) / 2;
-          for (const line of water.lines ?? []) {
-            if (boundsDistance(u, v, line) * tileSize - half >= result.riverDistance) continue;
+          const { lines, lineEnds } = waters;
+          for (let line = first(lineEnds, f); line < (lineEnds[f] as number); line++) {
+            if (lines.boundsDistance(line, u, v) * tileSize - half >= result.riverDistance)
+              continue;
             result.riverDistance = Math.min(
               result.riverDistance,
-              Math.max(0, lineDistance(u, v, line) * tileSize - half),
+              Math.max(0, lineDistance(u, v, lines, line) * tileSize - half),
             );
           }
         }
       }
       // Fine geometry is needed to choose the surface under a foot.
-      if (!fine) continue;
-      for (const poi of tile.pois ?? []) {
+      if (fine === undefined) continue;
+      for (const poi of fine.signals) {
         // A tunnel/overpass signal must not become a crossing on the street below.
         if (poi.tunnel || poi.bridge || (poi.layer ?? 0) !== 0) continue;
         result.intersectionDistance = Math.min(
@@ -286,42 +299,54 @@ export class EarthAudioTerrain {
         };
         visit(object);
       }
-      for (const land of tile.landcover)
-        if (
-          tileSize <= surfaceLevel &&
-          land.polygons.some((p) => boundsDistance(u, v, p.outer) === 0 && inside(u, v, p))
-        ) {
-          const kind = land.subclass ?? land.class;
-          const surface = surfaceOf(kind) ?? surfaceOf(land.class);
-          if (surface) {
-            result.surface = surface;
-            surfaceLevel = tileSize;
-          }
-          result.habitat = kind;
+      const { landcover, transportation } = fine;
+      for (let f = 0; f < landcover.records.length && tileSize <= surfaceLevel; f++) {
+        let over = false;
+        for (
+          let p = first(landcover.polygonEnds, f);
+          p < (landcover.polygonEnds[f] as number) && !over;
+          p++
+        )
+          over =
+            landcover.rings.boundsDistance(first(landcover.ringEnds, p), u, v) === 0 &&
+            inside(u, v, landcover, p);
+        if (!over) continue;
+        const land = landcover.records[f] as TerrainLandcoverFeature;
+        const kind = land.subclass ?? land.class;
+        const surface = surfaceOf(kind) ?? surfaceOf(land.class);
+        if (surface) {
+          result.surface = surface;
+          surfaceLevel = tileSize;
         }
-      for (const road of tile.transportation) {
+        result.habitat = kind;
+      }
+      const { lines, lineEnds } = transportation;
+      for (let f = 0; f < transportation.records.length; f++) {
+        const road = transportation.records[f] as TerrainTransportationFeature;
         if (road.tunnel) continue;
         const half = (road.width ?? roadWidth(road.class)) / 2;
         const street = !NOT_STREETS.has(road.class);
         const underfoot = tileSize <= roadLevel;
+        const firstLine = first(lineEnds, f),
+          lastLine = lineEnds[f] as number;
         let d = Infinity;
-        for (const line of road.lines) {
-          const near = boundsDistance(u, v, line) * tileSize - half;
+        for (let line = firstLine; line < lastLine; line++) {
+          const near = lines.boundsDistance(line, u, v) * tileSize - half;
           // Measured only if it could be the nearest street or the road underfoot.
           if (near >= d) continue;
           if ((!street || near >= result.streetDistance) && (!underfoot || near > 0.6)) continue;
-          d = Math.min(d, lineDistance(u, v, line) * tileSize - half);
+          d = Math.min(d, lineDistance(u, v, lines, line) * tileSize - half);
         }
         if (street) result.streetDistance = Math.min(result.streetDistance, Math.max(0, d));
         if (half * 2 >= 16) {
           let h = Infinity;
-          for (const line of road.lines) {
+          for (let line = firstLine; line < lastLine; line++) {
             if (
-              boundsDistance(u, v, line) * tileSize - half >=
+              lines.boundsDistance(line, u, v) * tileSize - half >=
               (result.highwayDistance ?? Infinity)
             )
               continue;
-            h = Math.min(h, lineDistance(u, v, line) * tileSize - half);
+            h = Math.min(h, lineDistance(u, v, lines, line) * tileSize - half);
           }
           result.highwayDistance = Math.min(result.highwayDistance ?? Infinity, Math.max(0, h));
         }
